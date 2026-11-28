@@ -12,14 +12,21 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
-import { allNews } from '../data/news';
+import { allNews, newsGame } from '../data/news';
 import { foreverRoster, nameClass } from '../data/foreverRoster';
 
 // Hero roll call: everyone at the WoW: Forever level cap, from the generated roster
 const summitGoats = (foreverRoster?.members ?? []).filter(m => m.level >= foreverRoster!.maxLevel);
+// ...and whoever is closest behind them. Only named when it's a small group, so it stays a short line.
+const belowCap = (foreverRoster?.members ?? []).filter(m => m.level < foreverRoster!.maxLevel);
+const nextLevel = belowCap[0]?.level ?? 0;
+const nextUp = belowCap.filter(m => m.level === nextLevel);
+const showNextUp = summitGoats.length > 0 && nextUp.length > 0 && nextUp.length <= 4;
 
 const pinnedNews = allNews.filter(n => n.pinned);
-const recentNews = allNews.filter(n => !n.pinned).slice(0, 4);
+// The news column follows the herd into Forever; retail posts wait in the Retail section.
+const recentNews = allNews.filter(n => !n.pinned && newsGame(n) === 'forever').slice(0, 4);
+const retailNews = allNews.filter(n => !n.pinned && newsGame(n) === 'retail').slice(0, 4);
 
 const nextRaidFormatted = new Date(guild.nextRaidDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 // Don't advertise a raid date that has already passed
@@ -114,7 +121,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
 
 
   <!-- Hero: WoW: Forever is the guild's current focus -->
-  <ParallaxSky snow flag class="min-h-[620px] h-[78svh] md:h-[92svh] max-h-[880px] -mt-[67px]">
+  <ParallaxSky snow flag class="min-h-[max(620px,78svh)] md:min-h-0 md:h-[92svh] md:max-h-[880px] -mt-[67px]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 lg:pt-36 pb-10 text-center">
       <div class="inline-flex items-center gap-2.5 bg-midnight-900/70 text-goat-moon font-pixel text-[11px] uppercase tracking-widest px-3 py-2 mb-8 panel" style="--edge: theme('colors.goat.gold-dark'); --panel: rgb(11 14 28 / 0.7)">
         <span class="h-2 w-2 bg-goat-gold animate-[blink_1.2s_steps(1)_infinite]"></span>
@@ -130,7 +137,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
       </p>
 
       {summitGoats.length > 0 && (
-        <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 bg-midnight-900/70 px-4 py-2.5 mb-8 panel text-sm" style="--panel: rgb(11 14 28 / 0.7)">
+        <div class={`inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 bg-midnight-900/70 px-4 py-2.5 ${showNextUp ? 'mb-3' : 'mb-8'} panel text-sm`} style="--panel: rgb(11 14 28 / 0.7)">
           <span class="inline-flex items-center gap-2 font-pixel text-[10px] uppercase tracking-wider text-goat-moon">
             <svg viewBox="0 0 7 9" width="14" height="18" shape-rendering="crispEdges" aria-hidden="true">
               <rect x="0" y="0" width="1" height="9" fill="#9C5A3C" />
@@ -145,6 +152,14 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
             <span class={`font-medium ${nameClass(m.classId)}`}>{m.name}{i < summitGoats.length - 1 && <span class="text-gray-600 ml-3" aria-hidden="true">/</span>}</span>
           ))}
         </div>
+      )}
+      {showNextUp && (
+        <p class="text-xs md:text-sm text-gray-400 mb-8">
+          <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mr-2">Next up at <span class="font-body font-semibold tabular-nums text-gray-300">{nextLevel}</span></span>
+          {nextUp.map((m, i) => (
+            <span class={`font-medium ${nameClass(m.classId)}`}>{m.name}{i < nextUp.length - 1 && <span class="text-gray-600">, </span>}</span>
+          ))}
+        </p>
       )}
 
       {guild.recruitmentStatus !== 'Closed' && (
@@ -285,6 +300,19 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
           <BluePosts game="retail" limit={6} />
         </div>
       </details>
+
+      {retailNews.length > 0 && (
+        <details id="retail-news" class="pixel-details panel mb-5">
+          <summary>
+            Retail news
+          </summary>
+          <div class="p-4 pt-0 grid sm:grid-cols-2 gap-4">
+            {retailNews.map(post => (
+              <NewsCard post={post} />
+            ))}
+          </div>
+        </details>
+      )}
 
       <details id="addons" class="pixel-details panel">
         <summary>
