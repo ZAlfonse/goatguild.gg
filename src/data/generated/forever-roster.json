@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T19:17:15.999Z",
+  "updatedAt": "2026-11-28T20:17:19.128Z",
   "maxLevel": 60,
   "members": [
     {
@@ -148,7 +148,7 @@
       "level": 44,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-11-28T16:53:27.000Z",
+      "lastLogin": "2026-11-28T20:06:40.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-28T16:17:17.781Z"
     },
@@ -445,25 +445,45 @@
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 43,
+      "level": 44,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-11-28T18:15:56.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-11-28T20:17:19.128Z"
     },
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 22,
+      "level": 25,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-11-28T07:30:55.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-11-28T07:30:55.000Z"
+      "lastLevelUp": "2026-11-28T20:17:19.128Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-11-28T20:17:19.128Z",
+      "approx": true,
+      "after": "2026-11-28T19:17:15.999Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 43,
+      "to": 44
+    },
+    {
+      "type": "level",
+      "at": "2026-11-28T20:17:19.128Z",
+      "approx": true,
+      "after": "2026-11-28T19:17:15.999Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 22,
+      "to": 25
+    },
     {
       "type": "level",
       "at": "2026-11-28T16:17:17.781Z",
@@ -2321,8 +2341,8 @@
       "Yeti Wintermane": 12,
       "Ten Zien": 10,
       "Lionhart Tayrona": 16,
-      "Oom Athurman": 43,
-      "Ketchup Tom": 22
+      "Oom Athurman": 44,
+      "Ketchup Tom": 25
     }
   }
 }
