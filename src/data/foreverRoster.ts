@@ -93,6 +93,53 @@ export interface ClimbDay {
   partial: boolean; // the day isn't over yet at the last sync
 }
 
+export interface RopeTeam {
+  a: { name: string; classId: number | null };
+  b: { name: string; classId: number | null };
+  days: { day: string; a: number; b: number }[]; // every snapshot both goats appear in, oldest first
+  sameDays: number; // snapshots where they were the exact same level
+  gained: number; // levels each has climbed since the first shared snapshot (the higher of the two)
+}
+
+/** Pairs whose levels stayed within one of each other on every daily snapshot (5+ snapshots, 3+ levels
+ *  climbed). Each goat appears in at most one pair, picked by most same-level days. Says nothing about
+ *  whether they actually group; it only reads the numbers. */
+function ropeTeams(f: RosterFile): RopeTeam[] {
+  const history = f.history ?? {};
+  const days = Object.keys(history).sort();
+  const classOf = new Map(f.members.map(m => [m.name, m.classId]));
+  const names = f.members.filter(m => m.level != null).map(m => m.name);
+  const pairs: RopeTeam[] = [];
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      const [a, b] = [names[i], names[j]];
+      const shared = days
+        .filter(d => history[d][a] != null && history[d][b] != null)
+        .map(d => ({ day: d, a: history[d][a], b: history[d][b] }));
+      if (shared.length < 5 || shared.some(d => Math.abs(d.a - d.b) > 1)) continue;
+      const first = shared[0];
+      const last = shared[shared.length - 1];
+      const gained = Math.max(last.a - first.a, last.b - first.b);
+      if (gained < 3) continue;
+      pairs.push({
+        a: { name: a, classId: classOf.get(a) ?? null },
+        b: { name: b, classId: classOf.get(b) ?? null },
+        days: shared,
+        sameDays: shared.filter(d => d.a === d.b).length,
+        gained,
+      });
+    }
+  }
+  pairs.sort((x, y) => y.sameDays - x.sameDays || y.gained - x.gained || x.a.name.localeCompare(y.a.name));
+  const used = new Set<string>();
+  return pairs.filter(p => {
+    if (used.has(p.a.name) || used.has(p.b.name)) return false;
+    used.add(p.a.name);
+    used.add(p.b.name);
+    return true;
+  }).slice(0, 4);
+}
+
 /** Levels gained per day, from consecutive daily snapshots in `history`. Newest last. */
 function dailyClimb(f: RosterFile): ClimbDay[] {
   const history = f.history ?? {};
@@ -158,6 +205,7 @@ function build(f: RosterFile) {
     climbers: members.filter(m => m.gainedThisWeek > 0).sort((a, b) => b.gainedThisWeek - a.gainedThisWeek).slice(0, 5),
     activity: (f.activity ?? []).slice(0, 50),
     daily: dailyClimb(f),
+    ropeTeams: ropeTeams(f),
   };
 }
 
