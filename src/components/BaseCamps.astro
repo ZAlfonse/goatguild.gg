@@ -1,0 +1,103 @@
+---
+// "Camps on the way up": a camp every ten levels, how many goats have passed each one,
+// and who passed it since the start of the week. Drawn as a staircase, summit at the top.
+import { foreverRoster as r, nameClass } from '../data/foreverRoster';
+
+const maxLevel = r?.maxLevel ?? 60;
+const camps = r ? [...r.camps].reverse() : []; // summit first
+const total = r?.total ?? 0;
+const since = r?.weekStart
+  ? new Date(r.weekStart + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  : null;
+
+// The camp the most goats passed this week (ties go to the higher camp)
+const busiest = camps.reduce<(typeof camps)[number] | null>((a, c) => (c.crossed.length > (a?.crossed.length ?? 0) ? c : a), null);
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const count = (n: number) => words[n] ?? String(n);
+const headline = !since
+  ? null
+  : busiest
+    ? `${count(busiest.crossed.length)} ${busiest.crossed.length === 1 ? 'goat' : 'goats'} passed ${busiest.level === maxLevel ? 'the summit at ' : 'level '}${busiest.level} since ${since}, more than any other camp.`
+    : `Nobody passed a camp since ${since}. The herd is resting.`;
+const label = (level: number) => (level === maxLevel ? 'Summit' : `Camp ${level}`);
+---
+
+{r && camps.length > 0 && (
+  <div class="panel p-5 mb-10 reveal">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+      <h2 class="section-title text-xl">Camps on the way up</h2>
+      {since && <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">Since {since}</span>}
+    </div>
+    {headline && <p class="text-sm text-gray-400 mb-5">{headline}</p>}
+
+    <ol class="camps" style={`--steps: ${camps.length - 1}`}>
+      {camps.map((c, i) => {
+        const summit = c.level === maxLevel;
+        return (
+          <li class={`camp ${summit ? 'camp-summit' : ''}`} style={`--step: ${camps.length - 1 - i}`}>
+            <div class="flex items-center gap-2 w-28 shrink-0">
+              <svg viewBox="0 0 7 9" width="10" height="13" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                <rect x="0" y="0" width="1" height="9" fill="#9C5A3C" />
+                <rect x="1" y="0" width="5" height="1" fill={summit ? '#FFC20E' : '#B5850A'} />
+                <rect x="1" y="1" width="6" height="2" fill={summit ? '#FFC20E' : '#B5850A'} />
+                <rect x="1" y="3" width="4" height="1" fill={summit ? '#FFC20E' : '#B5850A'} />
+              </svg>
+              <span class={`font-pixel text-[10px] uppercase tracking-wider ${summit ? 'text-goat-gold' : 'text-gray-400'}`}>{label(c.level)}</span>
+            </div>
+
+            <div class="flex items-center gap-3 flex-1 min-w-[9rem]">
+              <div class="flex-1 pixel-track h-2.5" title={`${c.reached} of ${total} at level ${c.level} or higher`}>
+                <div class={`pixel-fill ${summit ? 'bg-goat-gold' : 'bg-goat-gold-dark/80'}`} style={`width: ${total ? Math.max(c.reached ? 3 : 0, (c.reached / total) * 100) : 0}%`}></div>
+              </div>
+              <span class="w-16 text-right text-sm text-gray-400 whitespace-nowrap">
+                <span class={`tabular-nums font-semibold ${summit ? 'text-goat-gold' : 'text-gray-200'}`}>{c.reached}</span>
+                <span class="text-xs"> of <span class="tabular-nums">{total}</span></span>
+              </span>
+            </div>
+
+            <div class="basis-full md:basis-auto md:w-72 text-xs text-gray-500 md:pl-2">
+              {c.crossed.length > 0 ? (
+                <>
+                  <span class="tabular-nums font-medium text-emerald-400 mr-1.5">+{c.crossed.length}</span>
+                  {c.crossed.map((g, j) => (
+                    <span class={nameClass(g.classId)}>{g.name}{j < c.crossed.length - 1 && <span class="text-gray-600">, </span>}</span>
+                  ))}
+                </>
+              ) : (
+                <span class="text-gray-600">Nobody new</span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+)}
+
+<style>
+  /* Each camp is a ledge: a hard top edge, stepped in from the left so the list reads as a staircase. */
+  .camp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.6rem 0.75rem 0.6rem 0.5rem;
+    border-top: 2px solid theme('colors.midnight.500');
+    border-left: 2px solid theme('colors.midnight.500');
+    background: theme('colors.midnight.800');
+  }
+  .camp + .camp {
+    margin-top: -2px;
+  }
+  .camp-summit {
+    border-color: theme('colors.goat.gold-dark');
+    background: rgb(255 194 14 / 0.06);
+  }
+  @media (min-width: 768px) {
+    .camp {
+      flex-wrap: nowrap;
+      margin-left: calc(var(--step) * 2.5%);
+      margin-right: calc((var(--steps) - var(--step)) * 2.5%);
+    }
+  }
+</style>

@@ -29,7 +29,7 @@ export const news: NewsPost[] = [
     date: '2026-11-24',
     author: 'Billidan Stormrage',
     category: 'milestone',
-    summary: 'Chieph Beef and Clo Vis reached level 60 first, and Mully Midrange followed a day later. That\'s three goats at the cap in WoW: Forever. Zet Blade, Lia Valentine, and Torcula Sinus are now tied at 57, as of Nov 28. The summit still has room.',
+    summary: 'Chieph Beef and Clo Vis reached level 60 first, and Mully Midrange followed a day later. That\'s three goats at the cap in WoW: Forever. The tie behind them broke overnight: Torcula Sinus is at 59, one level short, with Lia Valentine at 58 and Zet Blade at 57, as of Nov 29. The summit still has room.',
     pinned: true,
     game: 'forever',
   },

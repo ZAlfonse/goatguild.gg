@@ -84,6 +84,12 @@ export interface TrailDay {
   gained: number;
 }
 
+export interface Camp {
+  level: number; // 10, 20, ... up to the cap
+  reached: number; // goats at or past this level now
+  crossed: { name: string; classId: number | null }[]; // passed it since the start of the week
+}
+
 export interface ClimbDay {
   day: string; // YYYY-MM-DD (UTC, the day of the snapshot)
   gained: number; // levels gained by the whole herd since the previous snapshot
@@ -145,6 +151,16 @@ function build(f: RosterFile) {
     })
     .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
 
+  // Camps every ten levels. Goats missing from the base snapshot joined mid-week and aren't
+  // counted as crossing anything, matching gainedThisWeek.
+  const camps: Camp[] = Array.from({ length: Math.floor(maxLevel / 10) }, (_, i) => (i + 1) * 10).map(level => ({
+    level,
+    reached: members.filter(m => m.level >= level).length,
+    crossed: members
+      .filter(m => base[m.name] != null && base[m.name] < level && m.level >= level)
+      .map(m => ({ name: m.name, classId: m.classId })),
+  }));
+
   return {
     updatedAt: f.updatedAt,
     maxLevel,
@@ -158,6 +174,8 @@ function build(f: RosterFile) {
     climbers: members.filter(m => m.gainedThisWeek > 0).sort((a, b) => b.gainedThisWeek - a.gainedThisWeek).slice(0, 5),
     activity: (f.activity ?? []).slice(0, 50),
     daily: dailyClimb(f),
+    weekStart: baseDay ?? null,
+    camps,
   };
 }
 
