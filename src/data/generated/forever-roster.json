@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T07:17:21.443Z",
+  "updatedAt": "2026-11-29T08:17:17.509Z",
   "maxLevel": 60,
   "members": [
     {
@@ -65,12 +65,12 @@
     {
       "name": "Lia Valentine",
       "slug": "lia-valentine",
-      "level": 57,
+      "level": 58,
       "classId": 3,
       "rank": 3,
       "lastLogin": "2026-11-29T05:22:23.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-26T12:17:20.822Z"
+      "lastLevelUp": "2026-11-29T08:17:17.509Z"
     },
     {
       "name": "Bloolust Jadebreaker",
@@ -95,12 +95,12 @@
     {
       "name": "Torcula Sinus",
       "slug": "torcula-sinus",
-      "level": 58,
+      "level": 59,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-11-29T05:03:28.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T00:17:19.411Z"
+      "lastLevelUp": "2026-11-29T08:17:17.509Z"
     },
     {
       "name": "Goat Vanios",
@@ -125,12 +125,12 @@
     {
       "name": "Krazykiller Forever",
       "slug": "krazykiller-forever",
-      "level": 45,
+      "level": 46,
       "classId": 1,
       "rank": 3,
       "lastLogin": "2026-11-29T03:26:28.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T03:26:28.000Z"
+      "lastLevelUp": "2026-11-29T08:17:17.509Z"
     },
     {
       "name": "Pryme Priest",
@@ -198,7 +198,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-11-29T02:23:22.000Z",
+      "lastLogin": "2026-11-29T07:27:13.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
     },
@@ -225,12 +225,12 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 43,
+      "level": 44,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-11-21T00:16:37.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T03:46:35.931Z"
+      "lastLevelUp": "2026-11-29T08:17:17.509Z"
     },
     {
       "name": "Tommy Masala",
@@ -295,12 +295,12 @@
     {
       "name": "Hilla Kelkin",
       "slug": "hilla-kelkin",
-      "level": 33,
+      "level": 34,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-11-28T23:57:09.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T03:46:35.931Z"
+      "lastLevelUp": "2026-11-29T08:17:17.509Z"
     },
     {
       "name": "Zen Fuzz",
@@ -455,15 +455,75 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 26,
+      "level": 28,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-11-28T22:33:28.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-11-29T03:46:35.931Z"
+      "lastLevelUp": "2026-11-29T08:17:17.509Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-11-29T08:17:17.509Z",
+      "approx": true,
+      "after": "2026-11-29T07:17:21.443Z",
+      "name": "Lia Valentine",
+      "classId": 3,
+      "from": 57,
+      "to": 58
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T08:17:17.509Z",
+      "approx": true,
+      "after": "2026-11-29T07:17:21.443Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T08:17:17.509Z",
+      "approx": true,
+      "after": "2026-11-29T07:17:21.443Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "from": 45,
+      "to": 46
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T08:17:17.509Z",
+      "approx": true,
+      "after": "2026-11-29T07:17:21.443Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 43,
+      "to": 44
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T08:17:17.509Z",
+      "approx": true,
+      "after": "2026-11-29T07:17:21.443Z",
+      "name": "Hilla Kelkin",
+      "classId": 7,
+      "from": 33,
+      "to": 34
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T08:17:17.509Z",
+      "approx": true,
+      "after": "2026-11-29T07:17:21.443Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 26,
+      "to": 28
+    },
     {
       "type": "level",
       "at": "2026-11-29T03:46:35.931Z",
@@ -2484,13 +2544,13 @@
       "Malanyr Malafjar": 23,
       "Mako Blade": 14,
       "Zet Blade": 57,
-      "Lia Valentine": 57,
+      "Lia Valentine": 58,
       "Bloolust Jadebreaker": 51,
       "Bone Danger": 25,
-      "Torcula Sinus": 58,
+      "Torcula Sinus": 59,
       "Goat Vanios": 24,
       "Thomans Zu": 23,
-      "Krazykiller Forever": 45,
+      "Krazykiller Forever": 46,
       "Pryme Priest": 21,
       "Alder Stormhide": 45,
       "Zari Spiritwalker": 10,
@@ -2500,14 +2560,14 @@
       "Mully Midrange": 60,
       "Kerry Goldhand": 27,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 43,
+      "Fillibuster Picklelord": 44,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 45,
       "Blump Trickel": 27,
       "Budman Budmane": 44,
       "Evil Zebra": 52,
-      "Hilla Kelkin": 33,
+      "Hilla Kelkin": 34,
       "Zen Fuzz": 35,
       "Damelia Shadowbourn": 20,
       "Ten Zion": 50,
@@ -2523,7 +2583,7 @@
       "Ten Zien": 10,
       "Lionhart Tayrona": 16,
       "Oom Athurman": 45,
-      "Ketchup Tom": 26
+      "Ketchup Tom": 28
     }
   }
 }
