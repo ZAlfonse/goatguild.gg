@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T19:17:17.917Z",
+  "updatedAt": "2026-11-29T20:17:19.675Z",
   "maxLevel": 60,
   "members": [
     {
@@ -98,7 +98,7 @@
       "level": 59,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-11-29T05:03:28.000Z",
+      "lastLogin": "2026-11-29T19:49:14.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T08:17:17.509Z"
     },
@@ -148,7 +148,7 @@
       "level": 45,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-11-29T16:57:43.000Z",
+      "lastLogin": "2026-11-29T19:54:20.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T03:46:35.931Z"
     },
@@ -255,12 +255,12 @@
     {
       "name": "Mobak Mohunt",
       "slug": "mobak-mohunt",
-      "level": 45,
+      "level": 46,
       "classId": 3,
       "rank": 2,
       "lastLogin": "2026-11-29T18:29:40.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T03:46:35.931Z"
+      "lastLevelUp": "2026-11-29T20:17:19.675Z"
     },
     {
       "name": "Blump Trickel",
@@ -445,25 +445,55 @@
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 45,
+      "level": 46,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-11-29T13:42:31.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-11-29T00:17:19.411Z"
+      "lastLevelUp": "2026-11-29T20:17:19.675Z"
     },
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 28,
+      "level": 29,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-11-29T08:21:54.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-11-29T08:17:17.509Z"
+      "lastLevelUp": "2026-11-29T20:17:19.675Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-11-29T20:17:19.675Z",
+      "approx": true,
+      "after": "2026-11-29T19:17:17.917Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "from": 45,
+      "to": 46
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T20:17:19.675Z",
+      "approx": true,
+      "after": "2026-11-29T19:17:17.917Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 45,
+      "to": 46
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T20:17:19.675Z",
+      "approx": true,
+      "after": "2026-11-29T19:17:17.917Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 28,
+      "to": 29
+    },
     {
       "type": "level",
       "at": "2026-11-29T16:17:21.208Z",
@@ -2630,7 +2660,7 @@
       "Fillibuster Picklelord": 45,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 45,
+      "Mobak Mohunt": 46,
       "Blump Trickel": 27,
       "Budman Budmane": 44,
       "Evil Zebra": 52,
@@ -2649,8 +2679,8 @@
       "Yeti Wintermane": 12,
       "Ten Zien": 10,
       "Lionhart Tayrona": 16,
-      "Oom Athurman": 45,
-      "Ketchup Tom": 28
+      "Oom Athurman": 46,
+      "Ketchup Tom": 29
     }
   }
 }
