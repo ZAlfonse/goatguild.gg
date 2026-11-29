@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:17:18.326Z",
+  "updatedAt": "2026-11-29T16:17:21.208Z",
   "maxLevel": 60,
   "members": [
     {
@@ -78,7 +78,7 @@
       "level": 51,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-11-29T08:29:42.000Z",
+      "lastLogin": "2026-11-29T15:43:38.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T03:46:35.931Z"
     },
@@ -225,12 +225,12 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 44,
+      "level": 45,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-11-29T15:15:32.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T08:17:17.509Z"
+      "lastLevelUp": "2026-11-29T16:17:21.208Z"
     },
     {
       "name": "Tommy Masala",
@@ -395,12 +395,12 @@
     {
       "name": "Lunch Mcbox",
       "slug": "lunch-mcbox",
-      "level": 30,
+      "level": 31,
       "classId": 4,
       "rank": 4,
       "lastLogin": "2026-11-29T12:24:05.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-26T16:17:22.991Z"
+      "lastLevelUp": "2026-11-29T16:17:21.208Z"
     },
     {
       "name": "Jeaph Redeemed",
@@ -464,6 +464,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-11-29T16:17:21.208Z",
+      "approx": true,
+      "after": "2026-11-29T15:17:18.326Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 44,
+      "to": 45
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T16:17:21.208Z",
+      "approx": true,
+      "after": "2026-11-29T15:17:18.326Z",
+      "name": "Lunch Mcbox",
+      "classId": 4,
+      "from": 30,
+      "to": 31
+    },
     {
       "type": "achievement",
       "at": "2026-11-29T15:07:00.000Z",
@@ -2607,7 +2627,7 @@
       "Mully Midrange": 60,
       "Kerry Goldhand": 27,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 44,
+      "Fillibuster Picklelord": 45,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 45,
@@ -2624,7 +2644,7 @@
       "Mooney Blightbane": 33,
       "Guy Numberone": 9,
       "Dunka Dunka": 38,
-      "Lunch Mcbox": 30,
+      "Lunch Mcbox": 31,
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
       "Ten Zien": 10,
