@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T23:17:22.333Z",
+  "updatedAt": "2026-11-29T00:17:19.411Z",
   "maxLevel": 60,
   "members": [
     {
@@ -95,12 +95,12 @@
     {
       "name": "Torcula Sinus",
       "slug": "torcula-sinus",
-      "level": 57,
+      "level": 58,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-11-28T21:18:13.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-28T04:17:19.845Z"
+      "lastLevelUp": "2026-11-29T00:17:19.411Z"
     },
     {
       "name": "Goat Vanios",
@@ -168,7 +168,7 @@
       "level": 42,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-11-28T08:26:06.000Z",
+      "lastLogin": "2026-11-28T23:33:07.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-28T04:17:19.845Z"
     },
@@ -198,7 +198,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-11-28T18:38:12.000Z",
+      "lastLogin": "2026-11-28T23:20:25.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
     },
@@ -258,7 +258,7 @@
       "level": 43,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-11-28T20:47:32.000Z",
+      "lastLogin": "2026-11-29T00:05:10.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-28T04:17:19.845Z"
     },
@@ -278,7 +278,7 @@
       "level": 44,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-11-28T20:32:32.000Z",
+      "lastLogin": "2026-11-28T23:30:43.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-28T07:53:54.065Z"
     },
@@ -298,19 +298,19 @@
       "level": 32,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-11-28T06:28:34.000Z",
+      "lastLogin": "2026-11-28T23:57:09.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-27T20:17:24.463Z"
     },
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 34,
+      "level": 35,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-11-28T20:18:04.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-27T03:54:05.000Z"
+      "lastLevelUp": "2026-11-29T00:17:19.411Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -328,7 +328,7 @@
       "level": 50,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-11-28T23:07:42.000Z",
+      "lastLogin": "2026-11-28T23:31:08.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-28T12:01:57.000Z"
     },
@@ -385,12 +385,12 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 36,
+      "level": 37,
       "classId": 5,
       "rank": 2,
-      "lastLogin": "2026-11-27T04:57:54.000Z",
+      "lastLogin": "2026-11-28T23:46:55.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-27T08:17:21.515Z"
+      "lastLevelUp": "2026-11-28T23:46:55.000Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -445,12 +445,12 @@
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 44,
+      "level": 45,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-11-28T23:16:17.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-11-28T20:17:19.128Z"
+      "lastLevelUp": "2026-11-29T00:17:19.411Z"
     },
     {
       "name": "Ketchup Tom",
@@ -464,6 +464,44 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-11-29T00:17:19.411Z",
+      "approx": true,
+      "after": "2026-11-28T23:17:22.333Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "from": 57,
+      "to": 58
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T00:17:19.411Z",
+      "approx": true,
+      "after": "2026-11-28T23:17:22.333Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 34,
+      "to": 35
+    },
+    {
+      "type": "level",
+      "at": "2026-11-29T00:17:19.411Z",
+      "approx": true,
+      "after": "2026-11-28T23:17:22.333Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 44,
+      "to": 45
+    },
+    {
+      "type": "level",
+      "at": "2026-11-28T23:46:55.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 36,
+      "to": 37
+    },
     {
       "type": "achievement",
       "at": "2026-11-28T21:40:00.000Z",
@@ -2313,7 +2351,7 @@
       "Lia Valentine": 57,
       "Bloolust Jadebreaker": 50,
       "Bone Danger": 25,
-      "Torcula Sinus": 57,
+      "Torcula Sinus": 58,
       "Goat Vanios": 24,
       "Thomans Zu": 23,
       "Krazykiller Forever": 44,
@@ -2334,7 +2372,7 @@
       "Budman Budmane": 44,
       "Evil Zebra": 52,
       "Hilla Kelkin": 32,
-      "Zen Fuzz": 34,
+      "Zen Fuzz": 35,
       "Damelia Shadowbourn": 20,
       "Ten Zion": 50,
       "Anz Zu": 13,
@@ -2342,13 +2380,13 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 33,
       "Guy Numberone": 9,
-      "Dunka Dunka": 36,
+      "Dunka Dunka": 37,
       "Lunch Mcbox": 30,
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
       "Ten Zien": 10,
       "Lionhart Tayrona": 16,
-      "Oom Athurman": 44,
+      "Oom Athurman": 45,
       "Ketchup Tom": 25
     }
   }
