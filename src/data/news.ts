@@ -13,7 +13,14 @@ export interface NewsPost {
   pinned?: boolean;
   url?: string; // Optional link (auto posts link to Raider.io)
   auto?: boolean; // Written by scripts/update-site-data.mjs
+  game?: 'forever' | 'retail'; // Which column it belongs in on the homepage (see newsGame)
+  stats?: { value: string; label: string }[]; // Optional row of small stat tiles under the summary
 }
+
+/** Forever posts lead the homepage; retail posts live in the collapsed Retail section.
+ *  Auto posts don't carry `game`, so Forever dings are recognised by their id. */
+export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
+  post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
   {
@@ -22,8 +29,23 @@ export const news: NewsPost[] = [
     date: '2026-11-24',
     author: 'Billidan Stormrage',
     category: 'milestone',
-    summary: 'Chieph Beef and Clo Vis reached level 60 first, and Mully Midrange followed a day later. That\'s three goats at the cap in WoW: Forever. Zet Blade and Lia Valentine are tied for next at 57, and Torcula Sinus is at 56, as of Nov 27. The summit still has room.',
+    summary: 'Chieph Beef and Clo Vis reached level 60 first, and Mully Midrange followed a day later. That\'s three goats at the cap in WoW: Forever. Zet Blade, Lia Valentine, and Torcula Sinus are now tied at 57, as of Nov 28. The summit still has room.',
     pinned: true,
+    game: 'forever',
+  },
+  {
+    id: 'forever-week-one',
+    title: 'One week on the roster',
+    date: '2026-11-28',
+    author: 'Billidan Stormrage',
+    category: 'milestone',
+    summary: 'The roster sync took its first snapshot on Nov 21: 44 goats, nobody at 60. As of Nov 28 there are 46, and three of them are at the cap. The original 44 gained 153 levels between them. Dunka Dunka gained the most, 13. Oom Athurman and Ketchup Tom joined on Nov 27. Same mountain, more goats on it.',
+    game: 'forever',
+    stats: [
+      { value: '44 → 46', label: 'goats' },
+      { value: '0 → 3', label: 'at level 60' },
+      { value: '+153', label: 'levels' },
+    ],
   },
   {
     id: 'venomous-abyss-aotc',
@@ -31,6 +53,7 @@ export const news: NewsPost[] = [
     date: '2026-10-06',
     author: 'GM',
     category: 'raid',
+    game: 'retail',
     summary: 'We cleared 8/8 Heroic in The Venomous Abyss. Mythic progression starts this week; sign up for raid nights in Discord.',
   },
   {
@@ -39,6 +62,7 @@ export const news: NewsPost[] = [
     date: '2026-10-09',
     author: 'Officer',
     category: 'announcement',
+    game: 'forever',
     summary: '22 goats answered the interest survey. Shaman, Priest, and Druid came out on top. The full breakdown is archived at the bottom of the roster page.',
   },
   {
@@ -47,6 +71,7 @@ export const news: NewsPost[] = [
     date: '2026-10-01',
     author: 'Officer',
     category: 'recruitment',
+    game: 'retail',
     summary: 'With AOTC in the bag, we\'re recruiting all classes and roles for Mythic progression in The Venomous Abyss.',
   },
 ];

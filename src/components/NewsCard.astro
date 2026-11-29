@@ -9,7 +9,7 @@ const { post } = Astro.props;
 
 const categoryColors = {
   announcement: 'bg-goat-gold text-midnight-900',
-  raid: 'bg-purple-500/20 text-purple-300',
+  raid: 'bg-goat-horn text-goat-moon',
   recruitment: 'bg-emerald-500/20 text-emerald-300',
   guide: 'bg-sky-500/20 text-sky-300',
   event: 'bg-orange-500/20 text-orange-300',
@@ -47,6 +47,17 @@ const formattedDate = new Date(post.date + 'T12:00:00').toLocaleDateString('en-U
   
   <h3 class="font-display text-lg font-medium text-gray-100 mb-2 leading-snug">{post.title}</h3>
   <p class="text-sm text-gray-400">{post.summary}</p>
+
+  {post.stats && post.stats.length > 0 && (
+    <dl class="grid grid-cols-3 gap-2 mt-4">
+      {post.stats.map(s => (
+        <div class="panel panel-inset px-2 py-2.5 text-center flex flex-col-reverse">
+          <dt class="font-pixel text-[9px] uppercase tracking-wider text-gray-500 mt-1.5">{s.label}</dt>
+          <dd class="font-semibold tabular-nums text-goat-gold text-base leading-none whitespace-nowrap">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
   
   <div class="mt-3 text-xs text-gray-500 flex items-center justify-between gap-2">
     <span>Posted by {post.author}</span>
