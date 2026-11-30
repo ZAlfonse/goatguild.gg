@@ -14,10 +14,13 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
 import { allNews, newsGame } from '../data/news';
-import { foreverRoster, nameClass } from '../data/foreverRoster';
+import { foreverRoster, nameClass, classKey } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
 
-// Hero roll call: everyone at the WoW: Forever level cap, from the generated roster
-const summitGoats = (foreverRoster?.members ?? []).filter(m => m.level >= foreverRoster!.maxLevel);
+// Hero roll call: everyone at the WoW: Forever level cap, in the order they arrived
+const summitGoats = foreverRoster?.summit ?? [];
+// ...and a cairn on the hero peak with one stone per goat, in their class colors
+const cairn = summitGoats.map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
 // ...and whoever is closest behind them. Only named when it's a small group, so it stays a short line.
 const belowCap = (foreverRoster?.members ?? []).filter(m => m.level < foreverRoster!.maxLevel);
 const nextLevel = belowCap[0]?.level ?? 0;
@@ -122,7 +125,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
 
 
   <!-- Hero: WoW: Forever is the guild's current focus -->
-  <ParallaxSky snow flag class="min-h-[max(620px,78svh)] md:min-h-0 md:h-[92svh] md:max-h-[880px] -mt-[67px]">
+  <ParallaxSky snow flag cairn={cairn} class="min-h-[max(620px,78svh)] md:min-h-0 md:h-[92svh] md:max-h-[880px] -mt-[67px]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 lg:pt-36 pb-10 text-center">
       <div class="inline-flex items-center gap-2.5 bg-midnight-900/70 text-goat-moon font-pixel text-[11px] uppercase tracking-widest px-3 py-2 mb-8 panel" style="--edge: theme('colors.goat.gold-dark'); --panel: rgb(11 14 28 / 0.7)">
         <span class="h-2 w-2 bg-goat-gold animate-[blink_1.2s_steps(1)_infinite]"></span>

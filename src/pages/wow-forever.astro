@@ -10,9 +10,12 @@ import ClassSprite from '../components/ClassSprite.astro';
 import ClimbTrail from '../components/ClimbTrail.astro';
 import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
 import { foreverRoster as r, nameClass, classKey, classBg, classText, timeAgo } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
 import { classInterest, roleInterest, factionInterest, totalResponses } from '../data/wowForever';
 
 const maxLevel = r?.maxLevel ?? 60;
+// One cairn stone per goat at the cap, in arrival order (the same cairn as the homepage hero)
+const cairn = (r?.summit ?? []).map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Pre-launch survey (archived at the bottom of the page)
@@ -32,11 +35,20 @@ const brackets = r
   : [];
 const maxBracket = Math.max(1, ...brackets.map(b => b.count));
 const busiest = brackets.reduce((a, b) => (b.count > a.count ? b : a), brackets[0]);
+// Ties get named together instead of quietly picking the first bracket
+const tiedTop = busiest ? brackets.filter(b => b.count === busiest.count) : [];
+const listLabels = (labels: string[]) =>
+  labels.length < 3 ? labels.join(' and ') : `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
+const busiestLine = !busiest || busiest.count === 0
+  ? ''
+  : tiedTop.length === 1
+    ? `Most goats are in the ${busiest.label} range.`
+    : `${listLabels(tiedTop.map(b => b.label))} are tied at ${busiest.count} goats each.`;
 ---
 
 <Layout title="WoW: Forever Roster" description="Every Goat Guild character in WoW: Forever: names, classes, levels, and who's climbing fastest.">
   <ClassSpriteDefs />
-  <ParallaxSky artHeight={96} goatAt={0.14} moonAt={0.86} moonHigh={0.34} seed={23} snow class="h-[400px] md:h-[440px] -mt-[67px]">
+  <ParallaxSky artHeight={96} goatAt={0.14} moonAt={0.86} moonHigh={0.34} seed={23} snow cairn={cairn} class="h-[400px] md:h-[440px] -mt-[67px]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-36 text-center">
       <p class="eyebrow mb-4">WoW: Forever</p>
       <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">The Forever Roster</h1>
@@ -53,8 +65,8 @@ const busiest = brackets.reduce((a, b) => (b.count > a.count ? b : a), brackets[
         <div class="panel p-5 mb-10 reveal">
           <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
             <h2 class="section-title text-xl">Where the herd is</h2>
-            {busiest && busiest.count > 0 && (
-              <span class="text-sm text-gray-400">Most goats are in the {busiest.label} range.</span>
+            {busiestLine && (
+              <span class="text-sm text-gray-400">{busiestLine}</span>
             )}
           </div>
           <div class="flex items-end gap-2 sm:gap-3 h-36">
