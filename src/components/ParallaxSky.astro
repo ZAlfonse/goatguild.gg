@@ -21,10 +21,12 @@ interface Props {
   snow?: boolean;
   /** Plant a small gold flag on the goat's peak (for a summit milestone) */
   flag?: boolean;
+  /** A cairn on the goat's peak: one stone per color, bottom row first (one per goat at the level cap) */
+  cairn?: string[];
   class?: string;
 }
 
-const { artHeight = 180, goatAt = 0.83, moonAt = 0.79, moonHigh = 0.2, seed = 7, snow = false, flag = false, class: className = '' } = Astro.props;
+const { artHeight = 180, goatAt = 0.83, moonAt = 0.79, moonHigh = 0.2, seed = 7, snow = false, flag = false, cairn = [], class: className = '' } = Astro.props;
 
 const W = 320;
 const H = artHeight;
@@ -124,6 +126,35 @@ const mid = ridge({ peaks: 8, top: [H * 0.52, H * 0.64], slope: [0.35, 0.8], bas
 // Near ridge: force a flat-topped peak for the goat to stand on
 const goatX = Math.round(W * goatAt);
 const goatGround = Math.round(H * 0.66);
+const facingLeft = goatX > W / 2;
+
+// --- Cairn: 3x2 stones with 1px gaps, stacked as a pyramid in front of the goat. The bottom row is
+// the smallest that fits everyone (capped at 6, so 21 stones), filled in order from the bottom. ---
+const STONE_W = 3, STONE_H = 2, GAP = 1;
+let cairnBase = 0;
+while (cairnBase < 6 && (cairnBase * (cairnBase + 1)) / 2 < cairn.length) cairnBase++;
+const cairnRows: number[] = [];
+for (let left = Math.min(cairn.length, 21), row = cairnBase; left > 0 && row > 0; row--) {
+  cairnRows.push(Math.min(row, left));
+  left -= row;
+}
+const cairnWidth = cairnBase ? cairnBase * (STONE_W + GAP) - GAP : 0;
+// 2px of clear ground between the goat's nose and the cairn
+const cairnNear = facingLeft ? goatX - 9 : goatX + 9;
+const cairnLeft = facingLeft ? cairnNear - cairnWidth + 1 : cairnNear;
+let stoneIndex = 0;
+const cairnStones = cairnRows.flatMap((count, r) => {
+  const rowWidth = count * (STONE_W + GAP) - GAP;
+  const x0 = cairnLeft + Math.floor((cairnWidth - rowWidth) / 2);
+  return Array.from({ length: count }, (_, i) => ({
+    x: x0 + i * (STONE_W + GAP),
+    y: goatGround - (r + 1) * STONE_H,
+    c: cairn[stoneIndex++],
+  }));
+});
+// Widen the flat summit so the cairn has level ground
+const flatFrom = cairnWidth && facingLeft ? cairnLeft - 1 : goatX - 8;
+const flatTo = cairnWidth && !facingLeft ? cairnLeft + cairnWidth : goatX + 8;
 const near = ridge({
   peaks: 5,
   top: [H * 0.74, H * 0.84],
@@ -131,7 +162,7 @@ const near = ridge({
   base: H * 0.9,
   jitter: 2,
   forced: [{ x: goatX, y: goatGround, l: 0.45, r: 0.4, w: 8 }],
-  flat: [goatX - 8, goatX + 8, goatGround],
+  flat: [Math.min(flatFrom, goatX - 8), Math.max(flatTo, goatX + 8), goatGround],
 });
 
 // --- The goat: 14x12 side-on silhouette, facing left toward the middle of the page ---
@@ -149,7 +180,6 @@ const goatSprite = [
   '.#.#.....#.#..',
   '.#.#.....#.#..',
 ];
-const facingLeft = goatX > W / 2;
 const goatW = goatSprite[0].length;
 const goatLeft = goatX - Math.floor(goatW / 2);
 const goatTop = goatGround - goatSprite.length;
@@ -254,6 +284,12 @@ const svgProps = {
       <path d={toPath(near)} fill="#0b0e1c" transform="translate(0 1)" />
       <path d={goatPath} fill="#0b0e1c" />
       <rect x={eye.x} y={eye.y} width="1" height="1" fill="#FFC20E" />
+      {cairnStones.map(st => (
+        <g>
+          <rect x={st.x} y={st.y} width={STONE_W} height={STONE_H} fill={st.c} opacity="0.95" />
+          <rect x={st.x} y={st.y + STONE_H - 1} width={STONE_W} height="1" fill="#0b0e1c" opacity="0.4" />
+        </g>
+      ))}
       {flag && (
         <g>
           <rect x={flagX} y={flagTop} width="1" height={goatGround - flagTop} fill="#9C5A3C" />

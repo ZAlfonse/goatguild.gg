@@ -140,6 +140,37 @@ function ropeTeams(f: RosterFile): RopeTeam[] {
   }).slice(0, 4);
 }
 
+export interface SummitArrival {
+  name: string;
+  classId: number | null;
+  at: string | null; // ISO time of the sync that saw the level-up to the cap (null when unknown)
+  after?: string; // previous sync, when the exact time is unknown
+  day: string | null; // YYYY-MM-DD snapshot day, when the arrival predates the activity feed
+  sort: string; // goats that arrived in the same sync share this
+}
+
+/** Everyone at the cap, in the order they arrived. Uses the activity feed (level-ups to the cap) first,
+ *  then the daily snapshots, and puts anyone with no recorded arrival last. */
+function summitArrivals(f: RosterFile, members: RosterRow[], daily: ClimbDay[]): SummitArrival[] {
+  const atCap = new Map(members.filter(m => m.level >= f.maxLevel).map(m => [m.name, m]));
+  const out: SummitArrival[] = [];
+  const seen = (name: string) => out.some(x => x.name === name);
+  for (const e of f.activity ?? []) {
+    if (e.type !== 'level' || e.to < f.maxLevel || !atCap.has(e.name) || seen(e.name)) continue;
+    out.push({ name: e.name, classId: e.classId, at: e.at, after: e.approx ? e.after : undefined, day: null, sort: e.at });
+  }
+  for (const d of daily) {
+    for (const name of d.reachedCap) {
+      if (!atCap.has(name) || seen(name)) continue;
+      out.push({ name, classId: atCap.get(name)!.classId, at: null, day: d.day, sort: d.day + 'T23:59:59Z' });
+    }
+  }
+  for (const m of atCap.values()) {
+    if (!seen(m.name)) out.push({ name: m.name, classId: m.classId, at: null, day: null, sort: '9999' });
+  }
+  return out.sort((a, b) => a.sort.localeCompare(b.sort) || a.name.localeCompare(b.name));
+}
+
 /** Levels gained per day, from consecutive daily snapshots in `history`. Newest last. */
 function dailyClimb(f: RosterFile): ClimbDay[] {
   const history = f.history ?? {};
@@ -192,6 +223,8 @@ function build(f: RosterFile) {
     })
     .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
 
+  const daily = dailyClimb(f);
+
   return {
     updatedAt: f.updatedAt,
     maxLevel,
@@ -204,7 +237,8 @@ function build(f: RosterFile) {
     trailMax: Math.max(1, ...members.flatMap(m => m.trail.map(t => t.gained))),
     climbers: members.filter(m => m.gainedThisWeek > 0).sort((a, b) => b.gainedThisWeek - a.gainedThisWeek).slice(0, 5),
     activity: (f.activity ?? []).slice(0, 50),
-    daily: dailyClimb(f),
+    daily,
+    summit: summitArrivals(f, members, daily),
     ropeTeams: ropeTeams(f),
   };
 }

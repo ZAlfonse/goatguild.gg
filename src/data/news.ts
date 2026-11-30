@@ -25,11 +25,11 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
 export const news: NewsPost[] = [
   {
     id: 'forever-first-60s',
-    title: 'Three goats at the summit',
+    title: 'Four goats at the summit',
     date: '2026-11-24',
     author: 'Billidan Stormrage',
     category: 'milestone',
-    summary: 'Chieph Beef and Clo Vis reached level 60 first, and Mully Midrange followed a day later. That\'s three goats at the cap in WoW: Forever. Torcula Sinus is next at 59, with Zet Blade and Lia Valentine at 58, as of Nov 29. The summit still has room.',
+    summary: 'Chieph Beef and Clo Vis reached level 60 first, on Nov 23. Mully Midrange followed on Nov 24, and Torcula Sinus late on Nov 29. That\'s four goats at the cap in WoW: Forever, and four stones on the cairn by the goat at the top of the page. Zet Blade and Lia Valentine are next, both at 58 as of Nov 30. Still tied.',
     pinned: true,
     game: 'forever',
   },

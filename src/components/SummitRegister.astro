@@ -10,32 +10,14 @@ const fmtIso = (iso: string) => new Date(iso).toLocaleDateString('en-US', { mont
 const fmtDay = (day: string) =>
   new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-type Entry = { name: string; classId: number | null; date: string; sort: string; window?: string };
-const entries: Entry[] = [];
-if (r) {
-  const atCap = new Map(r.members.filter(m => m.level >= maxLevel).map(m => [m.name, m]));
-  for (const e of r.activity) {
-    if (e.type !== 'level' || e.to < maxLevel || !atCap.has(e.name) || entries.some(x => x.name === e.name)) continue;
-    entries.push({
-      name: e.name,
-      classId: e.classId,
-      date: fmtIso(e.at),
-      sort: e.at,
-      window: e.approx && e.after ? windowLabel(e.after, e.at) + ' ET' : undefined,
-    });
-  }
-  for (const d of r.daily) {
-    for (const name of d.reachedCap) {
-      if (!atCap.has(name) || entries.some(x => x.name === name)) continue;
-      entries.push({ name, classId: atCap.get(name)!.classId, date: fmtDay(d.day), sort: d.day + 'T23:59:59Z' });
-    }
-  }
-  // Anyone at the cap with no recorded arrival still gets a line, undated, at the end.
-  for (const m of atCap.values()) {
-    if (!entries.some(x => x.name === m.name)) entries.push({ name: m.name, classId: m.classId, date: '', sort: '9999' });
-  }
-  entries.sort((a, b) => a.sort.localeCompare(b.sort) || a.name.localeCompare(b.name));
-}
+// Arrival order comes from `summit` in foreverRoster.ts (shared with the hero cairn and roll call).
+const entries = (r?.summit ?? []).map(a => ({
+  name: a.name,
+  classId: a.classId,
+  date: a.at ? fmtIso(a.at) : a.day ? fmtDay(a.day) : '',
+  sort: a.sort,
+  window: a.at && a.after ? windowLabel(a.after, a.at) + ' ET' : undefined,
+}));
 
 // Arrivals in the same sync share a line number.
 let n = 0;
