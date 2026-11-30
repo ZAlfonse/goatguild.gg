@@ -1,0 +1,99 @@
+---
+// "Climbing in step": pairs of goats whose levels stayed within one of each other on every daily
+// snapshot. Each pair gets a small stepped chart: one block per day, split in two when they were level.
+// Built from `ropeTeams` in foreverRoster.ts (history snapshots in generated/forever-roster.json).
+import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+
+const CLASS_HEX: Record<string, string> = {
+  warrior: '#C79C6E', paladin: '#F58CBA', hunter: '#ABD473', rogue: '#FFF569', priest: '#FFFFFF',
+  shaman: '#0070DE', mage: '#69CCF0', warlock: '#9482C9', druid: '#FF7D0A',
+};
+const hex = (id: number | null) => CLASS_HEX[classKey(id) ?? ''] ?? '#9CA3AF';
+
+const teams = r?.ropeTeams ?? [];
+const maxLevel = r?.maxLevel ?? 60;
+const fmt = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+// Chart geometry (viewBox units)
+const CW = 10; // cell width per day
+const GAP = 2;
+const CH = 5; // cell height per level
+const PAD = 2;
+
+const charts = teams.map(t => {
+  const levels = t.days.flatMap(d => [d.a, d.b]);
+  const lo = Math.min(...levels);
+  const hi = Math.max(...levels);
+  const w = PAD * 2 + t.days.length * CW + (t.days.length - 1) * GAP;
+  const h = PAD * 2 + (hi - lo + 1) * CH;
+  const y = (lvl: number) => PAD + (hi - lvl) * CH;
+  const x = (i: number) => PAD + i * (CW + GAP);
+  const cells = t.days.flatMap((d, i) =>
+    d.a === d.b
+      ? [
+          { x: x(i), y: y(d.a), w: CW / 2, fill: hex(t.a.classId) },
+          { x: x(i) + CW / 2, y: y(d.b), w: CW / 2, fill: hex(t.b.classId) },
+        ]
+      : [
+          { x: x(i), y: y(d.a), w: CW, fill: hex(t.a.classId) },
+          { x: x(i), y: y(d.b), w: CW, fill: hex(t.b.classId) },
+        ],
+  );
+  const last = t.days[t.days.length - 1];
+  return { t, w, h, cells, capY: hi >= maxLevel ? y(maxLevel) : null, last };
+});
+---
+
+{charts.length > 0 && (
+  <div class="panel p-5 reveal">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+      <h3 class="section-title text-xl">Climbing in step</h3>
+      <span class="text-sm text-gray-400">
+        <span class="tabular-nums text-gray-200 font-medium">{charts.length}</span>{' '}{charts.length === 1 ? 'pair' : 'pairs'}
+      </span>
+    </div>
+    <p class="text-sm text-gray-400 mb-5">
+      Goats who stayed within a level of each other on every daily snapshot. Whether they're roped together is between them.
+    </p>
+
+    <ul class="grid sm:grid-cols-2 gap-4">
+      {charts.map(({ t, w, h, cells, capY, last }) => (
+        <li class="panel panel-inset p-4">
+          <p class="font-medium leading-snug">
+            <span class={nameClass(t.a.classId)}>{t.a.name}</span>
+            <span class="text-gray-500"> and </span>
+            <span class={nameClass(t.b.classId)}>{t.b.name}</span>
+          </p>
+          <div class="flex items-end gap-4 mt-3">
+            <svg
+              viewBox={`0 0 ${w} ${h}`}
+              class="block h-auto min-w-0 flex-1"
+              style={`width: 100%; max-width: ${w * 2}px`}
+              shape-rendering="crispEdges"
+              role="img"
+              aria-label={`${t.a.name} and ${t.b.name}, daily levels: ${t.days.map(d => `${fmt(d.day)} ${d.a} and ${d.b}`).join('; ')}`}
+            >
+              <rect x="0" y="0" width={w} height={h} fill="#0b0e1c" />
+              {capY != null && <rect x="0" y={capY - 1} width={w} height="1" fill="#B5850A" />}
+              {cells.map(c => <rect x={c.x} y={c.y} width={c.w} height={CH - 1} fill={c.fill} />)}
+            </svg>
+            <dl class="shrink-0 text-xs text-gray-400 space-y-1">
+              <div>
+                <dt class="font-pixel text-[9px] uppercase tracking-wider text-gray-500">Same level</dt>
+                <dd><span class="tabular-nums text-gray-200 font-medium">{t.sameDays}</span> of <span class="tabular-nums">{t.days.length}</span> days</dd>
+              </div>
+              <div>
+                <dt class="font-pixel text-[9px] uppercase tracking-wider text-gray-500">Now</dt>
+                <dd class={last.a >= maxLevel && last.b >= maxLevel ? 'text-goat-gold font-medium' : 'text-gray-200'}>
+                  <span class="tabular-nums">{last.a}</span> and <span class="tabular-nums">{last.b}</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <p class="mt-2 text-[11px] text-gray-500 tabular-nums">{fmt(t.days[0].day)} – {fmt(last.day)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
