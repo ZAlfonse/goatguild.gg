@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-11-30T07:17:21.611Z",
+  "updatedAt": "2026-11-30T08:17:20.653Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 41,
+      "level": 42,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-11-30T04:44:13.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-28T04:17:19.845Z"
+      "lastLevelUp": "2026-11-30T08:17:20.653Z"
     },
     {
       "name": "Chieph Beef",
@@ -45,12 +45,12 @@
     {
       "name": "Mako Blade",
       "slug": "mako-blade",
-      "level": 14,
+      "level": 15,
       "classId": 4,
       "rank": 5,
       "lastLogin": "2026-11-30T07:05:31.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-25T04:17:17.147Z"
+      "lastLevelUp": "2026-11-30T08:17:20.653Z"
     },
     {
       "name": "Zet Blade",
@@ -295,12 +295,12 @@
     {
       "name": "Hilla Kelkin",
       "slug": "hilla-kelkin",
-      "level": 35,
+      "level": 36,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-11-30T06:41:16.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T12:17:19.386Z"
+      "lastLevelUp": "2026-11-30T08:17:20.653Z"
     },
     {
       "name": "Zen Fuzz",
@@ -464,6 +464,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-11-30T08:17:20.653Z",
+      "approx": true,
+      "after": "2026-11-30T07:17:21.611Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 41,
+      "to": 42
+    },
+    {
+      "type": "level",
+      "at": "2026-11-30T08:17:20.653Z",
+      "approx": true,
+      "after": "2026-11-30T07:17:21.611Z",
+      "name": "Mako Blade",
+      "classId": 4,
+      "from": 14,
+      "to": 15
+    },
+    {
+      "type": "level",
+      "at": "2026-11-30T08:17:20.653Z",
+      "approx": true,
+      "after": "2026-11-30T07:17:21.611Z",
+      "name": "Hilla Kelkin",
+      "classId": 7,
+      "from": 35,
+      "to": 36
+    },
     {
       "type": "achievement",
       "at": "2026-11-30T05:52:00.000Z",
@@ -2324,36 +2354,6 @@
       "to": 39,
       "approx": true,
       "after": "2026-11-22T03:50:42.611Z"
-    },
-    {
-      "type": "level",
-      "at": "2026-11-22T17:11:55.849Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 33,
-      "to": 34,
-      "approx": true,
-      "after": "2026-11-22T03:50:42.611Z"
-    },
-    {
-      "type": "level",
-      "at": "2026-11-22T17:11:55.849Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "from": 55,
-      "to": 56,
-      "approx": true,
-      "after": "2026-11-22T03:50:42.611Z"
-    },
-    {
-      "type": "level",
-      "at": "2026-11-22T17:11:55.849Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 35,
-      "to": 36,
-      "approx": true,
-      "after": "2026-11-22T03:50:42.611Z"
     }
   ],
   "history": {
@@ -2778,11 +2778,11 @@
       "Ketchup Tom": 30
     },
     "2026-11-30": {
-      "Za Kk": 41,
+      "Za Kk": 42,
       "Chieph Beef": 60,
       "Turb Low": 45,
       "Malanyr Malafjar": 23,
-      "Mako Blade": 14,
+      "Mako Blade": 15,
       "Zet Blade": 58,
       "Lia Valentine": 58,
       "Bloolust Jadebreaker": 52,
@@ -2807,7 +2807,7 @@
       "Blump Trickel": 27,
       "Budman Budmane": 45,
       "Evil Zebra": 52,
-      "Hilla Kelkin": 35,
+      "Hilla Kelkin": 36,
       "Zen Fuzz": 35,
       "Damelia Shadowbourn": 22,
       "Ten Zion": 50,
