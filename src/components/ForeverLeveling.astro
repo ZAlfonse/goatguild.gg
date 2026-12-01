@@ -5,6 +5,12 @@ import ClimbTrail from './ClimbTrail.astro';
 import { foreverRoster as r, nameClass } from '../data/foreverRoster';
 
 const maxLevel = r?.maxLevel ?? 60; // captured for use inside map callbacks
+// Goats who joined after the first roster snapshot, for a small line under the headcount
+const firstDay = r?.headcount[0]?.day;
+const joinedSince = r?.newcomers.length ?? 0;
+const firstDayLabel = firstDay
+  ? new Date(firstDay + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  : '';
 ---
 
 <div class="panel panel-gold p-5 md:p-7 bg-gradient-to-br from-goat-horn/10 via-transparent to-transparent">
@@ -26,6 +32,9 @@ const maxLevel = r?.maxLevel ?? 60; // captured for use inside map callbacks
         <div class="panel panel-inset px-4 py-5 text-center">
           <div class="text-4xl font-display font-bold text-gray-100">{r.total}</div>
           <div class="font-pixel text-[10px] uppercase tracking-wider text-gray-400 mt-2">goats leveling</div>
+          {joinedSince > 0 && (
+            <a href="/wow-forever" class="block text-xs text-gray-500 hover:text-goat-gold mt-1"><span class="tabular-nums text-emerald-400">+{joinedSince}</span> since {firstDayLabel}</a>
+          )}
         </div>
       </div>
 
