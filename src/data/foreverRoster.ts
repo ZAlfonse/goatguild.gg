@@ -196,6 +196,63 @@ function dailyClimb(f: RosterFile): ClimbDay[] {
   });
 }
 
+export interface HeadcountDay {
+  day: string; // YYYY-MM-DD snapshot
+  count: number; // characters in that snapshot
+  joined: string[]; // names that first appear in this snapshot (empty for the first one)
+  left: string[]; // names in the previous snapshot that are missing from this one
+}
+
+export interface Newcomer {
+  name: string;
+  classId: number | null;
+  firstSeen: string; // YYYY-MM-DD
+  joinedAt: number | null; // level when they joined (joined event, else first snapshot)
+  level: number;
+}
+
+/** Roster size per daily snapshot, with who joined or left each day. */
+function headcount(f: RosterFile): HeadcountDay[] {
+  const history = f.history ?? {};
+  const days = Object.keys(history).sort();
+  return days.map((day, i) => {
+    const now = Object.keys(history[day]);
+    const prev = i > 0 ? Object.keys(history[days[i - 1]]) : null;
+    return {
+      day,
+      count: now.length,
+      joined: prev ? now.filter(n => !prev.includes(n)).sort() : [],
+      left: prev ? prev.filter(n => !now.includes(n)).sort() : [],
+    };
+  });
+}
+
+/** Everyone who joined after the first snapshot, newest first. */
+function newcomers(f: RosterFile, members: RosterRow[]): Newcomer[] {
+  const history = f.history ?? {};
+  const days = Object.keys(history).sort();
+  const first = days[0];
+  if (!first) return [];
+  const joinedLevel = new Map<string, number | null>();
+  for (const e of f.activity ?? []) {
+    if (e.type === 'joined' && !joinedLevel.has(e.name)) joinedLevel.set(e.name, e.level);
+  }
+  const firstSnapshot = (name: string) => {
+    const d = days.find(d => history[d][name] != null);
+    return d ? history[d][name] : null;
+  };
+  return members
+    .filter(m => m.firstSeen > first)
+    .map(m => ({
+      name: m.name,
+      classId: m.classId,
+      firstSeen: m.firstSeen,
+      joinedAt: joinedLevel.get(m.name) ?? firstSnapshot(m.name),
+      level: m.level,
+    }))
+    .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || a.name.localeCompare(b.name));
+}
+
 function build(f: RosterFile) {
   const maxLevel = f.maxLevel;
   const history = f.history ?? {};
@@ -240,6 +297,8 @@ function build(f: RosterFile) {
     daily,
     summit: summitArrivals(f, members, daily),
     ropeTeams: ropeTeams(f),
+    headcount: headcount(f),
+    newcomers: newcomers(f, members),
   };
 }
 

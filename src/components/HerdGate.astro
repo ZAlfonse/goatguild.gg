@@ -1,0 +1,121 @@
+---
+// "New to the herd": the roster size per daily snapshot as a stepped pixel hill, gold steps on the
+// days goats joined, and a list of everyone who arrived after the first sync with how far they've
+// climbed since. Built from `headcount` and `newcomers` in foreverRoster.ts. Needs <ClassSpriteDefs>.
+import ClassSprite from './ClassSprite.astro';
+import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+
+const days = r?.headcount ?? [];
+const newcomers = r?.newcomers ?? [];
+const fmt = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const first = days[0];
+const last = days[days.length - 1];
+const leftTotal = days.reduce((s, d) => s + d.left.length, 0);
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
+const headline = !first
+  ? ''
+  : newcomers.length === 0
+    ? `The same ${last.count} goats since ${fmt(first.day)}.`
+    : `${newcomers.length} ${plural(newcomers.length, 'goat', 'goats')} joined since the first sync on ${fmt(first.day)}.`;
+const footnote = leftTotal === 0 ? 'Nobody has left. The gate swings one way so far.' : `${leftTotal} left along the way.`;
+
+// ---- The headcount hill ----
+const COL = 20;
+const VW = days.length * COL;
+const VH = 60;
+const TOP = 14; // room for the "+N" labels
+const BOTTOM = VH - 2;
+const counts = days.map(d => d.count);
+const lo = Math.max(0, Math.min(...counts) - 2);
+const hi = Math.max(...counts) + 1;
+const y = (c: number) => Math.round(BOTTOM - ((c - lo) / Math.max(1, hi - lo)) * (BOTTOM - TOP));
+const steps = days.map((d, i) => ({ ...d, x: i * COL, y: y(d.count) }));
+---
+
+{r && days.length > 1 && (
+  <div class="panel p-5 reveal">
+    <div class="flex items-center gap-3 mb-4">
+      <svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+        <!-- posts -->
+        <rect x="0" y="2" width="2" height="10" fill="#9C5A3C" />
+        <rect x="10" y="2" width="2" height="10" fill="#9C5A3C" />
+        <rect x="0" y="1" width="2" height="1" fill="#FFE7A8" />
+        <rect x="10" y="1" width="2" height="1" fill="#FFE7A8" />
+        <!-- the gate, swung open toward you -->
+        <rect x="2" y="4" width="1" height="7" fill="#B5850A" />
+        <rect x="3" y="5" width="1" height="7" fill="#B5850A" />
+        <rect x="2" y="5" width="2" height="1" fill="#FFC20E" />
+        <rect x="2" y="9" width="2" height="1" fill="#FFC20E" />
+        <!-- ground -->
+        <rect x="4" y="11" width="6" height="1" fill="#434c78" />
+      </svg>
+      <div>
+        <h2 class="font-display text-lg font-semibold text-gray-100 leading-tight">New to the herd</h2>
+        <p class="text-xs text-gray-400">{headline}</p>
+      </div>
+    </div>
+
+    <figure>
+      <svg
+        viewBox={`0 0 ${VW} ${VH}`}
+        class="w-full h-auto block bg-midnight-900"
+        shape-rendering="crispEdges"
+        role="img"
+        aria-label={`Roster size by day: ${steps.map(s => `${fmt(s.day)} ${s.count}`).join(', ')}`}
+      >
+        {steps.map((s, i) => {
+          const joinedDay = s.joined.length > 0;
+          const prev = steps[i - 1];
+          return (
+            <g>
+              <title>{`${fmt(s.day)}: ${s.count} goats${joinedDay ? `. Joined: ${s.joined.join(', ')}` : ''}${s.left.length ? `. Left: ${s.left.join(', ')}` : ''}`}</title>
+              <rect x={s.x} y={s.y} width={COL} height={VH - s.y} fill={i % 2 ? '#202846' : '#161b35'} />
+              <rect x={s.x} y={s.y} width={COL} height="2" fill={joinedDay ? '#FFC20E' : '#B5850A'} />
+              {prev && prev.y !== s.y && (
+                <rect x={s.x} y={Math.min(prev.y, s.y)} width="2" height={Math.abs(prev.y - s.y) + 2} fill={joinedDay ? '#FFC20E' : '#B5850A'} />
+              )}
+              {joinedDay && (
+                <text x={s.x + COL / 2} y={s.y - 4} text-anchor="middle" fill="#FFC20E" font-size="7" font-family="Silkscreen, monospace">+{s.joined.length}</text>
+              )}
+              {s.left.length > 0 && (
+                <text x={s.x + COL / 2} y={Math.min(VH - 3, s.y + 10)} text-anchor="middle" fill="#8b93bd" font-size="7" font-family="Silkscreen, monospace">-{s.left.length}</text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption class="flex justify-between mt-1.5 text-xs text-gray-500">
+        <span><span class="tabular-nums text-gray-300">{first.count}</span> on {fmt(first.day)}</span>
+        <span><span class="tabular-nums text-goat-gold font-semibold">{last.count}</span> on {fmt(last.day)}</span>
+      </figcaption>
+    </figure>
+
+    {newcomers.length > 0 && (
+      <ul class="mt-4 border-t-2 border-midnight-600">
+        {newcomers.map(m => {
+          const gained = m.joinedAt != null ? m.level - m.joinedAt : 0;
+          return (
+            <li class="flex items-center gap-3 py-2 border-b-2 border-midnight-600/60 last:border-0 text-sm">
+              <ClassSprite cls={classKey(m.classId)} />
+              <div class="flex-1 min-w-0">
+                <div class={`truncate font-medium ${nameClass(m.classId)}`}>{m.name}</div>
+                <div class="text-xs text-gray-500">
+                  Joined {fmt(m.firstSeen)}{m.joinedAt != null && <> at <span class="tabular-nums">{m.joinedAt}</span></>}
+                </div>
+              </div>
+              <span class="text-xs text-gray-500 tabular-nums shrink-0">lv <span class="text-gray-200">{m.level}</span></span>
+              {gained > 0
+                ? <span class="w-7 text-right tabular-nums font-medium text-emerald-400 shrink-0">+{gained}</span>
+                : <span class="w-7 text-right text-gray-600 shrink-0">–</span>}
+            </li>
+          );
+        })}
+      </ul>
+    )}
+
+    <p class="text-xs text-gray-500 mt-3">{footnote}</p>
+  </div>
+)}

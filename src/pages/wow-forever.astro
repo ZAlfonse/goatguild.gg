@@ -4,6 +4,7 @@ import ActivityFeed from '../components/ActivityFeed.astro';
 import DailyClimb from '../components/DailyClimb.astro';
 import ClassMix from '../components/ClassMix.astro';
 import SummitRegister from '../components/SummitRegister.astro';
+import HerdGate from '../components/HerdGate.astro';
 import BluePosts from '../components/BluePosts.astro';
 import ParallaxSky from '../components/ParallaxSky.astro';
 import ClassSprite from '../components/ClassSprite.astro';
@@ -156,6 +157,7 @@ const busiestLine = !busiest || busiest.count === 0
           <!-- Sidebar: activity + climbers -->
           <div class="space-y-6">
             <SummitRegister />
+            <HerdGate />
             <div class="panel p-5 reveal">
               <h2 class="section-title text-lg mb-4">Recent activity</h2>
               <ActivityFeed events={r.activity} maxLevel={maxLevel} limit={20} />
