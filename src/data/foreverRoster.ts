@@ -171,6 +171,41 @@ function summitArrivals(f: RosterFile, members: RosterRow[], daily: ClimbDay[]):
   return out.sort((a, b) => a.sort.localeCompare(b.sort) || a.name.localeCompare(b.name));
 }
 
+export interface Newcomer {
+  name: string;
+  classId: number | null;
+  joined: string; // YYYY-MM-DD (Eastern) the guild first saw them
+  joinedAt: number; // level when first seen
+  level: number; // level now
+  gained: number; // levels since joining
+}
+
+/** Goats who showed up after the first daily snapshot, within the last 14 days. Newest first. Join time
+ *  and level come from the "joined" activity event, falling back to `firstSeen` and that day's snapshot. */
+function newcomers(f: RosterFile, members: RosterRow[]): Newcomer[] {
+  const history = f.history ?? {};
+  const firstDay = Object.keys(history).sort()[0];
+  if (!firstDay) return [];
+  const cutoff = new Date(new Date(f.updatedAt).getTime() - 14 * 864e5).toISOString().slice(0, 10);
+  const etDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  return members
+    .filter(m => m.firstSeen > firstDay && m.firstSeen >= cutoff)
+    .map(m => {
+      const ev = (f.activity ?? []).find(e => e.type === 'joined' && e.name === m.name);
+      const joinedEv = ev && ev.type === 'joined' ? ev : null;
+      const joinedAt = joinedEv?.level ?? history[m.firstSeen]?.[m.name] ?? m.level;
+      return {
+        name: m.name,
+        classId: m.classId,
+        joined: joinedEv ? etDay(joinedEv.at) : m.firstSeen,
+        joinedAt,
+        level: m.level,
+        gained: Math.max(0, m.level - joinedAt),
+      };
+    })
+    .sort((a, b) => b.joined.localeCompare(a.joined) || b.level - a.level || a.name.localeCompare(b.name));
+}
+
 /** Levels gained per day, from consecutive daily snapshots in `history`. Newest last. */
 function dailyClimb(f: RosterFile): ClimbDay[] {
   const history = f.history ?? {};
@@ -240,6 +275,7 @@ function build(f: RosterFile) {
     daily,
     summit: summitArrivals(f, members, daily),
     ropeTeams: ropeTeams(f),
+    newcomers: newcomers(f, members),
   };
 }
 

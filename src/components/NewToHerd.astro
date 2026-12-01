@@ -1,0 +1,126 @@
+---
+// "New to the herd": goats who joined after the first daily snapshot (last 14 days), walking in
+// through an open pasture gate, with the level they arrived at and how far they've climbed since.
+// Built from `newcomers` in foreverRoster.ts. Needs <ClassSpriteDefs> on the page.
+import { foreverRoster as r, classKey, nameClass } from '../data/foreverRoster';
+import { SPRITE_W, SPRITE_H } from '../data/classSprites';
+
+const list = r?.newcomers ?? [];
+const fmt = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const cap = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+
+// Headline from the data: how many, and whoever has climbed the most since arriving
+const best = [...list].sort((a, b) => b.gained - a.gained)[0];
+const headline = list.length === 0
+  ? ''
+  : `${list.length === 1 ? 'One goat' : `${list.length} goats`} joined in the last two weeks.` +
+    (best && best.gained > 0 && list.length > 1
+      ? ` ${best.name} has climbed ${best.gained} ${best.gained === 1 ? 'level' : 'levels'} since.`
+      : '');
+
+// Scene: a fence with an open gate on the left; newcomers walk in, newest nearest the gate.
+const VW = 132;
+const VH = 34;
+const GROUND = 27; // top of the ground band
+const GATE_X = 22; // left edge of the gate opening
+const GATE_W = 14;
+const shown = list.slice(0, 5);
+const goats = shown.map((m, i) => ({
+  cls: classKey(m.classId) ?? 'none',
+  x: GATE_X + GATE_W + 4 + i * (SPRITE_W + 6),
+  y: GROUND - SPRITE_H + 1,
+}));
+// Fence posts, skipping the gate opening
+const posts = Array.from({ length: Math.floor(VW / 12) + 1 }, (_, i) => i * 12 + 4)
+  .filter(x => x < GATE_X - 2 || x > GATE_X + GATE_W);
+// Hoofprints from the left edge up to the gate, in pairs
+const prints = Array.from({ length: Math.floor((GATE_X + GATE_W) / 5) }, (_, i) => ({ x: 1 + i * 5, y: 30 + (i % 2) }));
+---
+
+{r && (
+  <div class="panel p-5 reveal">
+    <div class="flex items-center gap-3 mb-3">
+      <svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+        <rect x="0" y="2" width="2" height="10" fill="#9C5A3C" />
+        <rect x="10" y="2" width="2" height="10" fill="#9C5A3C" />
+        <rect x="2" y="4" width="3" height="1" fill="#FFE7A8" />
+        <rect x="2" y="8" width="3" height="1" fill="#FFE7A8" />
+        <rect x="4" y="4" width="1" height="5" fill="#FFE7A8" />
+        <rect x="7" y="10" width="1" height="1" fill="#FFC20E" />
+        <rect x="8" y="8" width="1" height="1" fill="#FFC20E" />
+      </svg>
+      <div>
+        <h2 class="font-display text-lg font-semibold text-gray-100 leading-tight">New to the herd</h2>
+        <p class="text-xs text-gray-400">Arrived after the first headcount.</p>
+      </div>
+    </div>
+
+    {list.length > 0 ? (
+      <>
+        <svg viewBox={`0 0 ${VW} ${VH}`} class="w-full h-auto mb-3 bg-midnight-800" shape-rendering="crispEdges" role="img" aria-label={`${list.length} new ${list.length === 1 ? 'goat' : 'goats'} walking in through the pasture gate`}>
+          <rect x="0" y={GROUND} width={VW} height={VH - GROUND} fill="#161b35" />
+          <rect x="0" y={GROUND} width={VW} height="1" fill="#2d3559" />
+          {/* fence rails and posts */}
+          <rect x="0" y="15" width={GATE_X} height="1" fill="#9C5A3C" />
+          <rect x="0" y="21" width={GATE_X} height="1" fill="#9C5A3C" />
+          <rect x={GATE_X + GATE_W} y="15" width={VW - GATE_X - GATE_W} height="1" fill="#9C5A3C" />
+          <rect x={GATE_X + GATE_W} y="21" width={VW - GATE_X - GATE_W} height="1" fill="#9C5A3C" />
+          {posts.map(x => <rect x={x} y="13" width="2" height={GROUND - 13} fill="#9C5A3C" />)}
+          {/* gate posts and the gate leaf, swung open toward the viewer */}
+          <rect x={GATE_X - 2} y="11" width="2" height={GROUND - 11} fill="#B5850A" />
+          <rect x={GATE_X + GATE_W} y="11" width="2" height={GROUND - 11} fill="#B5850A" />
+          <rect x={GATE_X} y="15" width="5" height="1" fill="#FFE7A8" />
+          <rect x={GATE_X} y="23" width="5" height="1" fill="#FFE7A8" />
+          <rect x={GATE_X + 4} y="15" width="1" height="9" fill="#FFE7A8" />
+          {/* hoofprints leading in */}
+          {prints.map(p => (
+            <>
+              <rect x={p.x} y={p.y} width="1" height="1" fill="#434c78" />
+              <rect x={p.x + 2} y={p.y} width="1" height="1" fill="#434c78" />
+            </>
+          ))}
+          {goats.map((g, i) => (
+            <use href={`#gg-class-${g.cls}`} x={g.x} y={g.y} width={SPRITE_W} height={SPRITE_H} class="newcomer-goat" style={`animation-delay: ${i * 0.6}s`} />
+          ))}
+        </svg>
+
+        <p class="text-sm text-gray-300 mb-3">{headline}</p>
+
+        <ul class="border-t-2 border-dashed border-midnight-500">
+          {list.map(m => (
+            <li class="flex items-baseline gap-3 py-2 border-b-2 border-dashed border-midnight-500 text-sm">
+              <span class="flex-1 min-w-0">
+                <span class={`font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+                <span class="text-xs text-gray-500 ml-1">{cap(classKey(m.classId))}</span>
+                <span class="block text-xs text-gray-400">
+                  Joined {fmt(m.joined)} at <span class="tabular-nums">{m.joinedAt}</span>
+                </span>
+              </span>
+              <span class="shrink-0 text-right">
+                <span class="tabular-nums font-medium text-gray-100">{m.level}</span>
+                {m.gained > 0
+                  ? <span class="block text-xs tabular-nums text-emerald-400">+{m.gained} since</span>
+                  : <span class="block text-xs text-gray-500">just in</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <p class="text-sm text-gray-400 border-t-2 border-dashed border-midnight-500 pt-3">No new arrivals in the last two weeks. The gate is still open.</p>
+    )}
+  </div>
+)}
+
+<style>
+  /* Each newcomer takes one small step every few seconds */
+  .newcomer-goat { animation: newcomer-step 4s steps(1, end) infinite; }
+  @keyframes newcomer-step {
+    0%, 85% { transform: translateY(0); }
+    90% { transform: translateY(-1px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .newcomer-goat { animation: none; }
+  }
+</style>

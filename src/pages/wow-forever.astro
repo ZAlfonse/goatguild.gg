@@ -4,6 +4,7 @@ import ActivityFeed from '../components/ActivityFeed.astro';
 import DailyClimb from '../components/DailyClimb.astro';
 import ClassMix from '../components/ClassMix.astro';
 import SummitRegister from '../components/SummitRegister.astro';
+import NewToHerd from '../components/NewToHerd.astro';
 import BluePosts from '../components/BluePosts.astro';
 import ParallaxSky from '../components/ParallaxSky.astro';
 import ClassSprite from '../components/ClassSprite.astro';
@@ -17,6 +18,8 @@ const maxLevel = r?.maxLevel ?? 60;
 // One cairn stone per goat at the cap, in arrival order (the same cairn as the homepage hero)
 const cairn = (r?.summit ?? []).map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// Goats who joined in the last two weeks get a small "new" tag in the roster table
+const newNames = new Set((r?.newcomers ?? []).map(m => m.name));
 
 // Pre-launch survey (archived at the bottom of the page)
 const surveyClasses = Object.entries(classInterest).sort((a, b) => b[1] - a[1]);
@@ -122,7 +125,7 @@ const busiestLine = !busiest || busiest.count === 0
                           <div class="flex items-center gap-3">
                             <ClassSprite cls={cls} class="roster-goat" />
                             <div class="min-w-0">
-                              <div class={`font-medium ${nameClass(m.classId)}`}>{m.name}</div>
+                              <div class={`font-medium ${nameClass(m.classId)}`}>{m.name}{newNames.has(m.name) && <span class="tag bg-goat-moon/10 text-goat-moon ml-2 align-middle" title="Joined in the last two weeks">New</span>}</div>
                               {cls && <div class="text-xs text-gray-500">{cap(cls)}</div>}
                             </div>
                           </div>
@@ -156,6 +159,7 @@ const busiestLine = !busiest || busiest.count === 0
           <!-- Sidebar: activity + climbers -->
           <div class="space-y-6">
             <SummitRegister />
+            <NewToHerd />
             <div class="panel p-5 reveal">
               <h2 class="section-title text-lg mb-4">Recent activity</h2>
               <ActivityFeed events={r.activity} maxLevel={maxLevel} limit={20} />

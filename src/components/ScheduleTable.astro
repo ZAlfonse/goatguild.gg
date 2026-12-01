@@ -3,7 +3,7 @@ import { schedule } from '../data/guild';
 import { upcomingEvents } from '../data/news';
 
 const typeColors: Record<string, string> = {
-  Progression: 'text-purple-400',
+  Progression: 'text-goat-gold',
   'Alt Run / Cleanup': 'text-blue-400',
 };
 
@@ -12,7 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 const futureEvents = upcomingEvents.filter(event => event.date >= today);
 
 const eventTypeColors: Record<string, string> = {
-  raid: 'bg-purple-500',
+  raid: 'bg-goat-gold',
   social: 'bg-green-500',
   meeting: 'bg-blue-500',
   other: 'bg-gray-500',
