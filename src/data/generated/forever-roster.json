@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T00:17:17.105Z",
+  "updatedAt": "2026-12-02T01:17:19.707Z",
   "maxLevel": 60,
   "members": [
     {
@@ -45,12 +45,12 @@
     {
       "name": "Mako Blade",
       "slug": "mako-blade",
-      "level": 23,
+      "level": 25,
       "classId": 4,
       "rank": 3,
       "lastLogin": "2026-12-01T23:25:26.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-01T08:12:24.000Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Zet Blade",
@@ -75,12 +75,12 @@
     {
       "name": "Bloolust Jadebreaker",
       "slug": "bloolust-jadebreaker",
-      "level": 52,
+      "level": 53,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-01T22:41:40.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-30T00:17:21.108Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Bone Danger",
@@ -148,7 +148,7 @@
       "level": 46,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-01T18:38:41.000Z",
+      "lastLogin": "2026-12-02T01:06:07.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T03:43:04.000Z"
     },
@@ -165,22 +165,22 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 45,
+      "level": 46,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-01T23:01:31.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-01T00:17:18.999Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 48,
+      "level": 49,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-01T22:20:02.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-01T21:17:19.616Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Clo Vis",
@@ -208,7 +208,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-01T20:32:38.000Z",
+      "lastLogin": "2026-12-02T00:32:08.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
     },
@@ -285,12 +285,12 @@
     {
       "name": "Evil Zebra",
       "slug": "evil-zebra",
-      "level": 53,
+      "level": 54,
       "classId": 4,
       "rank": 5,
       "lastLogin": "2026-12-01T23:18:44.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-01T03:51:51.000Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Hilla Kelkin",
@@ -305,12 +305,12 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 35,
+      "level": 36,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-11-30T01:37:28.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T00:17:19.411Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -388,7 +388,7 @@
       "level": 40,
       "classId": 5,
       "rank": 2,
-      "lastLogin": "2026-12-01T04:46:15.000Z",
+      "lastLogin": "2026-12-02T01:03:11.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T04:17:21.192Z"
     },
@@ -445,12 +445,12 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 31,
+      "level": 32,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-01T05:36:19.000Z",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-01T08:17:21.625Z"
+      "lastLevelUp": "2026-12-02T01:17:19.707Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -471,9 +471,98 @@
       "lastLogin": null,
       "firstSeen": "2026-11-30",
       "lastLevelUp": null
+    },
+    {
+      "name": "De Bank",
+      "slug": "de-bank",
+      "level": 1,
+      "classId": 1,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-01",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Mako Blade",
+      "classId": 4,
+      "from": 23,
+      "to": 25
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "from": 52,
+      "to": 53
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 45,
+      "to": 46
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 48,
+      "to": 49
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 35,
+      "to": 36
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 31,
+      "to": 32
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-02T01:17:19.707Z",
+      "approx": true,
+      "after": "2026-12-02T00:17:17.105Z",
+      "name": "De Bank",
+      "classId": 1,
+      "level": 1
+    },
     {
       "type": "level",
       "at": "2026-12-01T21:17:19.616Z",
@@ -2293,82 +2382,6 @@
       "classId": 3,
       "from": 53,
       "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T07:17:19.836Z",
-      "approx": true,
-      "after": "2026-11-23T06:17:21.326Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "from": 46,
-      "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T07:17:19.836Z",
-      "approx": true,
-      "after": "2026-11-23T06:17:21.326Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "from": 52,
-      "to": 53
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T07:17:19.836Z",
-      "approx": true,
-      "after": "2026-11-23T06:17:21.326Z",
-      "name": "Hobo Magemon",
-      "classId": 8,
-      "from": 31,
-      "to": 32
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T07:17:19.836Z",
-      "approx": true,
-      "after": "2026-11-23T06:17:21.326Z",
-      "name": "Budman Budmane",
-      "classId": 11,
-      "from": 37,
-      "to": 38
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T07:17:19.836Z",
-      "approx": true,
-      "after": "2026-11-23T06:17:21.326Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 30,
-      "to": 31
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T06:42:15.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "from": 56,
-      "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T06:34:43.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 43,
-      "to": 44
-    },
-    {
-      "type": "level",
-      "at": "2026-11-23T03:17:21.292Z",
-      "approx": true,
-      "after": "2026-11-23T02:17:17.828Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "from": 55,
-      "to": 56
     }
   ],
   "history": {
@@ -2847,10 +2860,10 @@
       "Chieph Beef": 60,
       "Turb Low": 45,
       "Malanyr Malafjar": 23,
-      "Mako Blade": 23,
+      "Mako Blade": 25,
       "Zet Blade": 58,
       "Lia Valentine": 58,
-      "Bloolust Jadebreaker": 52,
+      "Bloolust Jadebreaker": 53,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
@@ -2859,8 +2872,8 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 46,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 45,
-      "Oom Athurman": 48,
+      "Gar Jon": 46,
+      "Oom Athurman": 49,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
       "Mully Midrange": 60,
@@ -2871,9 +2884,9 @@
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 47,
       "Blump Trickel": 27,
-      "Evil Zebra": 53,
+      "Evil Zebra": 54,
       "Hilla Kelkin": 36,
-      "Zen Fuzz": 35,
+      "Zen Fuzz": 36,
       "Damelia Shadowbourn": 23,
       "Ten Zion": 51,
       "Anz Zu": 13,
@@ -2887,9 +2900,10 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 40,
       "Ten Zien": 10,
-      "Ketchup Tom": 31,
+      "Ketchup Tom": 32,
       "Lionhart Tayrona": 16,
-      "Harvey Birdshaman": 6
+      "Harvey Birdshaman": 6,
+      "De Bank": 1
     }
   }
 }
