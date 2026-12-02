@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T14:17:21.822Z",
+  "updatedAt": "2026-12-02T15:17:21.709Z",
   "maxLevel": 60,
   "members": [
     {
@@ -368,7 +368,7 @@
       "level": 34,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-01T18:25:40.000Z",
+      "lastLogin": "2026-12-02T15:13:22.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T15:32:29.240Z"
     },
@@ -398,7 +398,7 @@
       "level": 31,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-02T12:45:14.000Z",
+      "lastLogin": "2026-12-02T15:04:40.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T16:17:21.208Z"
     },
@@ -494,6 +494,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-02T15:04:00.000Z",
+      "name": "Mooney Blightbane",
+      "classId": 5,
+      "achievement": "Journeyman Tailor"
+    },
     {
       "type": "level",
       "at": "2026-12-02T09:17:18.216Z",
@@ -2376,16 +2383,6 @@
       "name": "Clo Vis",
       "classId": 1,
       "achievement": "Explore Mount Hyjal"
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T00:17:19.318Z",
-      "approx": true,
-      "after": "2026-11-23T23:17:17.511Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "from": 58,
-      "to": 59
     }
   ],
   "history": {
