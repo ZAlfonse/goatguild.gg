@@ -253,6 +253,33 @@ function newcomers(f: RosterFile, members: RosterRow[]): Newcomer[] {
     .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || a.name.localeCompare(b.name));
 }
 
+/** "Field notes": achievements from the activity feed, split into zones explored ("Explore X") and
+ *  everything else, grouped by name. Each group lists who earned it and when, oldest first. The feed
+ *  is a rolling window, so `since` is the oldest event in it, not the start of the game. */
+export interface FieldNote {
+  title: string;
+  latest: string; // ISO timestamp of the newest entry
+  by: { name: string; classId: number | null; at: string }[];
+}
+function fieldNotes(f: RosterFile) {
+  const events = f.activity ?? [];
+  const zones = new Map<string, FieldNote>();
+  const badges = new Map<string, FieldNote>();
+  for (const e of [...events].reverse()) {
+    if (e.type !== 'achievement') continue;
+    const zone = /^Explore (.+)$/.exec(e.achievement)?.[1];
+    const map = zone ? zones : badges;
+    const title = zone ?? e.achievement;
+    const note = map.get(title) ?? { title, latest: e.at, by: [] };
+    note.by.push({ name: e.name, classId: e.classId, at: e.at });
+    if (e.at > note.latest) note.latest = e.at;
+    map.set(title, note);
+  }
+  const newestFirst = (a: FieldNote, b: FieldNote) => b.latest.localeCompare(a.latest);
+  const since = events.reduce<string | null>((min, e) => (min == null || e.at < min ? e.at : min), null);
+  return { since, zones: [...zones.values()].sort(newestFirst), badges: [...badges.values()].sort(newestFirst) };
+}
+
 function build(f: RosterFile) {
   const maxLevel = f.maxLevel;
   const history = f.history ?? {};
@@ -299,6 +326,7 @@ function build(f: RosterFile) {
     ropeTeams: ropeTeams(f),
     headcount: headcount(f),
     newcomers: newcomers(f, members),
+    fieldNotes: fieldNotes(f),
   };
 }
 
