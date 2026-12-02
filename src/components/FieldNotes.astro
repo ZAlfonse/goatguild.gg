@@ -1,0 +1,164 @@
+---
+// "Field notes": the herd's achievements from the roster feed. Zones explored get a small pixel trail
+// with a flag planted on the day each goat explored them (in class colors), plus one tile per zone.
+// Everything else (professions, class titles, Spelunker) is a short list below.
+// Built from `fieldNotes` in foreverRoster.ts. The feed keeps the last 200 events, so this is a
+// rolling window, and the copy says so.
+import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+
+const notes = r?.fieldNotes;
+const zones = notes?.zones ?? [];
+const badges = notes?.badges ?? [];
+const hex = (id: number | null) => CLASS_HEX[classKey(id) ?? ''] ?? '#c9ccd6';
+
+const tz = 'America/New_York';
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: tz });
+const since = notes?.since ? fmt(notes.since) : null;
+
+const explorations = zones.reduce((s, z) => s + z.by.length, 0);
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const crowded = [...zones].sort((a, b) => b.by.length - a.by.length)[0];
+const headline = zones.length === 0
+  ? 'No new zones explored in the recent feed. The map is holding still.'
+  : `${plural(zones.length, 'zone', 'zones')} explored since ${since}.` +
+    (crowded && crowded.by.length > 1 ? ` ${crowded.by.length} goats explored ${crowded.title}.` : '');
+
+// ---- The trail: one column per day from the start of the feed to the last sync ----
+const DAY = 86400000;
+const dayKey = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: tz }); // YYYY-MM-DD
+const start = notes?.since ? new Date(dayKey(notes.since) + 'T12:00:00Z').getTime() : 0;
+const end = r ? new Date(dayKey(r.updatedAt) + 'T12:00:00Z').getTime() : 0;
+const dayCount = Math.max(1, Math.round((end - start) / DAY) + 1);
+const COL = 16;
+const VW = dayCount * COL;
+const VH = 40;
+// Stepped ground: a fixed little ridge pattern, so the strip reads as terrain without pretending to be a map
+const RIDGE = [0, 2, 4, 4, 2, 0, 2, 6, 6, 4, 2, 2, 0, 4];
+const groundY = (i: number) => VH - 10 - RIDGE[i % RIDGE.length];
+const flags = zones
+  .flatMap(z => z.by.map(b => ({ zone: z.title, ...b })))
+  .sort((a, b) => a.at.localeCompare(b.at))
+  .map(f => {
+    const i = Math.min(dayCount - 1, Math.max(0, Math.round((new Date(dayKey(f.at) + 'T12:00:00Z').getTime() - start) / DAY)));
+    return { ...f, i };
+  });
+// Several flags on one day stand side by side
+const perDay = new Map<number, number>();
+const planted = flags.map(f => {
+  const slot = perDay.get(f.i) ?? 0;
+  perDay.set(f.i, slot + 1);
+  return { ...f, x: f.i * COL + 3 + slot * 5, y: groundY(f.i) };
+});
+---
+
+{r && notes && (zones.length > 0 || badges.length > 0) && (
+  <div class="panel p-5 reveal">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-1">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+          <!-- a folded map, three panels -->
+          <rect x="0" y="2" width="4" height="9" fill="#FFE7A8" />
+          <rect x="4" y="1" width="4" height="9" fill="#e8d28a" />
+          <rect x="8" y="2" width="4" height="9" fill="#FFE7A8" />
+          <!-- a dotted trail across the folds -->
+          <rect x="1" y="8" width="1" height="1" fill="#9C5A3C" />
+          <rect x="3" y="7" width="1" height="1" fill="#9C5A3C" />
+          <rect x="5" y="6" width="1" height="1" fill="#9C5A3C" />
+          <rect x="7" y="5" width="1" height="1" fill="#9C5A3C" />
+          <!-- the pin -->
+          <rect x="9" y="3" width="2" height="2" fill="#FFC20E" />
+          <rect x="9" y="5" width="1" height="2" fill="#B5850A" />
+        </svg>
+        <h3 class="section-title text-xl">Field notes</h3>
+      </div>
+      {zones.length > 0 && (
+        <span class="text-sm text-gray-400">
+          <span class="tabular-nums text-gray-200 font-medium">{explorations}</span> {explorations === 1 ? 'flag' : 'flags'} planted
+        </span>
+      )}
+    </div>
+    <p class="text-sm text-gray-400 mb-5">{headline}</p>
+
+    {zones.length > 0 && (
+      <figure class="mb-5">
+        <svg
+          viewBox={`0 0 ${VW} ${VH}`}
+          class="w-full h-auto block bg-midnight-900"
+          style="max-height: 120px"
+          shape-rendering="crispEdges"
+          role="img"
+          aria-label={`Zones explored by day: ${flags.map(f => `${f.name}, ${f.zone}, ${fmt(f.at)}`).join('; ')}`}
+        >
+          {Array.from({ length: dayCount }, (_, i) => (
+            <g>
+              <rect x={i * COL} y={groundY(i)} width={COL} height={VH - groundY(i)} fill={i % 2 ? '#202846' : '#161b35'} />
+              <rect x={i * COL} y={groundY(i)} width={COL} height="1" fill="#434c78" />
+            </g>
+          ))}
+          {planted.map(f => (
+            <g>
+              <title>{`${f.name} explored ${f.zone}, ${fmt(f.at)}`}</title>
+              <rect x={f.x} y={f.y - 9} width="1" height="9" fill="#FFE7A8" />
+              <rect x={f.x + 1} y={f.y - 9} width="3" height="2" fill={hex(f.classId)} />
+              <rect x={f.x + 1} y={f.y - 7} width="2" height="1" fill={hex(f.classId)} />
+            </g>
+          ))}
+        </svg>
+        <figcaption class="flex justify-between mt-1.5 text-xs text-gray-500">
+          <span>{since}</span>
+          <span>{fmt(r.updatedAt)}</span>
+        </figcaption>
+      </figure>
+    )}
+
+    <div class="grid md:grid-cols-3 gap-4">
+      {zones.length > 0 && (
+        <ul class={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${badges.length > 0 ? 'md:col-span-2' : 'md:col-span-3 lg:grid-cols-3'}`}>
+          {zones.map(z => (
+            <li class="panel panel-inset p-3">
+              <p class="flex items-center gap-2">
+                <svg viewBox="0 0 4 6" width="8" height="12" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                  <rect x="0" y="0" width="1" height="6" fill="#FFE7A8" />
+                  <rect x="1" y="0" width="3" height="2" fill={hex(z.by[0].classId)} />
+                  <rect x="1" y="2" width="2" height="1" fill={hex(z.by[0].classId)} />
+                </svg>
+                <span class="font-display text-base text-gray-100 leading-tight">{z.title}</span>
+              </p>
+              <ul class="mt-1.5 space-y-0.5 text-xs">
+                {z.by.map(b => (
+                  <li class="flex justify-between gap-2">
+                    <span class={`truncate font-medium ${nameClass(b.classId)}`}>{b.name}</span>
+                    <span class="text-gray-500 shrink-0">{fmt(b.at)}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {badges.length > 0 && (
+        <div class={zones.length > 0 ? '' : 'md:col-span-3'}>
+          <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">Also earned</p>
+          <ul class="space-y-2 text-sm">
+            {badges.map(b => (
+              <li class="border-b-2 border-midnight-600/60 last:border-0 pb-2">
+                <span class="text-goat-moon">{b.title}</span>
+                <span class="block text-xs text-gray-500">
+                  {b.by.map((x, i) => (
+                    <>{i > 0 && ', '}<span class={nameClass(x.classId)}>{x.name}</span> {fmt(x.at)}</>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    <p class="text-xs text-gray-500 mt-4">
+      From the roster feed, which keeps the last 200 events. Older notes fall off the back of the map.
+    </p>
+  </div>
+)}

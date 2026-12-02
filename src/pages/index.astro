@@ -9,6 +9,7 @@ import ForeverLeveling from '../components/ForeverLeveling.astro';
 import SummitWatch from '../components/SummitWatch.astro';
 import HerdPasture from '../components/HerdPasture.astro';
 import RopeTeams from '../components/RopeTeams.astro';
+import FieldNotes from '../components/FieldNotes.astro';
 import ParallaxSky from '../components/ParallaxSky.astro';
 
 import { guild } from '../data/guild';
@@ -209,6 +210,9 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
       </div>
       <div class="mt-8">
         <RopeTeams />
+      </div>
+      <div class="mt-8">
+        <FieldNotes />
       </div>
     </section>
 
