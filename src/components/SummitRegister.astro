@@ -2,7 +2,7 @@
 // "Summit register": the logbook at the top of the climb. Every goat that reached the level cap,
 // in the order they arrived, plus who's close enough to sign next. Built from the activity feed
 // (level-ups to the cap), falling back to the daily snapshots when an arrival predates the feed.
-import { foreverRoster as r, nameClass, classKey, windowLabel } from '../data/foreverRoster';
+import { foreverRoster as r, goatHref, nameClass, classKey, windowLabel } from '../data/foreverRoster';
 
 const maxLevel = r?.maxLevel ?? 60;
 const tz = 'America/New_York';
@@ -52,7 +52,7 @@ const cap = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : 
           <li class="flex items-baseline gap-3 py-2 border-b-2 border-dashed border-midnight-500 text-sm" title={e.window ? `Reached ${maxLevel} between ${e.window}` : undefined}>
             <span class="w-6 shrink-0 text-right tabular-nums text-goat-gold-dark font-semibold">{e.no}.</span>
             <span class="flex-1 min-w-0 truncate">
-              <span class={`font-medium ${nameClass(e.classId)}`}>{e.name}</span>
+              <a href={goatHref(e)} class={`font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(e.classId)}`}>{e.name}</a>
               <span class="text-xs text-gray-500 ml-1">{cap(classKey(e.classId))}</span>
             </span>
             <span class="text-xs tabular-nums text-gray-400 shrink-0">{e.date || '–'}</span>
@@ -69,7 +69,7 @@ const cap = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : 
         <ul class="space-y-1">
           {next.map(m => (
             <li class="flex items-baseline justify-between gap-2 text-sm">
-              <span class={`truncate font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+              <a href={goatHref(m)} class={`truncate font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
               <span class="text-xs text-gray-400 shrink-0">
                 <span class="tabular-nums text-gray-200">{maxLevel - m.level}</span> {maxLevel - m.level === 1 ? 'level' : 'levels'} to go
               </span>

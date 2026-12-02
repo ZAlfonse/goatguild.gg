@@ -3,7 +3,7 @@
 // days goats joined, and a list of everyone who arrived after the first sync with how far they've
 // climbed since. Built from `headcount` and `newcomers` in foreverRoster.ts. Needs <ClassSpriteDefs>.
 import ClassSprite from './ClassSprite.astro';
-import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+import { foreverRoster as r, goatHref, nameClass, classKey } from '../data/foreverRoster';
 
 const days = r?.headcount ?? [];
 const newcomers = r?.newcomers ?? [];
@@ -101,7 +101,7 @@ const steps = days.map((d, i) => ({ ...d, x: i * COL, y: y(d.count) }));
             <li class="flex items-center gap-3 py-2 border-b-2 border-midnight-600/60 last:border-0 text-sm">
               <ClassSprite cls={classKey(m.classId)} />
               <div class="flex-1 min-w-0">
-                <div class={`truncate font-medium ${nameClass(m.classId)}`}>{m.name}</div>
+                <a href={goatHref(m)} class={`block truncate font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
                 <div class="text-xs text-gray-500">
                   Joined {fmt(m.firstSeen)}{m.joinedAt != null && <> at <span class="tabular-nums">{m.joinedAt}</span></>}
                 </div>

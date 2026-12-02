@@ -9,6 +9,7 @@ export interface ForeverMember {
   firstSeen: string; // YYYY-MM-DD
   lastLevelUp: string | null; // ISO timestamp
   lastLogin?: string | null; // ISO timestamp from the character profile
+  slug?: string; // URL-safe name from the API, used for /wow-forever/<slug>
 }
 
 // `approx`: the exact time is unknown; it happened between `after` (previous sync) and `at` (this sync).
@@ -72,6 +73,12 @@ export function windowLabel(after: string, at: string) {
   const start = period(after) === period(at) ? time(after).slice(0, -3) : time(after);
   return `${start}–${time(at)}`;
 }
+
+/** URL slug for a goat's own page. Prefers the API slug (looked up by name if not passed), else derives one. */
+export const slugOf = (m: { name: string; slug?: string }) =>
+  m.slug || file?.members.find(x => x.name === m.name)?.slug || m.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Link to a goat's page on the roster. */
+export const goatHref = (m: { name: string; slug?: string }) => `/wow-forever/${slugOf(m)}/`;
 
 export interface RosterRow extends ForeverMember {
   level: number;
@@ -294,6 +301,8 @@ function build(f: RosterFile) {
     trailMax: Math.max(1, ...members.flatMap(m => m.trail.map(t => t.gained))),
     climbers: members.filter(m => m.gainedThisWeek > 0).sort((a, b) => b.gainedThisWeek - a.gainedThisWeek).slice(0, 5),
     activity: (f.activity ?? []).slice(0, 50),
+    allActivity: f.activity ?? [],
+    history,
     daily,
     summit: summitArrivals(f, members, daily),
     ropeTeams: ropeTeams(f),
@@ -304,3 +313,50 @@ function build(f: RosterFile) {
 
 export const foreverRoster = file && file.members?.some(m => m.level != null) ? build(file) : null;
 export type ForeverRoster = NonNullable<typeof foreverRoster>;
+
+export interface GoatProfile {
+  member: RosterRow;
+  rank: number; // 1 + goats strictly higher, so ties share a rank
+  tied: number; // other goats at the same level
+  levels: { day: string; level: number; gained: number }[]; // every daily snapshot they appear in, oldest first
+  best: { day: string; gained: number } | null; // biggest single-day gain
+  summitNo: number | null; // line in the summit register, when at the cap
+  partner: { name: string; classId: number | null; slug?: string; sameDays: number; days: number } | null;
+  events: ActivityEvent[]; // this goat's entries in the activity feed, newest first
+  above: RosterRow | null; // next goat up the roster
+  below: RosterRow | null; // next goat down
+}
+
+/** Everything the per-goat page shows, built from the same roster data as the rest of the site. */
+export function goatProfile(r: ForeverRoster, name: string): GoatProfile | null {
+  const i = r.members.findIndex(m => m.name === name);
+  if (i < 0) return null;
+  const member = r.members[i];
+  const days = Object.keys(r.history).sort().filter(d => r.history[d][name] != null);
+  const levels = days.map((day, j) => {
+    const level = r.history[day][name];
+    return { day, level, gained: j > 0 ? Math.max(0, level - r.history[days[j - 1]][name]) : 0 };
+  });
+  const best = levels.slice(1).reduce<{ day: string; gained: number } | null>(
+    (b, l) => (l.gained > 0 && (!b || l.gained > b.gained) ? { day: l.day, gained: l.gained } : b), null);
+  // Same numbering as the Summit register: goats who arrived in the same sync share a line.
+  let n = 0;
+  const lines = r.summit.map((s, j) => ({ name: s.name, no: j > 0 && r.summit[j - 1].sort === s.sort ? n : ++n }));
+  const summitNo = lines.find(l => l.name === name)?.no ?? null;
+  const team = r.ropeTeams.find(t => t.a.name === name || t.b.name === name);
+  const other = team ? (team.a.name === name ? team.b : team.a) : null;
+  return {
+    member,
+    rank: 1 + r.members.filter(m => m.level > member.level).length,
+    tied: r.members.filter(m => m.level === member.level && m.name !== name).length,
+    levels,
+    best,
+    summitNo,
+    partner: team && other
+      ? { ...other, slug: r.members.find(m => m.name === other.name)?.slug, sameDays: team.sameDays, days: team.days.length }
+      : null,
+    events: r.allActivity.filter(e => e.name === name),
+    above: r.members[i - 1] ?? null,
+    below: r.members[i + 1] ?? null,
+  };
+}
