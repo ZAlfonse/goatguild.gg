@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T14:17:23.650Z",
+  "updatedAt": "2026-12-03T15:17:22.233Z",
   "maxLevel": 60,
   "members": [
     {
@@ -198,7 +198,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-03T04:24:07.000Z",
+      "lastLogin": "2026-12-03T14:57:05.000Z",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
     },
@@ -494,6 +494,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-03T14:50:00.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "achievement": "Novice Spelunker"
+    },
     {
       "type": "level",
       "at": "2026-12-03T08:17:24.085Z",
@@ -2372,16 +2379,6 @@
       "classId": 7,
       "from": 36,
       "to": 37
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T00:17:23.274Z",
-      "approx": true,
-      "after": "2026-11-24T23:29:44.736Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 6,
-      "to": 8
     }
   ],
   "explored": [
