@@ -77,29 +77,44 @@ const pixelColor = (x: number, y: number): string | null => {
   else if (n4.some(n => n !== name)) c = mix(c, SEA, 0.3); // zone border
   return c;
 };
-// One rect per horizontal run of the same color
-const runs: { x: number; y: number; w: number; fill: string }[] = [];
+// One rect per horizontal run of the same color, grouped by zone so each zone can be hovered and zoomed
+const sea: { x: number; y: number; w: number; fill: string }[] = [];
+const byZone = new Map<string, { x: number; y: number; w: number; fill: string }[]>();
+const box = new Map<string, { x0: number; y0: number; x1: number; y1: number }>();
 for (let y = 0; y < MAP_H; y++) {
   for (let x = 0; x < MAP_W; ) {
     const fill = pixelColor(x, y);
+    const zone = cell[y][x];
     let w = 1;
-    while (x + w < MAP_W && pixelColor(x + w, y) === fill) w++;
-    if (fill) runs.push({ x, y, w, fill });
+    while (x + w < MAP_W && cell[y][x + w] === zone && pixelColor(x + w, y) === fill) w++;
+    if (zone) {
+      byZone.set(zone, [...(byZone.get(zone) ?? []), { x, y, w, fill: fill! }]);
+      const b = box.get(zone) ?? { x0: x, y0: y, x1: x + w, y1: y + 1 };
+      box.set(zone, { x0: Math.min(b.x0, x), y0: Math.min(b.y0, y), x1: Math.max(b.x1, x + w), y1: Math.max(b.y1, y + 1) });
+    } else if (fill) sea.push({ x, y, w, fill });
     x += w;
   }
 }
+const zoneGroups = [...byZone.entries()].map(([name, runs]) => {
+  const b = box.get(name)!;
+  const z = explored.get(name);
+  return { name, runs, box: `${b.x0} ${b.y0} ${b.x1 - b.x0} ${b.y1 - b.y0}`, tip: z ? `${plural(z.by.length, 'flag', 'flags')}` : 'Not explored in the recent feed' };
+});
 
-// Flags: one per goat per explored zone, side by side at the zone's spot
+// Flags and labels are drawn in screen pixels and scaled by the script to stay the same size at
+// every zoom. S0 is the scale for the map at its usual 672px width, for before the script runs.
+const S0 = MAP_W / 672;
+const FLAG_GAP = 13;
 const markers = [...explored.entries()]
   .filter(([name]) => ZONES[name])
   .map(([name, z]) => {
     const [ax, ay] = ZONES[name].at;
     const n = z.by.length;
-    const flags = z.by.map((b, i) => ({ ...b, x: ax - ((n - 1) * 3.6) / 2 + i * 3.6, y: ay }));
-    const lx = Math.min(MAP_W - 10, Math.max(10, ax));
-    return { name, title: z.title, flags, lx, ly: ay + 3.8 };
+    const flags = z.by.map((b, i) => ({ ...b, dx: -((n - 1) * FLAG_GAP) / 2 + i * FLAG_GAP }));
+    return { name, title: z.title, flags, x: ax, y: ay };
   });
 const label = (s: string) => s.replace(/^The /, '');
+const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(name));
 ---
 
 {r && notes && (zones.length > 0 || badges.length > 0) && (
@@ -132,33 +147,56 @@ const label = (s: string) => s.replace(/^The /, '');
 
     {zones.length > 0 && (
       <figure class="mb-5 max-w-2xl mx-auto">
-        <svg
-          viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-          class="w-full h-auto block bg-midnight-900"
-          shape-rendering="crispEdges"
-          role="img"
-          aria-label={`Map of Kalimdor and the Eastern Kingdoms. Zones explored: ${zones.map(z => `${z.title} by ${z.by.map(b => `${b.name}, ${fmt(b.at)}`).join(' and ')}`).join('; ')}`}
-        >
-          {runs.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} />)}
-          <text x="34" y="10" class="font-pixel" font-size="2.6" fill="#434c78" text-anchor="middle" letter-spacing="0.3">KALIMDOR</text>
-          <text x="119" y="113" class="font-pixel" font-size="2.6" fill="#434c78" text-anchor="end" letter-spacing="0.3">EASTERN KINGDOMS</text>
-          {markers.map(m => (
-            <g>
-              <title>{`${m.title}: ${m.flags.map(f => `${f.name}, ${fmt(f.at)}`).join('; ')}`}</title>
-              {m.flags.map(f => (
-                <g>
-                  <rect x={f.x} y={f.y - 4.8} width="0.7" height="5.3" fill="#FFE7A8" />
-                  <rect x={f.x + 0.7} y={f.y - 4.8} width="2.4" height="1.4" fill={hex(f.classId)} />
-                  <rect x={f.x + 0.7} y={f.y - 3.4} width="1.4" height="0.7" fill={hex(f.classId)} />
+        <div class="fn-map relative bg-midnight-900" data-fn-map data-w={MAP_W} data-h={MAP_H}>
+          <svg
+            viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+            class="w-full h-auto block select-none"
+            shape-rendering="crispEdges"
+            role="group"
+            aria-label={`Map of Kalimdor and the Eastern Kingdoms. Zones explored: ${zones.map(z => `${z.title} by ${z.by.map(b => `${b.name}, ${fmt(b.at)}`).join(' and ')}`).join('; ')}`}
+          >
+            <rect class="fn-sea" width={MAP_W} height={MAP_H} fill="#0b0e1c" />
+            {sea.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} pointer-events="none" />)}
+            <text x="34" y="10" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="middle" letter-spacing="0.3" pointer-events="none">KALIMDOR</text>
+            <text x="119" y="113" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="end" letter-spacing="0.3" pointer-events="none">EASTERN KINGDOMS</text>
+            {zoneGroups.map(z => (
+              <g class="fn-zone" data-zone={z.name} data-box={z.box} data-tip={z.tip}>
+                {z.runs.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} />)}
+              </g>
+            ))}
+            <!-- zone names, shown once zoomed in -->
+            <g class="fn-names" shape-rendering="auto" pointer-events="none">
+              {unexploredNames.map(([name, z]) => (
+                <g class="fn-px" data-x={z.at[0]} data-y={z.at[1]} transform={`translate(${z.at[0]} ${z.at[1]}) scale(${S0})`}>
+                  <text y="4" text-anchor="middle" class="fn-label fn-label-dim">{label(name)}</text>
                 </g>
               ))}
-              <text
-                x={m.lx} y={m.ly} font-size="2.4" text-anchor="middle" fill="#FFE7A8"
-                stroke="#0b0e1c" stroke-width="0.7" paint-order="stroke" class="font-pixel"
-              >{label(m.title)}</text>
             </g>
-          ))}
-        </svg>
+            {markers.map(m => (
+              <g class="fn-px" data-x={m.x} data-y={m.y} transform={`translate(${m.x} ${m.y}) scale(${S0})`}>
+                <text y="14" text-anchor="middle" class="fn-label" shape-rendering="auto" pointer-events="none">{label(m.title)}</text>
+                {m.flags.map(f => (
+                  <g
+                    class="fn-flag" tabindex="0" role="button" transform={`translate(${f.dx} 0)`}
+                    data-zone={m.name} data-name={f.name} data-color={hex(f.classId)} data-date={fmt(f.at)} data-title={m.title}
+                    aria-label={`${f.name} explored ${m.title}, ${fmt(f.at)}`}
+                  >
+                    <rect x="-5" y="-22" width="16" height="26" fill="none" pointer-events="all" />
+                    <rect x="-1" y="-20" width="2" height="21" fill="#FFE7A8" />
+                    <rect x="1" y="-20" width="9" height="6" fill={hex(f.classId)} />
+                    <rect x="1" y="-14" width="5" height="3" fill={hex(f.classId)} />
+                    <rect x="-3" y="0" width="6" height="2" fill="#0b0e1c" fill-opacity="0.6" />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+          <div class="absolute top-2 left-2">
+            <button type="button" class="fn-btn" data-fn-reset aria-label="Zoom out to the whole map">World map</button>
+          </div>
+          <p class="fn-hint absolute bottom-2 left-3 font-pixel text-[9px] uppercase tracking-wider text-gray-400 pointer-events-none">Click a zone to zoom in</p>
+          <div class="fn-tip" role="tooltip" hidden></div>
+        </div>
         <figcaption class="mt-1.5 text-xs text-gray-500 text-center">
           Flags mark zones explored since {since}, in class colors. The map is drawn from memory, not surveyed.
           {offMap.length > 0 && <> Not on this map yet: {offMap.join(', ')}.</>}
@@ -216,3 +254,170 @@ const label = (s: string) => s.replace(/^The /, '');
     </p>
   </div>
 )}
+
+<style is:global>
+  /* Global so the ~2,500 map rects skip Astro's per-element scope attribute; every class here is fn-prefixed */
+  .fn-zone { cursor: zoom-in; transition: filter 0.15s; }
+  .fn-zone:hover, .fn-zone[data-active] { filter: brightness(1.3); }
+  .fn-map[data-zoomed] .fn-sea { cursor: zoom-out; }
+  .fn-flag { cursor: pointer; outline: none; }
+  .fn-flag:hover rect:not(:first-child), .fn-flag:focus-visible rect:not(:first-child) { filter: brightness(1.25); }
+  .fn-flag:focus-visible rect:first-child { stroke: #FFC20E; stroke-width: 1.5px; }
+
+  .fn-label {
+    font-family: Silkscreen, monospace;
+    font-size: 10px;
+    fill: #FFE7A8;
+    paint-order: stroke;
+    stroke: #0b0e1c;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+  .fn-label-dim { fill: #8b93bd; font-size: 9px; }
+  .fn-names { display: none; }
+  .fn-map[data-zoomed] .fn-names { display: inline; }
+  .fn-map[data-zoomed] .fn-continent { display: none; }
+
+  .fn-btn {
+    @apply hidden font-display text-xs leading-none text-gray-200 bg-midnight-800/90 hover:bg-midnight-600 hover:text-goat-gold
+      h-[26px] px-2 transition-colors;
+    box-shadow: 0 0 0 2px theme('colors.midnight.600');
+  }
+  .fn-map[data-zoomed] .fn-btn { @apply inline-block; }
+  .fn-hint { transition: opacity 0.2s; }
+  .fn-map[data-zoomed] .fn-hint { opacity: 0; }
+
+  .fn-tip {
+    @apply absolute z-10 pointer-events-none whitespace-nowrap bg-midnight-800 px-2 py-1.5 text-xs text-gray-300;
+    box-shadow: 0 0 0 2px theme('colors.midnight.500');
+    transform: translate(-50%, calc(-100% - 8px));
+  }
+</style>
+
+<script>
+  // Click a zone to zoom the map to it by animating the SVG viewBox; click the sea, the World map
+  // button, or press Escape to zoom back out. Flags and labels (.fn-px) are drawn in screen pixels
+  // and rescaled on every frame so they stay the same size at any zoom.
+  document.querySelectorAll<HTMLElement>('[data-fn-map]').forEach(root => {
+    const svg = root.querySelector('svg')!;
+    const tip = root.querySelector<HTMLElement>('.fn-tip')!;
+    const W = Number(root.dataset.w);
+    const H = Number(root.dataset.h);
+    const pxItems = [...root.querySelectorAll<SVGGElement>('.fn-px')].map(el => ({ el, x: el.dataset.x, y: el.dataset.y }));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    type Box = { x: number; y: number; w: number; h: number };
+    const world: Box = { x: 0, y: 0, w: W, h: H };
+    let vb: Box = { ...world };
+    let active: SVGGElement | null = null;
+    let frame = 0;
+
+    const apply = () => {
+      svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+      const width = svg.getBoundingClientRect().width;
+      if (!width) return;
+      const s = vb.w / width;
+      for (const p of pxItems) p.el.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${s})`);
+    };
+
+    const animateTo = (to: Box, done?: () => void) => {
+      cancelAnimationFrame(frame);
+      hideTip();
+      root.toggleAttribute('data-zoomed', to.w < W - 0.01);
+      if (reduceMotion.matches) { vb = to; apply(); done?.(); return; }
+      const from = { ...vb };
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 380);
+        const e = 1 - Math.pow(1 - t, 3);
+        vb = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e };
+        apply();
+        if (t < 1) frame = requestAnimationFrame(step);
+        else done?.();
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    const zoomTo = (zone: SVGGElement, done?: () => void) => {
+      const [bx, by, bw, bh] = zone.dataset.box!.split(' ').map(Number);
+      const pad = 4;
+      // Fit the zone plus padding, keep the map's aspect ratio, and stop at about 4x
+      let w = Math.max(bw + pad * 2, (bh + pad * 2) * (W / H), W / 4);
+      w = Math.min(w, W);
+      const h = w * (H / W);
+      const x = Math.min(Math.max(0, bx + bw / 2 - w / 2), W - w);
+      const y = Math.min(Math.max(0, by + bh / 2 - h / 2), H - h);
+      active?.removeAttribute('data-active');
+      active = zone;
+      zone.setAttribute('data-active', '');
+      animateTo({ x, y, w, h }, done);
+    };
+    const zoomOut = () => {
+      active?.removeAttribute('data-active');
+      active = null;
+      animateTo({ ...world });
+    };
+    const zoneEl = (name: string) => root.querySelector<SVGGElement>(`.fn-zone[data-zone="${CSS.escape(name)}"]`);
+
+    // ---- tooltip ----
+    const showTip = (target: Element, build: (el: HTMLElement) => void) => {
+      tip.replaceChildren();
+      build(tip);
+      const r = target.getBoundingClientRect();
+      const base = root.getBoundingClientRect();
+      tip.hidden = false;
+      const half = tip.offsetWidth / 2;
+      const x = Math.min(Math.max(r.left + r.width / 2 - base.left, half + 4), base.width - half - 4);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${r.top - base.top}px`;
+    };
+    function hideTip() { tip.hidden = true; }
+    const span = (text: string, cls?: string, color?: string) => {
+      const el = document.createElement('span');
+      el.textContent = text;
+      if (cls) el.className = cls;
+      if (color) el.style.color = color;
+      return el;
+    };
+
+    root.querySelectorAll<SVGGElement>('.fn-flag').forEach(flag => {
+      const d = flag.dataset;
+      const show = () => showTip(flag, el => {
+        el.append(span(d.name!, 'font-medium', d.color), span(` explored ${d.title}`), span(` ${d.date}`, 'text-gray-500'));
+      });
+      flag.addEventListener('pointerenter', show);
+      flag.addEventListener('focus', show);
+      flag.addEventListener('pointerleave', hideTip);
+      flag.addEventListener('blur', hideTip);
+      const go = () => {
+        const z = zoneEl(d.zone!);
+        // Show the tooltip once the map has stopped moving, so it lands on the flag
+        if (z && z !== active) zoomTo(z, show);
+        else show();
+      };
+      flag.addEventListener('click', go);
+      flag.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    root.querySelectorAll<SVGGElement>('.fn-zone').forEach(zone => {
+      zone.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        showTip(zone, el => el.append(span(zone.dataset.zone!, 'text-gray-100'), span(` ${zone.dataset.tip}`, 'text-gray-500')));
+        // Follow the cursor rather than the zone's box, which can be large
+        const base = root.getBoundingClientRect();
+        tip.style.left = `${Math.min(Math.max(e.clientX - base.left, tip.offsetWidth / 2 + 4), base.width - tip.offsetWidth / 2 - 4)}px`;
+        tip.style.top = `${e.clientY - base.top - 6}px`;
+      });
+      zone.addEventListener('pointerleave', hideTip);
+      zone.addEventListener('click', () => (zone === active ? zoomOut() : zoomTo(zone)));
+    });
+
+    root.querySelector('.fn-sea')!.addEventListener('click', () => { if (active) zoomOut(); });
+    root.querySelector('[data-fn-reset]')!.addEventListener('click', zoomOut);
+    root.addEventListener('keydown', e => { if (e.key === 'Escape' && active) zoomOut(); });
+    window.addEventListener('resize', apply);
+    apply();
+  });
+</script>
