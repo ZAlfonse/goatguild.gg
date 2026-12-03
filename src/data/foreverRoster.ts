@@ -78,6 +78,8 @@ export interface RosterRow extends ForeverMember {
   level: number;
   gainedThisWeek: number;
   trail: TrailDay[]; // levels gained per day this week, oldest first
+  heldSince: string | null; // first daily snapshot of the current run at this level (YYYY-MM-DD)
+  heldSnapshots: number; // how many daily snapshots in a row show this level, ending at the latest
 }
 
 export interface TrailDay {
@@ -309,11 +311,22 @@ function build(f: RosterFile) {
       return { day, gained: counted ? Math.max(0, after - before) : 0 };
     });
 
+  // How long each goat has sat at their current level, counted in daily snapshots back from the latest.
+  const heldAt = (name: string, level: number) => {
+    let since: string | null = null;
+    let n = 0;
+    for (let i = days.length - 1; i >= 0 && history[days[i]][name] === level; i--) {
+      since = days[i];
+      n++;
+    }
+    return { heldSince: since, heldSnapshots: n };
+  };
+
   const members: RosterRow[] = f.members
     .filter((m): m is ForeverMember & { level: number } => m.level != null)
     .map(m => {
       const level = confirmedAtMax.has(m.name) ? maxLevel : m.level;
-      return { ...m, level, gainedThisWeek: Math.max(0, level - (base[m.name] ?? level)), trail: trailOf(m.name) };
+      return { ...m, level, gainedThisWeek: Math.max(0, level - (base[m.name] ?? level)), trail: trailOf(m.name), ...heldAt(m.name, level) };
     })
     .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
 
