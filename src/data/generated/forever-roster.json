@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T07:17:20.062Z",
+  "updatedAt": "2026-12-03T08:17:24.085Z",
   "maxLevel": 60,
   "members": [
     {
@@ -45,12 +45,12 @@
     {
       "name": "Mako Blade",
       "slug": "mako-blade",
-      "level": 32,
+      "level": 33,
       "classId": 4,
       "rank": 3,
       "lastLogin": "2026-12-03T06:10:44.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T04:17:18.997Z"
+      "lastLevelUp": "2026-12-03T08:17:24.085Z"
     },
     {
       "name": "Zet Blade",
@@ -175,12 +175,12 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 48,
+      "level": 49,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-03T07:05:14.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T00:17:22.439Z"
+      "lastLevelUp": "2026-12-03T08:17:24.085Z"
     },
     {
       "name": "Oom Athurman",
@@ -494,6 +494,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-03T08:17:24.085Z",
+      "approx": true,
+      "after": "2026-12-03T07:17:20.062Z",
+      "name": "Mako Blade",
+      "classId": 4,
+      "from": 32,
+      "to": 33
+    },
+    {
+      "type": "level",
+      "at": "2026-12-03T08:17:24.085Z",
+      "approx": true,
+      "after": "2026-12-03T07:17:20.062Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 48,
+      "to": 49
+    },
     {
       "type": "level",
       "at": "2026-12-03T04:17:18.997Z",
@@ -2362,26 +2382,6 @@
       "classId": 8,
       "from": 6,
       "to": 8
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T00:17:23.274Z",
-      "approx": true,
-      "after": "2026-11-24T23:29:44.736Z",
-      "name": "Budman Budmane",
-      "classId": 11,
-      "from": 40,
-      "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T00:17:23.274Z",
-      "approx": true,
-      "after": "2026-11-24T23:29:44.736Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 28,
-      "to": 30
     }
   ],
   "explored": [
@@ -3658,7 +3658,7 @@
       "Chieph Beef": 60,
       "Turb Low": 46,
       "Malanyr Malafjar": 23,
-      "Mako Blade": 32,
+      "Mako Blade": 33,
       "Zet Blade": 58,
       "Lia Valentine": 58,
       "Bloolust Jadebreaker": 54,
@@ -3671,7 +3671,7 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 47,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 48,
+      "Gar Jon": 49,
       "Oom Athurman": 51,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
