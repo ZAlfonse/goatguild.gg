@@ -1,0 +1,54 @@
+---
+// "The pre-raid list": every goat at the level cap and how much of their spec's pre-raid BiS list
+// they wear, one cell per slot. From forever-gear.json (scored by the sync) via foreverGear.ts.
+import GoatName from './GoatName.astro';
+import { herdBis } from '../data/foreverGear';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+
+const rows = herdBis().map(({ name, bis }) => {
+  const classId = r?.members.find(m => m.name === name)?.classId ?? null;
+  const order = { bis: 0, alt: 1, missing: 2 } as const;
+  return {
+    name,
+    classId,
+    hex: CLASS_HEX[classKey(classId) ?? ''] ?? '#c9ccd6',
+    bis,
+    cells: [...bis.slots].sort((a, b) => order[a.status] - order[b.status]),
+  };
+});
+const totalHave = rows.reduce((s, x) => s + x.bis.have, 0);
+---
+
+{rows.length > 0 && (
+  <div class="panel p-5 reveal">
+    <h2 class="section-title text-lg mb-1">The pre-raid list</h2>
+    <p class="text-sm text-gray-400 mb-4">
+      {totalHave === 0
+        ? 'Nobody at the cap wears a BiS piece yet. The list is long and the herd is patient.'
+        : <>Best-in-slot pieces worn by the goats at the cap, by spec. <span class="tabular-nums text-gray-200">{totalHave}</span> so far.</>}
+    </p>
+    <ul class="space-y-3">
+      {rows.map(x => (
+        <li>
+          <div class="flex items-baseline gap-2 text-sm">
+            <GoatName name={x.name} classId={x.classId} class="flex-1 truncate font-medium" />
+            <span class="tabular-nums text-gray-200">{x.bis.have}</span>
+            <span class="tabular-nums text-xs text-gray-500">/ {x.bis.total}</span>
+          </div>
+          <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have} of ${x.bis.total} pre-raid BiS pieces, ${x.bis.alt} alternatives`}>
+            {x.cells.map(c => (
+              <span
+                class="flex-1 h-2"
+                title={`${c.label}: ${c.name}`}
+                style={c.status === 'bis' ? `background: ${x.hex}` : c.status === 'alt' ? `background: ${x.hex}; opacity: 0.35` : 'background: #202846'}
+              ></span>
+            ))}
+          </div>
+          <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}{x.bis.alt > 0 && <>, {x.bis.alt} on alternatives</>}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="text-xs text-gray-500 mt-4">Faint cells are listed alternatives. Lists from wowforeverbislist.com.</p>
+  </div>
+)}

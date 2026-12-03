@@ -5,6 +5,7 @@
 //   2. Blizzard blue-post tracker   -> blue-posts.json (filtered, deduped)
 //   3. WoW: Forever roster levels   -> forever-roster.json, plus a news post when someone hits max level
 //      and gear for goats at the cap -> forever-gear.json (item levels and icons from Wowhead)
+//   4. Pre-raid BiS lists per spec    -> forever-bis.json (weekly, from wowforeverbislist.com)
 //      (only runs when BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET are set)
 //
 // Each source is independent: if one fails, the others still update and the old JSON is kept.
@@ -295,6 +296,7 @@ async function updateForever(newPosts) {
     try {
       const profile = await api(`/profile/wow/character/${encodeURIComponent(m.slug)}`);
       if (profile.last_login_timestamp) m.lastLogin = new Date(profile.last_login_timestamp).toISOString();
+      if (profile.faction?.type) m.faction = profile.faction.type; // ALLIANCE or HORDE, for faction-specific BiS
     } catch {
       profileFailures++;
     }
@@ -447,22 +449,30 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
 
   // Goats at the cap with no gear on file yet, or who logged in since their gear was last read.
   const atCap = members.filter((m) => (m.level ?? 0) >= maxLevel);
-  const toFetch = atCap.filter((m) => !goats[m.name] || (m.lastLogin && m.lastLogin > goats[m.name].checkedAt));
+  const toFetch = atCap.filter((m) => !goats[m.name]?.talents || (m.lastLogin && m.lastLogin > goats[m.name].checkedAt));
+  const bisLists = (await readJson('forever-bis.json', null))?.lists ?? {};
 
   let failures = 0;
   await mapLimit(toFetch, 4, async (m) => {
     try {
       const slug = encodeURIComponent(m.slug);
-      const [eq, media] = await Promise.all([
+      const [eq, media, specs] = await Promise.all([
         api(`/profile/wow/character/${slug}/equipment`),
         api(`/profile/wow/character/${slug}/character-media`).catch(() => null),
+        api(`/profile/wow/character/${slug}/specializations`).catch(() => null),
       ]);
+      // Points per talent tree, active group first: [{ active, trees: { 'Feral Combat': 32, ... } }]
+      const talents = specs?.specialization_groups?.map((g) => ({
+        active: !!g.is_active,
+        trees: Object.fromEntries((g.specializations ?? []).map((x) => [x.specialization_name, x.spent_points])),
+      })).sort((a, b) => Number(b.active) - Number(a.active));
       const before = goats[m.name];
       const asset = (key) => media?.assets?.find((a) => a.key === key)?.value ?? null;
       const gear = {
         checkedAt: now,
         render: asset('main-raw') ?? before?.render ?? null,
         avatar: asset('avatar') ?? before?.avatar ?? null,
+        talents: talents?.length ? talents : before?.talents ?? null,
         items: (eq.equipped_items ?? []).map((i) => ({
           slot: i.slot?.type,
           id: i.item?.id,
@@ -483,7 +493,11 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           })),
         })),
       };
+      gear.bis = bisFor(gear, m, bisLists);
       goats[m.name] = gear;
+      const bisIds = new Set((gear.bis?.slots ?? []).map((x) => x.id));
+      const bisTotal = gear.bis?.slots.length ?? 0;
+      const bisHave = gear.bis?.slots.filter((x) => x.status === 'bis').length ?? 0;
 
       // When it happened: the session that started inside the window, else somewhere in the window.
       const since = before?.checkedAt;
@@ -493,7 +507,11 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
 
       for (const item of gear.items) {
         const key = `${m.name}|${item.id}`;
-        if (!notable(item) || logged.has(key)) continue;
+        const isBis = bisIds.has(item.id);
+        if (!(notable(item) || isBis) || logged.has(key)) continue;
+        // New since the last read? Anything already worn then (say a blue that only now counts, because
+        // it's on the goat's BiS list) is logged without a date, like the first read.
+        const isNew = !!before && !before.items.some((i) => i.id === item.id);
         logged.add(key);
         const set = item.setId != null ? gear.sets.find((s) => s.id === item.setId) : null;
         const entry = {
@@ -504,11 +522,12 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           quality: item.quality,
           slot: item.slot,
           ...(set ? { set: set.name } : {}),
+          ...(isBis ? { bis: true } : {}),
           // The first read of a goat's gear is a baseline: we know they have it, not when they got it.
-          ...(before ? t : { at: now, baseline: true }),
+          ...(isNew ? t : { at: now, baseline: true }),
         };
         log.push(entry);
-        if (!before) continue;
+        if (!isNew) continue;
         fresh.push({
           type: 'gear',
           ...t,
@@ -516,6 +535,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           classId: m.classId,
           item: { id: item.id, name: item.name, quality: item.quality },
           ...(set ? { set: { name: set.name, equipped: set.equipped, total: set.total } } : {}),
+          ...(isBis ? { bis: { have: bisHave, total: bisTotal } } : {}),
         });
         if (item.quality === 'LEGENDARY') {
           newPosts.push({
@@ -556,8 +576,20 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
   const capNames = new Set(atCap.map((m) => m.name));
   for (const name of Object.keys(goats)) if (!capNames.has(name)) delete goats[name];
 
-  // Item level and icon for every equipped item we haven't seen, from Wowhead.
-  const missing = [...new Set(Object.values(goats).flatMap((g) => g.items.map((i) => i.id)))].filter((id) => id != null && !items[id]);
+  // Lists refresh weekly, so goats who weren't read this time get their BiS progress recomputed too.
+  const byName = new Map(atCap.map((m) => [m.name, m]));
+  for (const [name, g] of Object.entries(goats)) g.bis = bisFor(g, byName.get(name), bisLists);
+
+  // Pieces from the BiS list, per goat per day (last 120 days), for the journey chart.
+  const bisHistory = { ...(prev?.bisHistory ?? {}) };
+  bisHistory[day] = Object.fromEntries(
+    Object.entries(goats).filter(([, g]) => g.bis).map(([name, g]) => [name, g.bis.slots.filter((x) => x.status === 'bis').length]),
+  );
+  for (const d of Object.keys(bisHistory).sort().slice(0, -120)) delete bisHistory[d];
+
+  // Item level and icon for every equipped item and BiS target we haven't seen, from Wowhead.
+  const missing = [...new Set(Object.values(goats).flatMap((g) => [...g.items.map((i) => i.id), ...(g.bis?.slots ?? []).map((x) => x.id)]))]
+    .filter((id) => id != null && !items[id]);
   let wowheadFailures = 0;
   await mapLimit(missing, 4, async (id) => {
     try {
@@ -574,11 +606,188 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
     goats,
     items,
     log: log.filter((e) => capNames.has(e.name)).sort((a, b) => b.at.localeCompare(a.at) || a.name.localeCompare(b.name)),
+    bisHistory,
   });
   const newGear = fresh.filter((e) => e.type === 'gear').length;
   console.log(`  gear: read ${toFetch.length - failures} of ${toFetch.length} goat(s) at the cap, ${newGear} new notable item(s), ${missing.length - wowheadFailures} item(s) looked up on Wowhead`);
   if (failures) console.warn(`  ${failures} equipment read(s) failed`);
   if (wowheadFailures) console.warn(`  ${wowheadFailures} Wowhead lookup(s) failed`);
+}
+
+// ---------- 3c. Pre-raid BiS lists ----------
+//
+// Per-spec pre-raid lists from wowforeverbislist.com (server-rendered, one page per spec, item ids in
+// the Wowhead links). Refreshed at most weekly into forever-bis.json; a page that fails or parses
+// badly keeps its previous copy. bisFor() then scores a goat's equipped gear against their spec's list.
+
+const BIS_SOURCE = 'https://wowforeverbislist.com';
+const BIS_SPECS = {
+  druid: ['balance', 'feral-dps', 'feral-tank', 'restoration'],
+  hunter: ['beast-mastery', 'marksmanship', 'survival'],
+  mage: ['arcane', 'fire', 'frost'],
+  paladin: ['holy', 'protection', 'retribution'],
+  priest: ['discipline', 'holy', 'shadow'],
+  rogue: ['assassination', 'combat', 'subtlety'],
+  shaman: ['elemental', 'enhancement', 'restoration'],
+  warlock: ['affliction', 'demonology', 'destruction'],
+  warrior: ['arms', 'fury', 'protection'],
+};
+const CLASS_SLUG = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
+// List slot label -> equipment slots it can be worn in. Ammo and quivers aren't in the equipment data.
+const BIS_SLOTS = {
+  Head: ['HEAD'], Neck: ['NECK'], Shoulders: ['SHOULDER'], Back: ['BACK'], Chest: ['CHEST'], Wrists: ['WRIST'],
+  Hands: ['HANDS'], Waist: ['WAIST'], Legs: ['LEGS'], Feet: ['FEET'], Ring: ['FINGER_1', 'FINGER_2'],
+  Trinket: ['TRINKET_1', 'TRINKET_2'], Weapon: ['MAIN_HAND'], 'Off-hand': ['OFF_HAND'], Ranged: ['RANGED'], Relic: ['RANGED'],
+};
+
+// "Name (Source (Place)), Other (Source)" -> top-level pieces, then name and source
+function splitTopLevel(s) {
+  const out = [];
+  let depth = 0;
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(') depth++;
+    if (c === ')') depth--;
+    if (depth === 0 && s.startsWith(', ', i)) {
+      out.push(cur);
+      cur = '';
+      i++;
+      continue;
+    }
+    cur += c;
+  }
+  if (cur.trim()) out.push(cur);
+  return out.map((x) => x.trim());
+}
+function nameAndSource(s) {
+  const i = s.indexOf(' (');
+  return i < 0 || !s.endsWith(')') ? { name: s, source: null } : { name: s.slice(0, i), source: s.slice(i + 2, -1) };
+}
+
+function parseBisItems(ul) {
+  return [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, li]) => {
+    const m = /^([^:<]+):\s*<a href="[^"]*item=(\d+)">([\s\S]*?)<\/a>\s*([\s\S]*)$/.exec(li);
+    if (!m || !BIS_SLOTS[m[1].trim()]) return null;
+    const parts = splitTopLevel(decodeEntities(m[4]).replace(/<[^>]+>/g, ''));
+    const head = parts.shift() ?? ''; // "(Source)"
+    const enchant = parts.find((p) => p.startsWith('enchant: '))?.slice(9) ?? null;
+    const altStart = parts.findIndex((p) => p.startsWith('alternatives: '));
+    const alternatives = altStart < 0 ? [] : [parts[altStart].slice(14), ...parts.slice(altStart + 1)].map(nameAndSource);
+    return {
+      label: m[1].trim(),
+      id: Number(m[2]),
+      name: decodeEntities(m[3]),
+      source: head.startsWith('(') && head.endsWith(')') ? head.slice(1, -1) : null,
+      ...(enchant ? { enchant } : {}),
+      alternatives,
+    };
+  }).filter(Boolean);
+}
+
+function parseBisPage(html) {
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const firstList = main.indexOf('<ul>', main.indexOf('class="answer"'));
+  const slots = parseBisItems(main.slice(firstList, main.indexOf('</ul>', firstList)));
+  const hordeAt = main.indexOf('<h2>Horde version</h2>');
+  const horde = hordeAt < 0 ? [] : parseBisItems(main.slice(main.indexOf('<ul>', hordeAt), main.indexOf('</ul>', main.indexOf('<ul>', hordeAt))));
+  return {
+    title: decodeEntities(/<h1>([\s\S]*?) BiS List<\/h1>/.exec(main)?.[1] ?? ''),
+    updated: /updated (\d{4}-\d{2}-\d{2})/.exec(main)?.[1] ?? null,
+    slots,
+    horde,
+  };
+}
+
+async function updateBisLists() {
+  const prev = await readJson('forever-bis.json', null);
+  const age = prev?.updatedAt ? Date.now() - new Date(prev.updatedAt).getTime() : Infinity;
+  if (age < 6.5 * 864e5 && !process.env.FORCE_BIS) {
+    console.log(`  skipped (lists are ${Math.round(age / 864e5)} day(s) old, refreshed weekly)`);
+    return;
+  }
+  const lists = { ...(prev?.lists ?? {}) };
+  let ok = 0;
+  let failed = 0;
+  for (const [cls, specs] of Object.entries(BIS_SPECS)) {
+    for (const spec of specs) {
+      const url = `${BIS_SOURCE}/preraid/${cls}/${spec}/`;
+      try {
+        const page = parseBisPage(await getText(url));
+        if (page.slots.length < 12) throw new Error(`only ${page.slots.length} slots parsed`);
+        lists[`${cls}/${spec}`] = { ...page, url };
+        ok++;
+      } catch (e) {
+        failed++;
+        console.warn(`  ${cls}/${spec}: ${e.message}`);
+      }
+      await new Promise((r) => setTimeout(r, 300)); // be gentle with a fan site
+    }
+  }
+  await writeJson('forever-bis.json', { updatedAt: new Date().toISOString(), source: BIS_SOURCE, lists });
+  console.log(`  ${ok} list(s) refreshed${failed ? `, ${failed} kept from last time` : ''}`);
+}
+
+/** The goat's list (by active talents, or the best-matching one for Feral) scored slot by slot:
+ *  status 'bis' (the pick is equipped), 'alt' (one of the listed alternatives is), or 'missing'.
+ *  Rings and trinkets can sit in either of their two slots. Also scores the inactive talent group. */
+function bisFor(gear, member, lists) {
+  const cls = CLASS_SLUG[member?.classId];
+  if (!cls || !gear?.talents?.length) return null;
+  const score = (key) => {
+    const list = lists[key];
+    if (!list) return null;
+    // Horde (or Alliance) characters swap in the faction-specific picks, in order per slot label
+    let slots = list.slots;
+    if (member.faction === 'HORDE' && list.horde?.length) {
+      const swaps = [...list.horde];
+      slots = slots.map((x) => {
+        const i = swaps.findIndex((h) => h.label === x.label);
+        return i < 0 ? x : swaps.splice(i, 1)[0];
+      });
+    }
+    const worn = new Map(gear.items.map((i) => [i.slot, i]));
+    const used = new Set(); // equipment slots already matched (rings and trinkets come in pairs)
+    const scored = slots.map((x) => ({ ...x, status: 'missing', current: null }));
+    const pick = (x, test) => (BIS_SLOTS[x.label] ?? []).find((s) => !used.has(s) && worn.get(s) && test(worn.get(s)));
+    // Exact picks first, so a BiS ring in slot 2 isn't taken as an alternative for the other ring
+    for (const x of scored) {
+      const s = pick(x, (w) => w.id === x.id);
+      if (s) { used.add(s); x.status = 'bis'; x.current = s; }
+    }
+    for (const x of scored.filter((x) => x.status === 'missing')) {
+      const alts = new Set(x.alternatives.map((a) => a.name));
+      const s = pick(x, (w) => alts.has(w.name));
+      if (s) { used.add(s); x.status = 'alt'; x.current = s; }
+    }
+    for (const x of scored.filter((x) => x.status === 'missing')) {
+      const s = pick(x, () => true);
+      if (s) { used.add(s); x.current = s; }
+    }
+    const out = scored.map(({ alternatives, current, ...x }) => {
+      const w = current ? worn.get(current) : null;
+      return { ...x, alternatives, current: w ? { id: w.id, name: w.name, quality: w.quality } : null };
+    });
+    const have = out.filter((x) => x.status === 'bis').length;
+    const alt = out.filter((x) => x.status === 'alt').length;
+    return { list: key, title: list.title, url: list.url, updated: list.updated, have, alt, total: out.length, slots: out };
+  };
+  // Talent tree with the most points -> list key(s); Feral Combat has a tank and a DPS list
+  const listFor = (trees) => {
+    const [tree] = Object.entries(trees).sort((a, b) => b[1] - a[1])[0] ?? [];
+    if (!tree) return [];
+    const slug = tree.toLowerCase().replace(/ /g, '-');
+    const keys = slug === 'feral-combat' ? ['feral-tank', 'feral-dps'] : [slug];
+    return keys.map((k) => `${cls}/${k}`).filter((k) => lists[k]);
+  };
+  const best = (keys) => keys.map(score).filter(Boolean).sort((a, b) => b.have - a.have || b.alt - a.alt)[0] ?? null;
+  const active = best(listFor(gear.talents[0].trees));
+  if (!active) return null;
+  const off = gear.talents[1] ? best(listFor(gear.talents[1].trees)) : null;
+  return {
+    ...active,
+    ...(off && off.list !== active.list ? { offSpec: { list: off.list, title: off.title, have: off.have, alt: off.alt, total: off.total } } : {}),
+  };
 }
 
 // ---------- main ----------
@@ -590,6 +799,7 @@ const failed = [];
 for (const [label, fn] of [
   ['Raider.io progression', () => updateRaider(newPosts)],
   ['Blue posts', updateBluePosts],
+  ['Pre-raid BiS lists', updateBisLists],
   ['WoW: Forever roster', () => updateForever(newPosts)],
 ]) {
   console.log(`${label}:`);

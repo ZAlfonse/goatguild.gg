@@ -20,12 +20,38 @@ export interface GearSet {
   bonuses: { count: number; text: string }[];
 }
 
+/** One slot of a pre-raid BiS list, scored against what the goat wears. */
+export interface BisSlot {
+  label: string; // the list's slot name: Head, Ring, Trinket, Weapon, Off-hand, Ranged, Relic...
+  id: number;
+  name: string;
+  source: string | null; // where it comes from, e.g. "Drop: The Unforgiven (Stratholme)"
+  enchant?: string;
+  alternatives: { name: string; source: string | null }[];
+  status: 'bis' | 'alt' | 'missing'; // the pick is equipped / a listed alternative is / neither
+  current: { id: number; name: string; quality: string } | null; // what's in that slot now
+}
+
+export interface BisProgress {
+  list: string; // "druid/feral-tank"
+  title: string; // "Feral (Tank) Druid"
+  url: string;
+  updated: string | null; // YYYY-MM-DD, when the source last changed the list
+  have: number;
+  alt: number;
+  total: number;
+  slots: BisSlot[];
+  offSpec?: { list: string; title: string; have: number; alt: number; total: number };
+}
+
 export interface GoatGear {
   checkedAt: string; // ISO time the gear was last read
   render: string | null; // full-body character render
   avatar: string | null;
+  talents?: { active: boolean; trees: Record<string, number> }[] | null; // active group first
   items: GearItem[];
   sets: GearSet[];
+  bis?: BisProgress | null;
 }
 
 export interface GearLogEntry {
@@ -39,7 +65,8 @@ export interface GearLogEntry {
   at: string;
   approx?: boolean;
   after?: string;
-  baseline?: true; // already equipped the first time we read their gear, so the date is the read
+  baseline?: true; // already worn before it counted (first read, or before it was on their list)
+  bis?: true; // on the goat's pre-raid BiS list
 }
 
 interface GearFile {
@@ -47,6 +74,7 @@ interface GearFile {
   goats: Record<string, GoatGear>;
   items: Record<string, { ilvl: number | null; icon: string | null; quality: string | null }>;
   log: GearLogEntry[];
+  bisHistory?: Record<string, Record<string, number>>; // day -> name -> BiS pieces equipped
 }
 
 const files = import.meta.glob<GearFile>('./generated/forever-gear.json', { eager: true, import: 'default' });
@@ -91,6 +119,9 @@ export interface GearView {
   epics: number; // epic or better
   sets: GearSet[];
   log: GearLogEntry[]; // this goat's notable gear, newest first
+  bis: BisProgress | null;
+  bisJourney: { day: string; have: number }[]; // daily BiS count, oldest first
+  talents: { active: boolean; trees: Record<string, number> }[];
 }
 
 export function gearFor(name: string): GearView | null {
@@ -113,7 +144,26 @@ export function gearFor(name: string): GearView | null {
     // Most complete first
     sets: [...g.sets].sort((a, b) => b.equipped / b.total - a.equipped / a.total || b.equipped - a.equipped),
     log: (file!.log ?? []).filter(e => e.name === name),
+    bis: g.bis ?? null,
+    bisJourney: bisJourney(name),
+    talents: g.talents ?? [],
   };
+}
+
+/** Wowhead icon for any item the sync has looked up (equipped items and BiS targets). */
+export const itemInfo = (id: number) => file?.items?.[id] ?? null;
+
+function bisJourney(name: string) {
+  const h = file?.bisHistory ?? {};
+  return Object.keys(h).sort().filter(d => h[d][name] != null).map(day => ({ day, have: h[day][name] }));
+}
+
+/** Everyone at the cap with a BiS list, furthest along first. */
+export function herdBis() {
+  return Object.entries(file?.goats ?? {})
+    .filter(([, g]) => g.bis)
+    .map(([name, g]) => ({ name, bis: g.bis! }))
+    .sort((a, b) => b.bis.have / b.bis.total - a.bis.have / a.bis.total || b.bis.alt - a.bis.alt || a.name.localeCompare(b.name));
 }
 
 export const foreverGear = file;

@@ -1,0 +1,135 @@
+---
+// A goat's road to pre-raid best in slot: the list for their active spec, scored slot by slot against
+// what they wear, the count over time, and where each missing piece comes from. Lists come from
+// wowforeverbislist.com via the sync (generated/forever-bis.json), scored in update-site-data.mjs.
+import { iconUrl, itemInfo, qualityHex, wowheadItem, type GearView } from '../data/foreverGear';
+
+interface Props {
+  gear: GearView;
+  hex: string; // class color
+}
+
+const { gear, hex } = Astro.props;
+const bis = gear.bis!;
+const fmtDay = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+const order = { bis: 0, alt: 1, missing: 2 } as const;
+const cells = [...bis.slots].sort((a, b) => order[a.status] - order[b.status]);
+const toGet = bis.slots.filter(x => x.status !== 'bis');
+const done = bis.slots.filter(x => x.status === 'bis');
+
+const summary =
+  bis.have === bis.total
+    ? `The whole list, all ${bis.total}. Raids are next.`
+    : `${bis.have} of ${bis.total} pieces${bis.alt ? `, and ${plural(bis.alt, 'listed alternative', 'listed alternatives')} in the meantime` : ''}.`;
+
+// The journey: BiS pieces per daily snapshot
+const journey = gear.bisJourney;
+const firstDay = journey[0]?.day;
+const gained = journey.length ? journey[journey.length - 1].have - journey[0].have : 0;
+
+const active = gear.talents[0];
+const build = active ? Object.values(active.trees).join('/') : null;
+const info = (id: number) => itemInfo(id);
+---
+
+<div class="panel p-5 reveal">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+    <h2 class="section-title text-xl">Pre-raid BiS</h2>
+    <span class="text-sm text-gray-400">{bis.title}</span>
+  </div>
+  <p class="text-gray-200 mb-4">{summary}</p>
+
+  <!-- One cell per slot on the list: equipped, a listed alternative, or still to get -->
+  <div class="flex gap-1" role="img" aria-label={`${bis.have} of ${bis.total} pre-raid BiS pieces equipped, ${bis.alt} alternatives`}>
+    {cells.map(x => (
+      <span
+        class="flex-1 h-4"
+        title={`${x.label}: ${x.name}${x.status === 'alt' ? ` (wearing ${x.current?.name}, a listed alternative)` : x.status === 'missing' ? ' (still to get)' : ''}`}
+        style={x.status === 'bis' ? `background: ${hex}` : x.status === 'alt' ? `background: ${hex}; opacity: 0.35` : 'background: #202846'}
+      ></span>
+    ))}
+  </div>
+  <p class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-gray-500">
+    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5" style={`background: ${hex}`}></span>BiS equipped</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5" style={`background: ${hex}; opacity: 0.35`}></span>Listed alternative</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-midnight-600"></span>Still to get</span>
+  </p>
+
+  {journey.length > 1 && (
+    <div class="mt-6">
+      <div class="flex items-baseline justify-between gap-2 mb-2">
+        <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">The road so far</h3>
+        <span class="text-xs text-gray-500">{gained > 0 ? <>+<span class="tabular-nums">{gained}</span> since {fmtDay(firstDay!)}</> : <>Unchanged since {fmtDay(firstDay!)}</>}</span>
+      </div>
+      <div class="relative h-24 border-b-2 border-midnight-600">
+        <div class="absolute inset-x-0 top-0 border-t-2 border-dashed border-goat-gold-dark/60" aria-hidden="true"></div>
+        <div class="absolute inset-0 flex items-end gap-1" role="img" aria-label={`BiS pieces per day: ${journey.map(j => `${fmtDay(j.day)} ${j.have}`).join(', ')}`}>
+          {journey.map((j, i) => (
+            <div
+              class="flex-1 pixel-col"
+              title={`${fmtDay(j.day)}: ${j.have} of ${bis.total}`}
+              style={`height: ${Math.max(3, (j.have / bis.total) * 100)}%; background: ${hex}; opacity: ${i > 0 && j.have > journey[i - 1].have ? 0.95 : 0.55}`}
+            ></div>
+          ))}
+        </div>
+      </div>
+      <p class="text-xs text-gray-500 mt-1.5">One column per day. Brighter columns picked up a piece. The dashed line is the full list.</p>
+    </div>
+  )}
+
+  {toGet.length > 0 && (
+    <div class="mt-6">
+      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">Still to get</h3>
+      <ul class="space-y-1.5">
+        {toGet.map(x => (
+          <li class="panel-inset flex items-center gap-3 px-2 py-1.5">
+            <a href={wowheadItem(x.id)} target="_blank" rel="noopener" class="shrink-0">
+              <img src={iconUrl(info(x.id)?.icon)} alt="" width="32" height="32" loading="lazy" class="w-8 h-8 border-2" style={`border-color: ${qualityHex(info(x.id)?.quality)}`} />
+            </a>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm">
+                <a href={wowheadItem(x.id)} target="_blank" rel="noopener" class="font-medium hover:underline" style={`color: ${qualityHex(info(x.id)?.quality)}`}>{x.name}</a>
+                <span class="text-xs text-gray-500"> · {x.label}</span>
+              </span>
+              {x.source && <span class="block truncate text-xs text-gray-400">{x.source}</span>}
+            </span>
+            <span class="hidden sm:block w-44 shrink-0 text-right text-xs truncate">
+              {x.current ? (
+                <>
+                  <span class="text-gray-500">{x.status === 'alt' ? 'Alternative: ' : 'Now: '}</span>
+                  <a href={wowheadItem(x.current.id)} target="_blank" rel="noopener" class="hover:underline" style={`color: ${qualityHex(x.current.quality)}`}>{x.current.name}</a>
+                </>
+              ) : <span class="text-gray-600">Empty</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {done.length > 0 && (
+    <div class="mt-6">
+      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">Already there</h3>
+      <ul class="grid sm:grid-cols-2 gap-1.5">
+        {done.map(x => (
+          <li>
+            <a href={wowheadItem(x.id)} target="_blank" rel="noopener" class="flex items-center gap-2 text-sm hover:underline">
+              <img src={iconUrl(info(x.id)?.icon)} alt="" width="20" height="20" loading="lazy" class="w-5 h-5 border" style={`border-color: ${qualityHex(info(x.id)?.quality)}`} />
+              <span class="truncate" style={`color: ${qualityHex(info(x.id)?.quality)}`}>{x.name}</span>
+              <span class="text-xs text-gray-500 shrink-0">{x.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <p class="text-xs text-gray-500 mt-5">
+    The {bis.title} list from <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">wowforeverbislist.com</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, picked from active talents{build && <> ({build})</>}.
+    {bis.offSpec && <> Off-spec, {bis.offSpec.title}: <span class="tabular-nums">{bis.offSpec.have}</span> of <span class="tabular-nums">{bis.offSpec.total}</span>.</>}
+    {bis.list.startsWith('hunter/') && ' Ammo and quivers aren\'t tracked.'}
+  </p>
+</div>

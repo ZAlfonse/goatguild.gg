@@ -9,6 +9,7 @@ import ClassSpriteDefs from '../../components/ClassSpriteDefs.astro';
 import ClimbTrail from '../../components/ClimbTrail.astro';
 import ActivityFeed from '../../components/ActivityFeed.astro';
 import GearPanel from '../../components/GearPanel.astro';
+import BisPanel from '../../components/BisPanel.astro';
 import { gearFor } from '../../data/foreverGear';
 import {
   foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, type RosterRow,
@@ -164,6 +165,7 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
       <div class="grid lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-8">
 
+          {gear?.bis && <BisPanel gear={gear} hex={hex} />}
           {gear && <GearPanel name={name} gear={gear} hex={hex} />}
 
           <!-- The climb, one column per daily snapshot -->

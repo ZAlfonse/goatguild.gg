@@ -2,7 +2,8 @@
 // "Who's around": every goat whose character logged in on the day of the last sync (Eastern time),
 // standing in a small pixel pasture, plus the goats nobody has seen in a while.
 // Built from lastLogin and level-up activity in generated/forever-roster.json.
-import { foreverRoster as r, classKey, nameClass } from '../data/foreverRoster';
+import GoatName from './GoatName.astro';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 
 const TZ = 'America/New_York';
@@ -137,7 +138,7 @@ const tufts = [[18, 70], [96, 88], [150, 66], [214, 92], [268, 74], [300, 104], 
         {seen.length > 0 && (
           <p class="text-sm leading-relaxed mb-5">
             {seen.map((m, i) => (
-              <span class={`font-medium ${nameClass(m.classId)}`}>{m.name}{i < seen.length - 1 && <span class="text-gray-600 mx-1.5" aria-hidden="true">/</span>}</span>
+              <span><GoatName name={m.name} classId={m.classId} class="font-medium" />{i < seen.length - 1 && <span class="text-gray-600 mx-1.5" aria-hidden="true">/</span>}</span>
             ))}
           </p>
         )}
@@ -148,7 +149,7 @@ const tufts = [[18, 70], [96, 88], [150, 66], [214, 92], [268, 74], [300, 104], 
             <ul class="space-y-1">
               {away.map(m => (
                 <li class="flex items-center gap-2 text-sm">
-                  <span class={`flex-1 truncate font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+                  <GoatName name={m.name} classId={m.classId} class="flex-1 truncate font-medium" />
                   <span class="tabular-nums text-gray-400">{m.level}</span>
                   <span class="w-24 text-right text-xs text-gray-500">last seen {short(m.lastLogin!)}</span>
                 </li>

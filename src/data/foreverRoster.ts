@@ -10,6 +10,7 @@ export interface ForeverMember {
   firstSeen: string; // YYYY-MM-DD
   lastLevelUp: string | null; // ISO timestamp
   lastLogin?: string | null; // ISO timestamp from the character profile
+  faction?: 'ALLIANCE' | 'HORDE'; // from the character profile, for faction-specific BiS picks
 }
 
 // `approx`: the exact time is unknown; it happened between `after` (previous sync) and `at` (this sync).
@@ -24,6 +25,7 @@ export type ActivityEvent =
       classId: number | null;
       item: { id: number; name: string; quality: string };
       set?: { name: string; equipped: number; total: number };
+      bis?: { have: number; total: number }; // the piece is on their pre-raid BiS list
     });
 
 interface RosterFile {

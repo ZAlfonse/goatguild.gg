@@ -2,7 +2,8 @@
 // "Climbing in step": pairs of goats whose levels stayed within one of each other on every daily
 // snapshot. Each pair gets a small stepped chart: one block per day, split in two when they were level.
 // Built from `ropeTeams` in foreverRoster.ts (history snapshots in generated/forever-roster.json).
-import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+import GoatName from './GoatName.astro';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
 
 const CLASS_HEX: Record<string, string> = {
   warrior: '#C79C6E', paladin: '#F58CBA', hunter: '#ABD473', rogue: '#FFF569', priest: '#FFFFFF',
@@ -61,9 +62,9 @@ const charts = teams.map(t => {
       {charts.map(({ t, w, h, cells, capY, last }) => (
         <li class="panel panel-inset p-4">
           <p class="font-medium leading-snug">
-            <span class={nameClass(t.a.classId)}>{t.a.name}</span>
+            <GoatName name={t.a.name} classId={t.a.classId} />
             <span class="text-gray-500"> and </span>
-            <span class={nameClass(t.b.classId)}>{t.b.name}</span>
+            <GoatName name={t.b.name} classId={t.b.classId} />
           </p>
           <div class="flex items-end gap-4 mt-3">
             <svg

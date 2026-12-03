@@ -5,7 +5,8 @@
 // Built from `fieldNotes` in foreverRoster.ts. Zones come from the sync's permanent explorations list
 // once it exists (`complete`); until then, and always for the other achievements, from the roster
 // feed, which keeps the last 200 events. The copy says which.
-import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+import GoatName from './GoatName.astro';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 import { MAP_W, MAP_H, COASTS, WILDS, ZONES, ZONE_ALIASES } from '../data/azerothMap';
 
@@ -297,7 +298,7 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
               <ul class="mt-1.5 space-y-0.5 text-xs">
                 {z.by.slice(0, TILE_NAMES).map(b => (
                   <li class="flex justify-between gap-2">
-                    <span class={`truncate font-medium ${nameClass(b.classId)}`}>{b.name}</span>
+                    <GoatName name={b.name} classId={b.classId} class="truncate font-medium" />
                     <span class="text-gray-500 shrink-0">{fmt(b.at)}</span>
                   </li>
                 ))}
@@ -319,7 +320,7 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
                 <span class="text-goat-moon">{b.title}</span>
                 <span class="block text-xs text-gray-500">
                   {b.by.map((x, i) => (
-                    <>{i > 0 && ', '}<span class={nameClass(x.classId)}>{x.name}</span> {fmt(x.at)}</>
+                    <>{i > 0 && ', '}<GoatName name={x.name} classId={x.classId} /> {fmt(x.at)}</>
                   ))}
                 </span>
               </li>

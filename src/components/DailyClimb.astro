@@ -1,7 +1,8 @@
 ---
 // "The daily climb": levels the herd gained each day, from the daily snapshots in
 // generated/forever-roster.json. Columns per day, then a short log of who did the climbing.
-import { foreverRoster as r, nameClass } from '../data/foreverRoster';
+import GoatName from './GoatName.astro';
+import { foreverRoster as r } from '../data/foreverRoster';
 
 const days = (r?.daily ?? []).slice(-14);
 const maxGain = Math.max(1, ...days.map(d => d.gained));
@@ -63,7 +64,7 @@ const log = [...days].reverse().slice(0, 4);
             {d.top.length > 0 ? (
               <p class="mt-1 text-gray-400 truncate">
                 {d.top.map((t, i) => (
-                  <>{i > 0 && ', '}<span class={`font-medium ${nameClass(t.classId)}`}>{t.name}</span> <span class="tabular-nums text-emerald-400">+{t.gained}</span></>
+                  <>{i > 0 && ', '}<GoatName name={t.name} classId={t.classId} class="font-medium" /> <span class="tabular-nums text-emerald-400">+{t.gained}</span></>
                 ))}
               </p>
             ) : (

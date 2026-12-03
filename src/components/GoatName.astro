@@ -1,0 +1,21 @@
+---
+// A goat's name in their class color, linked to their page when they're on the Forever roster.
+// Goats who have left the guild have no page, so they stay plain text.
+import { foreverRoster, goatHref, nameClass } from '../data/foreverRoster';
+
+interface Props {
+  name: string;
+  classId: number | null;
+  class?: string;
+}
+
+const { name, classId, class: extra = '' } = Astro.props;
+const member = foreverRoster?.members.find(m => m.name === name);
+const cls = `${nameClass(classId)} ${extra}`.trim();
+---
+
+{member ? (
+  <a href={goatHref(member)} class={`${cls} hover:underline decoration-2 underline-offset-4`}>{name}</a>
+) : (
+  <span class={cls}>{name}</span>
+)}

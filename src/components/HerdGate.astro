@@ -2,8 +2,9 @@
 // "New to the herd": the roster size per daily snapshot as a stepped pixel hill, gold steps on the
 // days goats joined, and a list of everyone who arrived after the first sync with how far they've
 // climbed since. Built from `headcount` and `newcomers` in foreverRoster.ts. Needs <ClassSpriteDefs>.
+import GoatName from './GoatName.astro';
 import ClassSprite from './ClassSprite.astro';
-import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
 
 const days = r?.headcount ?? [];
 const newcomers = r?.newcomers ?? [];
@@ -101,7 +102,7 @@ const steps = days.map((d, i) => ({ ...d, x: i * COL, y: y(d.count) }));
             <li class="flex items-center gap-3 py-2 border-b-2 border-midnight-600/60 last:border-0 text-sm">
               <ClassSprite cls={classKey(m.classId)} />
               <div class="flex-1 min-w-0">
-                <div class={`truncate font-medium ${nameClass(m.classId)}`}>{m.name}</div>
+                <div class="truncate"><GoatName name={m.name} classId={m.classId} class="font-medium" /></div>
                 <div class="text-xs text-gray-500">
                   Joined {fmt(m.firstSeen)}{m.joinedAt != null && <> at <span class="tabular-nums">{m.joinedAt}</span></>}
                 </div>

@@ -1,10 +1,27 @@
 {
-  "updatedAt": "2026-12-03T23:10:07.095Z",
+  "updatedAt": "2026-12-03T23:33:10.384Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "checkedAt": "2026-12-03T23:33:10.384Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
+      "talents": [
+        {
+          "active": true,
+          "trees": {
+            "Balance": 9,
+            "Feral Combat": 32,
+            "Restoration": 10
+          }
+        },
+        {
+          "active": false,
+          "trees": {
+            "Balance": 38,
+            "Restoration": 13
+          }
+        }
+      ],
       "items": [
         {
           "slot": "HEAD",
@@ -194,12 +211,391 @@
             }
           ]
         }
-      ]
+      ],
+      "bis": {
+        "list": "druid/feral-tank",
+        "title": "Feral (Tank) Druid",
+        "url": "https://wowforeverbislist.com/preraid/druid/feral-tank/",
+        "updated": "2026-12-03",
+        "have": 3,
+        "alt": 7,
+        "total": 16,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 13404,
+            "name": "Mask of the Unforgiven",
+            "source": "Drop: The Unforgiven (Stratholme)",
+            "enchant": "Lesser Arcanum of Voracity",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Shapeshifter's Helm",
+                "source": "Quest: The God Hakkar (The Temple of Atal'Hakkar)"
+              },
+              {
+                "name": "Feralheart Faceguard",
+                "source": "Drop: Guardian's Helm and Chestpiece Set"
+              }
+            ],
+            "current": {
+              "id": 270117,
+              "name": "Shapeshifter's Helm",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 13091,
+            "name": "Medallion of Grand Marshal Morris",
+            "source": "World Drop",
+            "enchant": "Enchant Necklace - Deflection",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Evil Eye Pendant",
+                "source": "Drop: Immol'thar (Dire Maul)"
+              },
+              {
+                "name": "Horn of Ve'han",
+                "source": "Quest: Work Well Done (Mount Hyjal)"
+              }
+            ],
+            "current": {
+              "id": 275736,
+              "name": "Horn of Ve'han",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 226798,
+            "name": "Feralheart Pauldrons",
+            "source": "Drop: Guardian's Boots, Legs, and Shoulders Set",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Rune-Etched Epaulets",
+                "source": "Quest: The Web of Magic (Alterac Mountains)"
+              },
+              {
+                "name": "Golden Mantle of the Dawn",
+                "source": "Crafted (Leatherworking)"
+              }
+            ],
+            "current": {
+              "id": 18374,
+              "name": "Flamescarred Shoulders",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 18495,
+            "name": "Redoubt Cloak",
+            "source": "Drop (Dire Maul)",
+            "enchant": "Enchant Cloak - Superior Defense",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Cloak of Warding",
+                "source": "Crafted (Tailoring)"
+              },
+              {
+                "name": "Hide of Mongress",
+                "source": "Drop: Mongress (Felwood)"
+              }
+            ],
+            "current": {
+              "id": 272414,
+              "name": "Howler's Furs",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 226804,
+            "name": "Feralheart Armor",
+            "source": "Drop: Guardian's Helm and Chestpiece Set",
+            "enchant": "Enchant Chest - Major Stamina",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Songbird Blouse",
+                "source": "Drop: Hearthsinger Forresten (Stratholme)"
+              },
+              {
+                "name": "Hyena Hide Jerkin",
+                "source": "Drop (Dire Maul)"
+              }
+            ],
+            "current": {
+              "id": 13378,
+              "name": "Songbird Blouse",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 18726,
+            "name": "Magistrate's Cuffs",
+            "source": "Drop: Magistrate Barthilas (Stratholme)",
+            "enchant": "Enchant Bracer - Superior Deflection",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Chillhide Bracers",
+                "source": "Drop: Baroness Anastari (Stratholme)"
+              },
+              {
+                "name": "Feralheart Wristguards",
+                "source": "Vendor: Deliana (Ironforge)"
+              }
+            ],
+            "current": {
+              "id": 226796,
+              "name": "Feralheart Wristguards",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 226802,
+            "name": "Feralheart Grips",
+            "source": "Drop: Guardian's Gloves and Belt Set",
+            "enchant": "Forceful Rugged Armor Kit",
+            "status": "bis",
+            "alternatives": [
+              {
+                "name": "Quickdraw Gloves",
+                "source": "Drop: Immol'thar (Dire Maul)"
+              },
+              {
+                "name": "Plaguebat Fur Gloves",
+                "source": "Drop (Stratholme)"
+              }
+            ],
+            "current": {
+              "id": 226802,
+              "name": "Feralheart Grips",
+              "quality": "EPIC"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 11866,
+            "name": "Nagmara's Whipping Belt",
+            "source": "Quest: The Love Potion (Blackrock Depths)",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Veilpiercer Girdle",
+                "source": "Drop: Elder Shaman Bloodmane (Blackmaw Hold)"
+              },
+              {
+                "name": "Feralheart Waistguard",
+                "source": "Drop: Guardian's Gloves and Belt Set"
+              }
+            ],
+            "current": {
+              "id": 226797,
+              "name": "Feralheart Waistguard",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 226799,
+            "name": "Feralheart Legguards",
+            "source": "Drop: Guardian's Boots, Legs, and Shoulders Set",
+            "enchant": "Forceful Rugged Armor Kit",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Unbridled Leggings",
+                "source": "Drop (Dire Maul)"
+              },
+              {
+                "name": "Cured Staghide Leggings",
+                "source": "Quest: Prey and Predator (Mount Hyjal)"
+              }
+            ],
+            "current": {
+              "id": 270115,
+              "name": "Leggings of Freedom and Sorrow",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 279906,
+            "name": "Potent Treads",
+            "source": "Quest: Crystalline Elements (The Shaper's Terrace)",
+            "status": "bis",
+            "alternatives": [],
+            "current": {
+              "id": 279906,
+              "name": "Potent Treads",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 22331,
+            "name": "Band of the Steadfast Hero",
+            "source": "Drop: Kormok (Scholomance)",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Ring of Demonic Potency",
+                "source": "Drop: Alzzin the Wildshaper (Dire Maul)"
+              },
+              {
+                "name": "Naglering",
+                "source": "Drop: Golem Lord Argelmach (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 11669,
+              "name": "Naglering",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272409,
+            "name": "Ring of Awareness",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Ring of Demonic Potency",
+                "source": "Drop: Alzzin the Wildshaper (Dire Maul)"
+              },
+              {
+                "name": "Naglering",
+                "source": "Drop: Golem Lord Argelmach (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 12544,
+              "name": "Thrall's Resolve",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 14557,
+            "name": "The Lion Horn of Stormwind",
+            "source": "Drop (Blackrock Spire)",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Fingerbreaker Stamp",
+                "source": "Drop: The Questioner (Alcaz Prison)"
+              },
+              {
+                "name": "Force of Will",
+                "source": "Drop: General Angerforge (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 11810,
+              "name": "Force of Will",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 272440,
+            "name": "Defender's Grip Stabilizer",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Fingerbreaker Stamp",
+                "source": "Drop: The Questioner (Alcaz Prison)"
+              },
+              {
+                "name": "Force of Will",
+                "source": "Drop: General Angerforge (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Weapon",
+            "id": 18531,
+            "name": "Unyielding Maul",
+            "source": "Drop (Dire Maul)",
+            "enchant": "Enchant Weapon - Crusader",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Warden Staff",
+                "source": "World Drop"
+              },
+              {
+                "name": "Headspike",
+                "source": "Drop: Atal'alarion (The Temple of Atal'Hakkar)"
+              }
+            ],
+            "current": {
+              "id": 280059,
+              "name": "Tuskblade Halberd",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Relic",
+            "id": 23198,
+            "name": "Idol of Brutality",
+            "source": "Drop: Magistrate Barthilas (Stratholme)",
+            "status": "bis",
+            "alternatives": [
+              {
+                "name": "Enraged Idol",
+                "source": "Vendor: Pix Xizzix (Stranglethorn Vale)"
+              },
+              {
+                "name": "Idol of the Moon",
+                "source": "Drop (Feralas)"
+              }
+            ],
+            "current": {
+              "id": 23198,
+              "name": "Idol of Brutality",
+              "quality": "RARE"
+            }
+          }
+        ],
+        "offSpec": {
+          "list": "druid/balance",
+          "title": "Balance Druid",
+          "have": 0,
+          "alt": 0,
+          "total": 16
+        }
+      }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "checkedAt": "2026-12-03T23:33:10.384Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
+      "talents": [
+        {
+          "active": true,
+          "trees": {
+            "Beast Mastery": 16,
+            "Marksmanship": 10,
+            "Survival": 25
+          }
+        }
+      ],
       "items": [
         {
           "slot": "HEAD",
@@ -490,12 +886,402 @@
             }
           ]
         }
-      ]
+      ],
+      "bis": {
+        "list": "hunter/survival",
+        "title": "Survival Hunter",
+        "url": "https://wowforeverbislist.com/preraid/hunter/survival/",
+        "updated": "2026-12-03",
+        "have": 3,
+        "alt": 5,
+        "total": 16,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 252605,
+            "name": "Black Dragonscale Helm",
+            "source": "Crafted (Leatherworking)",
+            "enchant": "Lesser Arcanum of Voracity",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Backwood Helm",
+                "source": "Quest: The Treasure of the Shen'dralar (Dire Maul)"
+              },
+              {
+                "name": "Beastmaster's Cap",
+                "source": "Vendor: Deliana (Ironforge)"
+              }
+            ],
+            "current": {
+              "id": 18421,
+              "name": "Backwood Helm",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 19491,
+            "name": "Amulet of the Darkmoon",
+            "source": "Quest: 1200 Tickets - Amulet of the Darkmoon",
+            "enchant": "Enchant Necklace - Agility",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Mark of Fordring",
+                "source": "Quest: In Dreams (Western Plaguelands)"
+              },
+              {
+                "name": "Evil Eye Pendant",
+                "source": "Drop: Immol'thar (Dire Maul)"
+              }
+            ],
+            "current": {
+              "id": 15411,
+              "name": "Mark of Fordring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 18742,
+            "name": "Stratholme Militia Shoulderguard",
+            "source": "Drop (Stratholme)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Spaulders of the Unseen",
+                "source": "World Drop"
+              },
+              {
+                "name": "Bone Golem Shoulders",
+                "source": "Drop: Rattlegore (Scholomance)"
+              }
+            ],
+            "current": {
+              "id": 16679,
+              "name": "Beaststalker's Mantle",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 13340,
+            "name": "Cape of the Black Baron",
+            "source": "Drop: Baron Rivendare (Stratholme)",
+            "enchant": "Enchant Cloak - Agility",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Shifting Cloak",
+                "source": "Crafted (Leatherworking)"
+              },
+              {
+                "name": "Shadow Prowler's Cloak",
+                "source": "Drop: General Drakkisath (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 272414,
+              "name": "Howler's Furs",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 252483,
+            "name": "Dawn Armor",
+            "source": "Crafted (Leatherworking)",
+            "enchant": "Enchant Chest - Greater Stats",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Beastmaster's Tunic",
+                "source": "Vendor: Deliana (Ironforge)"
+              },
+              {
+                "name": "Icemail Jerkin",
+                "source": "World Drop"
+              }
+            ],
+            "current": {
+              "id": 16674,
+              "name": "Beaststalker's Tunic",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 226885,
+            "name": "Beastmaster's Bindings",
+            "source": "Vendor: Deliana (Ironforge)",
+            "enchant": "Enchant Bracer - Superior Agility",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Bracers of the Eclipse",
+                "source": "Drop: Prince Tortheldrin (Dire Maul)"
+              },
+              {
+                "name": "Satyrhide Armbands",
+                "source": "Quest: Lethtendris's Web (Dire Maul)"
+              }
+            ],
+            "current": {
+              "id": 16681,
+              "name": "Beaststalker's Bindings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 18368,
+            "name": "Gordok's Gloves",
+            "source": "Quest: Unfinished Gordok Business (Dire Maul)",
+            "enchant": "Enchant Gloves - Greater Agility",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Gauntlets of Deftness",
+                "source": "Drop: Baron Rivendare (Stratholme)"
+              },
+              {
+                "name": "Devilsaur Gauntlets",
+                "source": "Crafted (Leatherworking)"
+              }
+            ],
+            "current": {
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 272397,
+            "name": "Ranger's Belt",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "bis",
+            "alternatives": [
+              {
+                "name": "Warpwood Binding",
+                "source": "Drop: Tendris Warpwood (Dire Maul)"
+              },
+              {
+                "name": "Belt of the Trickster",
+                "source": "Drop: Mor Grayhoof (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 272397,
+              "name": "Ranger's Belt",
+              "quality": "EPIC"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 18736,
+            "name": "Plaguehound Leggings",
+            "source": "Drop (Stratholme)",
+            "enchant": "Lesser Arcanum of Voracity",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Legguards of the Chromatic Defier",
+                "source": "Quest: Legplates of the Chromatic Defier (Western Plaguelands)"
+              },
+              {
+                "name": "Infernal Trickster Leggings",
+                "source": "Drop: Lord Vyletongue (Maraudon)"
+              }
+            ],
+            "current": {
+              "id": 15062,
+              "name": "Devilsaur Leggings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 13967,
+            "name": "Windreaver Greaves",
+            "source": "Drop: Kirtonos the Herald (Scholomance)",
+            "enchant": "Enchant Boots - Greater Agility",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Beastmaster's Treads",
+                "source": "Quest: Anthion's Parting Words (Ironforge / Orgrimmar)"
+              },
+              {
+                "name": "Shadowcraft Boots",
+                "source": "Drop: Rattlegore (Scholomance)"
+              }
+            ],
+            "current": {
+              "id": 16711,
+              "name": "Shadowcraft Boots",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 260217,
+            "name": "Eagle's Head Signet",
+            "source": "Quest: Blackmaw Reclamation (Blackmaw Hold)",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Innervating Band",
+                "source": "Drop (Scholomance)"
+              },
+              {
+                "name": "Painweaver Band",
+                "source": "Drop: General Drakkisath (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 13098,
+              "name": "Painweaver Band",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272408,
+            "name": "Cutthroat's Signet",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "bis",
+            "alternatives": [
+              {
+                "name": "Tarnished Elven Ring",
+                "source": "Drop (Dire Maul)"
+              },
+              {
+                "name": "Blackstone Ring",
+                "source": "Drop: Princess Theradras (Maraudon)"
+              }
+            ],
+            "current": {
+              "id": 272408,
+              "name": "Cutthroat's Signet",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 13965,
+            "name": "Blackhand's Breadth",
+            "source": "Quest: For The Horde! (Blackrock Spire)",
+            "status": "bis",
+            "alternatives": [
+              {
+                "name": "Royal Seal of Eldre'Thalas",
+                "source": "Quest: The Greatest Race of Hunters (Dire Maul)"
+              },
+              {
+                "name": "Counterattack Lodestone",
+                "source": "Drop (Dire Maul)"
+              }
+            ],
+            "current": {
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 280065,
+            "name": "Behemoth Bones",
+            "source": "Drop: Blackmaw Behemoth (Blackmaw Hold)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Royal Seal of Eldre'Thalas",
+                "source": "Quest: The Greatest Race of Hunters (Dire Maul)"
+              },
+              {
+                "name": "Counterattack Lodestone",
+                "source": "Drop (Dire Maul)"
+              }
+            ],
+            "current": {
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Weapon",
+            "id": 250619,
+            "name": "Legionite Glaive",
+            "source": "Crafted (Blacksmithing)",
+            "enchant": "Enchant 2H Weapon - Agility",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Beastslayer's Trident",
+                "source": "Quest: Mapping the Way Forward (The Shaper's Terrace)"
+              },
+              {
+                "name": "Bear Poking Stick",
+                "source": "Vendor: Dala Fairmaw (Mount Hyjal)"
+              }
+            ],
+            "current": {
+              "id": 6622,
+              "name": "Sword of Zeal",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 13023,
+            "name": "Eaglehorn Long Bow",
+            "source": "World Drop",
+            "enchant": "Sniper Scope",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Hawkeye Bow",
+                "source": "World Drop"
+              },
+              {
+                "name": "Dwarven Hand Cannon",
+                "source": "World Drop"
+              }
+            ],
+            "current": {
+              "id": 18388,
+              "name": "Stoneshatter",
+              "quality": "RARE"
+            }
+          }
+        ]
+      }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "checkedAt": "2026-12-03T23:33:10.384Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
+      "talents": [
+        {
+          "active": true,
+          "trees": {
+            "Arms": 4,
+            "Fury": 15,
+            "Protection": 32
+          }
+        },
+        {
+          "active": false,
+          "trees": {
+            "Arms": 17,
+            "Fury": 34
+          }
+        }
+      ],
       "items": [
         {
           "slot": "HEAD",
@@ -772,12 +1558,431 @@
             }
           ]
         }
-      ]
+      ],
+      "bis": {
+        "list": "warrior/protection",
+        "title": "Protection Warrior",
+        "url": "https://wowforeverbislist.com/preraid/warrior/protection/",
+        "updated": "2026-12-03",
+        "have": 1,
+        "alt": 0,
+        "total": 17,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 226869,
+            "name": "Faceguard of Heroism",
+            "source": "Drop: Immoveable Helm and Chestpiece Set",
+            "enchant": "Lesser Arcanum of Voracity",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Enchanted Thorium Helm",
+                "source": "Crafted (Blacksmithing)"
+              },
+              {
+                "name": "Gyth's Skull",
+                "source": "Drop: Gyth (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 22411,
+              "name": "Helm of the Executioner",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 13091,
+            "name": "Medallion of Grand Marshal Morris",
+            "source": "World Drop",
+            "enchant": "Enchant Necklace - Deflection",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Evil Eye Pendant",
+                "source": "Drop: Immol'thar (Dire Maul)"
+              },
+              {
+                "name": "Talisman of Evasion",
+                "source": "Drop: War Master Voone (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 275736,
+              "name": "Horn of Ve'han",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 14552,
+            "name": "Stockade Pauldrons",
+            "source": "World Drop",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Sentinel's Pauldrons",
+                "source": "Crafted (Blacksmithing)"
+              },
+              {
+                "name": "Warder's Pauldrons",
+                "source": "Crafted (Blacksmithing)"
+              }
+            ],
+            "current": {
+              "id": 16733,
+              "name": "Spaulders of Valor",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 18495,
+            "name": "Redoubt Cloak",
+            "source": "Drop (Dire Maul)",
+            "enchant": "Enchant Cloak - Superior Defense",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Cloak of Warding",
+                "source": "Crafted (Tailoring)"
+              },
+              {
+                "name": "Hide of Mongress",
+                "source": "Drop: Mongress (Felwood)"
+              }
+            ],
+            "current": {
+              "id": 272414,
+              "name": "Howler's Furs",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 226872,
+            "name": "Chestguard of Heroism",
+            "source": "Drop: Immoveable Helm and Chestpiece Set",
+            "enchant": "Enchant Chest - Major Stamina",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Ornate Adamantium Breastplate",
+                "source": "Quest: In Dreams (Western Plaguelands)"
+              },
+              {
+                "name": "Enchanted Thorium Breastplate",
+                "source": "Crafted (Blacksmithing)"
+              }
+            ],
+            "current": {
+              "id": 280073,
+              "name": "Burnished Pridescales",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 250582,
+            "name": "Sentinel's Wristguards",
+            "source": "Crafted (Blacksmithing)",
+            "enchant": "Enchant Bracer - Superior Deflection",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Warder's Wristguards",
+                "source": "Crafted (Blacksmithing)"
+              },
+              {
+                "name": "Iron-Wrought Cuffs",
+                "source": "Drop (Alcaz Prison)"
+              }
+            ],
+            "current": {
+              "id": 226865,
+              "name": "Wristguards of Heroism",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 250552,
+            "name": "Sentinel's Gloves",
+            "source": "Crafted (Blacksmithing)",
+            "enchant": "Enchant Gloves - Superior Strength",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Warder's Gloves",
+                "source": "Crafted (Blacksmithing)"
+              },
+              {
+                "name": "Stonegrip Gauntlets",
+                "source": "World Drop"
+              }
+            ],
+            "current": {
+              "id": 226870,
+              "name": "Handguards of Heroism",
+              "quality": "EPIC"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 226866,
+            "name": "Waistguard of Heroism",
+            "source": "Drop: Immoveable Gloves and Belt Set",
+            "status": "bis",
+            "alternatives": [
+              {
+                "name": "Sentinel's Waistguard",
+                "source": "Crafted (Blacksmithing)"
+              },
+              {
+                "name": "Deathbone Girdle",
+                "source": "Drop (Scholomance)"
+              }
+            ],
+            "current": {
+              "id": 226866,
+              "name": "Waistguard of Heroism",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 226868,
+            "name": "Legguards of Heroism",
+            "source": "Drop: Immoveable Boots, Legs, and Shoulders Set",
+            "enchant": "Lesser Arcanum of Voracity",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Enchanted Thorium Leggings",
+                "source": "Crafted (Blacksmithing)"
+              },
+              {
+                "name": "Expeditionary Legplates",
+                "source": "Quest: Digestible Research (The Shaper's Terrace)"
+              }
+            ],
+            "current": {
+              "id": 13498,
+              "name": "Handcrafted Mastersmith Leggings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 250562,
+            "name": "Sentinel's Sabatons",
+            "source": "Crafted (Blacksmithing)",
+            "enchant": "Enchant Boots - Greater Stamina",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Deathbone Sabatons",
+                "source": "Drop (Scholomance)"
+              },
+              {
+                "name": "Sentinel's Boots",
+                "source": "Crafted (Blacksmithing)"
+              }
+            ],
+            "current": {
+              "id": 16734,
+              "name": "Boots of Valor",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 22331,
+            "name": "Band of the Steadfast Hero",
+            "source": "Drop: Kormok (Scholomance)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Ring of Demonic Potency",
+                "source": "Drop: Alzzin the Wildshaper (Dire Maul)"
+              },
+              {
+                "name": "Naglering",
+                "source": "Drop: Golem Lord Argelmach (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 17713,
+              "name": "Blackstone Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272409,
+            "name": "Ring of Awareness",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Ring of Demonic Potency",
+                "source": "Drop: Alzzin the Wildshaper (Dire Maul)"
+              },
+              {
+                "name": "Naglering",
+                "source": "Drop: Golem Lord Argelmach (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 272408,
+              "name": "Cutthroat's Signet",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 15873,
+            "name": "Ragged John's Neverending Cup",
+            "source": "Quest: Mother's Milk (Blackrock Spire)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Royal Seal of Eldre'Thalas",
+                "source": "Quest: Codex of Defense (Dire Maul)"
+              },
+              {
+                "name": "Mark of the Chosen",
+                "source": "Quest: The Pariah's Instructions (Maraudon)"
+              }
+            ],
+            "current": {
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 272440,
+            "name": "Defender's Grip Stabilizer",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "The Lion Horn of Stormwind",
+                "source": "Drop (Blackrock Spire)"
+              },
+              {
+                "name": "Fingerbreaker Stamp",
+                "source": "Drop: The Questioner (Alcaz Prison)"
+              }
+            ],
+            "current": {
+              "id": 272437,
+              "name": "Adaptive Combat Assistant",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Weapon",
+            "id": 11684,
+            "name": "Ironfoe",
+            "source": "Drop: Emperor Dagran Thaurissan (Blackrock Depths)",
+            "enchant": "Enchant Weapon - Crusader",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Iceblade Hacker",
+                "source": "Drop: Ras Frostwhisper (Scholomance)"
+              },
+              {
+                "name": "Thrash Blade",
+                "source": "Quest: Corruption of Earth and Seed (Maraudon)"
+              }
+            ],
+            "current": {
+              "id": 280022,
+              "name": "Scaleguard Scimitar",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Off-hand",
+            "id": 12602,
+            "name": "Draconian Deflector",
+            "source": "Drop: General Drakkisath (Blackrock Spire)",
+            "enchant": "Enchant Shield - Greater Stamina",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Antique Bulwark",
+                "source": "Quest: Greater Friend of the Library"
+              },
+              {
+                "name": "Darrowshire Strongguard",
+                "source": "Quest: The Lich, Ras Frostwhisper (Scholomance)"
+              }
+            ],
+            "current": {
+              "id": 1168,
+              "name": "Skullflame Shield",
+              "quality": "EPIC"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 16996,
+            "name": "Gorewood Bow",
+            "source": "Quest: The Scarlet Oracle, Demetria (Eastern Plaguelands)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Carapace Spine Crossbow",
+                "source": "Drop: Nerub'enkan (Stratholme)"
+              },
+              {
+                "name": "Willey's Portable Howitzer",
+                "source": "Drop: Cannon Master Willey (Stratholme)"
+              }
+            ],
+            "current": {
+              "id": 280020,
+              "name": "Deep Jungle Rifle",
+              "quality": "RARE"
+            }
+          }
+        ],
+        "offSpec": {
+          "list": "warrior/fury",
+          "title": "Fury Warrior",
+          "have": 2,
+          "alt": 2,
+          "total": 17
+        }
+      }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "checkedAt": "2026-12-03T23:33:10.384Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/244/5128436-avatar.jpg",
+      "talents": [
+        {
+          "active": true,
+          "trees": {
+            "Arcane": 32,
+            "Fire": 16,
+            "Frost": 3
+          }
+        },
+        {
+          "active": false,
+          "trees": {
+            "Arcane": 18,
+            "Frost": 33
+          }
+        }
+      ],
       "items": [
         {
           "slot": "HEAD",
@@ -957,7 +2162,376 @@
             }
           ]
         }
-      ]
+      ],
+      "bis": {
+        "list": "mage/arcane",
+        "title": "Arcane Mage",
+        "url": "https://wowforeverbislist.com/preraid/mage/arcane/",
+        "updated": "2026-12-03",
+        "have": 0,
+        "alt": 2,
+        "total": 16,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 226935,
+            "name": "Sorcerer's Crown",
+            "source": "Vendor: Mokvar (Orgrimmar)",
+            "enchant": "Arcanum of Focus",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Spellweaver's Turban",
+                "source": "Drop: General Drakkisath (Blackrock Spire)"
+              },
+              {
+                "name": "Starfire Tiara",
+                "source": "Drop: Jed Runewatcher (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 22267,
+              "name": "Spellweaver's Turban",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 14558,
+            "name": "Lady Maye's Pendant",
+            "source": "Drop: General Drakkisath (Blackrock Spire)",
+            "enchant": "Enchant Necklace - Spell Power",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Nacreous Shell Necklace",
+                "source": "Drop: Cannon Master Willey (Stratholme)"
+              },
+              {
+                "name": "Jeweled Amulet of Cainwyn",
+                "source": "World Drop"
+              }
+            ],
+            "current": {
+              "id": 279833,
+              "name": "Courier's Clasp",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 226936,
+            "name": "Sorcerer's Mantle",
+            "source": "Quest: Anthion's Parting Words (Ironforge / Orgrimmar)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Mantle of the Timbermaw",
+                "source": "Crafted (Tailoring)"
+              },
+              {
+                "name": "Burial Shawl",
+                "source": "Drop (Scholomance)"
+              }
+            ],
+            "current": {
+              "id": 260169,
+              "name": "Amice of Sorrow",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 272411,
+            "name": "Arcanoweave Cloak",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Hide of the Wild",
+                "source": "Crafted (Leatherworking)"
+              },
+              {
+                "name": "Shroud of the Exile",
+                "source": "Quest: In Dreams (Western Plaguelands)"
+              }
+            ],
+            "current": {
+              "id": 19121,
+              "name": "Deep Woodlands Cloak",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 14152,
+            "name": "Robe of the Archmage",
+            "source": "Crafted (Tailoring)",
+            "enchant": "Enchant Chest - Major Intellect",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Alanna's Embrace",
+                "source": "Drop: Ras Frostwhisper (Scholomance)"
+              },
+              {
+                "name": "Sorcerer's Robes",
+                "source": "Vendor: Mokvar (Orgrimmar)"
+              }
+            ],
+            "current": {
+              "id": 15824,
+              "name": "Astoria Robes",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 226929,
+            "name": "Sorcerer's Bindings",
+            "source": "Vendor: Deliana (Ironforge)",
+            "enchant": "Enchant Bracer - Greater Spellpower",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Sublime Wristguards",
+                "source": "Drop (Dire Maul)"
+              },
+              {
+                "name": "Manacle Cuffs",
+                "source": "Quest: The Love Potion (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 16683,
+              "name": "Magister's Bindings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 226930,
+            "name": "Sorcerer's Gauntlets",
+            "source": "Quest: Just Compensation (Ironforge / Orgrimmar)",
+            "enchant": "Enchant Gloves - Minor Haste",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Gloves of Spell Mastery",
+                "source": "Crafted (Tailoring)"
+              },
+              {
+                "name": "Hands of Power",
+                "source": "Drop: Quartermaster Zigris (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 16684,
+              "name": "Magister's Gloves",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 18405,
+            "name": "Belt of the Archmage",
+            "source": "Crafted (Tailoring)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Magician's Cord",
+                "source": "Vendor: Pix Xizzix (Stranglethorn Vale)"
+              },
+              {
+                "name": "Ban'thok Sash",
+                "source": "Drop: Ok'thor the Breaker (Blackrock Depths)"
+              }
+            ],
+            "current": {
+              "id": 16685,
+              "name": "Magister's Belt",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 226933,
+            "name": "Sorcerer's Leggings",
+            "source": "Vendor: Deliana (Ironforge)",
+            "enchant": "Arcanum of Focus",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Skyshroud Leggings",
+                "source": "Drop: Highlord Omokk (Blackrock Spire)"
+              },
+              {
+                "name": "Magister's Leggings",
+                "source": "Drop: Baron Rivendare (Stratholme)"
+              }
+            ],
+            "current": {
+              "id": 279826,
+              "name": "Marshdweller's Pants",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 226931,
+            "name": "Sorcerer's Sandals",
+            "source": "Quest: Anthion's Parting Words (Ironforge / Orgrimmar)",
+            "enchant": "Mystic Rugged Armor Kit",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Kayser's Boots of Precision",
+                "source": "Drop: War Master Voone (Blackrock Spire)"
+              },
+              {
+                "name": "Dragonrider Boots",
+                "source": "Drop: Warchief Rend Blackhand (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 10137,
+              "name": "High Councillor's Boots of the Elder",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 12545,
+            "name": "Eye of Orgrimmar",
+            "source": "Quest: The Princess Saved? (Blackrock Depths)",
+            "status": "missing",
+            "alternatives": [],
+            "current": {
+              "id": 270081,
+              "name": "Purified Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272406,
+            "name": "Channeler's Ring",
+            "source": "Vendor: Pix Xizzix (Stranglethorn Vale)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Rune Band of Wizardry",
+                "source": "Drop: Lord Valthalak (Blackrock Spire)"
+              },
+              {
+                "name": "Jereman's Bauble",
+                "source": "Quest: Return to Jereman (Mount Hyjal)"
+              }
+            ],
+            "current": {
+              "id": 275043,
+              "name": "Bloodmaster's Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 13968,
+            "name": "Eye of the Beast",
+            "source": "Quest: For The Horde! (Blackrock Spire)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Weakness Analyzer",
+                "source": "Vendor: Pix Xizzix (Stranglethorn Vale)"
+              },
+              {
+                "name": "Briarwood Reed",
+                "source": "Drop: Jed Runewatcher (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 18468,
+            "name": "Royal Seal of Eldre'Thalas",
+            "source": "Quest: The Arcanist's Cookbook (Dire Maul)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Weakness Analyzer",
+                "source": "Vendor: Pix Xizzix (Stranglethorn Vale)"
+              },
+              {
+                "name": "Briarwood Reed",
+                "source": "Drop: Jed Runewatcher (Blackrock Spire)"
+              }
+            ],
+            "current": {
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Weapon",
+            "id": 13937,
+            "name": "Headmaster's Charge",
+            "source": "Drop: Darkmaster Gandling (Scholomance)",
+            "enchant": "Enchant 2H Weapon - Spellblasting",
+            "status": "alt",
+            "alternatives": [
+              {
+                "name": "Nanaya's Control Spire",
+                "source": "Drop: Nanaya (The Shaper's Terrace)"
+              },
+              {
+                "name": "Rod of the Ogre Magi",
+                "source": "Drop (Dire Maul)"
+              }
+            ],
+            "current": {
+              "id": 280023,
+              "name": "Nanaya's Control Spire",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 13938,
+            "name": "Bonecreeper Stylus",
+            "source": "Drop: Darkmaster Gandling (Scholomance)",
+            "status": "missing",
+            "alternatives": [
+              {
+                "name": "Oblivion's Touch",
+                "source": "Drop: Death Knight Darkreaver (Scholomance)"
+              },
+              {
+                "name": "Brilliant Wand",
+                "source": "Crafted (Enchanting)"
+              }
+            ],
+            "current": {
+              "id": 275837,
+              "name": "Felflick's Fire Flicker",
+              "quality": "UNCOMMON"
+            }
+          }
+        ],
+        "offSpec": {
+          "list": "mage/frost",
+          "title": "Frost Mage",
+          "have": 0,
+          "alt": 1,
+          "total": 16
+        }
+      }
     }
   },
   "items": {
@@ -1011,9 +2585,19 @@
       "icon": "inv_jewelry_ring_05",
       "quality": "RARE"
     },
+    "11684": {
+      "ilvl": 60,
+      "icon": "spell_frost_frostbrand",
+      "quality": "EPIC"
+    },
     "11810": {
       "ilvl": 60,
       "icon": "inv_jewelry_amulet_01",
+      "quality": "RARE"
+    },
+    "11866": {
+      "ilvl": 55,
+      "icon": "inv_belt_11",
       "quality": "RARE"
     },
     "12544": {
@@ -1021,9 +2605,34 @@
       "icon": "inv_jewelry_ring_05",
       "quality": "RARE"
     },
+    "12545": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_ring_05",
+      "quality": "RARE"
+    },
+    "12602": {
+      "ilvl": 63,
+      "icon": "inv_shield_20",
+      "quality": "RARE"
+    },
+    "13023": {
+      "ilvl": 63,
+      "icon": "inv_weapon_bow_11",
+      "quality": "RARE"
+    },
+    "13091": {
+      "ilvl": 57,
+      "icon": "inv_jewelry_talisman_08",
+      "quality": "RARE"
+    },
     "13098": {
       "ilvl": 63,
       "icon": "inv_jewelry_ring_18",
+      "quality": "RARE"
+    },
+    "13340": {
+      "ilvl": 63,
+      "icon": "inv_misc_cape_20",
       "quality": "RARE"
     },
     "13378": {
@@ -1031,15 +2640,60 @@
       "icon": "inv_chest_cloth_38",
       "quality": "RARE"
     },
+    "13404": {
+      "ilvl": 57,
+      "icon": "inv_misc_bandana_01",
+      "quality": "RARE"
+    },
     "13498": {
       "ilvl": 60,
       "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
+    "13937": {
+      "ilvl": 62,
+      "icon": "inv_jewelry_talisman_12",
+      "quality": "EPIC"
+    },
+    "13938": {
+      "ilvl": 62,
+      "icon": "inv_misc_bone_taurenskull_01",
       "quality": "RARE"
     },
     "13965": {
       "ilvl": 63,
       "icon": "inv_misc_armorkit_09",
       "quality": "RARE"
+    },
+    "13967": {
+      "ilvl": 61,
+      "icon": "inv_boots_plate_04",
+      "quality": "RARE"
+    },
+    "13968": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_talisman_08",
+      "quality": "RARE"
+    },
+    "14152": {
+      "ilvl": 62,
+      "icon": "inv_chest_cloth_38",
+      "quality": "EPIC"
+    },
+    "14552": {
+      "ilvl": 55,
+      "icon": "inv_shoulder_20",
+      "quality": "EPIC"
+    },
+    "14557": {
+      "ilvl": 63,
+      "icon": "inv_misc_horn_03",
+      "quality": "EPIC"
+    },
+    "14558": {
+      "ilvl": 64,
+      "icon": "inv_jewelry_necklace_08",
+      "quality": "EPIC"
     },
     "15062": {
       "ilvl": 60,
@@ -1060,6 +2714,11 @@
       "ilvl": 59,
       "icon": "inv_chest_cloth_07",
       "quality": "UNCOMMON"
+    },
+    "15873": {
+      "ilvl": 60,
+      "icon": "inv_drink_03",
+      "quality": "RARE"
     },
     "16674": {
       "ilvl": 63,
@@ -1106,9 +2765,19 @@
       "icon": "inv_boots_plate_03",
       "quality": "RARE"
     },
+    "16996": {
+      "ilvl": 62,
+      "icon": "inv_weapon_bow_04",
+      "quality": "RARE"
+    },
     "17713": {
       "ilvl": 54,
       "icon": "inv_jewelry_ring_17",
+      "quality": "RARE"
+    },
+    "18368": {
+      "ilvl": 60,
+      "icon": "inv_gauntlets_01",
       "quality": "RARE"
     },
     "18374": {
@@ -1121,14 +2790,49 @@
       "icon": "inv_weapon_crossbow_08",
       "quality": "RARE"
     },
+    "18405": {
+      "ilvl": 62,
+      "icon": "inv_belt_31",
+      "quality": "EPIC"
+    },
     "18421": {
       "ilvl": 63,
       "icon": "inv_helmet_19",
       "quality": "RARE"
     },
+    "18468": {
+      "ilvl": 62,
+      "icon": "inv_jewelry_talisman_10",
+      "quality": "RARE"
+    },
+    "18495": {
+      "ilvl": 63,
+      "icon": "inv_misc_cape_21",
+      "quality": "RARE"
+    },
+    "18531": {
+      "ilvl": 62,
+      "icon": "inv_hammer_22",
+      "quality": "RARE"
+    },
+    "18726": {
+      "ilvl": 59,
+      "icon": "inv_bracer_11",
+      "quality": "RARE"
+    },
+    "18736": {
+      "ilvl": 62,
+      "icon": "inv_pants_12",
+      "quality": "RARE"
+    },
     "18737": {
       "ilvl": 62,
       "icon": "inv_axe_11",
+      "quality": "RARE"
+    },
+    "18742": {
+      "ilvl": 60,
+      "icon": "inv_shoulder_14",
       "quality": "RARE"
     },
     "19120": {
@@ -1141,9 +2845,19 @@
       "icon": "inv_misc_cape_17",
       "quality": "RARE"
     },
+    "19491": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_necklace_14",
+      "quality": "EPIC"
+    },
     "22267": {
       "ilvl": 63,
       "icon": "inv_helmet_62",
+      "quality": "RARE"
+    },
+    "22331": {
+      "ilvl": 62,
+      "icon": "inv_jewelry_ring_33",
       "quality": "RARE"
     },
     "22411": {
@@ -1166,9 +2880,24 @@
       "icon": "inv_belt_15",
       "quality": "RARE"
     },
+    "226798": {
+      "ilvl": 65,
+      "icon": "inv_shoulder_01",
+      "quality": "RARE"
+    },
+    "226799": {
+      "ilvl": 66,
+      "icon": "inv_pants_08",
+      "quality": "RARE"
+    },
     "226802": {
       "ilvl": 55,
       "icon": "inv_gauntlets_17",
+      "quality": "EPIC"
+    },
+    "226804": {
+      "ilvl": 60,
+      "icon": "inv_chest_plate06",
       "quality": "EPIC"
     },
     "226865": {
@@ -1181,15 +2910,100 @@
       "icon": "inv_belt_34",
       "quality": "RARE"
     },
+    "226868": {
+      "ilvl": 66,
+      "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
+    "226869": {
+      "ilvl": 60,
+      "icon": "inv_helmet_02",
+      "quality": "EPIC"
+    },
     "226870": {
       "ilvl": 55,
       "icon": "inv_gauntlets_26",
+      "quality": "EPIC"
+    },
+    "226872": {
+      "ilvl": 60,
+      "icon": "inv_chest_plate03",
+      "quality": "EPIC"
+    },
+    "226885": {
+      "ilvl": 65,
+      "icon": "inv_bracer_17",
+      "quality": "RARE"
+    },
+    "226929": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_ring_23",
+      "quality": "RARE"
+    },
+    "226930": {
+      "ilvl": 55,
+      "icon": "inv_gauntlets_17",
+      "quality": "EPIC"
+    },
+    "226931": {
+      "ilvl": 60,
+      "icon": "inv_boots_02",
+      "quality": "EPIC"
+    },
+    "226933": {
+      "ilvl": 66,
+      "icon": "inv_pants_06",
+      "quality": "RARE"
+    },
+    "226935": {
+      "ilvl": 60,
+      "icon": "inv_crown_02",
+      "quality": "EPIC"
+    },
+    "226936": {
+      "ilvl": 65,
+      "icon": "inv_shoulder_23",
+      "quality": "RARE"
+    },
+    "250552": {
+      "ilvl": 55,
+      "icon": "inv_gauntlets_22",
+      "quality": "RARE"
+    },
+    "250562": {
+      "ilvl": 52,
+      "icon": "inv_boots_plate_20v1",
+      "quality": "RARE"
+    },
+    "250582": {
+      "ilvl": 50,
+      "icon": "inv_bracer_23a",
+      "quality": "RARE"
+    },
+    "250619": {
+      "ilvl": 63,
+      "icon": "inv_spear_05",
+      "quality": "RARE"
+    },
+    "252483": {
+      "ilvl": 61,
+      "icon": "inv_chest_leather_08",
+      "quality": "EPIC"
+    },
+    "252605": {
+      "ilvl": 61,
+      "icon": "inv_helmet_09",
       "quality": "EPIC"
     },
     "260169": {
       "ilvl": 52,
       "icon": "inv_shoulder_09",
       "quality": "UNCOMMON"
+    },
+    "260217": {
+      "ilvl": 62,
+      "icon": "inv_jewelry_ring_zulgurub_01",
+      "quality": "RARE"
     },
     "270081": {
       "ilvl": 44,
@@ -1221,9 +3035,24 @@
       "icon": "inv_belt_25",
       "quality": "EPIC"
     },
+    "272406": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_ring_24",
+      "quality": "RARE"
+    },
     "272408": {
       "ilvl": 65,
       "icon": "inv_jewelry_ring_01",
+      "quality": "RARE"
+    },
+    "272409": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_ring_01",
+      "quality": "RARE"
+    },
+    "272411": {
+      "ilvl": 65,
+      "icon": "inv_misc_cape_05",
       "quality": "RARE"
     },
     "272414": {
@@ -1234,6 +3063,11 @@
     "272437": {
       "ilvl": 65,
       "icon": "inv_engineering_90_lightningbox",
+      "quality": "RARE"
+    },
+    "272440": {
+      "ilvl": 65,
+      "icon": "ui_profession_engineering",
       "quality": "RARE"
     },
     "275043": {
@@ -1286,6 +3120,11 @@
       "icon": "inv_spear_08",
       "quality": "RARE"
     },
+    "280065": {
+      "ilvl": 61,
+      "icon": "inv_misc_bone_01",
+      "quality": "RARE"
+    },
     "280073": {
       "ilvl": 61,
       "icon": "inv_chest_plate07",
@@ -1293,6 +3132,50 @@
     }
   },
   "log": [
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 279906,
+      "item": "Potent Treads",
+      "quality": "RARE",
+      "slot": "FEET",
+      "bis": true,
+      "at": "2026-12-03T23:33:10.384Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 23198,
+      "item": "Idol of Brutality",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "bis": true,
+      "at": "2026-12-03T23:33:10.384Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 272408,
+      "item": "Cutthroat's Signet",
+      "quality": "RARE",
+      "slot": "FINGER_2",
+      "bis": true,
+      "at": "2026-12-03T23:33:10.384Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 13965,
+      "item": "Blackhand's Breadth",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "bis": true,
+      "at": "2026-12-03T23:33:10.384Z",
+      "baseline": true
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
@@ -1500,5 +3383,13 @@
       "at": "2026-12-03T23:10:07.095Z",
       "baseline": true
     }
-  ]
+  ],
+  "bisHistory": {
+    "2026-12-03": {
+      "Chieph Beef": 3,
+      "Mully Midrange": 3,
+      "Clo Vis": 1,
+      "Torcula Sinus": 0
+    }
+  }
 }

@@ -2,7 +2,8 @@
 // "Near the summit": every goat from level 10 up, drawn as a class sprite on a mountain that runs
 // from 10 to the WoW: Forever cap. The chart zooms and pans; names appear over heads when zoomed in.
 // The list beside it is the top 8. Everything comes from generated/forever-roster.json.
-import { foreverRoster as r, classKey, nameClass } from '../data/foreverRoster';
+import GoatName from './GoatName.astro';
+import { foreverRoster as r, classKey, goatHref } from '../data/foreverRoster';
 import { renderSprite, CLASS_HEX, SPRITE_W, SPRITE_H } from '../data/classSprites';
 
 const maxLevel = r?.maxLevel ?? 60;
@@ -142,7 +143,7 @@ if (atTop.length > 0) {
             {goats.map(g => (
               <g class="summit-name" data-x={g.cx} data-y={g.headY} data-tier={g.tier}>
                 <line x1="0" y1="-2" x2="0" y2="-2" stroke={g.color} stroke-opacity="0.5" stroke-width="1" />
-                <text x="0" y="0" text-anchor="middle" fill={g.color}>{g.m.name}</text>
+                <a href={goatHref(g.m)}><text x="0" y="0" text-anchor="middle" fill={g.color}>{g.m.name}</text></a>
               </g>
             ))}
           </g>
@@ -161,7 +162,7 @@ if (atTop.length > 0) {
         <ol class="space-y-1.5">
           {contenders.map(m => (
             <li class="flex items-center gap-2 text-sm">
-              <span class={`flex-1 truncate font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+              <GoatName name={m.name} classId={m.classId} class="flex-1 truncate font-medium" />
               <span class={`tabular-nums font-medium ${(m.level ?? 0) >= maxLevel ? 'text-goat-gold font-bold' : 'text-gray-200'}`}>{m.level}</span>
               <span class="w-16 text-right text-xs text-gray-500">
                 {(m.level ?? 0) >= maxLevel ? <span class="text-goat-gold">at the top</span> : `${maxLevel - (m.level ?? 0)} to go`}
@@ -183,6 +184,8 @@ if (atTop.length > 0) {
   .summit[data-names] .summit-names { display: inline; }
   .summit[data-names] .summit-hint { opacity: 0; }
   .summit-hint { transition: opacity 0.2s; }
+  .summit-name a { cursor: pointer; }
+  .summit-name a:hover text { text-decoration: underline; }
   .summit-name text {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-size: 11px;
@@ -321,6 +324,8 @@ if (atTop.length > 0) {
         const [a, b] = [...pointers.values()];
         pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
       }
+      // A press on a name tag is a click on its link: capturing it would retarget the click to the svg
+      if (pointers.size === 1 && (e.target as Element).closest('a')) return;
       if (root.hasAttribute('data-zoomed') || pointers.size === 2) {
         svg.setPointerCapture(e.pointerId);
         root.toggleAttribute('data-dragging', true);
