@@ -1,12 +1,15 @@
 ---
 // One page per goat on the WoW: Forever roster: level, the climb day by day, zones explored,
-// their own activity, and where they sit in the herd. Everything comes from the roster sync.
+// their own activity, where they sit in the herd, and gear once they reach the cap. Everything comes
+// from the roster sync.
 import Layout from '../../layouts/Layout.astro';
 import ParallaxSky from '../../components/ParallaxSky.astro';
 import ClassSprite from '../../components/ClassSprite.astro';
 import ClassSpriteDefs from '../../components/ClassSpriteDefs.astro';
 import ClimbTrail from '../../components/ClimbTrail.astro';
 import ActivityFeed from '../../components/ActivityFeed.astro';
+import GearPanel from '../../components/GearPanel.astro';
+import { gearFor } from '../../data/foreverGear';
 import {
   foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, type RosterRow,
 } from '../../data/foreverRoster';
@@ -38,6 +41,7 @@ const ordinal = (n: number) => {
 // Each goat gets its own sky: the seed comes from the name
 const seed = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 9973;
 const atCap = m.level >= maxLevel;
+const gear = atCap ? gearFor(name) : null;
 
 // Summit arrival: goats that arrived in the same sync share a place
 let place = 0;
@@ -159,6 +163,8 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
 
       <div class="grid lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-8">
+
+          {gear && <GearPanel name={name} gear={gear} hex={hex} />}
 
           <!-- The climb, one column per daily snapshot -->
           {levels.length > 1 && (

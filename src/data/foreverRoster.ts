@@ -17,7 +17,14 @@ type Timing = { at: string; approx?: boolean; after?: string };
 export type ActivityEvent =
   | (Timing & { type: 'level'; name: string; classId: number | null; from: number; to: number })
   | (Timing & { type: 'joined'; name: string; classId: number | null; level: number | null })
-  | { type: 'achievement'; at: string; name: string; classId: number | null; achievement: string };
+  | { type: 'achievement'; at: string; name: string; classId: number | null; achievement: string }
+  | (Timing & {
+      type: 'gear';
+      name: string;
+      classId: number | null;
+      item: { id: number; name: string; quality: string };
+      set?: { name: string; equipped: number; total: number };
+    });
 
 interface RosterFile {
   updatedAt: string;

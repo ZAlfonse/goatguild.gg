@@ -28,6 +28,18 @@ const pageTitle = title === guild.name ? title : `${title} | ${guild.name}`;
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>{pageTitle}</title>
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Hover tooltips on Wowhead item links (gear on the Forever pages). Loaded only on pages that have
+         such links, and told to keep our own link text and colors. -->
+    <script is:inline>
+      var whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!document.querySelector('a[href*="wowhead.com/forever/item="]')) return;
+        var s = document.createElement('script');
+        s.src = 'https://wow.zamimg.com/js/tooltips.js';
+        s.async = true;
+        document.head.appendChild(s);
+      });
+    </script>
   </head>
   <body class="bg-midnight-900 text-gray-200 min-h-screen font-body">
     <div class="page-stars" aria-hidden="true"></div>

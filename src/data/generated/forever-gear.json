@@ -1,0 +1,1504 @@
+{
+  "updatedAt": "2026-12-03T23:10:07.095Z",
+  "goats": {
+    "Chieph Beef": {
+      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
+      "items": [
+        {
+          "slot": "HEAD",
+          "id": 270117,
+          "name": "Shapeshifter's Helm",
+          "quality": "RARE"
+        },
+        {
+          "slot": "NECK",
+          "id": 275736,
+          "name": "Horn of Ve'han",
+          "quality": "RARE"
+        },
+        {
+          "slot": "SHOULDER",
+          "id": 18374,
+          "name": "Flamescarred Shoulders",
+          "quality": "RARE"
+        },
+        {
+          "slot": "SHIRT",
+          "id": 270334,
+          "name": "Sweat-Stained Shirt",
+          "quality": "COMMON"
+        },
+        {
+          "slot": "CHEST",
+          "id": 13378,
+          "name": "Songbird Blouse",
+          "quality": "RARE"
+        },
+        {
+          "slot": "WAIST",
+          "id": 226797,
+          "name": "Feralheart Waistguard",
+          "quality": "RARE",
+          "setId": 1667
+        },
+        {
+          "slot": "LEGS",
+          "id": 270115,
+          "name": "Leggings of Freedom and Sorrow",
+          "quality": "RARE",
+          "enchant": "Stamina +4 and Armor +32"
+        },
+        {
+          "slot": "FEET",
+          "id": 279906,
+          "name": "Potent Treads",
+          "quality": "RARE"
+        },
+        {
+          "slot": "WRIST",
+          "id": 226796,
+          "name": "Feralheart Wristguards",
+          "quality": "RARE",
+          "setId": 1667
+        },
+        {
+          "slot": "HANDS",
+          "id": 226802,
+          "name": "Feralheart Grips",
+          "quality": "EPIC",
+          "setId": 1667
+        },
+        {
+          "slot": "FINGER_1",
+          "id": 11669,
+          "name": "Naglering",
+          "quality": "RARE"
+        },
+        {
+          "slot": "FINGER_2",
+          "id": 12544,
+          "name": "Thrall's Resolve",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "TRINKET_2",
+          "id": 11810,
+          "name": "Force of Will",
+          "quality": "RARE"
+        },
+        {
+          "slot": "BACK",
+          "id": 272414,
+          "name": "Howler's Furs",
+          "quality": "RARE"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "id": 280059,
+          "name": "Tuskblade Halberd",
+          "quality": "RARE"
+        },
+        {
+          "slot": "RANGED",
+          "id": 23198,
+          "name": "Idol of Brutality",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON"
+        }
+      ],
+      "sets": [
+        {
+          "id": 1667,
+          "name": "Feralheart Raiment",
+          "equipped": 3,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226821,
+              "name": "Feralheart Boots",
+              "equipped": false
+            },
+            {
+              "id": 226822,
+              "name": "Feralheart Chest",
+              "equipped": false
+            },
+            {
+              "id": 226802,
+              "name": "Feralheart Grips",
+              "equipped": true
+            },
+            {
+              "id": 226819,
+              "name": "Feralheart Helm",
+              "equipped": false
+            },
+            {
+              "id": 226818,
+              "name": "Feralheart Legs",
+              "equipped": false
+            },
+            {
+              "id": 226817,
+              "name": "Feralheart Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226797,
+              "name": "Feralheart Waistguard",
+              "equipped": true
+            },
+            {
+              "id": 226796,
+              "name": "Feralheart Wristguards",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "+40 Attack Power."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        }
+      ]
+    },
+    "Mully Midrange": {
+      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
+      "items": [
+        {
+          "slot": "HEAD",
+          "id": 18421,
+          "name": "Backwood Helm",
+          "quality": "RARE"
+        },
+        {
+          "slot": "NECK",
+          "id": 15411,
+          "name": "Mark of Fordring",
+          "quality": "RARE"
+        },
+        {
+          "slot": "SHOULDER",
+          "id": 16679,
+          "name": "Beaststalker's Mantle",
+          "quality": "RARE",
+          "setId": 186
+        },
+        {
+          "slot": "SHIRT",
+          "id": 127,
+          "name": "Trapper's Shirt",
+          "quality": "COMMON"
+        },
+        {
+          "slot": "CHEST",
+          "id": 16674,
+          "name": "Beaststalker's Tunic",
+          "quality": "RARE",
+          "setId": 186
+        },
+        {
+          "slot": "WAIST",
+          "id": 272397,
+          "name": "Ranger's Belt",
+          "quality": "EPIC"
+        },
+        {
+          "slot": "LEGS",
+          "id": 15062,
+          "name": "Devilsaur Leggings",
+          "quality": "RARE",
+          "setId": 143
+        },
+        {
+          "slot": "FEET",
+          "id": 16711,
+          "name": "Shadowcraft Boots",
+          "quality": "RARE",
+          "setId": 184
+        },
+        {
+          "slot": "WRIST",
+          "id": 16681,
+          "name": "Beaststalker's Bindings",
+          "quality": "RARE",
+          "setId": 186
+        },
+        {
+          "slot": "HANDS",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
+          "quality": "RARE",
+          "setId": 143,
+          "enchant": "Agility +7"
+        },
+        {
+          "slot": "FINGER_1",
+          "id": 13098,
+          "name": "Painweaver Band",
+          "quality": "RARE"
+        },
+        {
+          "slot": "FINGER_2",
+          "id": 272408,
+          "name": "Cutthroat's Signet",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "TRINKET_2",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
+          "quality": "RARE"
+        },
+        {
+          "slot": "BACK",
+          "id": 272414,
+          "name": "Howler's Furs",
+          "quality": "RARE"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "id": 6622,
+          "name": "Sword of Zeal",
+          "quality": "RARE",
+          "enchant": "Crusader"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 18737,
+          "name": "Bone Slicing Hatchet",
+          "quality": "RARE"
+        },
+        {
+          "slot": "RANGED",
+          "id": 18388,
+          "name": "Stoneshatter",
+          "quality": "RARE",
+          "enchant": "Scope (+2 Damage)"
+        },
+        {
+          "slot": "AMMO",
+          "id": 11285,
+          "name": "Jagged Arrow",
+          "quality": "COMMON"
+        }
+      ],
+      "sets": [
+        {
+          "id": 184,
+          "name": "Shadowcraft Armor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16713,
+              "name": "Shadowcraft Belt",
+              "equipped": false
+            },
+            {
+              "id": 16711,
+              "name": "Shadowcraft Boots",
+              "equipped": true
+            },
+            {
+              "id": 16710,
+              "name": "Shadowcraft Bracers",
+              "equipped": false
+            },
+            {
+              "id": 16721,
+              "name": "Shadowcraft Tunic",
+              "equipped": false
+            },
+            {
+              "id": 16708,
+              "name": "Shadowcraft Spaulders",
+              "equipped": false
+            },
+            {
+              "id": 16709,
+              "name": "Shadowcraft Pants",
+              "equipped": false
+            },
+            {
+              "id": 16712,
+              "name": "Shadowcraft Gloves",
+              "equipped": false
+            },
+            {
+              "id": 16707,
+              "name": "Shadowcraft Cap",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+30 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee attack to restore 20 Energy."
+            },
+            {
+              "count": 6,
+              "text": "Restores 15 health per 5 sec."
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "name": "Beaststalker Armor",
+          "equipped": 3,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16680,
+              "name": "Beaststalker's Belt",
+              "equipped": false
+            },
+            {
+              "id": 16675,
+              "name": "Beaststalker's Boots",
+              "equipped": false
+            },
+            {
+              "id": 16681,
+              "name": "Beaststalker's Bindings",
+              "equipped": true
+            },
+            {
+              "id": 16677,
+              "name": "Beaststalker's Cap",
+              "equipped": false
+            },
+            {
+              "id": 16674,
+              "name": "Beaststalker's Tunic",
+              "equipped": true
+            },
+            {
+              "id": 16678,
+              "name": "Beaststalker's Pants",
+              "equipped": false
+            },
+            {
+              "id": 16679,
+              "name": "Beaststalker's Mantle",
+              "equipped": true
+            },
+            {
+              "id": 16676,
+              "name": "Beaststalker's Gloves",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+30 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
+        },
+        {
+          "id": 143,
+          "name": "Devilsaur Armor",
+          "equipped": 2,
+          "total": 2,
+          "pieces": [
+            {
+              "id": 15062,
+              "name": "Devilsaur Leggings",
+              "equipped": true
+            },
+            {
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Improves your chance to hit by 2.0%."
+            }
+          ]
+        }
+      ]
+    },
+    "Clo Vis": {
+      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
+      "items": [
+        {
+          "slot": "HEAD",
+          "id": 22411,
+          "name": "Helm of the Executioner",
+          "quality": "RARE"
+        },
+        {
+          "slot": "NECK",
+          "id": 275736,
+          "name": "Horn of Ve'han",
+          "quality": "RARE",
+          "enchant": "Defense +5"
+        },
+        {
+          "slot": "SHOULDER",
+          "id": 16733,
+          "name": "Spaulders of Valor",
+          "quality": "RARE",
+          "setId": 189
+        },
+        {
+          "slot": "SHIRT",
+          "id": 5107,
+          "name": "Deckhand's Shirt",
+          "quality": "COMMON"
+        },
+        {
+          "slot": "CHEST",
+          "id": 280073,
+          "name": "Burnished Pridescales",
+          "quality": "RARE",
+          "enchant": "Stamina +4 and Armor +32"
+        },
+        {
+          "slot": "WAIST",
+          "id": 226866,
+          "name": "Waistguard of Heroism",
+          "quality": "RARE",
+          "setId": 1778
+        },
+        {
+          "slot": "LEGS",
+          "id": 13498,
+          "name": "Handcrafted Mastersmith Leggings",
+          "quality": "RARE",
+          "enchant": "Stamina +5 and Armor +40"
+        },
+        {
+          "slot": "FEET",
+          "id": 16734,
+          "name": "Boots of Valor",
+          "quality": "RARE",
+          "setId": 189
+        },
+        {
+          "slot": "WRIST",
+          "id": 226865,
+          "name": "Wristguards of Heroism",
+          "quality": "RARE",
+          "setId": 1778,
+          "enchant": "Stamina +9"
+        },
+        {
+          "slot": "HANDS",
+          "id": 226870,
+          "name": "Handguards of Heroism",
+          "quality": "EPIC",
+          "setId": 1778,
+          "enchant": "Agility +10"
+        },
+        {
+          "slot": "FINGER_1",
+          "id": 17713,
+          "name": "Blackstone Ring",
+          "quality": "RARE"
+        },
+        {
+          "slot": "FINGER_2",
+          "id": 272408,
+          "name": "Cutthroat's Signet",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TRINKET_2",
+          "id": 272437,
+          "name": "Adaptive Combat Assistant",
+          "quality": "RARE"
+        },
+        {
+          "slot": "BACK",
+          "id": 272414,
+          "name": "Howler's Furs",
+          "quality": "RARE",
+          "enchant": "+5 Agility"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "id": 280022,
+          "name": "Scaleguard Scimitar",
+          "quality": "RARE",
+          "enchant": "Crusader"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 1168,
+          "name": "Skullflame Shield",
+          "quality": "EPIC",
+          "enchant": "Thorium Spike (20-30)"
+        },
+        {
+          "slot": "RANGED",
+          "id": 280020,
+          "name": "Deep Jungle Rifle",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON"
+        },
+        {
+          "slot": "AMMO",
+          "id": 11630,
+          "name": "Rockshard Pellets",
+          "quality": "RARE"
+        }
+      ],
+      "sets": [
+        {
+          "id": 189,
+          "name": "Battlegear of Valor",
+          "equipped": 2,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16736,
+              "name": "Belt of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16734,
+              "name": "Boots of Valor",
+              "equipped": true
+            },
+            {
+              "id": 16735,
+              "name": "Bracers of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16730,
+              "name": "Breastplate of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16737,
+              "name": "Gauntlets of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16731,
+              "name": "Helm of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16732,
+              "name": "Legplates of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16733,
+              "name": "Spaulders of Valor",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+15 Strength."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
+            },
+            {
+              "count": 6,
+              "text": "Restores 15 health per 5 sec."
+            }
+          ]
+        },
+        {
+          "id": 1778,
+          "name": "Battlegear of Heroism",
+          "equipped": 3,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226879,
+              "name": "Boots of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226880,
+              "name": "Chest of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226870,
+              "name": "Handguards of Heroism",
+              "equipped": true
+            },
+            {
+              "id": 226877,
+              "name": "Helm of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226876,
+              "name": "Legs of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226875,
+              "name": "Shoulders of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226866,
+              "name": "Waistguard of Heroism",
+              "equipped": true
+            },
+            {
+              "id": 226865,
+              "name": "Wristguards of Heroism",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 15 health per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "+20 Strength."
+            }
+          ]
+        }
+      ]
+    },
+    "Torcula Sinus": {
+      "checkedAt": "2026-12-03T23:10:07.095Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/244/5128436-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/244/5128436-avatar.jpg",
+      "items": [
+        {
+          "slot": "HEAD",
+          "id": 22267,
+          "name": "Spellweaver's Turban",
+          "quality": "RARE"
+        },
+        {
+          "slot": "NECK",
+          "id": 279833,
+          "name": "Courier's Clasp",
+          "quality": "RARE"
+        },
+        {
+          "slot": "SHOULDER",
+          "id": 260169,
+          "name": "Amice of Sorrow",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "SHIRT",
+          "id": 6096,
+          "name": "Apprentice's Shirt",
+          "quality": "COMMON"
+        },
+        {
+          "slot": "CHEST",
+          "id": 15824,
+          "name": "Astoria Robes",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "WAIST",
+          "id": 16685,
+          "name": "Magister's Belt",
+          "quality": "RARE",
+          "setId": 181
+        },
+        {
+          "slot": "LEGS",
+          "id": 279826,
+          "name": "Marshdweller's Pants",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "FEET",
+          "id": 10137,
+          "name": "High Councillor's Boots of the Elder",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "WRIST",
+          "id": 16683,
+          "name": "Magister's Bindings",
+          "quality": "RARE",
+          "setId": 181
+        },
+        {
+          "slot": "HANDS",
+          "id": 16684,
+          "name": "Magister's Gloves",
+          "quality": "RARE",
+          "setId": 181
+        },
+        {
+          "slot": "FINGER_1",
+          "id": 270081,
+          "name": "Purified Ring",
+          "quality": "RARE"
+        },
+        {
+          "slot": "FINGER_2",
+          "id": 275043,
+          "name": "Bloodmaster's Ring",
+          "quality": "RARE"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "TRINKET_2",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON"
+        },
+        {
+          "slot": "BACK",
+          "id": 19121,
+          "name": "Deep Woodlands Cloak",
+          "quality": "RARE"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "id": 280023,
+          "name": "Nanaya's Control Spire",
+          "quality": "RARE",
+          "enchant": "Revelation, Precision"
+        },
+        {
+          "slot": "RANGED",
+          "id": 275837,
+          "name": "Felflick's Fire Flicker",
+          "quality": "UNCOMMON"
+        }
+      ],
+      "sets": [
+        {
+          "id": 181,
+          "name": "Magister's Regalia",
+          "equipped": 3,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16685,
+              "name": "Magister's Belt",
+              "equipped": true
+            },
+            {
+              "id": 16683,
+              "name": "Magister's Bindings",
+              "equipped": true
+            },
+            {
+              "id": 16686,
+              "name": "Magister's Crown",
+              "equipped": false
+            },
+            {
+              "id": 16684,
+              "name": "Magister's Gloves",
+              "equipped": true
+            },
+            {
+              "id": 16687,
+              "name": "Magister's Leggings",
+              "equipped": false
+            },
+            {
+              "id": 16689,
+              "name": "Magister's Mantle",
+              "equipped": false
+            },
+            {
+              "id": 16688,
+              "name": "Magister's Robes",
+              "equipped": false
+            },
+            {
+              "id": 16682,
+              "name": "Magister's Boots",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "items": {
+    "127": {
+      "ilvl": 1,
+      "icon": "inv_shirt_07",
+      "quality": "COMMON"
+    },
+    "1168": {
+      "ilvl": 59,
+      "icon": "inv_shield_01",
+      "quality": "EPIC"
+    },
+    "5107": {
+      "ilvl": 14,
+      "icon": "inv_shirt_12",
+      "quality": "COMMON"
+    },
+    "5976": {
+      "ilvl": 1,
+      "icon": "inv_shirt_guildtabard_01",
+      "quality": "COMMON"
+    },
+    "6096": {
+      "ilvl": 1,
+      "icon": "inv_shirt_01",
+      "quality": "COMMON"
+    },
+    "6622": {
+      "ilvl": 63,
+      "icon": "inv_sword_39",
+      "quality": "RARE"
+    },
+    "10137": {
+      "ilvl": 61,
+      "icon": "inv_boots_08",
+      "quality": "UNCOMMON"
+    },
+    "11285": {
+      "ilvl": 45,
+      "icon": "inv_weapon_shortblade_25",
+      "quality": "COMMON"
+    },
+    "11630": {
+      "ilvl": 52,
+      "icon": "inv_ammo_bullet_02",
+      "quality": "RARE"
+    },
+    "11669": {
+      "ilvl": 59,
+      "icon": "inv_jewelry_ring_05",
+      "quality": "RARE"
+    },
+    "11810": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_amulet_01",
+      "quality": "RARE"
+    },
+    "12544": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_ring_05",
+      "quality": "RARE"
+    },
+    "13098": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_ring_18",
+      "quality": "RARE"
+    },
+    "13378": {
+      "ilvl": 58,
+      "icon": "inv_chest_cloth_38",
+      "quality": "RARE"
+    },
+    "13498": {
+      "ilvl": 60,
+      "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
+    "13965": {
+      "ilvl": 63,
+      "icon": "inv_misc_armorkit_09",
+      "quality": "RARE"
+    },
+    "15062": {
+      "ilvl": 60,
+      "icon": "inv_pants_wolf",
+      "quality": "RARE"
+    },
+    "15063": {
+      "ilvl": 58,
+      "icon": "inv_gauntlets_26",
+      "quality": "RARE"
+    },
+    "15411": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_talisman_07",
+      "quality": "RARE"
+    },
+    "15824": {
+      "ilvl": 59,
+      "icon": "inv_chest_cloth_07",
+      "quality": "UNCOMMON"
+    },
+    "16674": {
+      "ilvl": 63,
+      "icon": "inv_chest_chain_03",
+      "quality": "RARE"
+    },
+    "16679": {
+      "ilvl": 60,
+      "icon": "inv_shoulder_10",
+      "quality": "RARE"
+    },
+    "16681": {
+      "ilvl": 57,
+      "icon": "inv_bracer_17",
+      "quality": "RARE"
+    },
+    "16683": {
+      "ilvl": 57,
+      "icon": "inv_jewelry_ring_23",
+      "quality": "RARE"
+    },
+    "16684": {
+      "ilvl": 59,
+      "icon": "inv_gauntlets_17",
+      "quality": "RARE"
+    },
+    "16685": {
+      "ilvl": 58,
+      "icon": "inv_belt_08",
+      "quality": "RARE"
+    },
+    "16711": {
+      "ilvl": 59,
+      "icon": "inv_boots_08",
+      "quality": "RARE"
+    },
+    "16733": {
+      "ilvl": 60,
+      "icon": "inv_shoulder_30",
+      "quality": "RARE"
+    },
+    "16734": {
+      "ilvl": 59,
+      "icon": "inv_boots_plate_03",
+      "quality": "RARE"
+    },
+    "17713": {
+      "ilvl": 54,
+      "icon": "inv_jewelry_ring_17",
+      "quality": "RARE"
+    },
+    "18374": {
+      "ilvl": 62,
+      "icon": "inv_shoulder_24",
+      "quality": "RARE"
+    },
+    "18388": {
+      "ilvl": 62,
+      "icon": "inv_weapon_crossbow_08",
+      "quality": "RARE"
+    },
+    "18421": {
+      "ilvl": 63,
+      "icon": "inv_helmet_19",
+      "quality": "RARE"
+    },
+    "18737": {
+      "ilvl": 62,
+      "icon": "inv_axe_11",
+      "quality": "RARE"
+    },
+    "19120": {
+      "ilvl": 51,
+      "icon": "inv_misc_rune_07",
+      "quality": "UNCOMMON"
+    },
+    "19121": {
+      "ilvl": 51,
+      "icon": "inv_misc_cape_17",
+      "quality": "RARE"
+    },
+    "22267": {
+      "ilvl": 63,
+      "icon": "inv_helmet_62",
+      "quality": "RARE"
+    },
+    "22411": {
+      "ilvl": 63,
+      "icon": "inv_helmet_01",
+      "quality": "RARE"
+    },
+    "23198": {
+      "ilvl": 65,
+      "icon": "inv_relics_idolofferocity",
+      "quality": "RARE"
+    },
+    "226796": {
+      "ilvl": 65,
+      "icon": "inv_bracer_09",
+      "quality": "RARE"
+    },
+    "226797": {
+      "ilvl": 65,
+      "icon": "inv_belt_15",
+      "quality": "RARE"
+    },
+    "226802": {
+      "ilvl": 55,
+      "icon": "inv_gauntlets_17",
+      "quality": "EPIC"
+    },
+    "226865": {
+      "ilvl": 65,
+      "icon": "inv_bracer_18",
+      "quality": "RARE"
+    },
+    "226866": {
+      "ilvl": 65,
+      "icon": "inv_belt_34",
+      "quality": "RARE"
+    },
+    "226870": {
+      "ilvl": 55,
+      "icon": "inv_gauntlets_26",
+      "quality": "EPIC"
+    },
+    "260169": {
+      "ilvl": 52,
+      "icon": "inv_shoulder_09",
+      "quality": "UNCOMMON"
+    },
+    "270081": {
+      "ilvl": 44,
+      "icon": "inv_jewelry_ring_01",
+      "quality": "RARE"
+    },
+    "270115": {
+      "ilvl": 55,
+      "icon": "inv_pants_11",
+      "quality": "RARE"
+    },
+    "270117": {
+      "ilvl": 54,
+      "icon": "inv_helmet_13",
+      "quality": "RARE"
+    },
+    "270225": {
+      "ilvl": 51,
+      "icon": "inv_qiraj_jewelglyphed",
+      "quality": "UNCOMMON"
+    },
+    "270334": {
+      "ilvl": 1,
+      "icon": "inv_shirt_05",
+      "quality": "COMMON"
+    },
+    "272397": {
+      "ilvl": 60,
+      "icon": "inv_belt_25",
+      "quality": "EPIC"
+    },
+    "272408": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_ring_01",
+      "quality": "RARE"
+    },
+    "272414": {
+      "ilvl": 65,
+      "icon": "inv_misc_cape_10",
+      "quality": "RARE"
+    },
+    "272437": {
+      "ilvl": 65,
+      "icon": "inv_engineering_90_lightningbox",
+      "quality": "RARE"
+    },
+    "275043": {
+      "ilvl": 45,
+      "icon": "inv_jewelry_ring_25",
+      "quality": "RARE"
+    },
+    "275736": {
+      "ilvl": 61,
+      "icon": "inv_misc_horn_03",
+      "quality": "RARE"
+    },
+    "275837": {
+      "ilvl": 58,
+      "icon": "inv_wand_11",
+      "quality": "UNCOMMON"
+    },
+    "279826": {
+      "ilvl": 55,
+      "icon": "inv_pants_10",
+      "quality": "UNCOMMON"
+    },
+    "279833": {
+      "ilvl": 55,
+      "icon": "inv_jewelry_necklace_15",
+      "quality": "RARE"
+    },
+    "279906": {
+      "ilvl": 62,
+      "icon": "inv_boots_05",
+      "quality": "RARE"
+    },
+    "280020": {
+      "ilvl": 63,
+      "icon": "inv_weapon_rifle_04",
+      "quality": "RARE"
+    },
+    "280022": {
+      "ilvl": 63,
+      "icon": "inv_sword_33",
+      "quality": "RARE"
+    },
+    "280023": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_talisman_17",
+      "quality": "RARE"
+    },
+    "280059": {
+      "ilvl": 60,
+      "icon": "inv_spear_08",
+      "quality": "RARE"
+    },
+    "280073": {
+      "ilvl": 61,
+      "icon": "inv_chest_plate07",
+      "quality": "RARE"
+    }
+  },
+  "log": [
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 226797,
+      "item": "Feralheart Waistguard",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Feralheart Raiment",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 226796,
+      "item": "Feralheart Wristguards",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Feralheart Raiment",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 226802,
+      "item": "Feralheart Grips",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Feralheart Raiment",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 16733,
+      "item": "Spaulders of Valor",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Battlegear of Valor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 226866,
+      "item": "Waistguard of Heroism",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Battlegear of Heroism",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 16734,
+      "item": "Boots of Valor",
+      "quality": "RARE",
+      "slot": "FEET",
+      "set": "Battlegear of Valor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 226865,
+      "item": "Wristguards of Heroism",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Battlegear of Heroism",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 226870,
+      "item": "Handguards of Heroism",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Battlegear of Heroism",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 1168,
+      "item": "Skullflame Shield",
+      "quality": "EPIC",
+      "slot": "OFF_HAND",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 16679,
+      "item": "Beaststalker's Mantle",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Beaststalker Armor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 16674,
+      "item": "Beaststalker's Tunic",
+      "quality": "RARE",
+      "slot": "CHEST",
+      "set": "Beaststalker Armor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 272397,
+      "item": "Ranger's Belt",
+      "quality": "EPIC",
+      "slot": "WAIST",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 15062,
+      "item": "Devilsaur Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Devilsaur Armor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 16711,
+      "item": "Shadowcraft Boots",
+      "quality": "RARE",
+      "slot": "FEET",
+      "set": "Shadowcraft Armor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 16681,
+      "item": "Beaststalker's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Beaststalker Armor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 15063,
+      "item": "Devilsaur Gauntlets",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Devilsaur Armor",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 16685,
+      "item": "Magister's Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Magister's Regalia",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 16683,
+      "item": "Magister's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Magister's Regalia",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 16684,
+      "item": "Magister's Gloves",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Magister's Regalia",
+      "at": "2026-12-03T23:10:07.095Z",
+      "baseline": true
+    }
+  ]
+}

@@ -80,9 +80,12 @@ guildie who visited yesterday notice something new today? If not, do more.
 ## What you get
 
 - `src/data/generated/raider.json`: raid progression from Raider.io (refreshed today)
-- `src/data/generated/auto-news.json`: auto news posts (boss kills, level-60 dings)
+- `src/data/generated/auto-news.json`: auto news posts (boss kills, level-60 dings, completed armor sets)
 - `src/data/generated/blue-posts.json`: recent official Blizzard posts
 - `src/data/generated/forever-roster.json`: WoW: Forever roster levels (may not exist)
+- `src/data/generated/forever-gear.json`: gear for goats at the level cap: equipped items, set
+  progress, and a permanent `log` of epics and set pieces (entries with `baseline` were already
+  equipped when tracking began, so they have no real date). Item levels and icons come from Wowhead.
 - The site source in `src/`, plus `tailwind.config.mjs`
 - `.github/site-curator-log.md`: what you changed on previous days. Read it first so you
   build on earlier work instead of undoing it, and don't repeat the same kind of change daily.

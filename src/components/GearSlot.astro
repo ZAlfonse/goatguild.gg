@@ -1,0 +1,28 @@
+---
+// One character-sheet slot: icon framed in the item's quality color, name, slot, item level, enchant.
+import { iconUrl, qualityHex, wowheadItem, type GearView } from '../data/foreverGear';
+
+interface Props {
+  label: string;
+  item: GearView['bySlot'][string] | null;
+}
+
+const { label, item } = Astro.props;
+---
+
+{item ? (
+  <a href={wowheadItem(item.id)} target="_blank" rel="noopener" class="panel-inset flex items-center gap-2.5 px-2 py-1.5 hover:bg-midnight-600/60 transition-colors">
+    <img src={iconUrl(item.icon)} alt="" width="32" height="32" loading="lazy" class="w-8 h-8 shrink-0 border-2" style={`border-color: ${qualityHex(item.quality)}`} />
+    <span class="min-w-0 flex-1">
+      <span class="block truncate text-sm font-medium" style={`color: ${qualityHex(item.quality)}`}>{item.name}</span>
+      <span class="block truncate text-[11px] text-gray-500">
+        {label}{item.ilvl != null && <> · <span class="tabular-nums">{item.ilvl}</span></>}{item.enchant && <> · <span class="text-emerald-400/80">{item.enchant}</span></>}
+      </span>
+    </span>
+  </a>
+) : (
+  <div class="flex items-center gap-2.5 px-2 py-1.5 border-2 border-dashed border-midnight-600">
+    <span class="w-8 h-8 shrink-0 bg-midnight-800" aria-hidden="true"></span>
+    <span class="text-sm text-gray-600">{label}, empty</span>
+  </div>
+)}

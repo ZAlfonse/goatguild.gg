@@ -1,6 +1,7 @@
 ---
-// Recent WoW: Forever activity: level-ups and new members, newest first.
+// Recent WoW: Forever activity: level-ups, new members, achievements and notable gear, newest first.
 import { nameClass, timeAgo, windowLabel, type ActivityEvent } from '../data/foreverRoster';
+import { qualityHex, wowheadItem } from '../data/foreverGear';
 
 interface Props {
   events: ActivityEvent[];
@@ -18,13 +19,26 @@ const shown = events.slice(0, limit);
   <ul class="space-y-2.5">
     {shown.map(e => (
       <li class="flex items-start gap-3 text-sm">
-        <span class={`mt-[7px] h-1.5 w-1.5 shrink-0 ${e.type === 'joined' ? 'bg-sky-400' : e.type === 'achievement' ? 'bg-goat-moon' : e.to >= maxLevel ? 'bg-goat-gold shadow-[0_0_0_2px_rgb(255_194_14/0.2)]' : 'bg-green-500'}`} aria-hidden="true"></span>
+        {e.type === 'gear' ? (
+          <span class="mt-[7px] h-1.5 w-1.5 shrink-0" style={`background: ${qualityHex(e.item.quality)}`} aria-hidden="true"></span>
+        ) : (
+          <span class={`mt-[7px] h-1.5 w-1.5 shrink-0 ${e.type === 'joined' ? 'bg-sky-400' : e.type === 'achievement' ? 'bg-goat-moon' : e.to >= maxLevel ? 'bg-goat-gold shadow-[0_0_0_2px_rgb(255_194_14/0.2)]' : 'bg-green-500'}`} aria-hidden="true"></span>
+        )}
         <span class="flex-1 text-gray-300">
           <span class={`font-medium ${nameClass(e.classId)}`}>{e.name}</span>
           {e.type === 'joined' ? (
             <> joined the guild{e.level != null && <> at level {e.level}</>}</>
           ) : e.type === 'achievement' ? (
             <> earned <span class="text-goat-moon">{e.achievement}</span></>
+          ) : e.type === 'gear' ? (
+            <>
+              {' '}equipped <a href={wowheadItem(e.item.id)} target="_blank" rel="noopener" class="hover:underline" style={`color: ${qualityHex(e.item.quality)}`}>{e.item.name}</a>
+              {e.set && (
+                e.set.equipped === e.set.total
+                  ? <span class="text-goat-gold">, completing {e.set.name}</span>
+                  : <span class="text-gray-500"> <span class="tabular-nums">{e.set.equipped}/{e.set.total}</span> {e.set.name}</span>
+              )}
+            </>
           ) : e.to >= maxLevel ? (
             <> reached <strong class="font-semibold tabular-nums text-goat-gold">level {e.to}</strong></>
           ) : (

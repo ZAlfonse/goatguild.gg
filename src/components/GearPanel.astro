@@ -1,0 +1,119 @@
+---
+// A goat's gear at the level cap: the character sheet, set progress, and notable pieces picked up
+// since tracking began. Data from generated/forever-gear.json via foreverGear.ts.
+import GearSlot from './GearSlot.astro';
+import { SLOT_LAYOUT, SLOT_NAME, qualityHex, wowheadItem, type GearView } from '../data/foreverGear';
+
+interface Props {
+  name: string;
+  gear: GearView;
+  hex: string; // class color, for set pips
+}
+
+const { name, gear, hex } = Astro.props;
+const tz = 'America/New_York';
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: tz });
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+const best = gear.sets[0];
+const summary = [
+  gear.averageIlvl != null ? `Average item level ${gear.averageIlvl}.` : null,
+  gear.epics ? `${plural(gear.epics, 'epic', 'epics')}.` : 'No epics yet. The purple can wait.',
+  best ? `Furthest along: ${best.name}, ${best.equipped} of ${best.total}.` : null,
+].filter(Boolean).join(' ');
+
+const slot = (s: string) => ({ key: s, label: SLOT_NAME[s] ?? s, item: gear.bySlot[s] ?? null });
+const left = SLOT_LAYOUT.left.map(slot);
+const right = SLOT_LAYOUT.right.map(slot);
+// Hide the off hand when nothing is there (two-handers), but keep the other weapon slots
+const bottom = SLOT_LAYOUT.bottom.map(slot).filter(s => s.item || s.key !== 'OFF_HAND');
+const baselineAt = gear.log.find(e => e.baseline)?.at;
+---
+
+<div class="panel p-5 reveal">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+    <h2 class="section-title text-xl">Gear</h2>
+    <span class="text-sm text-gray-400">{summary}</span>
+  </div>
+
+  <div class="grid md:grid-cols-[1fr_minmax(0,170px)_1fr] gap-2 md:gap-3">
+    {[left, null, right].map(col =>
+      col ? (
+        <ul class="space-y-1.5">
+          {col.map(s => (
+            <li><GearSlot label={s.label} item={s.item} /></li>
+          ))}
+        </ul>
+      ) : (
+        <div class="hidden md:block overflow-hidden relative" aria-hidden="true">
+          {gear.render && (
+            <!-- The render is a 4:3 frame with the character in the middle half; scale it so the figure fills the column -->
+            <img src={gear.render} alt="" class="absolute left-1/2 top-1/2 h-[135%] w-auto max-w-none -translate-x-1/2 -translate-y-[48%]" />
+          )}
+        </div>
+      ),
+    )}
+  </div>
+
+  <ul class="grid sm:grid-cols-3 gap-1.5 mt-1.5 md:mt-3">
+    {bottom.map(s => (
+      <li><GearSlot label={s.label} item={s.item} /></li>
+    ))}
+  </ul>
+
+  {gear.sets.length > 0 && (
+    <div class="mt-6 border-t-2 border-midnight-600 pt-5">
+      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-3">Sets</h3>
+      <ul class="space-y-4">
+        {gear.sets.map(s => (
+          <li>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span class={`font-medium ${s.equipped === s.total ? 'text-goat-gold' : 'text-gray-200'}`}>{s.name}</span>
+              <span class="flex gap-1" role="img" aria-label={`${s.equipped} of ${s.total} pieces equipped`}>
+                {[...s.pieces].sort((a, b) => Number(b.equipped) - Number(a.equipped)).map(p => (
+                  <span
+                    class="block w-2.5 h-2.5"
+                    title={`${p.name}${p.equipped ? '' : ', not equipped'}`}
+                    style={p.equipped ? `background: ${s.equipped === s.total ? '#FFC20E' : hex}` : 'background: #202846'}
+                  ></span>
+                ))}
+              </span>
+              <span class="text-xs tabular-nums text-gray-500">{s.equipped} / {s.total}</span>
+            </div>
+            {s.bonuses.length > 0 && (
+              <ul class="mt-1.5 space-y-0.5 text-xs">
+                {s.bonuses.map(b => (
+                  <li class={b.count <= s.equipped ? 'text-emerald-400/90' : 'text-gray-500'}>
+                    <span class="tabular-nums">({b.count})</span> {b.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {gear.log.length > 0 && (
+    <div class="mt-6 border-t-2 border-midnight-600 pt-5">
+      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-3">Notable gear</h3>
+      <ul class="space-y-1.5 text-sm">
+        {gear.log.map(e => (
+          <li class="flex items-baseline gap-3">
+            <a href={wowheadItem(e.id)} target="_blank" rel="noopener" class="flex-1 min-w-0 truncate hover:underline" style={`color: ${qualityHex(e.quality)}`}>{e.item}</a>
+            {e.set && <span class="hidden sm:inline text-xs text-gray-500 truncate">{e.set}</span>}
+            <time class="text-xs tabular-nums text-gray-500 shrink-0" datetime={e.at}>{e.baseline ? '–' : fmt(e.at)}</time>
+          </li>
+        ))}
+      </ul>
+      {baselineAt && (
+        <p class="text-xs text-gray-500 mt-3">Gear tracking began {fmt(baselineAt)}. Pieces {name} already had then carry no date.</p>
+      )}
+    </div>
+  )}
+
+  <p class="text-xs text-gray-500 mt-5">
+    Epics and set pieces count as notable. Item levels and icons from Wowhead. Gear last read {fmt(gear.checkedAt)}.
+  </p>
+</div>

@@ -4,6 +4,7 @@
 //   1. Raider.io guild progression -> raider.json, plus a news post for every new boss kill
 //   2. Blizzard blue-post tracker   -> blue-posts.json (filtered, deduped)
 //   3. WoW: Forever roster levels   -> forever-roster.json, plus a news post when someone hits max level
+//      and gear for goats at the cap -> forever-gear.json (item levels and icons from Wowhead)
 //      (only runs when BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET are set)
 //
 // Each source is independent: if one fails, the others still update and the old JSON is kept.
@@ -382,6 +383,13 @@ async function updateForever(newPosts) {
   else if (achievementFailures) console.warn(`  ${achievementFailures} achievement list(s) failed to load`);
   if (isBaseline) console.log('  no previous roster, recording baseline (no activity or ding posts this run)');
 
+  try {
+    await updateGear({ api, members, fresh, newPosts, now, day, maxLevel });
+  } catch (e) {
+    // Gear is extra: a failure here shouldn't lose the roster update.
+    console.warn(`  gear sync failed: ${e.message}`);
+  }
+
   // Daily level snapshots (last 31 days) power "levels gained this week".
   const history = { ...(prev?.history ?? {}) };
   history[day] = Object.fromEntries(members.filter((m) => m.level != null).map((m) => [m.name, m.level]));
@@ -416,6 +424,161 @@ async function updateForever(newPosts) {
   console.log(
     `  ${members.length} members, ${members.filter((m) => m.level >= maxLevel).length} at max level, ${fresh.length} new activity event(s)`,
   );
+}
+
+// ---------- 3b. WoW: Forever gear (goats at the level cap) ----------
+//
+// forever-gear.json holds, per goat at the cap: what they have equipped, their set progress, and a
+// character render. Blizzard's equipment API has no item level or icon, so those come from Wowhead's
+// tooltip API and are cached in `items` (item data doesn't change within a patch).
+// `log` is permanent: every epic, legendary or set piece a goat has equipped since tracking began,
+// once per item per goat, so swapping between two gear sets doesn't log the same pieces again.
+
+const QUALITY_RANK = { POOR: 0, COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 4, LEGENDARY: 5, ARTIFACT: 6 };
+const WOWHEAD_QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'ARTIFACT'];
+const notable = (item) => (QUALITY_RANK[item.quality] ?? 0) >= QUALITY_RANK.EPIC || item.setId != null;
+
+async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel }) {
+  const prev = await readJson('forever-gear.json', null);
+  const goats = { ...(prev?.goats ?? {}) };
+  const items = { ...(prev?.items ?? {}) };
+  const log = [...(prev?.log ?? [])];
+  const logged = new Set(log.map((e) => `${e.name}|${e.id}`));
+
+  // Goats at the cap with no gear on file yet, or who logged in since their gear was last read.
+  const atCap = members.filter((m) => (m.level ?? 0) >= maxLevel);
+  const toFetch = atCap.filter((m) => !goats[m.name] || (m.lastLogin && m.lastLogin > goats[m.name].checkedAt));
+
+  let failures = 0;
+  await mapLimit(toFetch, 4, async (m) => {
+    try {
+      const slug = encodeURIComponent(m.slug);
+      const [eq, media] = await Promise.all([
+        api(`/profile/wow/character/${slug}/equipment`),
+        api(`/profile/wow/character/${slug}/character-media`).catch(() => null),
+      ]);
+      const before = goats[m.name];
+      const asset = (key) => media?.assets?.find((a) => a.key === key)?.value ?? null;
+      const gear = {
+        checkedAt: now,
+        render: asset('main-raw') ?? before?.render ?? null,
+        avatar: asset('avatar') ?? before?.avatar ?? null,
+        items: (eq.equipped_items ?? []).map((i) => ({
+          slot: i.slot?.type,
+          id: i.item?.id,
+          name: i.name,
+          quality: i.quality?.type ?? 'COMMON',
+          ...(i.set?.item_set?.id != null ? { setId: i.set.item_set.id } : {}),
+          ...(i.enchantments?.length ? { enchant: i.enchantments.map((x) => x.display_string.replace(/^Enchanted: /, '')).join(', ') } : {}),
+        })),
+        sets: (eq.equipped_item_sets ?? []).map((s) => ({
+          id: s.item_set.id,
+          name: s.item_set.name,
+          equipped: s.items.filter((x) => x.is_equipped).length,
+          total: s.items.length,
+          pieces: s.items.map((x) => ({ id: x.item.id, name: x.item.name, equipped: !!x.is_equipped })),
+          bonuses: (s.effects ?? []).map((e) => ({
+            count: e.required_count,
+            text: e.display_string.replace(/^\(\d+\) /, '').replace(/^Set: /, ''),
+          })),
+        })),
+      };
+      goats[m.name] = gear;
+
+      // When it happened: the session that started inside the window, else somewhere in the window.
+      const since = before?.checkedAt;
+      const t = m.lastLogin && since && m.lastLogin > since && m.lastLogin <= now
+        ? { at: m.lastLogin }
+        : { at: now, approx: true, ...(since ? { after: since } : {}) };
+
+      for (const item of gear.items) {
+        const key = `${m.name}|${item.id}`;
+        if (!notable(item) || logged.has(key)) continue;
+        logged.add(key);
+        const set = item.setId != null ? gear.sets.find((s) => s.id === item.setId) : null;
+        const entry = {
+          name: m.name,
+          classId: m.classId,
+          id: item.id,
+          item: item.name,
+          quality: item.quality,
+          slot: item.slot,
+          ...(set ? { set: set.name } : {}),
+          // The first read of a goat's gear is a baseline: we know they have it, not when they got it.
+          ...(before ? t : { at: now, baseline: true }),
+        };
+        log.push(entry);
+        if (!before) continue;
+        fresh.push({
+          type: 'gear',
+          ...t,
+          name: m.name,
+          classId: m.classId,
+          item: { id: item.id, name: item.name, quality: item.quality },
+          ...(set ? { set: { name: set.name, equipped: set.equipped, total: set.total } } : {}),
+        });
+        if (item.quality === 'LEGENDARY') {
+          newPosts.push({
+            id: `forever-legendary-${day}-${item.id}-${m.slug}`,
+            title: `${m.name} equipped ${item.name}`,
+            date: day,
+            author: CURATOR_NAME,
+            category: 'milestone',
+            summary: 'A legendary, in the herd. It is exactly as rare as it sounds.',
+            auto: true,
+          });
+        }
+      }
+
+      // A full armor set finished since the last read (and not already finished before it). Small
+      // crafted pairs like Devilsaur still show in the activity row, just not as news.
+      if (before) {
+        for (const s of gear.sets) {
+          const was = before.sets?.find((x) => x.id === s.id);
+          if (s.total < 5 || s.equipped < s.total || (was && was.equipped >= was.total)) continue;
+          newPosts.push({
+            id: `forever-set-${day}-${s.id}-${m.slug}`,
+            title: `${m.name} completed ${s.name}`,
+            date: day,
+            author: CURATOR_NAME,
+            category: 'milestone',
+            summary: `All ${s.total} pieces, worn at once.`,
+            auto: true,
+          });
+        }
+      }
+    } catch {
+      failures++;
+    }
+  });
+
+  // Goats who left the guild or dropped below the cap (it happens on a re-roll) fall off.
+  const capNames = new Set(atCap.map((m) => m.name));
+  for (const name of Object.keys(goats)) if (!capNames.has(name)) delete goats[name];
+
+  // Item level and icon for every equipped item we haven't seen, from Wowhead.
+  const missing = [...new Set(Object.values(goats).flatMap((g) => g.items.map((i) => i.id)))].filter((id) => id != null && !items[id]);
+  let wowheadFailures = 0;
+  await mapLimit(missing, 4, async (id) => {
+    try {
+      const t = await getJson(`https://nether.wowhead.com/forever/tooltip/item/${id}`);
+      const ilvl = Number(/<!--ilvl-->(\d+)/.exec(t.tooltip ?? '')?.[1]) || null;
+      items[id] = { ilvl, icon: t.icon ?? null, quality: WOWHEAD_QUALITY[t.quality] ?? null };
+    } catch {
+      wowheadFailures++;
+    }
+  });
+
+  await writeJson('forever-gear.json', {
+    updatedAt: now,
+    goats,
+    items,
+    log: log.filter((e) => capNames.has(e.name)).sort((a, b) => b.at.localeCompare(a.at) || a.name.localeCompare(b.name)),
+  });
+  const newGear = fresh.filter((e) => e.type === 'gear').length;
+  console.log(`  gear: read ${toFetch.length - failures} of ${toFetch.length} goat(s) at the cap, ${newGear} new notable item(s), ${missing.length - wowheadFailures} item(s) looked up on Wowhead`);
+  if (failures) console.warn(`  ${failures} equipment read(s) failed`);
+  if (wowheadFailures) console.warn(`  ${wowheadFailures} Wowhead lookup(s) failed`);
 }
 
 // ---------- main ----------
