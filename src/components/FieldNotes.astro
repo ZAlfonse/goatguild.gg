@@ -268,7 +268,7 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
           <div class="absolute top-2 left-2">
             <button type="button" class="fn-btn" data-fn-reset aria-label="Zoom out to the whole map">World map</button>
           </div>
-          <p class="fn-hint absolute bottom-2 left-3 font-pixel text-[9px] uppercase tracking-wider text-gray-400 pointer-events-none">Click a zone to zoom in</p>
+          <p class="fn-hint absolute bottom-2 left-3 font-pixel text-[9px] uppercase tracking-wider text-gray-400 pointer-events-none">Click a zone<span class="fn-hint-wheel"> or scroll</span> to zoom in</p>
           <div class="fn-tip" role="tooltip" hidden></div>
         </div>
         <figcaption class="mt-1.5 text-xs text-gray-500 text-center">
@@ -368,6 +368,8 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
   }
   .fn-map[data-zoomed] .fn-btn { @apply inline-block; }
   .fn-hint { transition: opacity 0.2s; }
+  .fn-hint-wheel { display: none; }
+  @media (hover: hover) and (pointer: fine) { .fn-hint-wheel { display: inline; } }
   .fn-map[data-zoomed] .fn-hint { opacity: 0; }
 
   .fn-tip {
@@ -378,9 +380,10 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
 </style>
 
 <script>
-  // Click a zone to zoom the map to it by animating the SVG viewBox; click the sea, the World map
-  // button, or press Escape to zoom back out. Flags and labels (.fn-px) are drawn in screen pixels
-  // and rescaled on every frame so they stay the same size at any zoom.
+  // Click a zone to zoom the map to it by animating the SVG viewBox, or scroll to zoom about the
+  // cursor; click the sea, the World map button, or press Escape to zoom back out. Flags and labels
+  // (.fn-px) are drawn in screen pixels and rescaled on every frame so they stay the same size at
+  // any zoom.
   document.querySelectorAll<HTMLElement>('[data-fn-map]').forEach(root => {
     const svg = root.querySelector('svg')!;
     const tip = root.querySelector<HTMLElement>('.fn-tip')!;
@@ -394,6 +397,9 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
     let vb: Box = { ...world };
     let active: SVGGElement | null = null;
     let frame = 0;
+    // Where a wheel zoom is heading; the view eases toward it
+    let goal: Box | null = null;
+    const zoomed = () => root.hasAttribute('data-zoomed');
 
     const apply = () => {
       svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
@@ -405,6 +411,7 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
 
     const animateTo = (to: Box, done?: () => void) => {
       cancelAnimationFrame(frame);
+      goal = null;
       hideTip();
       root.toggleAttribute('data-zoomed', to.w < W - 0.01);
       if (reduceMotion.matches) { vb = to; apply(); done?.(); return; }
@@ -421,20 +428,25 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
       frame = requestAnimationFrame(step);
     };
 
-    const zoomTo = (zone: SVGGElement, done?: () => void) => {
+    const clamp = (n: number, lo: number, hi: number) => Math.min(Math.max(n, lo), hi);
+    const fit = (zone: SVGGElement): Box => {
       const [bx, by, bw, bh] = zone.dataset.box!.split(' ').map(Number);
       const pad = 4;
       // Fit the zone plus padding, keep the map's aspect ratio, and stop at about 4x
       let w = Math.max(bw + pad * 2, (bh + pad * 2) * (W / H), W / 4);
       w = Math.min(w, W);
       const h = w * (H / W);
-      const x = Math.min(Math.max(0, bx + bw / 2 - w / 2), W - w);
-      const y = Math.min(Math.max(0, by + bh / 2 - h / 2), H - h);
+      return { x: clamp(bx + bw / 2 - w / 2, 0, W - w), y: clamp(by + bh / 2 - h / 2, 0, H - h), w, h };
+    };
+    const zoomTo = (zone: SVGGElement, done?: () => void) => {
       active?.removeAttribute('data-active');
       active = zone;
       zone.setAttribute('data-active', '');
-      animateTo({ x, y, w, h }, done);
+      animateTo(fit(zone), done);
     };
+    // A flag click frames its zone, unless the wheel has already zoomed in closer than that
+    const frames = (zone: SVGGElement | null): zone is SVGGElement =>
+      !!zone && zone !== active && fit(zone).w <= vb.w + 0.01;
     const zoomOut = () => {
       active?.removeAttribute('data-active');
       active = null;
@@ -475,7 +487,7 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
       const go = () => {
         const z = zoneEl(d.zone!);
         // Show the tooltip once the map has stopped moving, so it lands on the flag
-        if (z && z !== active) zoomTo(z, show);
+        if (frames(z)) zoomTo(z, show);
         else show();
       };
       flag.addEventListener('click', go);
@@ -498,7 +510,7 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
       more.addEventListener('blur', hideTip);
       const go = () => {
         const z = zoneEl(d.zone!);
-        if (z && z !== active) zoomTo(z, show);
+        if (frames(z)) zoomTo(z, show);
         else show();
       };
       more.addEventListener('click', go);
@@ -520,9 +532,66 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
       zone.addEventListener('click', () => (zone === active ? zoomOut() : zoomTo(zone)));
     });
 
-    root.querySelector('.fn-sea')!.addEventListener('click', () => { if (active) zoomOut(); });
+    root.querySelector('.fn-sea')!.addEventListener('click', () => { if (zoomed()) zoomOut(); });
     root.querySelector('[data-fn-reset]')!.addEventListener('click', zoomOut);
-    root.addEventListener('keydown', e => { if (e.key === 'Escape' && active) zoomOut(); });
+    root.addEventListener('keydown', e => { if (e.key === 'Escape' && zoomed()) zoomOut(); });
+
+    // ---- wheel zoom ----
+    // Closer than a click goes, for the crowded corners
+    const MIN_W = W / 6;
+    let last = 0;
+    const chase = (now: number) => {
+      if (!goal) return;
+      const k = 1 - Math.exp(-clamp(now - last, 0, 50) / 60);
+      last = now;
+      vb = { x: vb.x + (goal.x - vb.x) * k, y: vb.y + (goal.y - vb.y) * k, w: vb.w + (goal.w - vb.w) * k, h: vb.h + (goal.h - vb.h) * k };
+      if (Math.abs(goal.w - vb.w) < 0.02 && Math.abs(goal.x - vb.x) < 0.02 && Math.abs(goal.y - vb.y) < 0.02) {
+        vb = goal;
+        goal = null;
+      }
+      apply();
+      if (goal) frame = requestAnimationFrame(chase);
+    };
+
+    // A run of wheel events belongs to whoever took its first one: a scroll that started elsewhere
+    // keeps scrolling the page as it crosses the map, and a zoom that runs out of map doesn't spill
+    // into the page. This listener runs after the map's own, so it sees who took the last event.
+    let wheelAt = -1e9;
+    let wheelPassed = false;
+    window.addEventListener('wheel', e => { wheelAt = e.timeStamp; wheelPassed = !e.defaultPrevented; }, { passive: true });
+
+    svg.addEventListener('wheel', e => {
+      // ctrlKey is how browsers report a trackpad pinch, which is always meant for the map
+      const midRun = e.timeStamp - wheelAt < 250;
+      if (!e.ctrlKey && midRun && wheelPassed) return;
+      const from = goal ?? vb;
+      const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 300 : 1);
+      const w = clamp(from.w * Math.exp(clamp(px * (e.ctrlKey ? 0.01 : 0.002), -0.3, 0.3)), MIN_W, W);
+      // A fresh scroll out with the whole map already showing: the page can have it
+      if (w === W && from.w === W && !e.ctrlKey && !midRun) return;
+      e.preventDefault();
+      if (w === from.w) return;
+      // Keep the point under the cursor where it is
+      const r = svg.getBoundingClientRect();
+      const h = w * (H / W);
+      const x = clamp(from.x + ((e.clientX - r.left) / r.width) * (from.w - w), 0, W - w);
+      const y = clamp(from.y + ((e.clientY - r.top) / r.height) * (from.h - h), 0, H - h);
+      hideTip();
+      root.toggleAttribute('data-zoomed', w < W - 0.01);
+      if (!zoomed()) { active?.removeAttribute('data-active'); active = null; }
+      const chasing = goal !== null;
+      goal = { x, y, w, h };
+      if (reduceMotion.matches) {
+        cancelAnimationFrame(frame);
+        vb = goal;
+        goal = null;
+        apply();
+      } else if (!chasing) {
+        cancelAnimationFrame(frame);
+        last = performance.now();
+        frame = requestAnimationFrame(chase);
+      }
+    }, { passive: false });
     window.addEventListener('resize', apply);
     apply();
   });
