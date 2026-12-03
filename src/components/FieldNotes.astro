@@ -7,7 +7,7 @@
 // feed, which keeps the last 200 events. The copy says which.
 import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
-import { MAP_W, MAP_H, COASTS, ZONES, ZONE_ALIASES } from '../data/azerothMap';
+import { MAP_W, MAP_H, COASTS, WILDS, ZONES, ZONE_ALIASES } from '../data/azerothMap';
 
 const notes = r?.fieldNotes;
 const zones = notes?.zones ?? [];
@@ -32,7 +32,7 @@ const headline = complete
     ? 'No new zones explored in the recent feed. The map is holding still.'
     : `${plural(zones.length, 'zone', 'zones')} explored since ${since}.${mostVisited}`;
 
-// ---- The map: both continents rasterized onto a pixel grid, colored by nearest zone ----
+// ---- The map: both continents rasterized onto a pixel grid from the traced outlines in azerothMap.ts ----
 const explored = new Map(zones.map(z => [ZONE_ALIASES[z.title] ?? z.title, z]));
 const offMap = zones.filter(z => !ZONES[ZONE_ALIASES[z.title] ?? z.title]).map(z => z.title);
 
@@ -44,7 +44,7 @@ const inside = ([px, py]: [number, number], poly: [number, number][]) => {
   }
   return c;
 };
-// Deterministic per-cell noise, so zone borders come out ragged instead of ruler-straight
+// Deterministic per-cell noise, for ragged zone borders and the odd wave
 const noise = (x: number, y: number) => {
   let h = (x * 374761393 + y * 668265263) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -55,17 +55,33 @@ const mix = (a: string, b: string, t: number) => {
   return '#' + [0, 1, 2].map(i => Math.round(p(a, i) + (p(b, i) - p(a, i)) * t).toString(16).padStart(2, '0')).join('');
 };
 
-const zoneEntries = Object.entries(ZONES);
+// Distance from a point to a polygon's outline
+const edgeDist = ([px, py]: [number, number], poly: [number, number][]) => {
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ax, ay] = poly[j], [bx, by] = poly[i];
+    const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+    const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len));
+    best = Math.min(best, Math.hypot(px - ax - t * dx, py - ay - t * dy));
+  }
+  return best;
+};
+// Each land pixel is a zone name, or WILD for land no zone claims (Quel'Thalas, Gilneas, and so on)
+const WILD = '(wild)';
+const regions: [string, [number, number][]][] = [
+  ...WILDS.map(w => [WILD, w.poly] as [string, [number, number][]]),
+  ...Object.entries(ZONES).map(([name, z]) => [name, z.poly] as [string, [number, number][]]),
+];
 const cell: (string | null)[][] = Array.from({ length: MAP_H }, (_, y) =>
   Array.from({ length: MAP_W }, (_, x) => {
     const c: [number, number] = [x + 0.5, y + 0.5];
     if (!COASTS.some(k => inside(c, k.poly))) return null;
-    let best = '', bd = Infinity;
-    for (const [name, z] of zoneEntries) {
-      const d = Math.hypot(c[0] - z.at[0], c[1] - z.at[1]) / (z.weight ?? 1) + noise(x, y) * 1.4;
-      if (d < bd) { bd = d; best = name; }
-    }
-    return best;
+    // Sample the zone outlines a little off-centre, so borders come out ragged instead of ruler-straight
+    const j: [number, number] = [c[0] + (noise(x, y) - 0.5) * 0.7, c[1] + (noise(y + 97, x + 13) - 0.5) * 0.7];
+    const hit = regions.find(([, poly]) => inside(j, poly));
+    if (hit) return hit[0];
+    // A gap in the tracing: take the nearest outline
+    return regions.reduce((a, b) => (edgeDist(c, b[1]) < edgeDist(c, a[1]) ? b : a))[0];
   }),
 );
 const zoneAt = (x: number, y: number) => (x < 0 || y < 0 || x >= MAP_W || y >= MAP_H ? null : cell[y][x]);
@@ -78,13 +94,16 @@ const pixelColor = (x: number, y: number): string | null => {
     return noise(x, y) > 0.993 ? '#202846' : null; // the odd wave
   }
   const lit = explored.has(name);
-  let c = lit ? mix(ZONES[name].color, '#FFE7A8', 0.12) : mix(ZONES[name].color, SEA, 0.45);
+  let c = name === WILD
+    ? mix('#565866', SEA, 0.5)
+    : lit ? mix(ZONES[name].color, '#FFE7A8', 0.12) : mix(ZONES[name].color, SEA, 0.45);
   const n4 = [zoneAt(x + 1, y), zoneAt(x - 1, y), zoneAt(x, y + 1), zoneAt(x, y - 1)];
   if (n4.some(n => n === null)) c = mix(c, '#e8d28a', lit ? 0.35 : 0.15); // shoreline
   else if (n4.some(n => n !== name)) c = mix(c, SEA, 0.3); // zone border
   return c;
 };
-// One rect per horizontal run of the same color, grouped by zone so each zone can be hovered and zoomed
+// One rect per horizontal run of the same color, grouped by zone so each zone can be hovered and zoomed.
+// Wild land goes in with the sea: drawn, but not a zone to click.
 const sea: { x: number; y: number; w: number; fill: string }[] = [];
 const byZone = new Map<string, { x: number; y: number; w: number; fill: string }[]>();
 const box = new Map<string, { x0: number; y0: number; x1: number; y1: number }>();
@@ -94,7 +113,7 @@ for (let y = 0; y < MAP_H; y++) {
     const zone = cell[y][x];
     let w = 1;
     while (x + w < MAP_W && cell[y][x + w] === zone && pixelColor(x + w, y) === fill) w++;
-    if (zone) {
+    if (zone && zone !== WILD) {
       byZone.set(zone, [...(byZone.get(zone) ?? []), { x, y, w, fill: fill! }]);
       const b = box.get(zone) ?? { x0: x, y0: y, x1: x + w, y1: y + 1 };
       box.set(zone, { x0: Math.min(b.x0, x), y0: Math.min(b.y0, y), x1: Math.max(b.x1, x + w), y1: Math.max(b.y1, y + 1) });
@@ -108,6 +127,36 @@ const zoneGroups = [...byZone.entries()].map(([name, runs]) => {
   return { name, runs, box: `${b.x0} ${b.y0} ${b.x1 - b.x0} ${b.y1 - b.y0}`, tip: z ? plural(z.by.length, 'goat', 'goats') : complete ? 'Not explored yet' : 'Not explored in the recent feed' };
 });
 
+// Where a zone's flags and name go: its most inland pixel (farthest from any other zone or the sea),
+// and of those, the one nearest the middle of the zone.
+const depth: number[][] = cell.map(row => row.map(() => 0));
+for (let pass = 1, changed = true; changed; pass++) {
+  changed = false;
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const name = cell[y][x];
+      if (!name || depth[y][x] !== 0) continue;
+      const around = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy]);
+      const edge = pass === 1
+        ? around.some(([ax, ay]) => zoneAt(ax, ay) !== name)
+        : around.some(([ax, ay]) => depth[ay][ax] === pass - 1);
+      if (edge) { depth[y][x] = pass; changed = true; }
+    }
+  }
+}
+const anchors = new Map<string, [number, number]>();
+for (const name of byZone.keys()) {
+  const cells: [number, number][] = [];
+  for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) if (cell[y][x] === name) cells.push([x, y]);
+  const cx = cells.reduce((s, c) => s + c[0], 0) / cells.length;
+  const cy = cells.reduce((s, c) => s + c[1], 0) / cells.length;
+  const deepest = Math.max(...cells.map(([x, y]) => depth[y][x]));
+  const [bx, by] = cells
+    .filter(([x, y]) => depth[y][x] === deepest)
+    .reduce((a, b) => (Math.hypot(b[0] - cx, b[1] - cy) < Math.hypot(a[0] - cx, a[1] - cy) ? b : a));
+  anchors.set(name, [bx + 0.5, by + 0.5]);
+}
+
 // Flags and labels are drawn in screen pixels and scaled by the script to stay the same size at
 // every zoom. S0 is the scale for the map at its usual 672px width, for before the script runs.
 const S0 = MAP_W / 672;
@@ -115,9 +164,9 @@ const S0 = MAP_W / 672;
 const FLAG_GAP = 13;
 const FLAGS_SHOWN = 3;
 const markers = [...explored.entries()]
-  .filter(([name]) => ZONES[name])
+  .filter(([name]) => anchors.has(name))
   .map(([name, z]) => {
-    const [ax, ay] = ZONES[name].at;
+    const [ax, ay] = anchors.get(name)!;
     const shown = z.by.slice(0, FLAGS_SHOWN);
     const rest = z.by.slice(FLAGS_SHOWN);
     const width = (shown.length - 1) * FLAG_GAP + (rest.length ? 16 : 0);
@@ -129,7 +178,7 @@ const markers = [...explored.entries()]
   });
 const TILE_NAMES = 4; // explorers listed per zone tile, earliest first
 const label = (s: string) => s.replace(/^The /, '');
-const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(name));
+const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(name));
 ---
 
 {r && notes && (zones.length > 0 || badges.length > 0) && (
@@ -172,8 +221,8 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
           >
             <rect class="fn-sea" width={MAP_W} height={MAP_H} fill="#0b0e1c" />
             {sea.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} pointer-events="none" />)}
-            <text x="34" y="10" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="middle" letter-spacing="0.3" pointer-events="none">KALIMDOR</text>
-            <text x="128" y="113" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="end" letter-spacing="0.3" pointer-events="none">EASTERN KINGDOMS</text>
+            <text x="35" y="10.5" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="middle" letter-spacing="0.3" pointer-events="none">KALIMDOR</text>
+            <text x="78" y="9" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="middle" letter-spacing="0.3" pointer-events="none">EASTERN KINGDOMS</text>
             {zoneGroups.map(z => (
               <g class="fn-zone" data-zone={z.name} data-box={z.box} data-tip={z.tip}>
                 {z.runs.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} />)}
@@ -181,8 +230,8 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
             ))}
             <!-- zone names, shown once zoomed in -->
             <g class="fn-names" shape-rendering="auto" pointer-events="none">
-              {unexploredNames.map(([name, z]) => (
-                <g class="fn-px" data-x={z.at[0]} data-y={z.at[1]} transform={`translate(${z.at[0]} ${z.at[1]}) scale(${S0})`}>
+              {unexploredNames.map(([name, at]) => (
+                <g class="fn-px" data-x={at[0]} data-y={at[1]} transform={`translate(${at[0]} ${at[1]}) scale(${S0})`}>
                   <text y="4" text-anchor="middle" class="fn-label fn-label-dim">{label(name)}</text>
                 </g>
               ))}
