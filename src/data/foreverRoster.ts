@@ -3,6 +3,7 @@
 
 export interface ForeverMember {
   name: string;
+  slug?: string; // URL-safe name from the sync, e.g. "zet-blade"
   level: number | null;
   classId: number | null;
   rank: number | null;
@@ -51,6 +52,11 @@ export const classBg: Record<string, string> = {
   rogue: 'bg-class-rogue', priest: 'bg-class-priest', shaman: 'bg-class-shaman',
   mage: 'bg-class-mage', warlock: 'bg-class-warlock', druid: 'bg-class-druid',
 };
+/** Link to a goat's own page on /wow-forever. */
+export const goatSlug = (m: { name: string; slug?: string }) =>
+  m.slug || m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const goatHref = (m: { name: string; slug?: string }) => `/wow-forever/${goatSlug(m)}`;
+
 export const nameClass = (id: number | null) => classText[classKey(id) ?? ''] ?? 'text-gray-200';
 
 /** "3h ago", "2d ago", relative to the build (the site rebuilds at least daily). */
@@ -337,8 +343,15 @@ function build(f: RosterFile) {
     headcount: headcount(f),
     newcomers: newcomers(f, members),
     fieldNotes: fieldNotes(f),
+    // Raw, uncut data for the per-goat pages
+    history,
+    allActivity: f.activity ?? [],
+    explored: f.explored ?? [],
   };
 }
 
 export const foreverRoster = file && file.members?.some(m => m.level != null) ? build(file) : null;
 export type ForeverRoster = NonNullable<typeof foreverRoster>;
+
+/** A goat's page by name, using the synced slug when the goat is on the roster. */
+export const hrefFor = (name: string) => goatHref(foreverRoster?.members.find(m => m.name === name) ?? { name });
