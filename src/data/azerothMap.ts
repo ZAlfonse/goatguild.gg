@@ -1,10 +1,10 @@
 // A pixel map of Kalimdor and the Eastern Kingdoms for the Field notes panel.
 // Coastlines are polygons on a MAP_W x MAP_H grid, traced from a classic world map at about 10 px a
-// cell; FieldNotes.astro rasterizes them at build time and colors each land pixel by its nearest
+// cell (Riverglades, which the classic map lacks, is placed from WoW: Forever zone guides); FieldNotes.astro rasterizes them at build time and colors each land pixel by its nearest
 // zone (`at`), so zone borders fall out of the point placement. `weight` shrinks or grows a zone's
 // share of the land (small zones like Moonglade get < 1).
 
-export const MAP_W = 121;
+export const MAP_W = 130;
 export const MAP_H = 118;
 
 type Pt = [number, number];
@@ -59,7 +59,11 @@ export const COASTS: { continent: 'Kalimdor' | 'Eastern Kingdoms'; poly: Pt[] }[
     continent: 'Eastern Kingdoms',
     poly: [
       [85.3, 50], [91, 48.6], [96.7, 48.6], [100.3, 49.3], [101, 58.4], [103.1, 59.9], [106, 62.7], [107.4, 66.3], [108.1, 69.9],
-      [109.6, 73.4], [110.3, 77], [112.4, 80.6], [113.9, 84.1], [115.3, 87], [113.9, 90.6], [113.1, 94.1], [111, 97], [108.1, 99.9],
+      [109.6, 73.4],
+      // Riverglades, new in Forever: east of Redridge, south of the Badlands. Not on the classic map, so
+      // this coast is a guess at its size (about Stranglethorn's) rather than a tracing.
+      [113, 72.6], [117.5, 72.8], [121.5, 74.5], [124.5, 77], [126.5, 80.5], [127, 84.5], [125.5, 88.5],
+      [122, 91.5], [118, 92.5], [115, 91.5], [113.9, 90.6], [113.1, 94.1], [111, 97], [108.1, 99.9],
       [103.9, 100.6], [99.6, 101.3], [95.3, 101.3], [93.1, 102.7], [92.4, 106.3], [91, 108.4], [87.4, 109.9], [83.9, 111.3], [81, 114.1],
       [78.9, 115.6], [76.7, 114.1], [77.4, 110.6], [79.6, 107], [78.1, 103.4], [73.9, 97.7], [71.7, 95.6], [70.3, 92.7], [71, 88.4],
       [73.1, 86.3], [75.3, 84.1], [74.6, 80.6], [75.3, 75.6], [74.6, 71.3], [73.9, 67], [74, 61], [76, 58.5], [81, 57.5],
@@ -82,6 +86,7 @@ export const ZONES: Record<string, MapZone> = {
   'Moonglade': { at: [29.5, 19.2], color: '#4f7a5e', weight: 0.5 },
   'Winterspring': { at: [39.5, 24], color: '#8c9db5' },
   'Felwood': { at: [23.5, 32], color: '#4d5a32' },
+  'Mount Hyjal': { at: [35, 34], color: '#4a6e4e', weight: 0.75 }, // new in Forever: south of Winterspring, above Felwood
   'Ashenvale': { at: [25, 45], color: '#35604a' },
   'Azshara': { at: [45, 39], color: '#7a5a78', weight: 0.9 },
   'Stonetalon Mountains': { at: [14, 52], color: '#6b6352' },
@@ -89,6 +94,7 @@ export const ZONES: Record<string, MapZone> = {
   'The Barrens': { at: [29.5, 65], color: '#9a8650', weight: 1.2 },
   'Durotar': { at: [40.5, 55], color: '#a0603e', weight: 0.65 },
   'Mulgore': { at: [19, 70], color: '#7d8c48', weight: 0.9 },
+  "Shen'dralas": { at: [16, 77.5], color: '#5e6e58', weight: 0.65 }, // new in Forever: south of Desolace
   'Dustwallow Marsh': { at: [35.5, 78], color: '#4a6052', weight: 0.85 },
   'Feralas': { at: [11.5, 83], color: '#3e6a3a' },
   'Thousand Needles': { at: [29, 88.5], color: '#a07a52' },
@@ -112,6 +118,7 @@ export const ZONES: Record<string, MapZone> = {
   'Burning Steppes': { at: [96, 77.5], color: '#6e3a30', weight: 0.9 },
   'Elwynn Forest': { at: [81, 83.5], color: '#4e8048' },
   'Redridge Mountains': { at: [103, 83], color: '#8a6648', weight: 0.8 },
+  'Riverglades': { at: [119.5, 82], color: '#4f7a6a', weight: 1.05 },
   'Westfall': { at: [74, 91.5], color: '#a8984e', weight: 0.8 },
   'Duskwood': { at: [83.5, 90.5], color: '#33473e', weight: 0.9 },
   'Deadwind Pass': { at: [91, 93], color: '#5a5650', weight: 0.5 },

@@ -334,31 +334,52 @@ async function updateForever(newPosts) {
     return out;
   });
 
-  // Achievements carry exact completion times. Only check characters who logged in since the last sync.
-  if (!isBaseline && since) {
-    const played = members.filter((m) => m.lastLogin && m.lastLogin > since && prevByName.has(m.name));
-    const sinceMs = new Date(since).getTime();
-    let achievementCount = 0;
-    await mapLimit(played, 8, async (m) => {
-      try {
-        const data = await api(`/profile/wow/character/${encodeURIComponent(m.slug)}/achievements`);
-        for (const a of data.achievements ?? []) {
-          if (!a.completed_timestamp || a.completed_timestamp <= sinceMs || !a.achievement?.name) continue;
-          fresh.push({
-            type: 'achievement',
-            at: new Date(a.completed_timestamp).toISOString(),
-            name: m.name,
-            classId: m.classId,
-            achievement: a.achievement.name,
-          });
-          achievementCount++;
-        }
-      } catch {
-        // A missing achievements page shouldn't block the rest of the sync.
+  // Zone explorations ("Explore <Zone>") are kept for good in `explored`, separate from the activity
+  // feed, which is capped at 200 events and mostly level-ups. The first sync without `explored` reads
+  // every member's full achievement list to fill it; after that, the same fetch that finds new
+  // achievements tops it up. Continent and world metas ("Explore Kalimdor") aren't zones.
+  const NOT_ZONES = new Set(['Azeroth', 'Kalimdor', 'Eastern Kingdoms']);
+  const explored = new Map((prev?.explored ?? []).map((e) => [`${e.name}|${e.zone}`, e]));
+  const backfill = !prev?.explored;
+  const recordExplore = (m, a) => {
+    const zone = /^Explore (.+)$/.exec(a.achievement?.name ?? '')?.[1];
+    if (!zone || NOT_ZONES.has(zone) || !a.completed_timestamp) return;
+    const key = `${m.name}|${zone}`;
+    if (!explored.has(key)) explored.set(key, { name: m.name, zone, at: new Date(a.completed_timestamp).toISOString() });
+  };
+
+  // Achievements carry exact completion times. Only check characters who logged in since the last
+  // sync, plus everyone level 10 and up (the API's floor) on the one-time explorations backfill.
+  const played = !isBaseline && since ? members.filter((m) => m.lastLogin && m.lastLogin > since && prevByName.has(m.name)) : [];
+  const playedNames = new Set(played.map((m) => m.name));
+  const toFetch = backfill ? members.filter((m) => (m.level ?? 0) >= 10) : played;
+  const sinceMs = since ? new Date(since).getTime() : Infinity;
+  let achievementCount = 0;
+  let achievementFailures = 0;
+  await mapLimit(toFetch, 8, async (m) => {
+    try {
+      const data = await api(`/profile/wow/character/${encodeURIComponent(m.slug)}/achievements`);
+      for (const a of data.achievements ?? []) {
+        recordExplore(m, a);
+        if (!playedNames.has(m.name)) continue;
+        if (!a.completed_timestamp || a.completed_timestamp <= sinceMs || !a.achievement?.name) continue;
+        fresh.push({
+          type: 'achievement',
+          at: new Date(a.completed_timestamp).toISOString(),
+          name: m.name,
+          classId: m.classId,
+          achievement: a.achievement.name,
+        });
+        achievementCount++;
       }
-    });
-    console.log(`  ${played.length} character(s) played since last sync, ${achievementCount} achievement(s)`);
-  }
+    } catch {
+      // A missing achievements page shouldn't block the rest of the sync.
+      achievementFailures++;
+    }
+  });
+  if (played.length) console.log(`  ${played.length} character(s) played since last sync, ${achievementCount} achievement(s)`);
+  if (backfill) console.log(`  explorations backfill: read ${toFetch.length - achievementFailures} of ${toFetch.length} achievement lists`);
+  else if (achievementFailures) console.warn(`  ${achievementFailures} achievement list(s) failed to load`);
   if (isBaseline) console.log('  no previous roster, recording baseline (no activity or ding posts this run)');
 
   // Daily level snapshots (last 31 days) power "levels gained this week".
@@ -366,6 +387,7 @@ async function updateForever(newPosts) {
   history[day] = Object.fromEntries(members.filter((m) => m.level != null).map((m) => [m.name, m.level]));
   for (const d of Object.keys(history).sort().slice(0, -31)) delete history[d];
 
+  const currentNames = new Set(members.map((m) => m.name));
   const dinged = fresh.filter((e) => e.type === 'level' && e.to >= maxLevel && e.from < maxLevel);
   if (dinged.length) {
     const names = dinged.map((e) => e.name);
@@ -387,6 +409,8 @@ async function updateForever(newPosts) {
     maxLevel,
     members,
     activity: [...fresh, ...activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 200),
+    // Oldest first; goats who have left the guild drop off
+    explored: [...explored.values()].filter((e) => currentNames.has(e.name)).sort((a, b) => a.at.localeCompare(b.at) || a.name.localeCompare(b.name)),
     history,
   });
   console.log(

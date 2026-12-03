@@ -23,6 +23,7 @@ interface RosterFile {
   maxLevel: number;
   members: ForeverMember[];
   activity?: ActivityEvent[];
+  explored?: { name: string; zone: string; at: string }[]; // every zone exploration, kept for good
   history?: Record<string, Record<string, number>>; // day -> name -> level
 }
 
@@ -253,31 +254,40 @@ function newcomers(f: RosterFile, members: RosterRow[]): Newcomer[] {
     .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || a.name.localeCompare(b.name));
 }
 
-/** "Field notes": achievements from the activity feed, split into zones explored ("Explore X") and
- *  everything else, grouped by name. Each group lists who earned it and when, oldest first. The feed
- *  is a rolling window, so `since` is the oldest event in it, not the start of the game. */
+/** "Field notes": zones explored, and other achievements, grouped by name. Each group lists who
+ *  earned it and when, oldest first. Zones come from `explored`, the permanent list the sync keeps,
+ *  when it exists (`complete`); before the first sync that fills it, they come from the activity feed
+ *  like the rest. The feed is a rolling window, so `since` is its oldest event, not the start of the game. */
 export interface FieldNote {
   title: string;
   latest: string; // ISO timestamp of the newest entry
   by: { name: string; classId: number | null; at: string }[];
 }
+const NOT_ZONES = new Set(['Azeroth', 'Kalimdor', 'Eastern Kingdoms']);
 function fieldNotes(f: RosterFile) {
   const events = f.activity ?? [];
+  const complete = Array.isArray(f.explored);
+  const classOf = new Map(f.members.map(m => [m.name, m.classId]));
   const zones = new Map<string, FieldNote>();
   const badges = new Map<string, FieldNote>();
+  const add = (map: Map<string, FieldNote>, title: string, by: FieldNote['by'][number]) => {
+    const note = map.get(title) ?? { title, latest: by.at, by: [] };
+    note.by.push(by);
+    if (by.at > note.latest) note.latest = by.at;
+    map.set(title, note);
+  };
+  for (const e of complete ? f.explored! : []) add(zones, e.zone, { name: e.name, classId: classOf.get(e.name) ?? null, at: e.at });
   for (const e of [...events].reverse()) {
     if (e.type !== 'achievement') continue;
     const zone = /^Explore (.+)$/.exec(e.achievement)?.[1];
-    const map = zone ? zones : badges;
-    const title = zone ?? e.achievement;
-    const note = map.get(title) ?? { title, latest: e.at, by: [] };
-    note.by.push({ name: e.name, classId: e.classId, at: e.at });
-    if (e.at > note.latest) note.latest = e.at;
-    map.set(title, note);
+    const isZone = zone != null && !NOT_ZONES.has(zone);
+    if (isZone && complete) continue;
+    add(isZone ? zones : badges, isZone ? zone : e.achievement, { name: e.name, classId: e.classId, at: e.at });
   }
+  for (const z of zones.values()) z.by.sort((a, b) => a.at.localeCompare(b.at));
   const newestFirst = (a: FieldNote, b: FieldNote) => b.latest.localeCompare(a.latest);
   const since = events.reduce<string | null>((min, e) => (min == null || e.at < min ? e.at : min), null);
-  return { since, zones: [...zones.values()].sort(newestFirst), badges: [...badges.values()].sort(newestFirst) };
+  return { since, complete, zones: [...zones.values()].sort(newestFirst), badges: [...badges.values()].sort(newestFirst) };
 }
 
 function build(f: RosterFile) {

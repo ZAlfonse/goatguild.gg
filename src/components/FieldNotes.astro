@@ -1,9 +1,10 @@
 ---
-// "Field notes": the herd's achievements from the roster feed. Zones explored get a flag (in class
-// colors) on a pixel map of Kalimdor and the Eastern Kingdoms (see azerothMap.ts), plus one tile per zone.
-// Everything else (professions, class titles, Spelunker) is a short list below.
-// Built from `fieldNotes` in foreverRoster.ts. The feed keeps the last 200 events, so this is a
-// rolling window, and the copy says so.
+// "Field notes": the herd's achievements. Zones explored get flags (in class colors) on a pixel map of
+// Kalimdor and the Eastern Kingdoms (see azerothMap.ts), plus one tile per zone. Everything else
+// (professions, class titles, Spelunker) is a short list below.
+// Built from `fieldNotes` in foreverRoster.ts. Zones come from the sync's permanent explorations list
+// once it exists (`complete`); until then, and always for the other achievements, from the roster
+// feed, which keeps the last 200 events. The copy says which.
 import { foreverRoster as r, nameClass, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 import { MAP_W, MAP_H, COASTS, ZONES, ZONE_ALIASES } from '../data/azerothMap';
@@ -19,11 +20,17 @@ const since = notes?.since ? fmt(notes.since) : null;
 
 const explorations = zones.reduce((s, z) => s + z.by.length, 0);
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const complete = notes?.complete ?? false;
+const TOTAL_ZONES = Object.keys(ZONES).length;
 const crowded = [...zones].sort((a, b) => b.by.length - a.by.length)[0];
-const headline = zones.length === 0
-  ? 'No new zones explored in the recent feed. The map is holding still.'
-  : `${plural(zones.length, 'zone', 'zones')} explored since ${since}.` +
-    (crowded && crowded.by.length > 1 ? ` ${crowded.by.length} goats explored ${crowded.title}.` : '');
+const mostVisited = crowded && crowded.by.length > 1 ? ` ${crowded.by.length} goats have been through ${crowded.title}.` : '';
+const headline = complete
+  ? zones.length === 0
+    ? 'No zones explored yet. The map is holding still.'
+    : `The herd has explored ${zones.length} of ${TOTAL_ZONES} zones.${mostVisited}`
+  : zones.length === 0
+    ? 'No new zones explored in the recent feed. The map is holding still.'
+    : `${plural(zones.length, 'zone', 'zones')} explored since ${since}.${mostVisited}`;
 
 // ---- The map: both continents rasterized onto a pixel grid, colored by nearest zone ----
 const explored = new Map(zones.map(z => [ZONE_ALIASES[z.title] ?? z.title, z]));
@@ -98,21 +105,29 @@ for (let y = 0; y < MAP_H; y++) {
 const zoneGroups = [...byZone.entries()].map(([name, runs]) => {
   const b = box.get(name)!;
   const z = explored.get(name);
-  return { name, runs, box: `${b.x0} ${b.y0} ${b.x1 - b.x0} ${b.y1 - b.y0}`, tip: z ? `${plural(z.by.length, 'flag', 'flags')}` : 'Not explored in the recent feed' };
+  return { name, runs, box: `${b.x0} ${b.y0} ${b.x1 - b.x0} ${b.y1 - b.y0}`, tip: z ? plural(z.by.length, 'goat', 'goats') : complete ? 'Not explored yet' : 'Not explored in the recent feed' };
 });
 
 // Flags and labels are drawn in screen pixels and scaled by the script to stay the same size at
 // every zoom. S0 is the scale for the map at its usual 672px width, for before the script runs.
 const S0 = MAP_W / 672;
+// A zone shows flags for its first few explorers and a "+N" for the rest.
 const FLAG_GAP = 13;
+const FLAGS_SHOWN = 3;
 const markers = [...explored.entries()]
   .filter(([name]) => ZONES[name])
   .map(([name, z]) => {
     const [ax, ay] = ZONES[name].at;
-    const n = z.by.length;
-    const flags = z.by.map((b, i) => ({ ...b, dx: -((n - 1) * FLAG_GAP) / 2 + i * FLAG_GAP }));
-    return { name, title: z.title, flags, x: ax, y: ay };
+    const shown = z.by.slice(0, FLAGS_SHOWN);
+    const rest = z.by.slice(FLAGS_SHOWN);
+    const width = (shown.length - 1) * FLAG_GAP + (rest.length ? 16 : 0);
+    const flags = shown.map((b, i) => ({ ...b, dx: -width / 2 + i * FLAG_GAP }));
+    const more = rest.length
+      ? { dx: -width / 2 + shown.length * FLAG_GAP - 2, n: rest.length, names: rest.map(b => `${b.name} ${fmt(b.at)}`) }
+      : null;
+    return { name, title: z.title, flags, more, x: ax, y: ay };
   });
+const TILE_NAMES = 4; // explorers listed per zone tile, earliest first
 const label = (s: string) => s.replace(/^The /, '');
 const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(name));
 ---
@@ -158,7 +173,7 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
             <rect class="fn-sea" width={MAP_W} height={MAP_H} fill="#0b0e1c" />
             {sea.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} pointer-events="none" />)}
             <text x="34" y="10" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="middle" letter-spacing="0.3" pointer-events="none">KALIMDOR</text>
-            <text x="119" y="113" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="end" letter-spacing="0.3" pointer-events="none">EASTERN KINGDOMS</text>
+            <text x="128" y="113" class="fn-continent font-pixel" font-size="2.6" fill="#434c78" text-anchor="end" letter-spacing="0.3" pointer-events="none">EASTERN KINGDOMS</text>
             {zoneGroups.map(z => (
               <g class="fn-zone" data-zone={z.name} data-box={z.box} data-tip={z.tip}>
                 {z.runs.map(p => <rect x={p.x} y={p.y} width={p.w} height="1" fill={p.fill} />)}
@@ -188,6 +203,16 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
                     <rect x="-3" y="0" width="6" height="2" fill="#0b0e1c" fill-opacity="0.6" />
                   </g>
                 ))}
+                {m.more && (
+                  <g
+                    class="fn-more" tabindex="0" role="button" transform={`translate(${m.more.dx} 0)`}
+                    data-zone={m.name} data-title={m.title} data-names={JSON.stringify(m.more.names)}
+                    aria-label={`${plural(m.more.n, 'more goat', 'more goats')} explored ${m.title}`}
+                  >
+                    <rect x="-2" y="-16" width={m.more.n > 9 ? 26 : 20} height="18" fill="none" pointer-events="all" />
+                    <text y="-6" class="fn-label" shape-rendering="auto">{`+${m.more.n}`}</text>
+                  </g>
+                )}
               </g>
             ))}
           </svg>
@@ -198,7 +223,10 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
           <div class="fn-tip" role="tooltip" hidden></div>
         </div>
         <figcaption class="mt-1.5 text-xs text-gray-500 text-center">
-          Flags mark zones explored since {since}, in class colors. The map is drawn from memory, not surveyed.
+          {complete
+            ? <>Flags mark the first goats to explore each zone, in class colors.</>
+            : <>Flags mark zones explored since {since}, in class colors.</>}
+          The map is traced by hand, not surveyed.
           {offMap.length > 0 && <> Not on this map yet: {offMap.join(', ')}.</>}
         </figcaption>
       </figure>
@@ -218,12 +246,15 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
                 <span class="font-display text-base text-gray-100 leading-tight">{z.title}</span>
               </p>
               <ul class="mt-1.5 space-y-0.5 text-xs">
-                {z.by.map(b => (
+                {z.by.slice(0, TILE_NAMES).map(b => (
                   <li class="flex justify-between gap-2">
                     <span class={`truncate font-medium ${nameClass(b.classId)}`}>{b.name}</span>
                     <span class="text-gray-500 shrink-0">{fmt(b.at)}</span>
                   </li>
                 ))}
+                {z.by.length > TILE_NAMES && (
+                  <li class="text-gray-500">and {plural(z.by.length - TILE_NAMES, 'other', 'others')}</li>
+                )}
               </ul>
             </li>
           ))}
@@ -250,7 +281,9 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
     </div>
 
     <p class="text-xs text-gray-500 mt-4">
-      From the roster feed, which keeps the last 200 events. Older notes fall off the back of the map.
+      {complete
+        ? 'Zones come from each goat\'s achievements and stay on the map. Everything under Also earned is from the roster feed, which keeps the last 200 events.'
+        : 'From the roster feed, which keeps the last 200 events. Older notes fall off the back of the map.'}
     </p>
   </div>
 )}
@@ -260,7 +293,8 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
   .fn-zone { cursor: zoom-in; transition: filter 0.15s; }
   .fn-zone:hover, .fn-zone[data-active] { filter: brightness(1.3); }
   .fn-map[data-zoomed] .fn-sea { cursor: zoom-out; }
-  .fn-flag { cursor: pointer; outline: none; }
+  .fn-flag, .fn-more { cursor: pointer; outline: none; }
+  .fn-more:focus-visible rect { stroke: #FFC20E; stroke-width: 1.5px; }
   .fn-flag:hover rect:not(:first-child), .fn-flag:focus-visible rect:not(:first-child) { filter: brightness(1.25); }
   .fn-flag:focus-visible rect:first-child { stroke: #FFC20E; stroke-width: 1.5px; }
 
@@ -397,6 +431,29 @@ const unexploredNames = Object.entries(ZONES).filter(([name]) => !explored.has(n
       };
       flag.addEventListener('click', go);
       flag.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    root.querySelectorAll<SVGGElement>('.fn-more').forEach(more => {
+      const d = more.dataset;
+      const names: string[] = JSON.parse(d.names!);
+      const show = () => showTip(more, el => {
+        el.append(span(`Also in ${d.title}`, 'block text-gray-500 mb-0.5'));
+        const list = names.length > 8 ? [...names.slice(0, 7), `and ${names.length - 7} others`] : names;
+        for (const n of list) el.append(span(n, 'block text-gray-200'));
+      });
+      more.addEventListener('pointerenter', show);
+      more.addEventListener('focus', show);
+      more.addEventListener('pointerleave', hideTip);
+      more.addEventListener('blur', hideTip);
+      const go = () => {
+        const z = zoneEl(d.zone!);
+        if (z && z !== active) zoomTo(z, show);
+        else show();
+      };
+      more.addEventListener('click', go);
+      more.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
       });
     });
