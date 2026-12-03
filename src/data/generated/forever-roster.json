@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T23:17:19.331Z",
+  "updatedAt": "2026-12-03T00:17:22.439Z",
   "maxLevel": 60,
   "members": [
     {
@@ -45,12 +45,12 @@
     {
       "name": "Mako Blade",
       "slug": "mako-blade",
-      "level": 29,
+      "level": 30,
       "classId": 4,
       "rank": 3,
       "lastLogin": "2026-12-02T10:11:58.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-02T16:17:22.715Z"
+      "lastLevelUp": "2026-12-03T00:17:22.439Z"
     },
     {
       "name": "Zet Blade",
@@ -175,12 +175,12 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 47,
+      "level": 48,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-02T22:58:19.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-02T04:32:50.910Z"
+      "lastLevelUp": "2026-12-03T00:17:22.439Z"
     },
     {
       "name": "Oom Athurman",
@@ -245,12 +245,12 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 49,
+      "level": 50,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-02T03:23:43.000Z",
+      "lastLogin": "2026-12-02T23:34:44.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-01T08:17:21.625Z"
+      "lastLevelUp": "2026-12-02T23:34:44.000Z"
     },
     {
       "name": "Tommy Masala",
@@ -395,12 +395,12 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 43,
+      "level": 44,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-02T22:59:39.000Z",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-02T16:17:22.715Z"
+      "lastLevelUp": "2026-12-03T00:17:22.439Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -435,12 +435,12 @@
     {
       "name": "Tug Tumper",
       "slug": "tug-tumper",
-      "level": 40,
+      "level": 41,
       "classId": 3,
       "rank": 5,
       "lastLogin": "2026-12-02T23:03:01.000Z",
       "firstSeen": "2026-11-30",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-03T00:17:22.439Z"
     },
     {
       "name": "Ten Zien",
@@ -494,6 +494,61 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-03T00:17:22.439Z",
+      "approx": true,
+      "after": "2026-12-02T23:17:19.331Z",
+      "name": "Mako Blade",
+      "classId": 4,
+      "from": 29,
+      "to": 30
+    },
+    {
+      "type": "level",
+      "at": "2026-12-03T00:17:22.439Z",
+      "approx": true,
+      "after": "2026-12-02T23:17:19.331Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "type": "level",
+      "at": "2026-12-03T00:17:22.439Z",
+      "approx": true,
+      "after": "2026-12-02T23:17:19.331Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 43,
+      "to": 44
+    },
+    {
+      "type": "level",
+      "at": "2026-12-03T00:17:22.439Z",
+      "approx": true,
+      "after": "2026-12-02T23:17:19.331Z",
+      "name": "Tug Tumper",
+      "classId": 3,
+      "from": 40,
+      "to": 41
+    },
+    {
+      "type": "level",
+      "at": "2026-12-02T23:34:44.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 49,
+      "to": 50
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-02T23:32:27.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "achievement": "Explore Un'Goro Crater"
+    },
     {
       "type": "level",
       "at": "2026-12-02T16:17:22.715Z",
@@ -2328,66 +2383,6 @@
       "classId": 1,
       "from": 41,
       "to": 42
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T08:17:20.623Z",
-      "approx": true,
-      "after": "2026-11-24T07:17:20.630Z",
-      "name": "Hobo Magemon",
-      "classId": 8,
-      "from": 32,
-      "to": 33
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T08:17:20.623Z",
-      "approx": true,
-      "after": "2026-11-24T07:17:20.630Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "from": 9,
-      "to": 11
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T04:17:19.964Z",
-      "approx": true,
-      "after": "2026-11-24T03:17:21.207Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 36,
-      "to": 37
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T04:17:19.964Z",
-      "approx": true,
-      "after": "2026-11-24T03:17:21.207Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T04:17:19.964Z",
-      "approx": true,
-      "after": "2026-11-24T03:17:21.207Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-11-24T04:17:19.964Z",
-      "approx": true,
-      "after": "2026-11-24T03:17:21.207Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "from": 57,
-      "to": 58
     }
   ],
   "history": {
@@ -2916,7 +2911,7 @@
       "Chieph Beef": 60,
       "Turb Low": 46,
       "Malanyr Malafjar": 23,
-      "Mako Blade": 29,
+      "Mako Blade": 30,
       "Zet Blade": 58,
       "Lia Valentine": 58,
       "Bloolust Jadebreaker": 53,
@@ -2929,14 +2924,14 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 47,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 47,
+      "Gar Jon": 48,
       "Oom Athurman": 50,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
       "Mully Midrange": 60,
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 49,
+      "Fillibuster Picklelord": 50,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 47,
@@ -2951,11 +2946,11 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 43,
+      "Dunka Dunka": 44,
       "Lunch Mcbox": 31,
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
-      "Tug Tumper": 40,
+      "Tug Tumper": 41,
       "Ten Zien": 10,
       "Ketchup Tom": 33,
       "Lionhart Tayrona": 16,
