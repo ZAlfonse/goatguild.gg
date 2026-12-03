@@ -2,7 +2,7 @@
 // Homepage "The Climb to 60": live WoW: Forever stats, activity feed, weekly climbers, top levels.
 import ActivityFeed from './ActivityFeed.astro';
 import ClimbTrail from './ClimbTrail.astro';
-import { foreverRoster as r, nameClass } from '../data/foreverRoster';
+import { foreverRoster as r, nameClass, goatHref } from '../data/foreverRoster';
 
 const maxLevel = r?.maxLevel ?? 60; // captured for use inside map callbacks
 // Goats who joined after the first roster snapshot, for a small line under the headcount
@@ -52,7 +52,7 @@ const firstDayLabel = firstDay
               <ol class="space-y-1.5">
                 {r.climbers.map(m => (
                   <li class="flex items-center gap-2 text-sm">
-                    <span class={`flex-1 truncate font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+                    <a href={goatHref(m)} class={`flex-1 truncate font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
                     <ClimbTrail trail={m.trail} max={r.trailMax} classId={m.classId} name={m.name} />
                     <span class="w-7 text-right tabular-nums font-medium text-emerald-400">+{m.gainedThisWeek}</span>
                   </li>
@@ -66,7 +66,7 @@ const firstDayLabel = firstDay
               {r.members.slice(0, 5).map((m, i) => (
                 <li class="flex items-center gap-2 text-sm">
                   <span class="w-4 text-right tabular-nums text-gray-600">{i + 1}</span>
-                  <span class={`flex-1 truncate font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+                  <a href={goatHref(m)} class={`flex-1 truncate font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
                   <span class={`tabular-nums font-medium ${m.level >= maxLevel ? 'text-goat-gold font-bold' : 'text-gray-300'}`}>{m.level}</span>
                 </li>
               ))}

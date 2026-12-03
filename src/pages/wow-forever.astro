@@ -10,7 +10,7 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 import ClassSprite from '../components/ClassSprite.astro';
 import ClimbTrail from '../components/ClimbTrail.astro';
 import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
-import { foreverRoster as r, nameClass, classKey, classBg, classText, timeAgo } from '../data/foreverRoster';
+import { foreverRoster as r, nameClass, classKey, classBg, classText, timeAgo, goatHref } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 import { classInterest, roleInterest, factionInterest, totalResponses } from '../data/wowForever';
 
@@ -54,7 +54,7 @@ const busiestLine = !busiest || busiest.count === 0
       <p class="eyebrow mb-4">WoW: Forever</p>
       <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">The Forever Roster</h1>
       <p class="text-base md:text-lg text-gray-300 max-w-2xl mx-auto">
-        Every goat in WoW: Forever, how high they've climbed, and who's leveling fastest this week.
+        Every goat in WoW: Forever, how high they've climbed, and who's leveling fastest this week. Each name has its own page.
       </p>
     </div>
   </ParallaxSky>
@@ -123,7 +123,7 @@ const busiestLine = !busiest || busiest.count === 0
                           <div class="flex items-center gap-3">
                             <ClassSprite cls={cls} class="roster-goat" />
                             <div class="min-w-0">
-                              <div class={`font-medium ${nameClass(m.classId)}`}>{m.name}</div>
+                              <a href={goatHref(m)} class={`font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
                               {cls && <div class="text-xs text-gray-500">{cap(cls)}</div>}
                             </div>
                           </div>
@@ -169,7 +169,7 @@ const busiestLine = !busiest || busiest.count === 0
                   {r.climbers.map((m, i) => (
                     <li class="flex items-center gap-2 text-sm">
                       <span class="w-4 text-right tabular-nums text-gray-600">{i + 1}</span>
-                      <span class={`flex-1 truncate font-medium ${nameClass(m.classId)}`}>{m.name}</span>
+                      <a href={goatHref(m)} class={`flex-1 truncate font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
                       <ClimbTrail trail={m.trail} max={r.trailMax} classId={m.classId} name={m.name} />
                       <span class="text-gray-500 tabular-nums text-xs">lv {m.level}</span>
                       <span class="w-8 text-right text-emerald-400 tabular-nums font-medium">+{m.gainedThisWeek}</span>

@@ -1,0 +1,293 @@
+---
+// One page per goat on the WoW: Forever roster: level, the climb day by day, zones explored,
+// their own activity, and where they sit in the herd. Everything comes from the roster sync.
+import Layout from '../../layouts/Layout.astro';
+import ParallaxSky from '../../components/ParallaxSky.astro';
+import ClassSprite from '../../components/ClassSprite.astro';
+import ClassSpriteDefs from '../../components/ClassSpriteDefs.astro';
+import ClimbTrail from '../../components/ClimbTrail.astro';
+import ActivityFeed from '../../components/ActivityFeed.astro';
+import {
+  foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, type RosterRow,
+} from '../../data/foreverRoster';
+import { CLASS_HEX } from '../../data/classSprites';
+
+export function getStaticPaths() {
+  return (foreverRoster?.members ?? []).map(m => ({ params: { slug: goatSlug(m) }, props: { name: m.name } }));
+}
+
+const r = foreverRoster!;
+const { name } = Astro.props as { name: string };
+const index = r.members.findIndex(m => m.name === name);
+const m = r.members[index] as RosterRow;
+const maxLevel = r.maxLevel;
+const cls = classKey(m.classId);
+const hex = CLASS_HEX[cls ?? ''] ?? '#c9ccd6';
+const cap = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const tz = 'America/New_York';
+const fmtDay = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const fmtIso = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: tz });
+const ordinal = (n: number) => {
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+};
+
+// Each goat gets its own sky: the seed comes from the name
+const seed = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 9973;
+const atCap = m.level >= maxLevel;
+
+// Summit arrival: goats that arrived in the same sync share a place
+let place = 0;
+const summitPlace = r.summit.reduce<number | null>((found, a, i) => {
+  if (i === 0 || a.sort !== r.summit[i - 1].sort) place++;
+  return a.name === name ? place : found;
+}, null);
+const arrival = r.summit.find(a => a.name === name);
+const arrivedOn = arrival ? (arrival.at ? fmtIso(arrival.at) : arrival.day ? fmtDay(arrival.day) : null) : null;
+
+// The climb: level on every daily snapshot the goat appears in
+const days = Object.keys(r.history).sort();
+const levels = days
+  .filter(d => r.history[d][name] != null)
+  .map((d, i, arr) => {
+    const level = r.history[d][name];
+    const prev = i > 0 ? r.history[arr[i - 1]][name] : null;
+    return { day: d, level, gained: prev != null ? Math.max(0, level - prev) : 0 };
+  });
+const firstLevel = levels[0]?.level ?? m.level;
+const climbed = m.level - firstLevel;
+const bestDay = levels.reduce<(typeof levels)[number] | null>((b, d) => (d.gained > (b?.gained ?? 0) ? d : b), null);
+
+// Zones and the goat's own events (the feed keeps the last 200 for the whole guild)
+const zones = r.explored.filter(e => e.name === name).sort((a, b) => b.at.localeCompare(a.at));
+const events = r.allActivity.filter(e => e.name === name);
+const herdZones = new Set(r.explored.map(e => e.zone)).size;
+const firstToZone = new Set(
+  zones
+    .filter(z => !r.explored.some(e => e.zone === z.zone && e.at < z.at))
+    .map(z => z.zone),
+);
+
+// Company on the climb
+const rope = r.ropeTeams.find(t => t.a.name === name || t.b.name === name);
+const partner = rope ? (rope.a.name === name ? rope.b : rope.a) : null;
+const partnerMember = partner ? r.members.find(x => x.name === partner.name) : null;
+const newcomer = r.newcomers.find(n => n.name === name);
+const above = index > 0 ? r.members[index - 1] : null;
+const below = index < r.members.length - 1 ? r.members[index + 1] : null;
+const sameLevel = r.members.filter(x => x.level === m.level && x.name !== name);
+// Standing by level, so goats at the same level share a place
+const standing = r.members.filter(x => x.level > m.level).length + 1;
+
+// Goats that arrived in the same sync
+const arrivedWith = arrival ? r.summit.filter(a => a.sort === arrival.sort && a.name !== name).map(a => a.name) : [];
+const PLACES = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+const placeWord = (n: number) => PLACES[n - 1] ?? ordinal(n);
+const headline = atCap
+  ? summitPlace && arrivedOn
+    ? `At level ${maxLevel} since ${arrivedOn}. ` +
+      (arrivedWith.length
+        ? `${summitPlace === 1 ? 'Arrived first' : `Arrived ${placeWord(summitPlace)} in the register`}, in the same sync as ${arrivedWith.join(' and ')}.`
+        : `The ${placeWord(r.summit.filter(x => x.sort < arrival!.sort).length + 1)} goat to reach the summit.`)
+    : `At level ${maxLevel}. The summit, reached.`
+  : `${plural(maxLevel - m.level, 'level', 'levels')} short of ${maxLevel}.` +
+    (m.gainedThisWeek > 0 ? ` Up ${m.gainedThisWeek} this week.` : ' No levels this week. Grazing, presumably.');
+
+// Chart sizing: columns scale from just below the lowest level so small climbs still show
+const floor = Math.max(0, Math.min(...levels.map(l => l.level)) - 5);
+const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - floor)) * 100);
+---
+
+<Layout title={`${name}, level ${m.level}${cls ? ` ${cap(cls)}` : ''}`} description={`${name} on the Goat Guild WoW: Forever roster: level ${m.level}, the climb so far, and zones explored.`}>
+  <ClassSpriteDefs />
+  <ParallaxSky artHeight={96} goatAt={0.12 + (seed % 5) * 0.03} moonAt={0.84} moonHigh={0.3} seed={seed} snow flag={atCap} class="h-[380px] md:h-[420px] -mt-[67px]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 md:pt-32 text-center">
+      <p class="eyebrow mb-3"><a href="/wow-forever" class="hover:text-goat-moon transition-colors">The Forever Roster</a></p>
+      <div class="flex items-center justify-center gap-4 mb-3">
+        <ClassSprite cls={cls} scale={4} class="goat-bob" />
+        <h1 class={`font-display text-4xl md:text-6xl font-bold tracking-wide hero-title ${nameClass(m.classId)}`}>{name}</h1>
+      </div>
+      <p class="text-base md:text-lg text-gray-300">
+        Level <span class={`tabular-nums font-semibold ${atCap ? 'text-goat-gold' : 'text-gray-100'}`}>{m.level}</span>
+        {cls && <> {cap(cls)}</>}
+        <span class="text-gray-500"> · </span>
+        {sameLevel.length > 0 && 'tied '}<span class="tabular-nums">{ordinal(standing)}</span> of <span class="tabular-nums">{r.total}</span> on the roster
+      </p>
+    </div>
+  </ParallaxSky>
+
+  <section class="relative">
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">
+
+      <!-- Level and headline -->
+      <div class={`panel p-5 mb-8 reveal ${atCap ? 'panel-gold' : ''}`}>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <p class="text-gray-200">{headline}</p>
+          <span class="text-xs text-gray-500 tabular-nums">{m.level} / {maxLevel}</span>
+        </div>
+        <div class="pixel-track h-4">
+          <div class={`pixel-fill ${atCap ? 'bg-goat-gold' : cls ? classBg[cls] : 'bg-gray-400'}`} style={`width: ${Math.min(100, (m.level / maxLevel) * 100)}%`}></div>
+        </div>
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="panel-inset px-3 py-2">
+            <dt class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">This week</dt>
+            <dd class="flex items-center gap-2 mt-0.5">
+              <span class={`tabular-nums font-semibold ${m.gainedThisWeek > 0 ? 'text-emerald-400' : 'text-gray-500'}`}>{m.gainedThisWeek > 0 ? `+${m.gainedThisWeek}` : '–'}</span>
+              <ClimbTrail trail={m.trail} max={r.trailMax} classId={m.classId} name={name} />
+            </dd>
+          </div>
+          <div class="panel-inset px-3 py-2">
+            <dt class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">Last ding</dt>
+            <dd class="mt-0.5 text-gray-200">{m.lastLevelUp ? <time datetime={m.lastLevelUp} data-ago>{timeAgo(m.lastLevelUp)}</time> : '–'}</dd>
+          </div>
+          <div class="panel-inset px-3 py-2">
+            <dt class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">Last seen</dt>
+            <dd class="mt-0.5 text-gray-200">{m.lastLogin ? <time datetime={m.lastLogin} data-ago>{timeAgo(m.lastLogin)}</time> : '–'}</dd>
+          </div>
+          <div class="panel-inset px-3 py-2">
+            <dt class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">{newcomer ? 'Joined' : 'On the roster since'}</dt>
+            <dd class="mt-0.5 text-gray-200">
+              {fmtDay(m.firstSeen)}
+              {newcomer?.joinedAt != null && <span class="text-xs text-gray-500"> at <span class="tabular-nums">{newcomer.joinedAt}</span></span>}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+
+          <!-- The climb, one column per daily snapshot -->
+          {levels.length > 1 && (
+            <div class="panel p-5 reveal">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                <h2 class="section-title text-xl">The climb</h2>
+                <span class="text-sm text-gray-400">
+                  {climbed > 0
+                    ? <>Level <span class="tabular-nums">{firstLevel}</span> to <span class="tabular-nums">{m.level}</span> since {fmtDay(levels[0].day)}.{bestDay && bestDay.gained > 1 && <> Best day: <span class="tabular-nums text-emerald-400">+{bestDay.gained}</span> on {fmtDay(bestDay.day)}.</>}</>
+                    : <>Level <span class="tabular-nums">{m.level}</span> on every snapshot since {fmtDay(levels[0].day)}.</>}
+                </span>
+              </div>
+              <div class="relative h-40">
+                <div class="absolute inset-x-0 top-0 border-t-2 border-dashed border-goat-gold-dark/60" aria-hidden="true"></div>
+                <span class="absolute right-0 -top-5 font-pixel text-[10px] text-goat-gold-dark">{maxLevel}</span>
+                <div class="absolute inset-0 flex items-end gap-1 sm:gap-1.5" role="img" aria-label={`${name}, level per day: ` + levels.map(l => `${fmtDay(l.day)} ${l.level}`).join(', ')}>
+                  {levels.map(l => (
+                    <div class="flex-1 h-full flex flex-col items-center justify-end gap-1" title={`${fmtDay(l.day)}: level ${l.level}${l.gained ? ` (+${l.gained})` : ''}`}>
+                      {l.gained > 0 && <span class="text-[10px] tabular-nums text-emerald-400/90 hidden sm:block">+{l.gained}</span>}
+                      <div
+                        class={`w-full pixel-col ${l.level >= maxLevel ? 'bg-goat-gold' : ''}`}
+                        style={`height: ${colHeight(l.level)}%;${l.level >= maxLevel ? '' : ` background: ${hex}; opacity: ${l.gained > 0 ? 0.95 : 0.55};`}`}
+                      ></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div class="flex gap-1 sm:gap-1.5 mt-2 border-t-2 border-midnight-600 pt-2">
+                {levels.map((l, i) => (
+                  <span class="flex-1 text-center text-[10px] tabular-nums text-gray-500">
+                    <span class="block text-gray-300">{l.level}</span>
+                    {i === 0 || l.day.slice(8) === '01' ? fmtDay(l.day).replace(' ', ' ') : String(Number(l.day.slice(8)))}
+                  </span>
+                ))}
+              </div>
+              <p class="text-xs text-gray-500 mt-3">One column per daily snapshot. Brighter columns gained a level that day. The last one is today, so far.</p>
+            </div>
+          )}
+
+          <!-- Zones explored -->
+          <div class="panel p-5 reveal">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <h2 class="section-title text-xl">Zones explored</h2>
+              <span class="text-sm text-gray-400">
+                {zones.length > 0
+                  ? <><span class="tabular-nums">{zones.length}</span> of the <span class="tabular-nums">{herdZones}</span> the herd has explored.</>
+                  : 'None yet.'}
+              </span>
+            </div>
+            {zones.length > 0 ? (
+              <ul class="grid sm:grid-cols-2 gap-2">
+                {zones.map(z => (
+                  <li class="panel-inset flex items-center gap-3 px-3 py-2 text-sm">
+                    <svg viewBox="0 0 5 7" width="10" height="14" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                      <rect x="0" y="0" width="1" height="7" fill="#9C5A3C" />
+                      <rect x="1" y="0" width="4" height="3" fill={firstToZone.has(z.zone) ? '#FFC20E' : hex} />
+                    </svg>
+                    <span class="flex-1 min-w-0 truncate text-gray-200">{z.zone}</span>
+                    {firstToZone.has(z.zone) && <span class="tag shrink-0">First</span>}
+                    <span class="text-xs tabular-nums text-gray-500 shrink-0">{fmtIso(z.at)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="text-sm text-gray-400">No exploration achievements yet. The map stays folded for now.</p>
+            )}
+            {firstToZone.size > 0 && (
+              <p class="text-xs text-gray-500 mt-3">A gold flag means {name} explored it before anyone else in the guild.</p>
+            )}
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+          <div class="panel p-5 reveal">
+            <h2 class="section-title text-lg mb-4">On the roster</h2>
+            <ul class="space-y-2 text-sm">
+              {above && (
+                <li class="flex items-baseline gap-2">
+                  <span class="w-12 shrink-0 font-pixel text-[10px] uppercase tracking-wider text-gray-500">Above</span>
+                  <a href={goatHref(above)} class={`flex-1 truncate font-medium hover:underline ${nameClass(above.classId)}`}>{above.name}</a>
+                  <span class="text-xs tabular-nums text-gray-400">lv {above.level}</span>
+                </li>
+              )}
+              <li class="flex items-baseline gap-2">
+                <span class="w-12 shrink-0 font-pixel text-[10px] uppercase tracking-wider text-goat-gold">Here</span>
+                <span class={`flex-1 truncate font-medium ${nameClass(m.classId)}`}>{name}</span>
+                <span class="text-xs tabular-nums text-gray-200">lv {m.level}</span>
+              </li>
+              {below && (
+                <li class="flex items-baseline gap-2">
+                  <span class="w-12 shrink-0 font-pixel text-[10px] uppercase tracking-wider text-gray-500">Below</span>
+                  <a href={goatHref(below)} class={`flex-1 truncate font-medium hover:underline ${nameClass(below.classId)}`}>{below.name}</a>
+                  <span class="text-xs tabular-nums text-gray-400">lv {below.level}</span>
+                </li>
+              )}
+            </ul>
+            {sameLevel.length > 0 && (
+              <p class="text-xs text-gray-500 mt-3">
+                Also at {m.level}:{' '}
+                {sameLevel.slice(0, 6).map((x, i) => (
+                  <>{i > 0 && ', '}<a href={goatHref(x)} class={`hover:underline ${nameClass(x.classId)}`}>{x.name}</a></>
+                ))}{sameLevel.length > 6 && <> and <span class="tabular-nums">{sameLevel.length - 6}</span> more</>}.
+              </p>
+            )}
+            {partner && rope && (
+              <p class="text-xs text-gray-500 mt-3 border-t-2 border-midnight-600 pt-3">
+                Climbing in step with{' '}
+                <a href={partnerMember ? goatHref(partnerMember) : '/wow-forever'} class={`font-medium hover:underline ${nameClass(partner.classId)}`}>{partner.name}</a>:
+                within a level on every snapshot, the same level on <span class="tabular-nums">{rope.sameDays}</span> of <span class="tabular-nums">{rope.days.length}</span>.
+              </p>
+            )}
+          </div>
+
+          <div class="panel p-5 reveal">
+            <h2 class="section-title text-lg mb-4">Recent activity</h2>
+            {events.length > 0 ? (
+              <ActivityFeed events={events} maxLevel={maxLevel} limit={12} />
+            ) : (
+              <p class="text-sm text-gray-400">Nothing in the recent feed. It only keeps the guild's last 200 events.</p>
+            )}
+          </div>
+
+          <a href="/wow-forever" class="btn btn-sm w-full justify-center">Back to the roster</a>
+          <p class="text-xs text-gray-500 px-1">
+            Synced from the Blizzard API. Last update {new Date(r.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz })} ET.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

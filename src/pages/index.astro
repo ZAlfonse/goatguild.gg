@@ -15,7 +15,7 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
 import { allNews, newsGame } from '../data/news';
-import { foreverRoster, nameClass, classKey } from '../data/foreverRoster';
+import { foreverRoster, nameClass, classKey, hrefFor } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 
 // Hero roll call: everyone at the WoW: Forever level cap, in the order they arrived
@@ -154,7 +154,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
             At level {foreverRoster!.maxLevel}
           </span>
           {summitGoats.map((m, i) => (
-            <span class={`font-medium ${nameClass(m.classId)}`}>{m.name}{i < summitGoats.length - 1 && <span class="text-gray-600 ml-3" aria-hidden="true">/</span>}</span>
+            <span class="font-medium"><a href={hrefFor(m.name)} class={`hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>{i < summitGoats.length - 1 && <span class="text-gray-600 ml-3" aria-hidden="true">/</span>}</span>
           ))}
         </div>
       )}
@@ -162,7 +162,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         <p class="text-xs md:text-sm text-gray-400 mb-8">
           <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mr-2">Next up at <span class="font-body font-semibold tabular-nums text-gray-300">{nextLevel}</span></span>
           {nextUp.map((m, i) => (
-            <span class={`font-medium ${nameClass(m.classId)}`}>{m.name}{i < nextUp.length - 1 && <span class="text-gray-600">, </span>}</span>
+            <span class="font-medium"><a href={hrefFor(m.name)} class={`hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>{i < nextUp.length - 1 && <span class="text-gray-600">, </span>}</span>
           ))}
         </p>
       )}
