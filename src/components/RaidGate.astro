@@ -9,7 +9,7 @@
 import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
-import { CLASS_HEX, renderSprite, SPRITE_H } from '../data/classSprites';
+import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
@@ -80,7 +80,24 @@ const panelVW = Object.fromEntries(scene.panels.map(p => [p.key, p.VW]));
 // ---- The herd: goats at the cap, class sprites at 2/3 scale (2 screen pixels per sprite pixel) ----
 const HERD_MAX = 5;
 const HERD_K = 2 / 3;
-const herd = atCap.slice(0, HERD_MAX).map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', k }));
+// A loose cluster, not a parade: uneven spacing, a couple facing back, the back ones a pixel higher
+// and drawn first, and each hopping to its own rhythm. dx/dy in scene units from the herd spot.
+const SPOTS = [
+  { dx: 1, dy: 0, flip: false, dur: 1.5, delay: 0 },
+  { dx: 8, dy: -1, flip: true, dur: 1.9, delay: 0.7 },
+  { dx: -3, dy: -1, flip: false, dur: 1.3, delay: 0.35 },
+  { dx: 11, dy: 0, flip: false, dur: 1.7, delay: 1.1 },
+  { dx: 4, dy: -2, flip: true, dur: 2.1, delay: 0.5 },
+];
+const herd = atCap
+  .slice(0, HERD_MAX)
+  .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...SPOTS[k] }))
+  .sort((a, b) => a.dy - b.dy);
+const SPRITE_PX_W = SPRITE_W * HERD_K;
+const goatTransform = (at: { x: number; floor: number }, g: (typeof herd)[number]) =>
+  g.flip
+    ? `translate(${at.x + g.dx + SPRITE_PX_W} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${-HERD_K} ${HERD_K})`
+    : `translate(${at.x + g.dx} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${HERD_K})`;
 const herdExtra = atCap.length - herd.length;
 const herdClasses = [...new Set(herd.map(g => g.cls))];
 const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} more at 60` : name;
@@ -189,9 +206,9 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
               {p.herd && herd.length > 0 && (
                 <g data-herd>
                   {herd.map(g => (
-                    <g class="raid-goat" style={`animation-delay: ${g.k * 0.23}s`}>
+                    <g class="raid-goat" style={`animation-duration: ${g.dur}s; animation-delay: ${g.delay}s`}>
                       <title>{herdTitle(g.name)}</title>
-                      <g transform={`translate(${p.herd!.x + g.k * 4} ${p.herd!.floor - SPRITE_H * HERD_K}) scale(${HERD_K})`}>
+                      <g transform={goatTransform(p.herd!, g)}>
                         <use href={`#raid-goat-${g.cls}`} />
                       </g>
                     </g>
@@ -206,9 +223,9 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
           {scene.herd && herd.length > 0 && (
             <g data-herd>
               {herd.map(g => (
-                <g class="raid-goat" style={`animation-delay: ${g.k * 0.23}s`}>
+                <g class="raid-goat" style={`animation-duration: ${g.dur}s; animation-delay: ${g.delay}s`}>
                   <title>{herdTitle(g.name)}</title>
-                  <g transform={`translate(${scene.herd!.x + g.k * 4} ${scene.herd!.floor - SPRITE_H * HERD_K}) scale(${HERD_K})`}>
+                  <g transform={goatTransform(scene.herd!, g)}>
                     <use href={`#raid-goat-${g.cls}`} />
                   </g>
                 </g>
@@ -330,8 +347,9 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
 </section>
 
 <script>
-  // Raid tabs: show one raid past the gate, size the scene to it, and bring the herd into view
-  // (a third of the way in), or the next boss if nobody is at the cap.
+  // Raid tabs: show one raid past the gate and size the scene to it. On load the herd is brought into
+  // view (a third of the way in), or the next boss if nobody is at the cap; switching tabs leaves the
+  // scroll where it is.
   document.querySelectorAll<HTMLElement>('#raids').forEach(root => {
     const box = root.querySelector<HTMLElement>('[data-raid-scroll]');
     const svg = root.querySelector<SVGSVGElement>('[data-raid-path]');
@@ -356,7 +374,6 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
           svg.setAttribute('width', String(vw * 3));
         } else p.setAttribute('display', 'none');
       });
-      focus();
     };
     tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.raidTab!)));
     focus();
