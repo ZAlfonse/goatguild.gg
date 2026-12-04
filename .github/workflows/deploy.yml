@@ -13,6 +13,10 @@ on:
   schedule:
     # Off the top of the hour on purpose: GitHub delays or drops :00 schedules under load.
     - cron: '17 * * * *' # Hourly at :17: refresh Raider.io / blue posts / Forever data
+    # WoW: Forever raids open Dec 9 at 3:00 pm PST (23:00 UTC): rebuild right after so the gate opens.
+    # :06 is a backup in case GitHub delays or drops the :01 run. Remove both after Dec 9, 2026.
+    - cron: '1 23 9 12 *'
+    - cron: '6 23 9 12 *'
 
 permissions:
   contents: write # lets the daily run commit refreshed data back to main
