@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T04:17:24.321Z",
+  "updatedAt": "2026-12-04T05:17:20.148Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 46,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-03T18:00:02.000Z",
+      "lastLogin": "2026-12-04T04:46:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-04T03:17:25.890Z"
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-03T23:00:40.000Z",
+      "lastLogin": "2026-12-04T04:36:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -96,7 +96,7 @@
       "level": 25,
       "classId": 2,
       "rank": 3,
-      "lastLogin": "2026-11-23T02:40:16.000Z",
+      "lastLogin": "2026-12-04T05:06:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-22T17:11:55.849Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-04T02:23:19.000Z",
+      "lastLogin": "2026-12-04T04:33:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -140,7 +140,7 @@
       "level": 50,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-03T03:48:42.000Z",
+      "lastLogin": "2026-12-04T04:50:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-02T04:25:43.000Z"
@@ -172,7 +172,7 @@
       "level": 48,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-03T21:10:26.000Z",
+      "lastLogin": "2026-12-04T04:35:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-03T23:17:22.112Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-03T22:54:15.000Z",
+      "lastLogin": "2026-12-04T04:29:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-03T20:40:53.000Z",
+      "lastLogin": "2026-12-04T04:27:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -304,7 +304,7 @@
       "level": 48,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-04T01:06:32.000Z",
+      "lastLogin": "2026-12-04T04:32:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-03T03:39:21.000Z"
@@ -537,6 +537,52 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-04T04:36:43.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 13404,
+        "name": "Mask of the Unforgiven",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-04T04:36:43.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 272437,
+        "name": "Adaptive Combat Assistant",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-04T04:33:34.000Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "item": {
+        "id": 275837,
+        "name": "Felflick's Fire Flicker",
+        "quality": "UNCOMMON"
+      },
+      "bis": {
+        "have": 6,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-04T03:17:25.890Z",
@@ -2399,36 +2445,6 @@
       "classId": 8,
       "from": 33,
       "to": 34
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T08:17:17.257Z",
-      "approx": true,
-      "after": "2026-11-25T07:17:21.640Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 30,
-      "to": 31
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T04:17:17.147Z",
-      "approx": true,
-      "after": "2026-11-25T03:17:20.387Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 43,
-      "to": 44
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T04:17:17.147Z",
-      "approx": true,
-      "after": "2026-11-25T03:17:20.387Z",
-      "name": "Mako Blade",
-      "classId": 4,
-      "from": 13,
-      "to": 14
     }
   ],
   "explored": [
@@ -3731,6 +3747,57 @@
       "Harvey Birdshaman": 6
     },
     "2026-12-03": {
+      "Za Kk": 46,
+      "Chieph Beef": 60,
+      "Turb Low": 46,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 35,
+      "Zet Blade": 58,
+      "Lia Valentine": 58,
+      "Bloolust Jadebreaker": 54,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 50,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 48,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 49,
+      "Oom Athurman": 52,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 29,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 51,
+      "Tommy Masala": 10,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 48,
+      "Blump Trickel": 28,
+      "Evil Zebra": 56,
+      "Hilla Kelkin": 37,
+      "Zen Fuzz": 37,
+      "Damelia Shadowbourn": 24,
+      "Ten Zion": 52,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 46,
+      "Lunch Mcbox": 31,
+      "Jeaph Redeemed": 13,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 10,
+      "Ketchup Tom": 34,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Harvey Birdshaman": 6
+    },
+    "2026-12-04": {
       "Za Kk": 46,
       "Chieph Beef": 60,
       "Turb Low": 46,

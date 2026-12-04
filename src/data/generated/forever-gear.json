@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-04T04:17:24.321Z",
+  "updatedAt": "2026-12-04T05:17:20.148Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-03T23:33:10.384Z",
+      "checkedAt": "2026-12-04T05:17:20.148Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -25,39 +25,45 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 270117,
-          "name": "Shapeshifter's Helm",
-          "quality": "RARE"
+          "id": 13404,
+          "name": "Mask of the Unforgiven",
+          "quality": "RARE",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
           "id": 275736,
           "name": "Horn of Ve'han",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
           "id": 18374,
           "name": "Flamescarred Shoulders",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "SHOULDER"
         },
         {
           "slot": "SHIRT",
           "id": 270334,
           "name": "Sweat-Stained Shirt",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "BODY"
         },
         {
           "slot": "CHEST",
           "id": 13378,
           "name": "Songbird Blouse",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "CHEST"
         },
         {
           "slot": "WAIST",
           "id": 226797,
           "name": "Feralheart Waistguard",
           "quality": "RARE",
+          "inv": "WAIST",
           "setId": 1667
         },
         {
@@ -65,19 +71,22 @@
           "id": 270115,
           "name": "Leggings of Freedom and Sorrow",
           "quality": "RARE",
+          "inv": "LEGS",
           "enchant": "Stamina +4 and Armor +32"
         },
         {
           "slot": "FEET",
           "id": 279906,
           "name": "Potent Treads",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
           "id": 226796,
           "name": "Feralheart Wristguards",
           "quality": "RARE",
+          "inv": "WRIST",
           "setId": 1667
         },
         {
@@ -85,55 +94,64 @@
           "id": 226802,
           "name": "Feralheart Grips",
           "quality": "EPIC",
+          "inv": "HAND",
           "setId": 1667
         },
         {
           "slot": "FINGER_1",
           "id": 11669,
           "name": "Naglering",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
           "id": 12544,
           "name": "Thrall's Resolve",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON"
+          "id": 272437,
+          "name": "Adaptive Combat Assistant",
+          "quality": "RARE",
+          "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
           "id": 11810,
           "name": "Force of Will",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "TRINKET"
         },
         {
           "slot": "BACK",
           "id": 272414,
           "name": "Howler's Furs",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
           "id": 280059,
           "name": "Tuskblade Halberd",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
           "id": 23198,
           "name": "Idol of Brutality",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "RELIC"
         },
         {
           "slot": "TABARD",
           "id": 5976,
           "name": "Guild Tabard",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -217,7 +235,7 @@
         "title": "Feral Tank Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-02",
-        "have": 6,
+        "have": 7,
         "alt": 5,
         "total": 16,
         "slots": [
@@ -236,10 +254,10 @@
                 "source": "The Unforgiven"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 270117,
-              "name": "Shapeshifter's Helm",
+              "id": 13404,
+              "name": "Mask of the Unforgiven",
               "quality": "RARE"
             }
           },
@@ -500,11 +518,11 @@
                 "source": "For The Horde! / General Drakkisath's Demise"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 272437,
+              "name": "Adaptive Combat Assistant",
+              "quality": "RARE"
             }
           },
           {
@@ -595,7 +613,8 @@
                 "bis": false,
                 "source": "The Unforgiven",
                 "icon": "inv_misc_bandana_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -993,7 +1012,8 @@
                 "bis": true,
                 "source": "125 Tarnished Undermine Real",
                 "icon": "inv_engineering_90_lightningbox",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 20072,
@@ -1033,8 +1053,7 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_rune_07",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 10455,
@@ -1148,8 +1167,8 @@
           "list": "druid/balance",
           "title": "Balance Druid",
           "have": 0,
-          "alt": 0,
-          "total": 17
+          "alt": 1,
+          "total": 16
         }
       }
     },
@@ -3228,7 +3247,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-03T23:33:10.384Z",
+      "checkedAt": "2026-12-04T05:17:20.148Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3253,13 +3272,15 @@
           "slot": "HEAD",
           "id": 22411,
           "name": "Helm of the Executioner",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
           "id": 275736,
           "name": "Horn of Ve'han",
           "quality": "RARE",
+          "inv": "NECK",
           "enchant": "Defense +5"
         },
         {
@@ -3267,19 +3288,22 @@
           "id": 16733,
           "name": "Spaulders of Valor",
           "quality": "RARE",
+          "inv": "SHOULDER",
           "setId": 189
         },
         {
           "slot": "SHIRT",
           "id": 5107,
           "name": "Deckhand's Shirt",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "BODY"
         },
         {
           "slot": "CHEST",
           "id": 280073,
           "name": "Burnished Pridescales",
           "quality": "RARE",
+          "inv": "CHEST",
           "enchant": "Stamina +4 and Armor +32"
         },
         {
@@ -3287,6 +3311,7 @@
           "id": 226866,
           "name": "Waistguard of Heroism",
           "quality": "RARE",
+          "inv": "WAIST",
           "setId": 1778
         },
         {
@@ -3294,6 +3319,7 @@
           "id": 13498,
           "name": "Handcrafted Mastersmith Leggings",
           "quality": "RARE",
+          "inv": "LEGS",
           "enchant": "Stamina +5 and Armor +40"
         },
         {
@@ -3301,6 +3327,7 @@
           "id": 16734,
           "name": "Boots of Valor",
           "quality": "RARE",
+          "inv": "FEET",
           "setId": 189
         },
         {
@@ -3308,6 +3335,7 @@
           "id": 226865,
           "name": "Wristguards of Heroism",
           "quality": "RARE",
+          "inv": "WRIST",
           "setId": 1778,
           "enchant": "Stamina +9"
         },
@@ -3316,6 +3344,7 @@
           "id": 226870,
           "name": "Handguards of Heroism",
           "quality": "EPIC",
+          "inv": "HAND",
           "setId": 1778,
           "enchant": "Agility +10"
         },
@@ -3323,31 +3352,36 @@
           "slot": "FINGER_1",
           "id": 17713,
           "name": "Blackstone Ring",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
           "id": 272408,
           "name": "Cutthroat's Signet",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
           "id": 13965,
           "name": "Blackhand's Breadth",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
           "id": 272437,
           "name": "Adaptive Combat Assistant",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "TRINKET"
         },
         {
           "slot": "BACK",
           "id": 272414,
           "name": "Howler's Furs",
           "quality": "RARE",
+          "inv": "CLOAK",
           "enchant": "+5 Agility"
         },
         {
@@ -3355,6 +3389,7 @@
           "id": 280022,
           "name": "Scaleguard Scimitar",
           "quality": "RARE",
+          "inv": "WEAPON",
           "enchant": "Crusader"
         },
         {
@@ -3362,25 +3397,29 @@
           "id": 1168,
           "name": "Skullflame Shield",
           "quality": "EPIC",
+          "inv": "SHIELD",
           "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
           "id": 280020,
           "name": "Deep Jungle Rifle",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "RANGEDRIGHT"
         },
         {
           "slot": "TABARD",
           "id": 5976,
           "name": "Guild Tabard",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "TABARD"
         },
         {
           "slot": "AMMO",
           "id": 11630,
           "name": "Rockshard Pellets",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "AMMO"
         }
       ],
       "sets": [
@@ -4993,23 +5032,23 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-04T03:17:25.890Z",
+      "checkedAt": "2026-12-04T05:17:20.148Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 32,
-            "Fire": 16,
-            "Frost": 3
+            "Arcane": 18,
+            "Frost": 33
           }
         },
         {
           "active": false,
           "trees": {
-            "Arcane": 18,
-            "Frost": 33
+            "Arcane": 32,
+            "Fire": 16,
+            "Frost": 3
           }
         }
       ],
@@ -5018,56 +5057,65 @@
           "slot": "HEAD",
           "id": 22267,
           "name": "Spellweaver's Turban",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
           "id": 279833,
           "name": "Courier's Clasp",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
           "id": 260169,
           "name": "Amice of Sorrow",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "SHOULDER"
         },
         {
           "slot": "SHIRT",
           "id": 6096,
           "name": "Apprentice's Shirt",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "BODY"
         },
         {
           "slot": "CHEST",
           "id": 15824,
           "name": "Astoria Robes",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "ROBE"
         },
         {
           "slot": "WAIST",
           "id": 16685,
           "name": "Magister's Belt",
           "quality": "RARE",
+          "inv": "WAIST",
           "setId": 181
         },
         {
           "slot": "LEGS",
           "id": 279826,
           "name": "Marshdweller's Pants",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
           "id": 10137,
           "name": "High Councillor's Boots of the Elder",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
           "id": 16683,
           "name": "Magister's Bindings",
           "quality": "RARE",
+          "inv": "WRIST",
           "setId": 181
         },
         {
@@ -5075,50 +5123,58 @@
           "id": 16684,
           "name": "Magister's Gloves",
           "quality": "RARE",
+          "inv": "HAND",
           "setId": 181
         },
         {
           "slot": "FINGER_1",
           "id": 270081,
           "name": "Purified Ring",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
           "id": 275043,
           "name": "Bloodmaster's Ring",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
           "id": 19120,
           "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
           "id": 270225,
           "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "TRINKET"
         },
         {
           "slot": "BACK",
           "id": 19121,
           "name": "Deep Woodlands Cloak",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
           "id": 280023,
           "name": "Nanaya's Control Spire",
           "quality": "RARE",
+          "inv": "TWOHWEAPON",
           "enchant": "Revelation"
         },
         {
           "slot": "RANGED",
-          "id": 18301,
-          "name": "Lethtendris's Wand",
-          "quality": "RARE"
+          "id": 275837,
+          "name": "Felflick's Fire Flicker",
+          "quality": "UNCOMMON",
+          "inv": "RANGEDRIGHT"
         }
       ],
       "sets": [
@@ -5194,12 +5250,12 @@
         }
       ],
       "bis": {
-        "list": "mage/arcane",
-        "title": "Arcane Mage",
-        "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
-        "updated": "2026-12-01",
+        "list": "mage/frost",
+        "title": "Frost Mage",
+        "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
+        "updated": "2026-11-30",
         "have": 1,
-        "alt": 6,
+        "alt": 5,
         "total": 16,
         "slots": [
           {
@@ -5239,15 +5295,15 @@
                 "source": "Balnazzar - Stratholme"
               },
               {
-                "name": "Courier's Clasp",
-                "source": "Thrall Needs to Know Shaw Needs To Know"
-              },
-              {
                 "name": "Arcane Crystal Pendant",
                 "source": "Sunken Temple Mage Quest"
+              },
+              {
+                "name": "Emberfury Talisman",
+                "source": "Pyroguard Emberseer - Blackrock Spire"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
               "id": 279833,
               "name": "Courier's Clasp",
@@ -5347,7 +5403,7 @@
                 "source": "The Love Potion - Blackrock Depths"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
               "id": 16683,
               "name": "Magister's Bindings",
@@ -5465,16 +5521,16 @@
             "source": "75 Tarnished Undermine Real",
             "alternatives": [
               {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
                 "name": "Jereman's Bauble",
                 "source": "Return to Jereman Mount Hyjal Quest"
               },
               {
-                "name": "Blood of the Martyr",
-                "source": "Aurius' Reckoning - Stratholme"
-              },
-              {
-                "name": "Don Mauricio's Band of Domination",
-                "source": "Darkmaster Gandling - Scholomance"
+                "name": "Seal of Rivendare",
+                "source": "Baron Rivendare - Stratholme"
               }
             ],
             "status": "missing",
@@ -5491,16 +5547,16 @@
             "source": "The Princess's Surprise The Princess Saved?",
             "alternatives": [
               {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
                 "name": "Jereman's Bauble",
                 "source": "Return to Jereman Mount Hyjal Quest"
               },
               {
-                "name": "Blood of the Martyr",
-                "source": "Aurius' Reckoning - Stratholme"
-              },
-              {
-                "name": "Don Mauricio's Band of Domination",
-                "source": "Darkmaster Gandling - Scholomance"
+                "name": "Seal of Rivendare",
+                "source": "Baron Rivendare - Stratholme"
               }
             ],
             "status": "missing",
@@ -5564,21 +5620,21 @@
           },
           {
             "label": "Main hand",
-            "id": 20220,
-            "name": "Ironbark Staff",
-            "source": "Arathi Basin Reputation Exalted",
+            "id": 944,
+            "name": "Elemental Mage Staff",
+            "source": "BOE World Drop",
             "alternatives": [
-              {
-                "name": "Headmaster's Charge",
-                "source": "Darkmaster Gandling - Scholomance"
-              },
-              {
-                "name": "Lord Valthalak's Staff of Command",
-                "source": "Lord Valthalak - Blackrock Spire"
-              },
               {
                 "name": "Sageclaw",
                 "source": "Arathi Basin Reputation Exalted"
+              },
+              {
+                "name": "Wit's Edge",
+                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension"
+              },
+              {
+                "name": "Witchblade",
+                "source": "Darkmaster Gandling - Scholomance"
               }
             ],
             "status": "alt",
@@ -5590,10 +5646,14 @@
           },
           {
             "label": "Ranged",
-            "id": 13938,
-            "name": "Bonecreeper Stylus",
-            "source": "Darkmaster Gandling - Scholomance",
+            "id": 19108,
+            "name": "Wand of Biting Cold",
+            "source": "Hero of the Stormpike or Hero of the Frostwolf",
             "alternatives": [
+              {
+                "name": "Bonecreeper Stylus",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
               {
                 "name": "Oblivion's Touch",
                 "source": "Death Knight Darkreaver - Scholomance"
@@ -5601,17 +5661,13 @@
               {
                 "name": "Brilliant Wand",
                 "source": "Enchanters Only"
-              },
-              {
-                "name": "Ritssyn's Wand of Bad Mojo",
-                "source": "Baron Rivendare - Stratholme"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18301,
-              "name": "Lethtendris's Wand",
-              "quality": "RARE"
+              "id": 275837,
+              "name": "Felflick's Fire Flicker",
+              "quality": "UNCOMMON"
             }
           }
         ],
@@ -5709,22 +5765,21 @@
                 "quality": "RARE"
               },
               {
-                "id": 279833,
-                "name": "Courier's Clasp",
-                "rank": "Great (Agaisnt Humanoids)",
-                "bis": false,
-                "source": "Thrall Needs to Know Shaw Needs To Know",
-                "icon": "inv_jewelry_necklace_15",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
                 "id": 20037,
                 "name": "Arcane Crystal Pendant",
                 "rank": "Good",
                 "bis": false,
                 "source": "Sunken Temple Mage Quest",
                 "icon": "inv_misc_gem_topaz_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 12929,
+                "name": "Emberfury Talisman",
+                "rank": "Good",
+                "bis": false,
+                "source": "Pyroguard Emberseer - Blackrock Spire",
+                "icon": "inv_jewelry_necklace_05",
                 "quality": "RARE"
               },
               {
@@ -5806,15 +5861,6 @@
                 "quality": "RARE"
               },
               {
-                "id": 19059,
-                "name": "Argent Shoulders",
-                "rank": "Good",
-                "bis": false,
-                "source": "Tailoring BoE Pattern: Argent Shoulders",
-                "icon": "inv_shoulder_13",
-                "quality": "RARE"
-              },
-              {
                 "id": 18720,
                 "name": "Shroud of the Nathrezim",
                 "rank": "Good",
@@ -5831,6 +5877,15 @@
                 "source": "Tailoring BoE",
                 "icon": "inv_shoulder_21",
                 "quality": "UNCOMMON"
+              },
+              {
+                "id": 11782,
+                "name": "Boreal Mantle",
+                "rank": "Option",
+                "bis": false,
+                "source": "Warder Stilgiss - Blackrock Depths",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
               },
               {
                 "id": 16689,
@@ -5942,6 +5997,15 @@
                 "source": "Emperor Dagran Thaurissan - Blackrock Depths",
                 "icon": "inv_chest_cloth_16",
                 "quality": "RARE"
+              },
+              {
+                "id": 14340,
+                "name": "Freezing Lich Robes",
+                "rank": "Option",
+                "bis": false,
+                "source": "Ras Frostwhisper - Scholomance",
+                "icon": "inv_chest_cloth_46",
+                "quality": "RARE"
               }
             ]
           },
@@ -5993,16 +6057,6 @@
                 "source": "Tailoring BoE",
                 "icon": "inv_bracer_13",
                 "quality": "UNCOMMON"
-              },
-              {
-                "id": 16683,
-                "name": "Magister's Bindings",
-                "rank": "Option",
-                "bis": false,
-                "source": "Blackrock Spire BoE",
-                "icon": "inv_jewelry_ring_23",
-                "quality": "RARE",
-                "worn": true
               }
             ]
           },
@@ -6269,6 +6323,15 @@
                 "quality": "RARE"
               },
               {
+                "id": 18307,
+                "name": "Riptide Shoes",
+                "rank": "Option",
+                "bis": false,
+                "source": "Hydrospawn - Dire Maul",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
                 "id": 254129,
                 "name": "Ghostweave Boots",
                 "rank": "Option",
@@ -6311,29 +6374,20 @@
                 "quality": "RARE"
               },
               {
-                "id": 275738,
-                "name": "Jereman's Bauble",
-                "rank": "Great",
-                "bis": false,
-                "source": "Return to Jereman Mount Hyjal Quest",
-                "icon": "inv_jewelry_ring_16",
-                "quality": "RARE"
-              },
-              {
-                "id": 17045,
-                "name": "Blood of the Martyr",
-                "rank": "Great",
-                "bis": false,
-                "source": "Aurius' Reckoning - Stratholme",
-                "icon": "inv_jewelry_ring_25",
-                "quality": "RARE"
-              },
-              {
                 "id": 22433,
                 "name": "Don Mauricio's Band of Domination",
                 "rank": "Great",
                 "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 275738,
+                "name": "Jereman's Bauble",
+                "rank": "Great",
+                "bis": false,
+                "source": "Return to Jereman Mount Hyjal Quest",
                 "icon": "inv_jewelry_ring_16",
                 "quality": "RARE"
               },
@@ -6481,16 +6535,12 @@
             "slots": 1,
             "options": [
               {
-                "id": 20220,
-                "ids": [
-                  20220,
-                  20069
-                ],
-                "name": "Ironbark Staff",
+                "id": 944,
+                "name": "Elemental Mage Staff",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Arathi Basin Reputation Exalted",
-                "icon": "inv_wand_04",
+                "source": "BOE World Drop",
+                "icon": "inv_staff_07",
                 "quality": "EPIC"
               },
               {
@@ -6500,6 +6550,63 @@
                 "bis": true,
                 "source": "Blacksmithing BoE",
                 "icon": "inv_sword_51",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20070,
+                "ids": [
+                  20070,
+                  20214
+                ],
+                "name": "Sageclaw",
+                "rank": "Great",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_sword_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 276632,
+                "name": "Wit's Edge",
+                "rank": "Good",
+                "bis": false,
+                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension",
+                "icon": "inv_sword_11",
+                "quality": "RARE"
+              },
+              {
+                "id": 13964,
+                "name": "Witchblade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 271928,
+                "ids": [
+                  271928,
+                  272083
+                ],
+                "name": "Clever Expeditionary's Spellblade",
+                "rank": "Option",
+                "bis": false,
+                "source": "Darkspear Islands Reputation Revered",
+                "icon": "inv_weapon_shortblade_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 20220,
+                "ids": [
+                  20220,
+                  20069
+                ],
+                "name": "Ironbark Staff",
+                "rank": "Great",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_wand_04",
                 "quality": "EPIC"
               },
               {
@@ -6521,72 +6628,23 @@
                 "quality": "RARE"
               },
               {
-                "id": 20070,
-                "ids": [
-                  20070,
-                  20214
-                ],
-                "name": "Sageclaw",
-                "rank": "Good",
-                "bis": false,
-                "source": "Arathi Basin Reputation Exalted",
-                "icon": "inv_sword_13",
-                "quality": "EPIC"
-              },
-              {
-                "id": 280023,
-                "name": "Nanaya's Control Spire",
-                "rank": "Good",
-                "bis": false,
-                "source": "Nanaya - The Shaper's Terrace",
-                "icon": "inv_jewelry_talisman_17",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
                 "id": 18534,
                 "name": "Rod of the Ogre Magi",
-                "rank": "Good",
+                "rank": "Great",
                 "bis": false,
                 "source": "Dire Maul North Tribute Chest",
                 "icon": "inv_staff_32",
                 "quality": "RARE"
               },
               {
-                "id": 280082,
-                "name": "Staff of Sorrow",
-                "rank": "Good",
+                "id": 280023,
+                "name": "Nanaya's Control Spire",
+                "rank": "Great",
                 "bis": false,
-                "source": "Mopes - Blackmaw Hold",
-                "icon": "inv_staff_29",
-                "quality": "RARE"
-              },
-              {
-                "id": 18353,
-                "name": "Stoneflower Staff",
-                "rank": "Okay",
-                "bis": false,
-                "source": "Tendris Warpwood - Dire Maul",
-                "icon": "inv_staff_08",
-                "quality": "RARE"
-              },
-              {
-                "id": 276632,
-                "name": "Wit's Edge",
-                "rank": "Okay",
-                "bis": false,
-                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension",
-                "icon": "inv_sword_11",
-                "quality": "RARE"
-              },
-              {
-                "id": 13964,
-                "name": "Witchblade",
-                "rank": "Okay",
-                "bis": false,
-                "source": "Darkmaster Gandling - Scholomance",
-                "icon": "inv_weapon_shortblade_25",
-                "quality": "RARE"
+                "source": "Nanaya - The Shaper's Terrace",
+                "icon": "inv_jewelry_talisman_17",
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19101,
@@ -6595,32 +6653,10 @@
                   19102
                 ],
                 "name": "Whiteout Staff",
-                "rank": "Option",
+                "rank": "Good",
                 "bis": false,
                 "source": "Alterac Valley Reputation Revered",
                 "icon": "inv_staff_30",
-                "quality": "RARE"
-              },
-              {
-                "id": 271928,
-                "ids": [
-                  271928,
-                  272083
-                ],
-                "name": "Clever Expeditionary's Spellblade",
-                "rank": "Option",
-                "bis": false,
-                "source": "Darkspear Islands Reputation Revered",
-                "icon": "inv_weapon_shortblade_18",
-                "quality": "RARE"
-              },
-              {
-                "id": 287034,
-                "name": "Grove Subjugator's Blade",
-                "rank": "Option",
-                "bis": false,
-                "source": "Blackmaw Hold Random Drop BoE",
-                "icon": "inv_weapon_shortblade_25",
                 "quality": "RARE"
               }
             ]
@@ -6630,10 +6666,19 @@
             "slots": 1,
             "options": [
               {
-                "id": 13938,
-                "name": "Bonecreeper Stylus",
+                "id": 19108,
+                "name": "Wand of Biting Cold",
                 "rank": "BiS",
                 "bis": true,
+                "source": "Hero of the Stormpike or Hero of the Frostwolf",
+                "icon": "inv_wand_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 13938,
+                "name": "Bonecreeper Stylus",
+                "rank": "Great",
+                "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
                 "icon": "inv_misc_bone_taurenskull_01",
                 "quality": "RARE"
@@ -6672,16 +6717,17 @@
                 "bis": false,
                 "source": "A Revenge Now Bitter - Mount Hyjal Quest",
                 "icon": "inv_wand_11",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               }
             ]
           }
         ],
         "offSpec": {
-          "list": "mage/frost",
-          "title": "Frost Mage",
+          "list": "mage/arcane",
+          "title": "Arcane Mage",
           "have": 1,
-          "alt": 4,
+          "alt": 7,
           "total": 16
         }
       }
@@ -6692,6 +6738,11 @@
       "ilvl": 1,
       "icon": "inv_shirt_07",
       "quality": "COMMON"
+    },
+    "944": {
+      "ilvl": 61,
+      "icon": "inv_staff_07",
+      "quality": "EPIC"
     },
     "1168": {
       "ilvl": 59,
@@ -7041,6 +7092,11 @@
     "19107": {
       "ilvl": 63,
       "icon": "inv_weapon_crossbow_07",
+      "quality": "RARE"
+    },
+    "19108": {
+      "ilvl": 63,
+      "icon": "inv_wand_01",
       "quality": "RARE"
     },
     "19120": {
@@ -7423,6 +7479,256 @@
     {
       "name": "Chieph Beef",
       "classId": 11,
+      "id": 275736,
+      "item": "Horn of Ve'han",
+      "quality": "RARE",
+      "slot": "NECK",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 13378,
+      "item": "Songbird Blouse",
+      "quality": "RARE",
+      "slot": "CHEST",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 11669,
+      "item": "Naglering",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 12544,
+      "item": "Thrall's Resolve",
+      "quality": "RARE",
+      "slot": "FINGER_2",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 272414,
+      "item": "Howler's Furs",
+      "quality": "RARE",
+      "slot": "BACK",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 280059,
+      "item": "Tuskblade Halberd",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 22411,
+      "item": "Helm of the Executioner",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 275736,
+      "item": "Horn of Ve'han",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 280073,
+      "item": "Burnished Pridescales",
+      "quality": "RARE",
+      "slot": "CHEST",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 13498,
+      "item": "Handcrafted Mastersmith Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 17713,
+      "item": "Blackstone Ring",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 272408,
+      "item": "Cutthroat's Signet",
+      "quality": "RARE",
+      "slot": "FINGER_2",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 13965,
+      "item": "Blackhand's Breadth",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 272437,
+      "item": "Adaptive Combat Assistant",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 272414,
+      "item": "Howler's Furs",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 280022,
+      "item": "Scaleguard Scimitar",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 280020,
+      "item": "Deep Jungle Rifle",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 22267,
+      "item": "Spellweaver's Turban",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "bis": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 270225,
+      "item": "Jewel of the Guard Captain",
+      "quality": "UNCOMMON",
+      "slot": "TRINKET_2",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 280023,
+      "item": "Nanaya's Control Spire",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-04T05:17:20.148Z",
+      "baseline": true
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 13404,
+      "item": "Mask of the Unforgiven",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-04T04:36:43.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 272437,
+      "item": "Adaptive Combat Assistant",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "bis": true,
+      "at": "2026-12-04T04:36:43.000Z"
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 275837,
+      "item": "Felflick's Fire Flicker",
+      "quality": "UNCOMMON",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-04T04:33:34.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
       "id": 279906,
       "item": "Potent Treads",
       "quality": "RARE",
@@ -7688,6 +7994,24 @@
       ],
       "Torcula Sinus": [
         7,
+        1
+      ]
+    },
+    "2026-12-04": {
+      "Chieph Beef": [
+        12,
+        7
+      ],
+      "Mully Midrange": [
+        13,
+        4
+      ],
+      "Clo Vis": [
+        14,
+        4
+      ],
+      "Torcula Sinus": [
+        6,
         1
       ]
     }
