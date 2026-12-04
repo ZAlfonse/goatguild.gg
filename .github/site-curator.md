@@ -14,6 +14,33 @@ collapsed section near the bottom of the homepage. Don't promote retail raids or
 progression back up the page unless the generated data shows the guild is raiding retail again
 (new kills in `raider.json` / `auto-news.json`). If that happens, say so in your summary.
 
+## Standing task: the raid bosses
+
+The raid scene on the homepage (`RaidGate.astro`, drawn by `src/components/raidScene.ts`) shows the
+three WoW: Forever raids behind a gate, one tab each: Barrow Deeps (8 bosses), Hyjal Summit (13),
+and Onyxia's Lair (1). When it was built, Blizzard had only given boss counts, so every boss except
+Onyxia is a placeholder: one of four generic silhouettes (hooded, brute, beast, horned) with glowing
+eyes, and kills light up in first-kill order rather than the raid's real order.
+
+**When more is known, redraw them.** Check each day for new information about the raids and their
+bosses: a blue post that names bosses or describes encounters, or new boss names in
+`forever-raids.json` (a boss's name appears there the first time a goat kills it). When you find any:
+
+- Give each named boss its own sprite that suggests what it is, in the same style: a small mask of
+  rows in `raidScene.ts`, dark against the scene, with eyes in the raid's color. Bigger bosses can be
+  drawn at 2x, as Onyxia is.
+- Put the bosses in the raid's real order once it is known, and label them by name.
+- Add intrigue to the progression: let the next boss standing loom a little more than the rest, give
+  the last boss of a raid a setting of its own (as Onyxia has her tunnel and chamber), and add
+  touches taken from the encounter or the place.
+- Keep what works: the tabs, the gate, the herd on the current step, eyes going out and a gold
+  banner on a kill, snow on Hyjal, fire around Onyxia, and stopping all motion under
+  `prefers-reduced-motion`.
+
+Only draw what the data says. If a boss isn't named or described yet, leave its placeholder; don't
+guess from the original game. One raid per PR is plenty. Note in the log which bosses have been
+redrawn, so later runs pick up where you left off.
+
 ## Ambition
 
 The site's owner wants it to feel alive and change visibly over time. **Aim to ship at least one
@@ -89,6 +116,8 @@ guildie who visited yesterday notice something new today? If not, do more.
   Each goat's `bis` scores their gear against the BiS list for their active spec (`guide` holds every
   listed item per slot with the guide's rank, which the goat pages show);
   `bisHistory` is the daily count of BiS pieces per goat.
+- `src/data/generated/forever-raids.json`: WoW: Forever raid kills, once raids open on Dec 9 (may
+  not exist). Per raid, every boss a goat has killed: its name, the guild's first kill, and who has it.
 - `src/data/generated/forever-bis.json`: per-spec BiS lists parsed from Wowhead's WoW: Forever BiS
   guides, refreshed weekly. Each slot has `picks` (items the guide ranks BiS; any of them counts) and
   ranked `alternatives`. Credit Wowhead when the site shows them. Which feral druids use the tank
