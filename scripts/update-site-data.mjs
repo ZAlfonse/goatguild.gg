@@ -5,7 +5,7 @@
 //   2. Blizzard blue-post tracker   -> blue-posts.json (filtered, deduped)
 //   3. WoW: Forever roster levels   -> forever-roster.json, plus a news post when someone hits max level
 //      and gear for goats at the cap -> forever-gear.json (item levels and icons from Wowhead)
-//   4. Pre-raid BiS lists per spec    -> forever-bis.json (weekly, from wowforeverbislist.com)
+//   4. Pre-raid BiS lists per spec    -> forever-bis.json (weekly, from Wowhead's BiS guides)
 //      (only runs when BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET are set)
 //
 // Each source is independent: if one fails, the others still update and the old JSON is kept.
@@ -478,6 +478,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           id: i.item?.id,
           name: i.name,
           quality: i.quality?.type ?? 'COMMON',
+          ...(i.inventory_type?.type ? { inv: i.inventory_type.type } : {}),
           ...(i.set?.item_set?.id != null ? { setId: i.set.item_set.id } : {}),
           ...(i.enchantments?.length ? { enchant: i.enchantments.map((x) => x.display_string.replace(/^Enchanted: /, '')).join(', ') } : {}),
         })),
@@ -495,7 +496,8 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
       };
       gear.bis = bisFor(gear, m, bisLists);
       goats[m.name] = gear;
-      const bisIds = new Set((gear.bis?.slots ?? []).map((x) => x.id));
+      // Worn pieces that count as BiS (a slot can have several acceptable picks)
+      const bisIds = new Set((gear.bis?.slots ?? []).filter((x) => x.status === 'bis').map((x) => x.id));
       const bisTotal = gear.bis?.slots.length ?? 0;
       const bisHave = gear.bis?.slots.filter((x) => x.status === 'bis').length ?? 0;
 
@@ -616,11 +618,15 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
 
 // ---------- 3c. Pre-raid BiS lists ----------
 //
-// Per-spec pre-raid lists from wowforeverbislist.com (server-rendered, one page per spec, item ids in
-// the Wowhead links). Refreshed at most weekly into forever-bis.json; a page that fails or parses
-// badly keeps its previous copy. bisFor() then scores a goat's equipped gear against their spec's list.
+// Per-spec BiS guides from Wowhead (one page per spec). The guide text ships in the page as Wowhead
+// markup inside WH.markup.printHtml("..."), with names for every item, NPC, quest, zone and so on in
+// WH.Gatherer.addData(type, 16, {...}) calls, so no browser is needed. Each guide has a section per slot
+// ([h3 toc="Head"] ...) holding a ranked table: rows ranked "BiS" are the picks, the rest alternatives.
+// Some guides also open with a summary table, one row per slot ("Ring 1", "Main Hand"...); where it
+// exists its row is the first pick for that slot. Refreshed at most weekly into forever-bis.json; a
+// page that fails or parses badly keeps its previous copy. bisFor() scores a goat's gear against it.
 
-const BIS_SOURCE = 'https://wowforeverbislist.com';
+const BIS_SOURCE = 'https://www.wowhead.com/forever/guide/classes';
 const BIS_SPECS = {
   druid: ['balance', 'feral-dps', 'feral-tank', 'restoration'],
   hunter: ['beast-mastery', 'marksmanship', 'survival'],
@@ -632,142 +638,231 @@ const BIS_SPECS = {
   warlock: ['affliction', 'demonology', 'destruction'],
   warrior: ['arms', 'fury', 'protection'],
 };
+const bisUrl = (cls, spec) =>
+  spec.startsWith('feral-') ? `${BIS_SOURCE}/${cls}/feral/bis-gear-${spec.slice(6)}` : `${BIS_SOURCE}/${cls}/${spec}/bis-gear`;
+const titleCase = (s) => s.split('-').map((w) => (w === 'dps' ? 'DPS' : w[0].toUpperCase() + w.slice(1))).join(' ');
 const CLASS_SLUG = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
-// List slot label -> equipment slots it can be worn in. Ammo and quivers aren't in the equipment data.
-const BIS_SLOTS = {
-  Head: ['HEAD'], Neck: ['NECK'], Shoulders: ['SHOULDER'], Back: ['BACK'], Chest: ['CHEST'], Wrists: ['WRIST'],
-  Hands: ['HANDS'], Waist: ['WAIST'], Legs: ['LEGS'], Feet: ['FEET'], Ring: ['FINGER_1', 'FINGER_2'],
-  Trinket: ['TRINKET_1', 'TRINKET_2'], Weapon: ['MAIN_HAND'], 'Off-hand': ['OFF_HAND'], Ranged: ['RANGED'], Relic: ['RANGED'],
-};
+// Talents say Feral Combat but not bear or cat. Goats whose role we know use that list; any other
+// feral druid is scored against both and gets whichever they're further along.
+const BIS_ROLE = { 'Chieph Beef': 'druid/feral-tank' };
 
-// "Name (Source (Place)), Other (Source)" -> top-level pieces, then name and source
-function splitTopLevel(s) {
-  const out = [];
-  let depth = 0;
-  let cur = '';
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (c === '(') depth++;
-    if (c === ')') depth--;
-    if (depth === 0 && s.startsWith(', ', i)) {
-      out.push(cur);
-      cur = '';
-      i++;
-      continue;
-    }
-    cur += c;
+// Guide sections -> a slot group. Weapons are pooled for the main hand; two-handers are told apart by
+// their equip slot in Wowhead's item data. Ammo and quivers aren't in the equipment data.
+const BIS_GROUPS = [
+  ['Head', /^head/, ['HEAD']], ['Neck', /^neck/, ['NECK']], ['Shoulders', /^shoulder/, ['SHOULDER']],
+  ['Back', /^back|^cloak/, ['BACK']], ['Chest', /^chest/, ['CHEST']], ['Wrists', /^wrist/, ['WRIST']],
+  ['Hands', /^hand|^glove/, ['HANDS']], ['Waist', /^waist|^belt/, ['WAIST']], ['Legs', /^leg/, ['LEGS']],
+  ['Feet', /^feet|^boot/, ['FEET']], ['Ring', /^ring/, ['FINGER_1', 'FINGER_2']],
+  ['Trinket', /^trinket/, ['TRINKET_1', 'TRINKET_2']],
+  ['Main hand', /^(?!ranged).*weapon|^main hand/, ['MAIN_HAND']], ['Off hand', /^off ?hand|^shield/, ['OFF_HAND']],
+  ['Ranged', /^ranged|^wand|^idol|^libram|^relic|^totem/, ['RANGED']],
+];
+const groupFor = (heading) => BIS_GROUPS.find(([, re]) => re.test(heading.toLowerCase().trim())) ?? null;
+// Gatherer type ids for the markup tags that name things
+const GATHERER = { npc: 1, object: 2, item: 3, quest: 5, spell: 6, zone: 7, faction: 8, currency: 17 };
+const SKILL = { 164: 'Blacksmithing', 165: 'Leatherworking', 171: 'Alchemy', 197: 'Tailoring', 202: 'Engineering', 333: 'Enchanting' };
+
+function parseWowheadGuide(html) {
+  const blocks = [...html.matchAll(/WH\.markup\.printHtml\(("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]));
+  const markup = blocks.sort((a, b) => b.length - a.length)[0] ?? '';
+  const data = {};
+  for (const m of html.matchAll(/WH\.Gatherer\.addData\((\d+), \d+, (\{.*?\})\);/g)) {
+    try { Object.assign((data[m[1]] ??= {}), JSON.parse(m[2])); } catch { /* not every call is plain JSON */ }
   }
-  if (cur.trim()) out.push(cur);
-  return out.map((x) => x.trim());
-}
-function nameAndSource(s) {
-  const i = s.indexOf(' (');
-  return i < 0 || !s.endsWith(')') ? { name: s, source: null } : { name: s.slice(0, i), source: s.slice(i + 2, -1) };
-}
+  const nameOf = (type, id) => data[GATHERER[type]]?.[id]?.name_enus ?? null;
+  const item = (id) => data[3]?.[id] ?? null;
 
-function parseBisItems(ul) {
-  return [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, li]) => {
-    const m = /^([^:<]+):\s*<a href="[^"]*item=(\d+)">([\s\S]*?)<\/a>\s*([\s\S]*)$/.exec(li);
-    if (!m || !BIS_SLOTS[m[1].trim()]) return null;
-    const parts = splitTopLevel(decodeEntities(m[4]).replace(/<[^>]+>/g, ''));
-    const head = parts.shift() ?? ''; // "(Source)"
-    const enchant = parts.find((p) => p.startsWith('enchant: '))?.slice(9) ?? null;
-    const altStart = parts.findIndex((p) => p.startsWith('alternatives: '));
-    const alternatives = altStart < 0 ? [] : [parts[altStart].slice(14), ...parts.slice(altStart + 1)].map(nameAndSource);
-    return {
-      label: m[1].trim(),
-      id: Number(m[2]),
-      name: decodeEntities(m[3]),
-      source: head.startsWith('(') && head.endsWith(')') ? head.slice(1, -1) : null,
-      ...(enchant ? { enchant } : {}),
-      alternatives,
+  // Markup cell -> readable text: tags become the names they point at
+  const text = (cell) => decodeEntities(cell
+    .replace(/\[money currency=(\d+),(\d+)\]/g, (_, c, n) => `${n} ${nameOf('currency', c) ?? 'currency'}`)
+    .replace(/\[money=(\d+)\]/g, (_, n) => `${Math.round(Number(n) / 10000)}g`)
+    .replace(/\[skill=(\d+)\]/g, (_, id) => SKILL[id] ?? '')
+    .replace(/\[(npc|object|item|quest|spell|zone|faction|currency)=(\d+)[^\]]*\]/g, (_, t, id) => nameOf(t, id) ?? '')
+    .replace(/\[br\]/g, ' / ')
+    .replace(/\[icon[^\]]*\]\[\/icon\]|\[img[^\]]*\]/g, '')
+    .replace(/\[\/?[a-z][^\]]*\]/gi, ''))
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s/,]+|[\s/,]+$/g, '')
+    .trim();
+  // "Recipe (Leatherworking): reagent x6, reagent x20..." -> drop the reagents
+  const source = (cell) => {
+    const t = text(cell).replace(/:\s[^:]*\sx\d[\s\S]*$/, '');
+    return t && t !== '-' ? (t.length > 90 ? t.slice(0, 89).trimEnd() + '…' : t) : null;
+  };
+  const sides = (cell) => [...cell.matchAll(/side_(horde|alliance)|icons\/(horde)\.png|images\/27798\.png/g)]
+    .map((m) => (m[1] ?? m[2] ?? 'alliance').toUpperCase());
+
+  // One table row -> options (a row naming one item per faction becomes one option per faction)
+  const optionsOf = (cells) => {
+    const [rankCell, itemCell = '', sourceCell = ''] = cells;
+    const ids = [...itemCell.matchAll(/\[item=(\d+)/g)].map((m) => Number(m[1]));
+    if (!ids.length) return [];
+    const rank = text(rankCell).toLowerCase();
+    const rowFaction = /\bhorde\b/.test(rank) ? 'HORDE' : /\balliance\b/.test(rank) ? 'ALLIANCE' : null;
+    const src = source(sourceCell);
+    const s = sides(sourceCell);
+    const make = (group, faction, from = src) => {
+      const info = item(group[0]);
+      return {
+        ids: group,
+        name: info?.name_enus ?? `Item ${group[0]}`,
+        source: from,
+        ...(faction ? { faction } : {}),
+        ...(group.some((id) => item(id)?.jsonequip?.slotbak === 17) ? { twoHand: true } : {}),
+      };
     };
-  }).filter(Boolean);
-}
+    // "BiS", "BIS Defensive", "BiS (Horde)" are picks; "Near BiS", "BiS against Undead" and the like aren't
+    const bis = /^bis\b/.test(rank) && !/against|\bvs\b|situational|biome|\bin (marsh|grassland)/.test(rank);
+    if (ids.length > 1 && s.length === ids.length) {
+      // Sources are listed in the same order, one per line
+      const each = src?.split(' / ');
+      return ids.map((id, i) => ({ bis, opt: make([id], s[i], each?.length === ids.length ? each[i] : src) }));
+    }
+    return [{ bis, opt: make(ids, rowFaction ?? (s.length === 1 ? s[0] : null)) }];
+  };
+  const rowsOf = (chunk) => [...chunk.matchAll(/\[tr\]([\s\S]*?)\[\/tr\]/g)]
+    .map((m) => [...m[1].matchAll(/\[td[^\]]*\]([\s\S]*?)\[\/td\]/g)].map((c) => c[1]))
+    .filter((cells) => cells.length >= 2 && !/^\s*\[b\]rank/i.test(cells[0]));
 
-function parseBisPage(html) {
-  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  const firstList = main.indexOf('<ul>', main.indexOf('class="answer"'));
-  const slots = parseBisItems(main.slice(firstList, main.indexOf('</ul>', firstList)));
-  const hordeAt = main.indexOf('<h2>Horde version</h2>');
-  const horde = hordeAt < 0 ? [] : parseBisItems(main.slice(main.indexOf('<ul>', hordeAt), main.indexOf('</ul>', main.indexOf('<ul>', hordeAt))));
+  // The summary table: the first one whose rows are named after slots
+  const SUMMARY = {
+    head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back: 'Back', chest: 'Chest', wrist: 'Wrists', wrists: 'Wrists',
+    hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', 'ring 1': 'Ring', 'ring 2': 'Ring', 'trinket 1': 'Trinket',
+    'trinket 2': 'Trinket', 'main hand': 'Main hand', 'off hand': 'Off hand', ranged: 'Ranged',
+  };
+  const summary = {};
+  for (const t of markup.matchAll(/\[table[\s\S]*?\[\/table\]/g)) {
+    const rows = rowsOf(t[0]).filter((c) => SUMMARY[text(c[0]).toLowerCase()]);
+    if (rows.length < 10) continue;
+    for (const cells of rows) {
+      const label = SUMMARY[text(cells[0]).toLowerCase()];
+      const id = Number(/\[item=(\d+)/.exec(cells[1])?.[1]);
+      if (id) (summary[label] ??= []).push(id);
+    }
+    break;
+  }
+
+  // Slot sections
+  const groups = {};
+  const heads = [...markup.matchAll(/\[h3 toc="([^"]*)"\]/g)];
+  heads.forEach((h, i) => {
+    const g = groupFor(h[1]);
+    if (!g) return;
+    const [label, , slots] = g;
+    const chunk = markup.slice(h.index, heads[i + 1]?.index ?? markup.length);
+    const entry = (groups[label] ??= { label, slots, picks: [], alternatives: [] });
+    for (const cells of rowsOf(chunk)) {
+      for (const { bis, opt } of optionsOf(cells)) {
+        if ([...entry.picks, ...entry.alternatives].some((o) => o.ids.join() === opt.ids.join())) continue;
+        (bis ? entry.picks : entry.alternatives).push(opt);
+      }
+    }
+  });
+  // Summary rows lead the picks for their slot (pulled up from the alternatives if ranked lower there)
+  for (const [label, ids] of Object.entries(summary)) {
+    const g = groups[label];
+    if (!g) continue;
+    for (const id of [...ids].reverse()) {
+      const all = [...g.picks, ...g.alternatives];
+      const opt = all.find((o) => o.ids.includes(id)) ?? {
+        ids: [id], name: item(id)?.name_enus ?? `Item ${id}`, source: null,
+        ...(item(id)?.jsonequip?.slotbak === 17 ? { twoHand: true } : {}),
+      };
+      g.picks = [opt, ...g.picks.filter((o) => o !== opt)];
+      g.alternatives = g.alternatives.filter((o) => o !== opt);
+    }
+  }
   return {
-    title: decodeEntities(/<h1>([\s\S]*?) BiS List<\/h1>/.exec(main)?.[1] ?? ''),
-    updated: /updated (\d{4}-\d{2}-\d{2})/.exec(main)?.[1] ?? null,
-    slots,
-    horde,
+    updated: /"dateModified":"(\d{4}-\d{2}-\d{2})/.exec(html)?.[1] ?? null,
+    groups: BIS_GROUPS.map(([label]) => groups[label]).filter((g) => g && (g.picks.length || g.alternatives.length)),
   };
 }
 
 async function updateBisLists() {
   const prev = await readJson('forever-bis.json', null);
   const age = prev?.updatedAt ? Date.now() - new Date(prev.updatedAt).getTime() : Infinity;
-  if (age < 6.5 * 864e5 && !process.env.FORCE_BIS) {
+  // A list file from another provider is replaced right away
+  if (prev?.source === BIS_SOURCE && age < 6.5 * 864e5 && !process.env.FORCE_BIS) {
     console.log(`  skipped (lists are ${Math.round(age / 864e5)} day(s) old, refreshed weekly)`);
     return;
   }
-  const lists = { ...(prev?.lists ?? {}) };
+  const lists = prev?.source === BIS_SOURCE ? { ...(prev?.lists ?? {}) } : {};
   let ok = 0;
   let failed = 0;
   for (const [cls, specs] of Object.entries(BIS_SPECS)) {
     for (const spec of specs) {
-      const url = `${BIS_SOURCE}/preraid/${cls}/${spec}/`;
+      const url = bisUrl(cls, spec);
       try {
-        const page = parseBisPage(await getText(url));
-        if (page.slots.length < 12) throw new Error(`only ${page.slots.length} slots parsed`);
-        lists[`${cls}/${spec}`] = { ...page, url };
+        const page = parseWowheadGuide(await getText(url));
+        const slots = page.groups.reduce((n, g) => n + g.slots.length, 0);
+        if (page.groups.length < 12) throw new Error(`only ${page.groups.length} slot sections parsed (${slots} slots)`);
+        lists[`${cls}/${spec}`] = { title: `${titleCase(spec)} ${titleCase(cls)}`, url, ...page };
         ok++;
       } catch (e) {
         failed++;
         console.warn(`  ${cls}/${spec}: ${e.message}`);
       }
-      await new Promise((r) => setTimeout(r, 300)); // be gentle with a fan site
+      await new Promise((r) => setTimeout(r, 1000)); // one page a second
     }
   }
   await writeJson('forever-bis.json', { updatedAt: new Date().toISOString(), source: BIS_SOURCE, lists });
   console.log(`  ${ok} list(s) refreshed${failed ? `, ${failed} kept from last time` : ''}`);
 }
 
-/** The goat's list (by active talents, or the best-matching one for Feral) scored slot by slot:
- *  status 'bis' (the pick is equipped), 'alt' (one of the listed alternatives is), or 'missing'.
- *  Rings and trinkets can sit in either of their two slots. Also scores the inactive talent group. */
+/** The goat's list (by active talents; set by hand or best-matching for Feral) scored slot by slot:
+ *  status 'bis' (a pick is equipped), 'alt' (a listed alternative is), or 'missing'. Rings and
+ *  trinkets fill two slots each: wearing any two of the picks counts for both. The off hand counts
+ *  only when the main hand isn't a two-hander. Also scores the inactive talent group. */
 function bisFor(gear, member, lists) {
   const cls = CLASS_SLUG[member?.classId];
   if (!cls || !gear?.talents?.length) return null;
+  const worn = new Map(gear.items.map((i) => [i.slot, i]));
   const score = (key) => {
     const list = lists[key];
-    if (!list) return null;
-    // Horde (or Alliance) characters swap in the faction-specific picks, in order per slot label
-    let slots = list.slots;
-    if (member.faction === 'HORDE' && list.horde?.length) {
-      const swaps = [...list.horde];
-      slots = slots.map((x) => {
-        const i = swaps.findIndex((h) => h.label === x.label);
-        return i < 0 ? x : swaps.splice(i, 1)[0];
-      });
+    if (!list?.groups) return null;
+    const forFaction = (o) => !o.faction || !member.faction || o.faction === member.faction;
+    const has = (o, id) => o.ids.includes(id);
+    const mh = worn.get('MAIN_HAND');
+    const mainGroup = list.groups.find((g) => g.label === 'Main hand');
+    const known = mainGroup && mh ? [...mainGroup.picks, ...mainGroup.alternatives].find((o) => has(o, mh.id)) : null;
+    const twoHanded = mh ? mh.inv === 'TWOHWEAPON' || !!known?.twoHand : !!mainGroup?.picks.filter(forFaction)[0]?.twoHand;
+    const out = [];
+    for (const g of list.groups) {
+      if (g.label === 'Off hand' && twoHanded) continue;
+      let picks = g.picks.filter(forFaction);
+      const alts = g.alternatives.filter(forFaction);
+      // The main hand's targets follow what's worn: two-handers for a two-hander, one-handers otherwise
+      if (g.label === 'Main hand' && picks.some((o) => o.twoHand) && picks.some((o) => !o.twoHand)) {
+        picks = [...picks.filter((o) => !!o.twoHand === twoHanded), ...picks.filter((o) => !!o.twoHand !== twoHanded)];
+      }
+      // Two-slot groups with a single pick take the next-ranked item as the second target
+      const targets = [...picks, ...alts].slice(0, Math.max(picks.length, g.slots.length));
+      const isTarget = (id) => targets.some((o) => has(o, id));
+      const wornHere = g.slots.map((s) => worn.get(s)).filter(Boolean);
+      // Best first: on target, then listed, then anything
+      const rank = (w) => (isTarget(w.id) ? 0 : alts.some((o) => has(o, w.id)) || picks.some((o) => has(o, w.id)) ? 1 : 2);
+      const queue = [...wornHere].sort((a, b) => rank(a) - rank(b));
+      const unused = [...targets];
+      for (let i = 0; i < g.slots.length; i++) {
+        const w = queue[i] ?? null;
+        const status = !w ? 'missing' : rank(w) === 0 ? 'bis' : rank(w) === 1 ? 'alt' : 'missing';
+        // Show the target that's worn, else the best one not already shown
+        const t = (status === 'bis' && unused.find((o) => has(o, w.id))) || unused.find((o) => !queue.some((x) => has(o, x.id))) || unused[0] || targets[0];
+        if (!t) continue;
+        unused.splice(unused.indexOf(t), 1);
+        const id = status === 'bis' ? w.id : t.ids[0];
+        out.push({
+          label: g.label,
+          id,
+          name: status === 'bis' ? w.name : t.name,
+          source: t.source ?? null,
+          alternatives: alts.slice(0, 3).map((o) => ({ name: o.name, source: o.source ?? null })),
+          status,
+          current: w ? { id: w.id, name: w.name, quality: w.quality } : null,
+        });
+      }
     }
-    const worn = new Map(gear.items.map((i) => [i.slot, i]));
-    const used = new Set(); // equipment slots already matched (rings and trinkets come in pairs)
-    const scored = slots.map((x) => ({ ...x, status: 'missing', current: null }));
-    const pick = (x, test) => (BIS_SLOTS[x.label] ?? []).find((s) => !used.has(s) && worn.get(s) && test(worn.get(s)));
-    // Exact picks first, so a BiS ring in slot 2 isn't taken as an alternative for the other ring
-    for (const x of scored) {
-      const s = pick(x, (w) => w.id === x.id);
-      if (s) { used.add(s); x.status = 'bis'; x.current = s; }
-    }
-    for (const x of scored.filter((x) => x.status === 'missing')) {
-      const alts = new Set(x.alternatives.map((a) => a.name));
-      const s = pick(x, (w) => alts.has(w.name));
-      if (s) { used.add(s); x.status = 'alt'; x.current = s; }
-    }
-    for (const x of scored.filter((x) => x.status === 'missing')) {
-      const s = pick(x, () => true);
-      if (s) { used.add(s); x.current = s; }
-    }
-    const out = scored.map(({ alternatives, current, ...x }) => {
-      const w = current ? worn.get(current) : null;
-      return { ...x, alternatives, current: w ? { id: w.id, name: w.name, quality: w.quality } : null };
-    });
     const have = out.filter((x) => x.status === 'bis').length;
     const alt = out.filter((x) => x.status === 'alt').length;
     return { list: key, title: list.title, url: list.url, updated: list.updated, have, alt, total: out.length, slots: out };
@@ -781,9 +876,12 @@ function bisFor(gear, member, lists) {
     return keys.map((k) => `${cls}/${k}`).filter((k) => lists[k]);
   };
   const best = (keys) => keys.map(score).filter(Boolean).sort((a, b) => b.have - a.have || b.alt - a.alt)[0] ?? null;
-  const active = best(listFor(gear.talents[0].trees));
-  if (!active) return null;
-  const off = gear.talents[1] ? best(listFor(gear.talents[1].trees)) : null;
+  const set = BIS_ROLE[member.name];
+  const activeKeys = listFor(gear.talents[0].trees);
+  // The hand-set role wins when it's one of the lists the active talents allow
+  const active = set && activeKeys.includes(set) ? { ...score(set), setByHand: true } : best(activeKeys);
+  if (!active?.list) return null;
+  const off = gear.talents[1] ? best(listFor(gear.talents[1].trees).filter((k) => k !== active.list)) : null;
   return {
     ...active,
     ...(off && off.list !== active.list ? { offSpec: { list: off.list, title: off.title, have: off.have, alt: off.alt, total: off.total } } : {}),

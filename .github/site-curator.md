@@ -88,8 +88,10 @@ guildie who visited yesterday notice something new today? If not, do more.
   equipped when tracking began, so they have no real date). Item levels and icons come from Wowhead.
   Each goat's `bis` scores their gear against the pre-raid BiS list for their active spec;
   `bisHistory` is the daily count of BiS pieces per goat.
-- `src/data/generated/forever-bis.json`: per-spec pre-raid BiS lists from wowforeverbislist.com,
-  refreshed weekly. A fan site's picks, not gospel; credit it when the site shows them.
+- `src/data/generated/forever-bis.json`: per-spec BiS lists parsed from Wowhead's WoW: Forever BiS
+  guides, refreshed weekly. Each slot has `picks` (items the guide ranks BiS; any of them counts) and
+  ranked `alternatives`. Credit Wowhead when the site shows them. Which feral druids use the tank
+  list is set by hand in `BIS_ROLE` in `scripts/update-site-data.mjs`.
 - The site source in `src/`, plus `tailwind.config.mjs`
 - `.github/site-curator-log.md`: what you changed on previous days. Read it first so you
   build on earlier work instead of undoing it, and don't repeat the same kind of change daily.

@@ -5,6 +5,7 @@
 export interface GearItem {
   slot: string; // HEAD, NECK, ..., MAIN_HAND, OFF_HAND, RANGED, TABARD
   id: number;
+  inv?: string; // Blizzard inventory type, e.g. TWOHWEAPON
   name: string;
   quality: string; // POOR, COMMON, UNCOMMON, RARE, EPIC, LEGENDARY
   setId?: number;
@@ -22,10 +23,10 @@ export interface GearSet {
 
 /** One slot of a pre-raid BiS list, scored against what the goat wears. */
 export interface BisSlot {
-  label: string; // the list's slot name: Head, Ring, Trinket, Weapon, Off-hand, Ranged, Relic...
+  label: string; // the slot group: Head, Ring, Trinket, Main hand, Off hand, Ranged...
   id: number;
   name: string;
-  source: string | null; // where it comes from, e.g. "Drop: The Unforgiven (Stratholme)"
+  source: string | null; // where it comes from, e.g. "Baron Rivendare (Stratholme Undead)"
   enchant?: string;
   alternatives: { name: string; source: string | null }[];
   status: 'bis' | 'alt' | 'missing'; // the pick is equipped / a listed alternative is / neither
@@ -42,6 +43,7 @@ export interface BisProgress {
   total: number;
   slots: BisSlot[];
   offSpec?: { list: string; title: string; have: number; alt: number; total: number };
+  setByHand?: boolean; // the list was chosen by hand (feral druids: bear or cat), not from talents
 }
 
 export interface GoatGear {
