@@ -1,5 +1,5 @@
 ---
-// "The second climb": the goats at the WoW: Forever level cap on a tall stone spire, one ledge per
+// "The second climb": the goats at the WoW: Forever level cap on a tall, snowy stone spire, one ledge per
 // sixteenth of the way through their spec's BiS list (ranked BiS and listed alternatives both count),
 // switchbacking up the sides to a banner on top. Zooms and pans like the leveling mountain (ZoomScene).
 // From herdBis() in foreverGear.ts (scored by the sync).
@@ -87,6 +87,11 @@ for (let y = CROWN.top + 14, row = 0; y < GROUND - 2; y += 6, row++) {
 // Lit windows on a few floors, alternating sides of the wall
 const windows = [3, 6, 9, 12, 14].map((k, i) => ({ x: i % 2 ? TOWER.right - 22 : TOWER.left + 14, y: ledgeY(k) - 12 }));
 
+// Snow: two layers of flakes, each drawn twice (one scene height apart) so the loop is seamless
+const flakes = (n: number) => Array.from({ length: n }, () => ({ x: Math.floor(rand() * VW), y: Math.floor(rand() * VH) }));
+const snowFar = flakes(70);
+const snowNear = flakes(40);
+
 // Distant spires either side: [x, top, width]
 const farSpires = [[20, 150, 16], [60, 190, 12], [96, 170, 10], [400, 160, 14], [446, 120, 18], [488, 185, 12]];
 
@@ -160,6 +165,11 @@ const headline =
               )}
             </g>
           ))}
+          <!-- snow settled on the battlements, the ledges and the ground -->
+          <rect x={CROWN.left} y={CROWN.top - 1} width={CROWN.right - CROWN.left} height="2" fill="#dfe3f7" />
+          {Array.from({ length: 7 }, (_, i) => CROWN.left + i * 14).map(x => <rect x={x} y={CROWN.top - 9} width="8" height="2" fill="#dfe3f7" />)}
+          {ledges.map(l => <rect x={l.x + (l.right ? 2 : 0)} y={l.y - 1} width={l.len - 2} height="1" fill="#dfe3f7" />)}
+          <path d={`M0 ${GROUND}h40v-1h30v1h80v-2h40v2h${VW - 190}v2H0z`} fill="#dfe3f7" opacity="0.8" />
           <!-- the trailhead flag: level 60, where the first climb ended -->
           <rect x={TOWER.left - 70} y={GROUND - 18} width="2" height="18" fill="#FFC20E" />
           <path d={`M${TOWER.left - 68} ${GROUND - 18}h9v2h-3v2h3v2h-9z`} fill="#FFC20E" />
@@ -179,6 +189,13 @@ const headline =
               </g>
             </g>
           ))}
+          <!-- falling snow, one art pixel at a time -->
+          <g class="spire-snow" style={`--fall: ${VH}px; animation-duration: 60s`} fill="#aab4e8" opacity="0.55">
+            {[0, -VH].map(dy => snowFar.map(f => <rect x={f.x} y={f.y + dy} width="1" height="1" />))}
+          </g>
+          <g class="spire-snow" style={`--fall: ${VH}px; animation-duration: 34s`} fill="#eef0ff" opacity="0.85">
+            {[0, -VH].map(dy => snowNear.map(f => <rect x={f.x} y={f.y + dy} width="2" height="2" />))}
+          </g>
           <!-- name tags, kept at screen size by ZoomScene -->
           <g class="zs-names" shape-rendering="auto">
             {scene.map(g => (
@@ -224,6 +241,8 @@ const headline =
 
 <style>
   .spire-twinkle { animation: spire-twinkle 5s steps(1, end) infinite; }
+  .spire-snow { animation-name: spire-snow; animation-timing-function: steps(300); animation-iteration-count: infinite; pointer-events: none; }
+  @keyframes spire-snow { from { transform: translateY(0); } to { transform: translateY(var(--fall)); } }
   @keyframes spire-twinkle { 0%, 70% { opacity: 1; } 75%, 85% { opacity: 0.2; } }
   .spire-flag-a { animation: spire-flag-a 1.6s steps(1) infinite; }
   .spire-flag-b { animation: spire-flag-b 1.6s steps(1) infinite; }
@@ -241,7 +260,7 @@ const headline =
     20% { transform: translateY(-2px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .spire-twinkle, .spire-flag-a, .spire-flag-b, .spire-hop { animation: none; }
+    .spire-twinkle, .spire-flag-a, .spire-flag-b, .spire-hop, .spire-snow { animation: none; }
     .spire-flag-b { opacity: 0; }
   }
 </style>

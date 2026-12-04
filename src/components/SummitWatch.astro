@@ -15,8 +15,8 @@ const contenders = climbers.slice(0, 8);
 const atTop = contenders.filter(m => (m.level ?? 0) >= maxLevel);
 const leader = contenders[0];
 
-// Scene size in SVG units
-const VW = 520;
+// Scene size in SVG units. The strip right of the peak holds a small gear spire: the climb after 60.
+const VW = 580;
 const VH = 190;
 const base = { x: 40, y: 172 };
 const peak = { x: 470, y: 52 };
@@ -44,8 +44,12 @@ const stairs = (pts: [number, number][], step = STEP) => {
   }
   return d;
 };
-const farRange = stairs([[0, VH], [0, 160], [70, 130], [130, 155], [210, 100], [300, 148], [360, 115], [VW, 170]]) + `V${VH}Z`;
-const mountain = stairs([[0, VH], [0, base.y], [base.x, base.y], [peak.x, peak.y], [VW, 140]]) + `V${VH}Z`;
+const farRange = stairs([[0, VH], [0, 160], [70, 130], [130, 155], [210, 100], [300, 148], [360, 115], [470, 160], [VW, 150]]) + `V${VH}Z`;
+const mountain = stairs([[0, VH], [0, base.y], [base.x, base.y], [peak.x, peak.y], [520, 140], [VW, 150]]) + `V${VH}Z`;
+
+// The gear spire on its foothill, right of the peak; it links to the After 60 tab
+const spire = { left: 536, right: 556, top: 82, ground: 136 };
+const foothill = stairs([[508, VH], [508, 150], [526, spire.ground], [566, spire.ground], [VW, 146]]) + `V${VH}Z`;
 
 // One sprite per class, defined once and reused
 const spriteClasses = [...new Set(climbers.map(m => classKey(m.classId) ?? 'none'))];
@@ -127,6 +131,22 @@ if (atTop.length > 0) {
             const y = base.y + (peak.y - base.y) * t;
             return <text x={x + 6} y={y + 13} fill="#8b93bd" font-size="10" font-family="Silkscreen, monospace">{l}</text>;
           })}
+          <!-- the gear spire, where goats at the cap go next -->
+          <a href="#after-60" class="summit-spire" aria-label="After 60: the gear spire">
+            <title>After 60: the gear spire</title>
+            <path d={foothill} fill="#3a4170" />
+            <path d={foothill} fill="#262c52" transform="translate(0 3)" />
+            <rect x={spire.left} y={spire.top} width={spire.right - spire.left} height={spire.ground - spire.top} fill="#3a3160" />
+            <rect x={spire.left} y={spire.top} width="2" height={spire.ground - spire.top} fill="#4b4178" />
+            <rect x={spire.left - 3} y={spire.top - 4} width={spire.right - spire.left + 6} height="5" fill="#4b4178" />
+            {[0, 1, 2, 3].map(i => <rect x={spire.left - 3 + i * 7} y={spire.top - 8} width="4" height="4" fill="#4b4178" />)}
+            <rect x={spire.left - 3} y={spire.top - 5} width={spire.right - spire.left + 6} height="1" fill="#c7cdea" />
+            <rect x={spire.left + 5} y={spire.top + 12} width="3" height="5" fill="#ffb347" opacity="0.85" />
+            <rect x={spire.left + 12} y={spire.top + 30} width="3" height="5" fill="#ffb347" opacity="0.85" />
+            {[0, 1, 2].map(i => <rect x={i % 2 ? spire.right : spire.left - 6} y={spire.ground - 12 - i * 14} width="6" height="2" fill="#6b5fa3" />)}
+            <rect x={(spire.left + spire.right) / 2 - 1} y={spire.top - 22} width="2" height="14" fill="#c9bdf0" />
+            <path d={`M${(spire.left + spire.right) / 2 + 1} ${spire.top - 22}h9v2h-2v2h2v2h-9z`} fill="#a335ee" />
+          </a>
           <!-- flag at the cap -->
           <rect x={peak.x - 1} y={peak.y - 24} width="2" height="24" fill="#FFC20E" />
           <path d={`M${peak.x + 1} ${peak.y - 24}h14v3h-4v3h4v3h-14z`} fill="#FFC20E" />
@@ -170,6 +190,8 @@ if (atTop.length > 0) {
 )}
 
 <style>
+  .summit-spire { cursor: pointer; }
+  .summit-spire:hover, .summit-spire:focus-visible { filter: brightness(1.35); outline: none; }
   /* Goats at the cap hop, turn around, and hop some more. Offset delays keep them out of sync. */
   .summit-hop {
     transform-box: fill-box;
