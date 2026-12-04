@@ -113,12 +113,13 @@ const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
   <div class="panel panel-gold p-4 sm:p-5 md:p-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
     <!-- Countdown and raids -->
     <div class="min-w-0">
-      <div class="mb-4">
+      <!-- Too wide for the column at a crisp 3x, so it scrolls; once open it starts at the first boss still standing. -->
+      <div class="mb-4 overflow-x-auto pb-2" tabindex="0" aria-label="Raid path, scrolls sideways" data-raid-scroll>
         <svg
           viewBox={`0 0 ${VW} ${VH}`}
           width={VW * 3}
           height={VH * 3}
-          class="block max-w-full h-auto"
+          class="block max-w-none"
           shape-rendering="crispEdges"
           role="img"
           aria-label={open
@@ -126,8 +127,8 @@ const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
             : `Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9, and the ${bossesTotal} bosses behind the gate`}
           data-raid-path
         >
-          {stones.map(s => (
-            <g opacity={open ? undefined : 0.35}>
+          {stones.map((s, i) => (
+            <g opacity={open ? undefined : 0.35} data-frontier={open && !s.lit && (i === 0 || stones[i - 1].lit) ? '' : undefined}>
               <title>{s.label}</title>
               <rect x={s.x} y={BASE - s.h} width={s.w} height={s.h} fill={s.lit ? '#B5850A' : '#202846'} />
               <rect x={s.x} y={BASE - s.h} width={s.w} height="2" fill={s.lit ? '#FFC20E' : '#2d3559'} />
@@ -271,6 +272,16 @@ const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
     </div>
   </div>
 </section>
+
+<script>
+  // After opening, bring the next boss into view (the frontier sits a third of the way in).
+  document.querySelectorAll('[data-raid-scroll]').forEach(box => {
+    const f = box.querySelector('[data-frontier]');
+    if (!f) return;
+    const left = f.getBoundingClientRect().left - box.getBoundingClientRect().left;
+    box.scrollLeft = Math.max(0, left - box.clientWidth / 3);
+  });
+</script>
 
 {!open && <script define:vars={{ OPENS }}>
   // Keep the day count and lit steps current between builds.
