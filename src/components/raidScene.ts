@@ -287,41 +287,52 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     herd = herdBefore(doorway, { x: tx, floor: f });
     VW = x0 + W;
   } else {
-    // Dustwallow: a stretch of ground, then the mound with a cave mouth and something inside
-    scenery.push(...ground(x0, 18, GATE_FLOOR, VH));
-    const o = x0 + 18;
+    // A tunnel from the gate, stepping down through the rock to her chamber. Her glow spills up the
+    // last of it; fires burn along the way and on the ground above.
+    const TUN_STEP = 6;
+    const tunnel = [42, 45, 48, 51, 54, 57]; // floor of each tunnel step
     const caveFloor = 58;
+    const cx = x0 + tunnel.length * TUN_STEP; // the chamber's left edge
+    const CW = 42;
+    const end = cx + CW + 6;
+    // The rock: the ground above, rising into a mound over the chamber
+    const surface: [number, number, number][] = [[x0, 12, 16], [x0 + 12, 12, 19], [cx - 12, 12, 17], [cx, CW, 13], [cx + CW, end - cx - CW, 17]];
+    for (const [sx, w, top] of surface) {
+      scenery.push({ x: sx, y: top, w, h: VH - top, f: C.hill });
+      scenery.push({ x: sx, y: top, w, h: 1, f: C.tread });
+    }
+    scenery.push({ x: x0 + 15, y: 24, w: 3, h: 1, f: C.speck }, { x: cx + 9, y: 20, w: 3, h: 1, f: C.speck }, { x: cx + 30, y: 23, w: 2, h: 1, f: C.speck });
+    // The passage, a jagged ceiling 11 above each step
+    tunnel.forEach((f, i) => {
+      const tx = x0 + i * TUN_STEP;
+      const glow = i >= tunnel.length - 2;
+      const lip = (i * 5) % 3;
+      scenery.push({ x: tx, y: f - 11 + lip, w: TUN_STEP, h: 11 - lip, f: glow ? '#120607' : C.cave });
+      scenery.push({ x: tx, y: f, w: TUN_STEP, h: 1, f: C.tread });
+    });
+    // The chamber, lit red from inside
     scenery.push(
-      { x: o, y: 30, w: 44, h: VH - 30, f: C.hill },
-      { x: o + 4, y: 26, w: 36, h: 4, f: C.hill },
-      { x: o + 10, y: 23, w: 24, h: 3, f: C.hill },
-      { x: o + 10, y: 23, w: 24, h: 1, f: C.tread },
-      { x: o + 4, y: 26, w: 6, h: 1, f: C.tread },
-      { x: o + 34, y: 26, w: 6, h: 1, f: C.tread },
-      { x: o + 6, y: 40, w: 3, h: 1, f: C.speck },
-      { x: o + 37, y: 46, w: 3, h: 1, f: C.speck },
-      // the mouth, lit red from inside
-      { x: o + 8, y: 38, w: 28, h: caveFloor - 38, f: C.lairGlow },
-      { x: o + 11, y: 36, w: 22, h: 2, f: C.lairGlow },
-      { x: o + 15, y: 35, w: 14, h: 1, f: C.lairGlow },
-      { x: o + 8, y: caveFloor - 6, w: 28, h: 6, f: C.lairGlowLow },
+      { x: cx, y: 32, w: CW, h: caveFloor - 32, f: C.lairGlow },
+      { x: cx + 4, y: 29, w: CW - 8, h: 3, f: C.lairGlow },
+      { x: cx + 10, y: 27, w: CW - 20, h: 2, f: C.lairGlow },
+      { x: cx, y: caveFloor - 6, w: CW, h: 6, f: C.lairGlowLow },
+      { x: cx, y: caveFloor, w: CW, h: 1, f: '#3a1408' },
     );
-    scenery.push(...ground(o + 44, 6, GATE_FLOOR + 6, VH));
-    // Fires on the mound and at the mouth, embers rising
-    const spots: [number, number][] = [[o + 2, 30], [o + 6, 26], [o + 13, 23], [o + 30, 23], [o + 37, 26], [o + 42, 30], [o + 10, caveFloor], [o + 34, caveFloor]];
+    // Fires: two in the tunnel, two at the chamber's sides, two on the mound above
+    const spots: [number, number][] = [[x0 + 8, tunnel[1]], [x0 + 21, tunnel[3]], [cx + 3, caveFloor], [cx + CW - 3, caveFloor], [cx + 8, 13], [cx + CW - 9, 13]];
     spots.forEach(([fx, ff], k) => fires.push({ px: fire(fx, ff), delay: Math.round(k * 0.37 * 100) / 100 }));
     const r = rand(23);
     for (let k = 0; k < 18; k++) {
       const [fx, ff] = spots[k % spots.length];
       embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
     }
-    addBoss(0, DRAGON, o + 8, caveFloor, o + 21, 2); // double size: she fills the mouth
+    const dragonX = cx + 8;
+    addBoss(0, DRAGON, dragonX, caveFloor, cx + CW - 7, 2); // double size: she fills the chamber
     const b = bosses.at(-1)!;
-    if (b.dead) b.banner = banner(o + 21, 23);
-    b.hit = { x: o + 8, y: 23 - 12, w: 28, h: caveFloor - 11, f: 'transparent' };
-    // Waiting on the flats, or up on the mound once she's down
-    herd = frontier === -1 ? { x: o + 10, floor: 23 } : { x: x0 + 2, floor: GATE_FLOOR };
-    VW = o + 50;
+    b.hit = { x: cx, y: 27, w: CW, h: caveFloor - 27, f: 'transparent' };
+    // Waiting at the door, or in the chamber once she's down
+    herd = frontier === -1 ? { x: x0 + 20, floor: tunnel[4] } : doorway;
+    VW = end;
   }
 
   return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
