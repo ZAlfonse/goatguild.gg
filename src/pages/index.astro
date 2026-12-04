@@ -12,7 +12,6 @@ import RopeTeams from '../components/RopeTeams.astro';
 import ParallaxSky from '../components/ParallaxSky.astro';
 import BisSummit from '../components/BisSummit.astro';
 import ModuleTabs from '../components/ModuleTabs.astro';
-import { herdBis } from '../data/foreverGear';
 
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
@@ -205,19 +204,15 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         The Climb to 60
       </h2>
       <p class="text-gray-400 mb-6">Everyone's leveling in WoW: Forever. Here's how the herd is doing.</p>
-      <SummitWatch />
+      <ModuleTabs label="The mountains" tabs={[
+        { id: 'to-60', label: 'To 60' },
+        { id: 'after-60', label: 'After 60' },
+      ]}>
+        <SummitWatch slot="to-60" />
+        <BisSummit slot="after-60" />
+      </ModuleTabs>
       <ForeverLeveling />
     </section>
-
-    {herdBis().length > 0 && (
-      <section id="gear-climb" class="reveal">
-        <h2 class="section-title text-2xl md:text-3xl mb-2">
-          After 60
-        </h2>
-        <p class="text-gray-400 mb-6">Reaching the cap turns out to be the foothills. Next is the pre-raid gear list.</p>
-        <BisSummit />
-      </section>
-    )}
 
     <!-- Secondary modules, one at a time -->
     <section id="herd" class="reveal">
