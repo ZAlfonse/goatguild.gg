@@ -9,6 +9,7 @@ import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX } from '../data/classSprites';
+import { buildScene, RAID_HUE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
@@ -55,52 +56,21 @@ const headline = open ? [
     : '',
 ].filter(Boolean).join(' ');
 
-// ---- The path: stepped stones rising to the gate ----
-const STEP_W = 14;
-const STEP_H = 4;
-const steps = days.slice(0, -1).map((d, i) => ({ d, h: (i + 1) * STEP_H, lit: d.localeCompare(today) <= 0 }));
-const GATE_X = steps.length * STEP_W + 4;
-const VH = 44;
-const BASE = 40;
-
-// ---- After opening: the gate first, then one stone per boss, still climbing ----
-const RAID_HUE: Record<string, string> = { 'barrow-deeps': '#5E8C6A', 'hyjal-summit': '#6F9BC4', 'onyxias-lair': '#B5523B' };
-const STONE_W = 8;
-const GROUP_GAP = 6;
-const OPEN_GATE_X = 0;
-const GX = open ? OPEN_GATE_X : GATE_X;
-const stones: { x: number; w: number; h: number; raid: string; label: string; lit: boolean }[] = [];
-{
-  let x = GX + 36;
-  let j = 0;
-  for (const raid of foreverRaids) {
-    for (let i = 0; i < raid.totalBosses; i++) {
-      const boss = raid.bosses[i];
-      const solo = raid.totalBosses === 1;
-      const w = solo ? 12 : STONE_W - 2;
-      const killers = boss?.killers.length ?? 0;
-      stones.push({
-        x, w,
-        h: solo ? 36 : Math.round(8 + j * 1.2),
-        raid: raid.key,
-        lit: !!boss,
-        label: boss
-          ? `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}. ${killers} ${killers === 1 ? 'goat has' : 'goats have'} the kill.`
-          : open ? `${raid.name}, boss ${i + 1} of ${raid.totalBosses}. Not yet.` : `${raid.name}, boss ${i + 1} of ${raid.totalBosses}. Behind the gate until Dec 9.`,
-      });
-      x += solo ? w + 2 : STONE_W;
-      j++;
-    }
-    x += GROUP_GAP;
-  }
-}
-const groups = foreverRaids.map(raid => {
-  const own = stones.filter(s => s.raid === raid.key);
-  return { key: raid.key, x: own[0].x, w: own.at(-1)!.x + own.at(-1)!.w - own[0].x };
-});
+// ---- The scene: hillside, gate, and the three raids (raidScene.ts) ----
+const scene = buildScene({ days, today, open, raids: foreverRaids });
+const { VW, VH, GX } = scene;
+const BASE = 40; // the gate is drawn on a 40-unit base and shifted onto its floor
 const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
-
-const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
+const bossLabel = (b: (typeof scene.bosses)[number]) => {
+  const raid = foreverRaids.find(r => r.key === b.raid)!;
+  const boss = raid.bosses[b.index];
+  if (boss) {
+    const k = boss.killers.length;
+    return `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}. ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
+  }
+  const which = raid.totalBosses === 1 ? raid.name : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}`;
+  return open ? `${which}. Still standing.` : `${which}. Behind the gate until Dec 9.`;
+};
 ---
 
 <section id="raids" class="reveal">
@@ -127,24 +97,29 @@ const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
             : `Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9, and the ${bossesTotal} bosses behind the gate`}
           data-raid-path
         >
-          {stones.map((s, i) => (
-            <g opacity={open ? undefined : 0.35} data-frontier={open && !s.lit && (i === 0 || stones[i - 1].lit) ? '' : undefined}>
-              <title>{s.label}</title>
-              <rect x={s.x} y={BASE - s.h} width={s.w} height={s.h} fill={s.lit ? '#B5850A' : '#202846'} />
-              <rect x={s.x} y={BASE - s.h} width={s.w} height="2" fill={s.lit ? '#FFC20E' : '#2d3559'} />
+          {scene.back.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+          {scene.scenery.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+          {scene.steps.map(st => (
+            <g data-day={st.d}>
+              <title>{short(st.d)}</title>
+              <rect x={st.tread.x} y={st.tread.y} width={st.tread.w} height={st.tread.h} fill={st.tread.f} data-body />
+              <rect x={st.treadTop.x} y={st.treadTop.y} width={st.treadTop.w} height={st.treadTop.h} fill={st.treadTop.f} data-top />
+              <g data-flame visibility={st.lit ? undefined : 'hidden'}>
+                {st.flame.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              </g>
             </g>
           ))}
-          {!open && steps.map(({ d, h, lit }, i) => {
-            return (
-              <g data-day={d}>
-                <title>{short(d)}</title>
-                <rect x={i * STEP_W} y={BASE - h} width={STEP_W - 2} height={h} fill={lit ? '#B5850A' : '#202846'} data-body />
-                <rect x={i * STEP_W} y={BASE - h} width={STEP_W - 2} height="2" fill={lit ? '#FFC20E' : '#2d3559'} data-top />
-              </g>
-            );
-          })}
+          {scene.bosses.map(b => (
+            <g data-frontier={b.frontier ? '' : undefined}>
+              <title>{bossLabel(b)}</title>
+              <rect x={b.hit.x} y={b.hit.y} width={b.hit.w} height={b.hit.h} fill="transparent" />
+              {b.body.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class="raid-eye" style={`animation-delay: ${b.delay}s`} />)}
+              {b.banner.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+            </g>
+          ))}
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
-          <g>
+          <g transform={`translate(0 ${scene.GATE_DY})`}>
             <title>Dec 9, 3:00 pm PST</title>
             <rect x={GX} y="6" width="30" height={BASE - 6} fill="#2d3559" />
             <rect x={GX + 2} y="4" width="4" height="2" fill="#2d3559" />
@@ -162,8 +137,7 @@ const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
             )}
             <rect x={GX + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
           </g>
-          <rect x="0" y={BASE} width={VW} height={VH - BASE} fill="#161b35" />
-          {groups.map(gr => <rect x={gr.x} y={BASE + 1} width={gr.w} height="1" fill={RAID_HUE[gr.key]} />)}
+          {scene.spans.map(sp => <rect x={sp.x} y={VH - 1} width={sp.w} height="1" fill={RAID_HUE[sp.key]} />)}
         </svg>
       </div>
 
@@ -295,11 +269,24 @@ const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
     document.querySelectorAll('[data-raid-count]').forEach(el => (el.textContent = label));
     document.querySelectorAll('[data-raid-path] [data-day]').forEach(g => {
       const lit = g.getAttribute('data-day').localeCompare(today) <= 0;
-      g.querySelector('[data-body]')?.setAttribute('fill', lit ? '#B5850A' : '#202846');
-      g.querySelector('[data-top]')?.setAttribute('fill', lit ? '#FFC20E' : '#2d3559');
+      g.querySelector('[data-body]')?.setAttribute('fill', lit ? '#B5850A' : '#2d3559');
+      g.querySelector('[data-top]')?.setAttribute('fill', lit ? '#FFC20E' : '#3a4470');
+      g.querySelector('[data-flame]')?.setAttribute('visibility', lit ? 'visible' : 'hidden');
     });
     if (now >= opens) document.querySelectorAll('[data-portcullis]').forEach(el => el.setAttribute('visibility', 'hidden'));
   };
   update();
   setInterval(update, 60000);
 </script>}
+
+<style>
+  /* The eyes behind the gate blink now and then. */
+  .raid-eye { animation: raid-blink 7s infinite; }
+  @keyframes raid-blink {
+    0%, 93%, 100% { opacity: 1; }
+    95%, 97% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .raid-eye { animation: none; }
+  }
+</style>
