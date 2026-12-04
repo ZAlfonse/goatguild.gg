@@ -3,12 +3,13 @@
 // A stepped path of days from the announcement up to a pixel gate, the three raids, and who is at the door:
 // every goat at the cap with their BiS list progress (foreverGear.ts), then the closest goats still climbing.
 // The day count is set at build time and refreshed in the browser, so it stays right between daily builds.
-// Once a build runs after the raids open, the portcullis is up and the path continues past the gate: one
-// stone per boss across the three raids, lit when a goat has killed it (foreverRaids.ts).
+// Past the gate, tabs switch between the three raids, each its own scene (raidScene.ts); once open, a killed
+// boss loses its eyes and gets a banner (foreverRaids.ts). The goats at the cap hop on the current step:
+// today's step before the opening, then the step before the next boss standing in the raid on show.
 import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
-import { CLASS_HEX } from '../data/classSprites';
+import { CLASS_HEX, renderSprite, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
@@ -56,12 +57,13 @@ const headline = open ? [
     : '',
 ].filter(Boolean).join(' ');
 
-// ---- The scene: hillside, gate, and the three raids (raidScene.ts) ----
+// ---- The scene: hillside, gate, and one panel per raid (raidScene.ts) ----
 const scene = buildScene({ days, today, open, raids: foreverRaids });
-const { VW, VH, GX } = scene;
+const { VH, GX } = scene;
 const BASE = 40; // the gate is drawn on a 40-unit base and shifted onto its floor
 const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
-const bossLabel = (b: (typeof scene.bosses)[number]) => {
+type Boss = (typeof scene.panels)[number]['bosses'][number];
+const bossLabel = (b: Boss) => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
   const boss = raid.bosses[b.index];
   if (boss) {
@@ -71,6 +73,17 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
   const which = raid.totalBosses === 1 ? raid.name : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}`;
   return open ? `${which}. Still standing.` : `${which}. Behind the gate until Dec 9.`;
 };
+// The raid on show first: once open, the first one not cleared.
+const selected = (open && foreverRaids.find(x => x.bosses.length < x.totalBosses)?.key) || foreverRaids[0].key;
+const panelVW = Object.fromEntries(scene.panels.map(p => [p.key, p.VW]));
+
+// ---- The herd: goats at the cap, class sprites at 2/3 scale (2 screen pixels per sprite pixel) ----
+const HERD_MAX = 5;
+const HERD_K = 2 / 3;
+const herd = atCap.slice(0, HERD_MAX).map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', k }));
+const herdExtra = atCap.length - herd.length;
+const herdClasses = [...new Set(herd.map(g => g.cls))];
+const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} more at 60` : name;
 ---
 
 <section id="raids" class="reveal">
@@ -86,8 +99,8 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
       <!-- Too wide for the column at a crisp 3x, so it scrolls; once open it starts at the first boss still standing. -->
       <div class="mb-4 overflow-x-auto pb-2" tabindex="0" aria-label="Raid path, scrolls sideways" data-raid-scroll>
         <svg
-          viewBox={`0 0 ${VW} ${VH}`}
-          width={VW * 3}
+          viewBox={`0 0 ${panelVW[selected]} ${VH}`}
+          width={panelVW[selected] * 3}
           height={VH * 3}
           class="block max-w-none"
           shape-rendering="crispEdges"
@@ -97,17 +110,19 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
             : `Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9, and the ${bossesTotal} bosses behind the gate`}
           data-raid-path
         >
-          {scene.back.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
-          <!-- Snow over Hyjal falls behind the ridge, so the ground hides it -->
-          <clipPath id="raid-snow-clip">
-            <rect x={scene.snowClip.x} y={scene.snowClip.y} width={scene.snowClip.w} height={scene.snowClip.h} />
-          </clipPath>
-          <g clip-path="url(#raid-snow-clip)">
-            {scene.snow.map(p => (
-              <rect x={p.x} y={p.y} width="1" height="1" fill="#e8eef8" opacity="0.85" class="raid-snow"
-                style={`--y: ${p.y}; --drift: ${p.drift}px; animation-duration: ${p.dur}s; animation-delay: ${p.delay}s`} />
+          <defs>
+            {herdClasses.map(cls => (
+              <g id={`raid-goat-${cls}`}>
+                {renderSprite(cls === 'none' ? null : cls).map(p => <path d={p.d} fill={p.fill} />)}
+              </g>
             ))}
-          </g>
+            {scene.panels.filter(p => p.snowClip).map(p => (
+              <clipPath id={`raid-snow-${p.key}`}>
+                <rect x={p.snowClip!.x} y={p.snowClip!.y} width={p.snowClip!.w} height={p.snowClip!.h} />
+              </clipPath>
+            ))}
+          </defs>
+
           {scene.scenery.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
           {scene.steps.map(st => (
             <g data-day={st.d}>
@@ -119,24 +134,7 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
               </g>
             </g>
           ))}
-          {scene.bosses.map(b => (
-            <g data-frontier={b.frontier ? '' : undefined}>
-              <title>{bossLabel(b)}</title>
-              <rect x={b.hit.x} y={b.hit.y} width={b.hit.w} height={b.hit.h} fill="transparent" />
-              {b.body.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
-              {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class="raid-eye" style={`animation-delay: ${b.delay}s`} />)}
-              {b.banner.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
-            </g>
-          ))}
-          {scene.fires.map(fi => (
-            <g class="raid-fire" style={`animation-delay: ${fi.delay}s`}>
-              {fi.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
-            </g>
-          ))}
-          {scene.embers.map(p => (
-            <rect x={p.x} y={p.y} width="1" height="1" fill="#FF7A1A" class="raid-ember"
-              style={`--drift: ${p.drift}px; animation-duration: ${p.dur}s; animation-delay: ${p.delay}s`} />
-          ))}
+
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
           <g transform={`translate(0 ${scene.GATE_DY})`}>
             <title>Dec 9, 3:00 pm PST</title>
@@ -149,14 +147,74 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
             <rect x={GX + 11} y="12" width="8" height="2" fill="#0b0e1c" />
             {!open && (
               <g data-portcullis>
-              {[0, 1, 2, 3].map(k => <rect x={GX + 9 + k * 4} y="13" width="1" height={BASE - 13} fill="#9C5A3C" />)}
-              <rect x={GX + 7} y="22" width="16" height="1" fill="#9C5A3C" />
-              <rect x={GX + 7} y="31" width="16" height="1" fill="#9C5A3C" />
-            </g>
+                {[0, 1, 2, 3].map(k => <rect x={GX + 9 + k * 4} y="13" width="1" height={BASE - 13} fill="#9C5A3C" />)}
+                <rect x={GX + 7} y="22" width="16" height="1" fill="#9C5A3C" />
+                <rect x={GX + 7} y="31" width="16" height="1" fill="#9C5A3C" />
+              </g>
             )}
             <rect x={GX + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
           </g>
-          {scene.spans.map(sp => <rect x={sp.x} y={VH - 1} width={sp.w} height="1" fill={RAID_HUE[sp.key]} />)}
+
+          <!-- One raid at a time, switched by the tabs below -->
+          {scene.panels.map(p => (
+            <g id={`raid-panel-${p.key}`} data-raid-panel={p.key} data-vw={p.VW} display={p.key === selected ? undefined : 'none'}>
+              {p.back.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              {p.snowClip && (
+                <g clip-path={`url(#raid-snow-${p.key})`}>
+                  {p.snow.map(q => (
+                    <rect x={q.x} y={q.y} width="1" height="1" fill="#e8eef8" opacity="0.85" class="raid-snow"
+                      style={`--y: ${q.y}; --drift: ${q.drift}px; animation-duration: ${q.dur}s; animation-delay: ${q.delay}s`} />
+                  ))}
+                </g>
+              )}
+              {p.scenery.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              {p.bosses.map(b => (
+                <g data-frontier={b.frontier ? '' : undefined}>
+                  <title>{bossLabel(b)}</title>
+                  <rect x={b.hit.x} y={b.hit.y} width={b.hit.w} height={b.hit.h} fill="transparent" />
+                  {b.body.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                  {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class="raid-eye" style={`animation-delay: ${b.delay}s`} />)}
+                  {b.banner.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                </g>
+              ))}
+              {p.fires.map(fi => (
+                <g class="raid-fire" style={`animation-delay: ${fi.delay}s`}>
+                  {fi.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                </g>
+              ))}
+              {p.embers.map(q => (
+                <rect x={q.x} y={q.y} width="1" height="1" fill="#FF7A1A" class="raid-ember"
+                  style={`--drift: ${q.drift}px; animation-duration: ${q.dur}s; animation-delay: ${q.delay}s`} />
+              ))}
+              {p.herd && herd.length > 0 && (
+                <g data-herd>
+                  {herd.map(g => (
+                    <g class="raid-goat" style={`animation-delay: ${g.k * 0.23}s`}>
+                      <title>{herdTitle(g.name)}</title>
+                      <g transform={`translate(${p.herd!.x + g.k * 4} ${p.herd!.floor - SPRITE_H * HERD_K}) scale(${HERD_K})`}>
+                        <use href={`#raid-goat-${g.cls}`} />
+                      </g>
+                    </g>
+                  ))}
+                </g>
+              )}
+              <rect x={GX + 30} y={VH - 1} width={p.VW - GX - 32} height="1" fill={RAID_HUE[p.key]} />
+            </g>
+          ))}
+
+          <!-- Before the opening the herd waits on today's step -->
+          {scene.herd && herd.length > 0 && (
+            <g data-herd>
+              {herd.map(g => (
+                <g class="raid-goat" style={`animation-delay: ${g.k * 0.23}s`}>
+                  <title>{herdTitle(g.name)}</title>
+                  <g transform={`translate(${scene.herd!.x + g.k * 4} ${scene.herd!.floor - SPRITE_H * HERD_K}) scale(${HERD_K})`}>
+                    <use href={`#raid-goat-${g.cls}`} />
+                  </g>
+                </g>
+              ))}
+            </g>
+          )}
         </svg>
       </div>
 
@@ -166,12 +224,13 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
           <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1">{bossesDown}/{bossesTotal}</p>
           <p class="text-sm text-gray-400 mb-5">Raids reset Tuesdays at 7:00 am PST.</p>
 
-          <ul class="grid sm:grid-cols-3 gap-3 mb-4">
+          <div role="tablist" aria-label="Raids" class="grid sm:grid-cols-3 gap-3 mb-4">
             {foreverRaids.map(raid => {
               const down = Math.min(raid.bosses.length, raid.totalBosses);
               const last = latest(raid);
               return (
-                <li class="panel panel-inset px-3 py-2.5">
+                <button type="button" role="tab" aria-selected={raid.key === selected ? 'true' : 'false'} aria-controls={`raid-panel-${raid.key}`} data-raid-tab={raid.key}
+                  class="panel panel-inset px-3 py-2.5 text-left cursor-pointer">
                   <span class="flex items-baseline justify-between gap-2">
                     <span class="font-medium text-gray-100 text-sm flex items-center gap-1.5">
                       <span class="inline-block w-2 h-2 shrink-0" style={`background: ${RAID_HUE[raid.key]}`} aria-hidden="true"></span>
@@ -179,16 +238,16 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
                     </span>
                     <span class="text-xs tabular-nums text-gray-300 shrink-0">{down}/{raid.totalBosses}</span>
                   </span>
-                  <div class="pixel-track h-2 flex my-2" aria-hidden="true">
-                    <div class="pixel-fill bg-goat-gold" style={`width: ${(down / raid.totalBosses) * 100}%`}></div>
-                  </div>
+                  <span class="pixel-track h-2 flex my-2" aria-hidden="true">
+                    <span class="pixel-fill bg-goat-gold" style={`width: ${(down / raid.totalBosses) * 100}%`}></span>
+                  </span>
                   <span class="block text-xs text-gray-500">
                     {last ? `${last.name}, ${short(ptDay(Date.parse(last.firstKill)))}` : `${raid.size} players. No kills yet.`}
                   </span>
-                </li>
+                </button>
               );
             })}
-          </ul>
+          </div>
         </>
       ) : (
         <>
@@ -196,17 +255,21 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
           <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1" data-raid-count>{countLabel(Date.now())}</p>
           <p class="text-sm text-gray-400 mb-5">Dec 9 at 3:00 pm PST, all regions at once.</p>
 
-          <ul class="grid sm:grid-cols-3 gap-3 mb-4">
-            {foreverRaids.map(({ name, totalBosses, size }) => (
-              <li class="panel panel-inset px-3 py-2.5">
-                <span class="block font-medium text-gray-100 text-sm">{name}</span>
+          <div role="tablist" aria-label="Raids" class="grid sm:grid-cols-3 gap-3 mb-4">
+            {foreverRaids.map(({ key, name, totalBosses, size }) => (
+              <button type="button" role="tab" aria-selected={key === selected ? 'true' : 'false'} aria-controls={`raid-panel-${key}`} data-raid-tab={key}
+                class="panel panel-inset px-3 py-2.5 text-left cursor-pointer">
+                <span class="font-medium text-gray-100 text-sm flex items-center gap-1.5">
+                  <span class="inline-block w-2 h-2 shrink-0" style={`background: ${RAID_HUE[key]}`} aria-hidden="true"></span>
+                  {name}
+                </span>
                 <span class="block text-xs text-gray-400 mt-1">
                   {totalBosses === 1 ? 'One boss' : `${totalBosses} bosses`}, {size} players.
                 </span>
                 <span class="tag bg-goat-gold/15 text-goat-gold mt-1.5">Level 60</span>
-              </li>
+              </button>
             ))}
-          </ul>
+          </div>
         </>
       )}
       {post && (
@@ -267,12 +330,36 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
 </section>
 
 <script>
-  // After opening, bring the next boss into view (the frontier sits a third of the way in).
-  document.querySelectorAll('[data-raid-scroll]').forEach(box => {
-    const f = box.querySelector('[data-frontier]');
-    if (!f) return;
-    const left = f.getBoundingClientRect().left - box.getBoundingClientRect().left;
-    box.scrollLeft = Math.max(0, left - box.clientWidth / 3);
+  // Raid tabs: show one raid past the gate, size the scene to it, and bring the herd into view
+  // (a third of the way in), or the next boss if nobody is at the cap.
+  document.querySelectorAll<HTMLElement>('#raids').forEach(root => {
+    const box = root.querySelector<HTMLElement>('[data-raid-scroll]');
+    const svg = root.querySelector<SVGSVGElement>('[data-raid-path]');
+    if (!box || !svg) return;
+    const focus = () => {
+      const panel = root.querySelector('[data-raid-panel]:not([display="none"])');
+      const target = panel?.querySelector('[data-herd]') ?? panel?.querySelector('[data-frontier]') ?? svg.querySelector(':scope > [data-herd]');
+      if (!target) return;
+      const left = target.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
+      box.scrollLeft = Math.max(0, left - box.clientWidth / 3);
+    };
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-raid-tab]')];
+    const show = (key: string) => {
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.raidTab === key)));
+      root.querySelectorAll<SVGGElement>('[data-raid-panel]').forEach(p => {
+        const on = p.dataset.raidPanel === key;
+        if (on) {
+          p.removeAttribute('display');
+          const vw = Number(p.dataset.vw);
+          const vh = svg.viewBox.baseVal.height;
+          svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+          svg.setAttribute('width', String(vw * 3));
+        } else p.setAttribute('display', 'none');
+      });
+      focus();
+    };
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.raidTab!)));
+    focus();
   });
 </script>
 
@@ -322,8 +409,20 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
     0% { opacity: 1; transform: translate(0, 0); }
     100% { opacity: 0; transform: translate(var(--drift), -18px); }
   }
+  /* The goats at the cap hop in place, a few pixels at a time. */
+  .raid-goat { animation: raid-hop 1.4s steps(1, end) infinite; }
+  @keyframes raid-hop {
+    0%, 55%, 100% { transform: translateY(0); }
+    62% { transform: translateY(-2px); }
+    70% { transform: translateY(-4px); }
+    78% { transform: translateY(-3px); }
+    86% { transform: translateY(-1px); }
+  }
+  /* The raid on show */
+  [data-raid-tab][aria-selected='true'] { box-shadow: inset 0 0 0 2px #FFC20E; }
+  [data-raid-tab]:focus-visible { outline: 2px solid #FFC20E; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    .raid-eye, .raid-snow, .raid-fire { animation: none; }
+    .raid-eye, .raid-snow, .raid-fire, .raid-goat { animation: none; }
     .raid-ember { animation: none; opacity: 0; }
   }
 </style>

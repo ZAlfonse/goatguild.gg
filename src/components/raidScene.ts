@@ -167,21 +167,170 @@ export interface BossSpot {
   delay: number; // seconds, so the eyes don't all blink together
   banner: Px[];
 }
+// Where the goats at the cap stand: x of the herd's left edge and the floor under their hooves.
+export type HerdSpot = { x: number; floor: number };
+export interface RaidPanel {
+  key: ForeverRaid['key'];
+  VW: number;
+  back: Px[];
+  scenery: Px[];
+  bosses: BossSpot[];
+  snow: Particle[];
+  snowClip: Px | null;
+  fires: { px: Px[]; delay: number }[];
+  embers: Particle[];
+  herd: HerdSpot | null;
+}
+
+const VH = 64;
+const STEP_W = 14;
+const SLOT = 12;
+const GATE_FLOOR = 42;
+
+// Each raid is drawn on its own, starting just past the gate at x0; tabs switch between them.
+function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
+  const back: Px[] = [];
+  const scenery: Px[] = [];
+  const bosses: BossSpot[] = [];
+  const snow: Particle[] = [];
+  const fires: { px: Px[]; delay: number }[] = [];
+  const embers: Particle[] = [];
+  let snowClip: Px | null = null;
+  let eyeDelay = 0;
+  const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
+  const floors: number[] = []; // floor under each boss slot
+  const slotX: number[] = [];
+
+  const addBoss = (i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
+    const dead = i < raid.bosses.length;
+    const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
+    eyeDelay += 1.7;
+    bosses.push({
+      raid: raid.key,
+      index: i,
+      dead,
+      frontier: open && i === frontier,
+      hit: { x: left - 1, y: Math.min(sp.top, floor - 11) - 1, w: sp.width + 6, h: floor - Math.min(sp.top, floor - 11) + 1, f: 'transparent' },
+      body: sp.body,
+      eyes: sp.eyes,
+      delay: Math.round((eyeDelay % 7) * 10) / 10,
+      banner: dead ? banner(bx, floor) : [],
+    });
+  };
+  // The herd waits one slot short of the next boss standing; at the start, on the landing.
+  const herdBefore = (landing: HerdSpot, end: HerdSpot): HerdSpot =>
+    frontier === -1 ? end : frontier === 0 ? landing : { x: slotX[frontier - 1], floor: floors[frontier - 1] };
+
+  let VW = x0;
+  let herd: HerdSpot | null = null;
+  const doorway: HerdSpot = { x: x0 - 22, floor: GATE_FLOOR }; // inside the gate's arch
+
+  if (raid.key === 'barrow-deeps') {
+    // A cavern, sloping down, under a ceiling of stalactites that drops the deeper it goes
+    const n = raid.totalBosses;
+    const W = 6 + n * SLOT + 4;
+    back.push({ x: x0, y: 0, w: W, h: VH, f: C.cave });
+    for (let k = 0; k < W; k += 2) {
+      const base = 8 + Math.floor((k / W) * 6);
+      const drip = (k * 7 + 3) % 5;
+      scenery.push({ x: x0 + k, y: 0, w: 2, h: base + (drip > 2 ? drip - 1 : 0), f: C.hill });
+    }
+    scenery.push(...ground(x0, 6, GATE_FLOOR, VH));
+    let f = GATE_FLOOR;
+    for (let i = 0; i < n; i++) {
+      const sx = x0 + 6 + i * SLOT;
+      f = GATE_FLOOR + Math.round(1.5 * (i + 1));
+      slotX.push(sx);
+      floors.push(f);
+      scenery.push(...ground(sx, SLOT, f, VH));
+      const mask = SPRITES[i % SPRITES.length];
+      addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
+    }
+    scenery.push(...ground(x0 + W - 4, 4, f, VH));
+    herd = herdBefore(doorway, { x: slotX[n - 1], floor: f });
+    VW = x0 + W;
+  } else if (raid.key === 'hyjal-summit') {
+    // An open ridge in the snow, climbing to the World Tree
+    const n = raid.totalBosses;
+    scenery.push(...ground(x0, 6, GATE_FLOOR, VH, C.snow));
+    let f = GATE_FLOOR;
+    for (let i = 0; i < n; i++) {
+      const sx = x0 + 6 + i * SLOT;
+      f = GATE_FLOOR - Math.round(1.8 * (i + 1));
+      slotX.push(sx);
+      floors.push(f);
+      scenery.push(...ground(sx, SLOT, f, VH, C.snow));
+      if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
+      const mask = SPRITES[(i + 1) % SPRITES.length];
+      addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
+      // Snow settled on their heads
+      const b = bosses.at(-1)!;
+      const headY = Math.min(...b.body.map(r => r.y));
+      for (const r of b.body) if (r.y === headY) r.f = C.snow;
+    }
+    // Nordrassil at the top
+    const tx = x0 + 6 + n * SLOT;
+    scenery.push(...ground(tx, 18, f, VH, C.snow));
+    scenery.push({ x: tx + 7, y: f - 8, w: 2, h: 8, f: C.trunk });
+    scenery.push({ x: tx + 2, y: f - 13, w: 12, h: 5, f: C.leaf });
+    scenery.push({ x: tx + 4, y: f - 16, w: 8, h: 3, f: C.leaf });
+    scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.snow });
+    scenery.push({ x: tx + 4, y: f - 16, w: 2, h: 1, f: C.snow }, { x: tx + 10, y: f - 16, w: 2, h: 1, f: C.snow });
+    scenery.push({ x: tx + 2, y: f - 13, w: 2, h: 1, f: C.snow }, { x: tx + 12, y: f - 13, w: 2, h: 1, f: C.snow });
+    const W = 6 + n * SLOT + 18;
+    // Falling snow over the whole ridge
+    snowClip = { x: x0, y: 0, w: W, h: VH, f: 'none' };
+    const r = rand(9);
+    for (let k = 0; k < 46; k++) {
+      snow.push({ x: x0 + Math.floor(r() * W), y: Math.floor(r() * VH), dur: 5 + Math.round(r() * 40) / 10, delay: -Math.round(r() * 90) / 10, drift: Math.round(r() * 6) - 3 });
+    }
+    herd = herdBefore(doorway, { x: tx, floor: f });
+    VW = x0 + W;
+  } else {
+    // Dustwallow: a stretch of ground, then the mound with a cave mouth and something inside
+    scenery.push(...ground(x0, 18, GATE_FLOOR, VH));
+    const o = x0 + 18;
+    const caveFloor = 58;
+    scenery.push(
+      { x: o, y: 30, w: 44, h: VH - 30, f: C.hill },
+      { x: o + 4, y: 26, w: 36, h: 4, f: C.hill },
+      { x: o + 10, y: 23, w: 24, h: 3, f: C.hill },
+      { x: o + 10, y: 23, w: 24, h: 1, f: C.tread },
+      { x: o + 4, y: 26, w: 6, h: 1, f: C.tread },
+      { x: o + 34, y: 26, w: 6, h: 1, f: C.tread },
+      { x: o + 6, y: 40, w: 3, h: 1, f: C.speck },
+      { x: o + 37, y: 46, w: 3, h: 1, f: C.speck },
+      // the mouth, lit red from inside
+      { x: o + 8, y: 38, w: 28, h: caveFloor - 38, f: C.lairGlow },
+      { x: o + 11, y: 36, w: 22, h: 2, f: C.lairGlow },
+      { x: o + 15, y: 35, w: 14, h: 1, f: C.lairGlow },
+      { x: o + 8, y: caveFloor - 6, w: 28, h: 6, f: C.lairGlowLow },
+    );
+    scenery.push(...ground(o + 44, 6, GATE_FLOOR + 6, VH));
+    // Fires on the mound and at the mouth, embers rising
+    const spots: [number, number][] = [[o + 2, 30], [o + 6, 26], [o + 13, 23], [o + 30, 23], [o + 37, 26], [o + 42, 30], [o + 10, caveFloor], [o + 34, caveFloor]];
+    spots.forEach(([fx, ff], k) => fires.push({ px: fire(fx, ff), delay: Math.round(k * 0.37 * 100) / 100 }));
+    const r = rand(23);
+    for (let k = 0; k < 18; k++) {
+      const [fx, ff] = spots[k % spots.length];
+      embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
+    }
+    addBoss(0, DRAGON, o + 8, caveFloor, o + 21, 2); // double size: she fills the mouth
+    const b = bosses.at(-1)!;
+    if (b.dead) b.banner = banner(o + 21, 23);
+    b.hit = { x: o + 8, y: 23 - 12, w: 28, h: caveFloor - 11, f: 'transparent' };
+    // Waiting on the flats, or up on the mound once she's down
+    herd = frontier === -1 ? { x: o + 10, floor: 23 } : { x: x0 + 2, floor: GATE_FLOOR };
+    VW = o + 50;
+  }
+
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+}
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {
   const { days, today, open, raids } = opts;
-  const VH = 64;
-  const STEP_W = 14;
-  const SLOT = 12;
   const scenery: Px[] = [];
-  const back: Px[] = []; // drawn first: cave interiors
   const steps: DayStep[] = [];
-  const bosses: BossSpot[] = [];
-  const spans: { key: ForeverRaid['key']; x: number; w: number }[] = [];
-  const snow: Particle[] = [];
-  let snowClip: Px = { x: 0, y: 0, w: 0, h: 0, f: 'none' };
-  const fires: { px: Px[]; delay: number }[] = [];
-  const embers: Particle[] = [];
 
   // ---- The hillside up to the gate ----
   const dayFloor = (i: number) => 60 - (i + 1) * 3;
@@ -208,137 +357,17 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
 
   // ---- The gate, set into the cliff ----
   const GX = open ? 0 : stepDays.length * STEP_W + 2;
-  const GATE_FLOOR = 42;
   scenery.push(...ground(Math.max(0, GX - 2), 34, GATE_FLOOR, VH));
 
-  let x = GX + 30;
-  let eyeDelay = 0;
-  let frontierSet = false;
-  const addBoss = (raid: ForeverRaid, i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
-    const dead = i < raid.bosses.length;
-    const s = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
-    const frontier = open && !dead && !frontierSet;
-    if (frontier) frontierSet = true;
-    eyeDelay += 1.7;
-    bosses.push({
-      raid: raid.key,
-      index: i,
-      dead,
-      frontier,
-      hit: { x: left - 1, y: Math.min(s.top, floor - 11) - 1, w: s.width + 6, h: floor - Math.min(s.top, floor - 11) + 1, f: 'transparent' },
-      body: s.body,
-      eyes: s.eyes,
-      delay: Math.round((eyeDelay % 7) * 10) / 10,
-      banner: dead ? banner(bx, floor) : [],
-    });
-  };
-  const byKey = Object.fromEntries(raids.map(r => [r.key, r])) as Record<ForeverRaid['key'], ForeverRaid>;
+  // Before the opening the herd waits on today's step, or at the gate on the day itself.
+  let todayStep = 0;
+  stepDays.forEach((d, i) => { if (d.localeCompare(today) <= 0) todayStep = i; });
+  const herd: HerdSpot | null = open
+    ? null
+    : todayStep === stepDays.length - 1 && today > stepDays.at(-1)!
+      ? { x: GX - 8, floor: GATE_FLOOR }
+      : { x: todayStep * STEP_W, floor: dayFloor(todayStep) };
 
-  // ---- Barrow Deeps: a cavern, sloping down ----
-  {
-    const raid = byKey['barrow-deeps'];
-    const x0 = x;
-    const n = raid.totalBosses;
-    const W = 6 + n * SLOT + 4;
-    back.push({ x: x0, y: 0, w: W, h: VH, f: C.cave });
-    // Ceiling rock with stalactites, lower the deeper it goes
-    for (let k = 0; k < W; k += 2) {
-      const base = 8 + Math.floor((k / W) * 6);
-      const drip = (k * 7 + 3) % 5;
-      scenery.push({ x: x0 + k, y: 0, w: 2, h: base + (drip > 2 ? drip - 1 : 0), f: C.hill });
-    }
-    scenery.push(...ground(x0, 6, GATE_FLOOR, VH));
-    let f = GATE_FLOOR;
-    for (let i = 0; i < n; i++) {
-      const sx = x0 + 6 + i * SLOT;
-      f = GATE_FLOOR + Math.round(1.5 * (i + 1));
-      scenery.push(...ground(sx, SLOT, f, VH));
-      const mask = SPRITES[i % SPRITES.length];
-      addBoss(raid, i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
-    }
-    scenery.push(...ground(x0 + W - 4, 4, f, VH));
-    spans.push({ key: raid.key, x: x0, w: W });
-    x = x0 + W;
-  }
-
-  // ---- Hyjal Summit: open ridge, climbing to the World Tree ----
-  {
-    const raid = byKey['hyjal-summit'];
-    const x0 = x;
-    const n = raid.totalBosses;
-    const start = GATE_FLOOR + Math.round(1.5 * byKey['barrow-deeps'].totalBosses);
-    let f = start;
-    for (let i = 0; i < n; i++) {
-      const sx = x0 + i * SLOT;
-      f = start - Math.round(2.8 * (i + 1));
-      scenery.push(...ground(sx, SLOT, f, VH, C.snow));
-      if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
-      const mask = SPRITES[(i + 1) % SPRITES.length];
-      addBoss(raid, i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
-      // Snow settled on their heads
-      const b = bosses.at(-1)!;
-      const headY = Math.min(...b.body.map(r => r.y));
-      for (const r of b.body) if (r.y === headY) r.f = C.snow;
-    }
-    // Nordrassil at the top
-    const tx = x0 + n * SLOT;
-    scenery.push(...ground(tx, 16, f, VH, C.snow));
-    scenery.push({ x: tx + 7, y: f - 8, w: 2, h: 8, f: C.trunk });
-    scenery.push({ x: tx + 2, y: f - 13, w: 12, h: 5, f: C.leaf });
-    scenery.push({ x: tx + 4, y: f - 16, w: 8, h: 3, f: C.leaf });
-    scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.leaf });
-    scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.snow });
-    scenery.push({ x: tx + 4, y: f - 16, w: 2, h: 1, f: C.snow }, { x: tx + 10, y: f - 16, w: 2, h: 1, f: C.snow });
-    scenery.push({ x: tx + 2, y: f - 13, w: 2, h: 1, f: C.snow }, { x: tx + 12, y: f - 13, w: 2, h: 1, f: C.snow });
-    const W = n * SLOT + 16;
-    spans.push({ key: raid.key, x: x0, w: W });
-    // Falling snow over the whole ridge
-    snowClip = { x: x0, y: 0, w: W, h: VH, f: 'none' };
-    const r = rand(9);
-    for (let k = 0; k < 46; k++) {
-      snow.push({ x: x0 + Math.floor(r() * W), y: Math.floor(r() * VH), dur: 5 + Math.round(r() * 40) / 10, delay: -Math.round(r() * 90) / 10, drift: Math.round(r() * 6) - 3 });
-    }
-    x = tx + 16;
-    // The way down to Dustwallow
-    for (let k = 0; k < 4; k++) scenery.push(...ground(x + k * 4, 4, f + (k + 1) * 6, VH));
-    x += 16;
-  }
-
-  // ---- Onyxia's Lair: a mound with a cave mouth and something inside ----
-  {
-    const raid = byKey['onyxias-lair'];
-    const o = x;
-    const caveFloor = 58;
-    scenery.push(
-      { x: o, y: 30, w: 44, h: VH - 30, f: C.hill },
-      { x: o + 4, y: 26, w: 36, h: 4, f: C.hill },
-      { x: o + 10, y: 23, w: 24, h: 3, f: C.hill },
-      { x: o + 10, y: 23, w: 24, h: 1, f: C.tread },
-      { x: o + 4, y: 26, w: 6, h: 1, f: C.tread },
-      { x: o + 34, y: 26, w: 6, h: 1, f: C.tread },
-      { x: o + 6, y: 40, w: 3, h: 1, f: C.speck },
-      { x: o + 37, y: 46, w: 3, h: 1, f: C.speck },
-      // the mouth, lit red from inside
-      { x: o + 8, y: 38, w: 28, h: caveFloor - 38, f: C.lairGlow },
-      { x: o + 11, y: 36, w: 22, h: 2, f: C.lairGlow },
-      { x: o + 15, y: 35, w: 14, h: 1, f: C.lairGlow },
-      { x: o + 8, y: caveFloor - 6, w: 28, h: 6, f: C.lairGlowLow },
-    );
-    // Fires on the mound and at the mouth, embers rising
-    const spots: [number, number][] = [[o + 2, 30], [o + 6, 26], [o + 13, 23], [o + 30, 23], [o + 37, 26], [o + 42, 30], [o + 10, caveFloor], [o + 34, caveFloor]];
-    spots.forEach(([fx, ff], k) => fires.push({ px: fire(fx, ff), delay: Math.round(k * 0.37 * 100) / 100 }));
-    const r = rand(23);
-    for (let k = 0; k < 18; k++) {
-      const [fx, ff] = spots[k % spots.length];
-      embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
-    }
-    addBoss(raid, 0, DRAGON, o + 8, caveFloor, o + 21, 2); // double size: she fills the mouth
-    const b = bosses.at(-1)!;
-    if (b.dead) b.banner = banner(o + 21, 23);
-    b.hit = { x: o + 8, y: 23 - 12, w: 28, h: caveFloor - 11, f: 'transparent' };
-    spans.push({ key: raid.key, x: o, w: 44 });
-    x = o + 44;
-  }
-
-  return { VW: x + 2, VH, GX, GATE_DY: GATE_FLOOR - 40, back, scenery, steps, bosses, spans, snow, snowClip, fires, embers };
+  const panels = raids.map(r => raidPanel(r, GX + 30, open));
+  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, panels };
 }
