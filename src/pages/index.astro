@@ -198,15 +198,15 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 space-y-16">
 
-    <!-- The Climb to 60 -->
+    <!-- The climb to 60 and beyond -->
     <section id="leveling" class="reveal">
       <h2 class="section-title text-2xl md:text-3xl mb-2">
-        The Climb to 60
+        The climb to 60 and beyond
       </h2>
-      <p class="text-gray-400 mb-6">Everyone's leveling in WoW: Forever. Here's how the herd is doing.</p>
-      <ModuleTabs label="The mountains" tabs={[
-        { id: 'to-60', label: 'To 60' },
-        { id: 'after-60', label: 'After 60' },
+      <p class="text-gray-400 mb-6">Everyone's leveling in WoW: Forever. The goats at 60 have moved on to gear.</p>
+      <ModuleTabs label="The climbs" variant="cards" tabs={[
+        { id: 'to-60', label: 'To 60', icon: 'mountain', note: `${foreverRoster?.members.length ?? 0} goats, ${summitGoats.length} at the top` },
+        { id: 'after-60', label: 'After 60', icon: 'tower', note: `${summitGoats.length} on the gear spire` },
       ]}>
         <SummitWatch slot="to-60" />
         <BisSummit slot="after-60" />

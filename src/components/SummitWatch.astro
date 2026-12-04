@@ -3,6 +3,7 @@
 // from 10 to the WoW: Forever cap. The chart zooms and pans; names appear over heads when zoomed in.
 // The list beside it is the top 8. Everything comes from generated/forever-roster.json.
 import GoatName from './GoatName.astro';
+import ZoomScene from './ZoomScene.astro';
 import { foreverRoster as r, classKey, goatHref } from '../data/foreverRoster';
 import { renderSprite, CLASS_HEX, SPRITE_W, SPRITE_H } from '../data/classSprites';
 
@@ -102,7 +103,7 @@ if (atTop.length > 0) {
 {r && climbers.length > 0 && (
   <div class="panel panel-inset overflow-hidden mb-8">
     <div class="grid md:grid-cols-5">
-      <div class="md:col-span-3 relative bg-[#262c52] summit" data-summit data-w={VW} data-h={VH}>
+      <ZoomScene w={VW} h={VH} class="md:col-span-3 bg-[#262c52]">
         <svg viewBox={`0 0 ${VW} ${VH}`} class="w-full h-auto block select-none" shape-rendering="crispEdges" role="img" aria-label={`${climbers.length} goats level ${floor} and up, placed on a mountain by level`}>
           <defs>
             {sprites.map(s => (
@@ -139,23 +140,16 @@ if (atTop.length > 0) {
             </g>
           ))}
           <!-- name tags, sized in screen pixels by the script below -->
-          <g class="summit-names" shape-rendering="auto">
+          <g class="zs-names" shape-rendering="auto">
             {goats.map(g => (
-              <g class="summit-name" data-x={g.cx} data-y={g.headY} data-tier={g.tier}>
+              <g class="zs-name" data-x={g.cx} data-y={g.headY} data-tier={g.tier}>
                 <line x1="0" y1="-2" x2="0" y2="-2" stroke={g.color} stroke-opacity="0.5" stroke-width="1" />
                 <a href={goatHref(g.m)}><text x="0" y="0" text-anchor="middle" fill={g.color}>{g.m.name}</text></a>
               </g>
             ))}
           </g>
         </svg>
-
-        <div class="absolute top-2 left-2 flex gap-1">
-          <button type="button" class="summit-btn" data-zoom="in" aria-label="Zoom in">+</button>
-          <button type="button" class="summit-btn" data-zoom="out" aria-label="Zoom out">-</button>
-          <button type="button" class="summit-btn summit-reset" data-zoom="reset" aria-label="Reset zoom">Reset</button>
-        </div>
-        <p class="summit-hint absolute bottom-2 left-3 font-pixel text-[9px] uppercase tracking-wider text-gray-400 pointer-events-none">Zoom in for names</p>
-      </div>
+      </ZoomScene>
       <div class="md:col-span-2 p-5 md:border-l-2 border-t-2 md:border-t-0 border-midnight-600">
         <h3 class="section-title text-lg">Near the summit</h3>
         <p class="text-sm text-gray-400 mb-4">{headline}</p>
@@ -176,34 +170,6 @@ if (atTop.length > 0) {
 )}
 
 <style>
-  .summit svg { touch-action: pan-y; }
-  .summit[data-zoomed] svg { touch-action: none; cursor: grab; }
-  .summit[data-dragging] svg { cursor: grabbing; }
-
-  .summit-names { display: none; }
-  .summit[data-names] .summit-names { display: inline; }
-  .summit[data-names] .summit-hint { opacity: 0; }
-  .summit-hint { transition: opacity 0.2s; }
-  .summit-name a { cursor: pointer; }
-  .summit-name a:hover text { text-decoration: underline; }
-  .summit-name text {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    paint-order: stroke;
-    stroke: #0b0e1c;
-    stroke-width: 3px;
-    stroke-linejoin: round;
-  }
-
-  .summit-btn {
-    @apply font-display text-sm leading-none text-gray-200 bg-midnight-800/90 hover:bg-midnight-600 hover:text-goat-gold
-      min-w-[26px] h-[26px] px-2 transition-colors;
-    box-shadow: 0 0 0 2px theme('colors.midnight.600');
-  }
-  .summit-reset { @apply text-xs hidden; }
-  .summit[data-zoomed] .summit-reset { @apply inline-block; }
-
   /* Goats at the cap hop, turn around, and hop some more. Offset delays keep them out of sync. */
   .summit-hop {
     transform-box: fill-box;
@@ -231,134 +197,3 @@ if (atTop.length > 0) {
     .summit-hop { animation: none; }
   }
 </style>
-
-<script>
-  // Zoom and pan by rewriting the SVG viewBox. Name tags are scaled by 1/(px per unit) so they
-  // stay 11px on screen at every zoom, and they only show once there is room to read them.
-  const TIER_PX = [10, 24, 38];
-  const NAMES_AT = 3.2; // screen px per SVG unit before names show
-
-  document.querySelectorAll<HTMLElement>('[data-summit]').forEach(root => {
-    const svg = root.querySelector('svg')!;
-    const W = Number(root.dataset.w);
-    const H = Number(root.dataset.h);
-    const names = [...root.querySelectorAll<SVGGElement>('.summit-name')].map(el => ({
-      el,
-      x: Number(el.dataset.x),
-      y: Number(el.dataset.y),
-      lift: TIER_PX[Number(el.dataset.tier)] ?? 10,
-      line: el.querySelector('line')!,
-      text: el.querySelector('text')!,
-    }));
-    names.forEach(n => {
-      n.line.setAttribute('y2', String(-n.lift + 3));
-      n.text.setAttribute('y', String(-n.lift));
-    });
-
-    let vb = { x: 0, y: 0, w: W, h: H };
-    const pxPerUnitAt1 = () => svg.getBoundingClientRect().width / W;
-    const maxZoom = () => Math.max(8, 9 / pxPerUnitAt1());
-
-    const apply = () => {
-      vb.w = Math.min(W, vb.w);
-      vb.h = vb.w * (H / W);
-      vb.x = Math.min(Math.max(0, vb.x), W - vb.w);
-      vb.y = Math.min(Math.max(0, vb.y), H - vb.h);
-      svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-      const zoom = W / vb.w;
-      const px = svg.getBoundingClientRect().width / vb.w;
-      root.toggleAttribute('data-zoomed', zoom > 1.01);
-      root.toggleAttribute('data-names', px >= NAMES_AT);
-      if (px >= NAMES_AT) {
-        const s = 1 / px;
-        for (const n of names) n.el.setAttribute('transform', `translate(${n.x} ${n.y}) scale(${s})`);
-      }
-    };
-
-    const toUnits = (clientX: number, clientY: number) => {
-      const rect = svg.getBoundingClientRect();
-      return { x: vb.x + ((clientX - rect.left) / rect.width) * vb.w, y: vb.y + ((clientY - rect.top) / rect.height) * vb.h };
-    };
-    const zoomAt = (factor: number, cx: number, cy: number) => {
-      const zoom = Math.min(maxZoom(), Math.max(1, (W / vb.w) * factor));
-      const w = W / zoom;
-      const h = w * (H / W);
-      vb = { x: cx - (cx - vb.x) * (w / vb.w), y: cy - (cy - vb.y) * (h / vb.h), w, h };
-      apply();
-    };
-    const center = () => ({ x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 });
-
-    root.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const c = center();
-        if (btn.dataset.zoom === 'in') zoomAt(1.8, c.x, c.y);
-        else if (btn.dataset.zoom === 'out') zoomAt(1 / 1.8, c.x, c.y);
-        else { vb = { x: 0, y: 0, w: W, h: H }; apply(); }
-      });
-    });
-
-    // Scrolling over the chart zooms. At the zoom limits the scroll passes through to the page,
-    // so scrolling down past a zoomed-out chart (or up past a fully zoomed one) never gets stuck.
-    svg.addEventListener('wheel', e => {
-      // Firefox mouse wheels report lines, not pixels
-      const dy = Math.max(-120, Math.min(120, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY));
-      const zoom = W / vb.w;
-      if ((dy > 0 && zoom <= 1.001) || (dy < 0 && zoom >= maxZoom() - 0.001)) return;
-      e.preventDefault();
-      const p = toUnits(e.clientX, e.clientY);
-      zoomAt(Math.exp(-dy * 0.004), p.x, p.y);
-    }, { passive: false });
-
-    svg.addEventListener('dblclick', e => {
-      e.preventDefault();
-      const p = toUnits(e.clientX, e.clientY);
-      zoomAt(2, p.x, p.y);
-    });
-
-    // Drag to pan, two fingers to pinch
-    const pointers = new Map<number, { x: number; y: number }>();
-    let pinchDist = 0;
-    svg.addEventListener('pointerdown', e => {
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
-      }
-      // A press on a name tag is a click on its link: capturing it would retarget the click to the svg
-      if (pointers.size === 1 && (e.target as Element).closest('a')) return;
-      if (root.hasAttribute('data-zoomed') || pointers.size === 2) {
-        svg.setPointerCapture(e.pointerId);
-        root.toggleAttribute('data-dragging', true);
-      }
-    });
-    svg.addEventListener('pointermove', e => {
-      const prev = pointers.get(e.pointerId);
-      if (!prev) return;
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinchDist > 0) {
-          const mid = toUnits((a.x + b.x) / 2, (a.y + b.y) / 2);
-          zoomAt(dist / pinchDist, mid.x, mid.y);
-        }
-        pinchDist = dist;
-      } else if (root.hasAttribute('data-zoomed') && svg.hasPointerCapture(e.pointerId)) {
-        const rect = svg.getBoundingClientRect();
-        vb.x -= ((e.clientX - prev.x) / rect.width) * vb.w;
-        vb.y -= ((e.clientY - prev.y) / rect.height) * vb.h;
-        apply();
-      }
-    });
-    const release = (e: PointerEvent) => {
-      pointers.delete(e.pointerId);
-      if (pointers.size < 2) pinchDist = 0;
-      if (pointers.size === 0) root.removeAttribute('data-dragging');
-    };
-    svg.addEventListener('pointerup', release);
-    svg.addEventListener('pointercancel', release);
-
-    window.addEventListener('resize', apply);
-    apply();
-  });
-</script>

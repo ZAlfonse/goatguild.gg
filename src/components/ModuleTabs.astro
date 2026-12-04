@@ -5,13 +5,22 @@
 // what was just inserted. Tabs whose slot renders nothing are dropped. #<id> in the URL opens a tab.
 // A tab with `src` instead of a slot is fetched from that page the first time it opens: its
 // [data-fragment] element is inserted, with any stylesheets and scripts the page needs.
+// variant 'cards' draws big tab buttons with a line of detail and a small pixel icon, for when the
+// tabs switch the main view rather than a side module.
+type Tab = { id: string; label: string; src?: string; note?: string; icon?: 'mountain' | 'tower' };
 interface Props {
   label: string;
-  tabs: { id: string; label: string; src?: string }[];
+  tabs: Tab[];
+  variant?: 'line' | 'cards';
 }
 
-const { label, tabs } = Astro.props;
-const panels: { id: string; label: string; src?: string; html: string }[] = [];
+const { label, tabs, variant = 'line' } = Astro.props;
+const panels: (Tab & { html: string })[] = [];
+// 9x9 pixel icons, drawn as runs of rects
+const ICONS = {
+  mountain: 'M4 1h1v1h1v2h1v2h1v2h1v1H0V8h1V6h1V4h1V2h1z',
+  tower: 'M2 0h1v1h1V0h1v1h1V0h1v2H6v7H3V2H2z',
+};
 for (const t of tabs) {
   if (t.src) { panels.push({ ...t, html: '' }); continue; }
   if (!Astro.slots.has(t.id)) continue;
@@ -22,7 +31,7 @@ for (const t of tabs) {
 
 {panels.length > 0 && (
   <div data-module-tabs>
-    <div role="tablist" aria-label={label} class="flex flex-wrap gap-x-1 gap-y-2 mb-4 border-b-2 border-midnight-600">
+    <div role="tablist" aria-label={label} class={variant === 'cards' ? 'grid grid-cols-2 sm:flex gap-2 mb-4' : 'flex flex-wrap gap-x-1 gap-y-2 mb-4 border-b-2 border-midnight-600'}>
       {panels.map((p, i) => (
         <button
           type="button"
@@ -31,8 +40,22 @@ for (const t of tabs) {
           aria-controls={p.id}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class="module-tab"
-        >{p.label}</button>
+          class={variant === 'cards' ? 'module-card' : 'module-tab'}
+        >
+          {variant === 'cards' ? (
+            <>
+              <span class="flex items-center gap-2">
+                {p.icon && (
+                  <svg viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true" class="module-card-icon shrink-0">
+                    <path d={ICONS[p.icon]} fill="currentColor" />
+                  </svg>
+                )}
+                <span class="module-card-title">{p.label}</span>
+              </span>
+              {p.note && <span class="block text-xs text-gray-400 mt-1">{p.note}</span>}
+            </>
+          ) : p.label}
+        </button>
       ))}
     </div>
     {panels.map((p, i) => (
@@ -52,6 +75,20 @@ for (const t of tabs) {
     @apply text-goat-gold border-goat-gold;
   }
   .module-tab:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 2px; }
+
+  .module-card {
+    @apply text-left px-4 py-3 bg-midnight-800/80 text-gray-300 transition-colors sm:min-w-[220px];
+    box-shadow: 0 0 0 2px theme('colors.midnight.600');
+  }
+  .module-card:hover { @apply bg-midnight-700 text-gray-100; box-shadow: 0 0 0 2px theme('colors.midnight.400'); }
+  .module-card-title { @apply font-display text-base; }
+  .module-card-icon { @apply text-gray-500; }
+  .module-card[aria-selected='true'] {
+    @apply bg-midnight-700 text-goat-gold;
+    box-shadow: 0 0 0 2px theme('colors.goat.gold');
+  }
+  .module-card[aria-selected='true'] .module-card-icon { @apply text-goat-gold; }
+  .module-card:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 4px; }
 </style>
 
 <script>

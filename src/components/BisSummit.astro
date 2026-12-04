@@ -1,8 +1,10 @@
 ---
-// "The second climb": the goats at the WoW: Forever level cap on a second mountain, placed by how much
-// of their spec's pre-raid BiS list they wear (scored by the sync, read via herdBis() in foreverGear.ts).
-// Few goats, so no zoom: names sit over heads as HTML, positioned in percentages of the scene.
+// "The second climb": the goats at the WoW: Forever level cap on a tall stone spire, one ledge per
+// sixteenth of the way through their spec's BiS list (ranked BiS and listed alternatives both count),
+// switchbacking up the sides to a banner on top. Zooms and pans like the leveling mountain (ZoomScene).
+// From herdBis() in foreverGear.ts (scored by the sync).
 import GoatName from './GoatName.astro';
+import ZoomScene from './ZoomScene.astro';
 import { herdBis, onList, bisCellStyle } from '../data/foreverGear';
 import { foreverRoster as r, classKey, goatHref } from '../data/foreverRoster';
 import { renderSprite, CLASS_HEX, SPRITE_W, SPRITE_H } from '../data/classSprites';
@@ -13,123 +15,183 @@ const rows = herdBis().map(({ name, bis }) => {
   const order = { bis: 0, alt: 1, missing: 2 } as const;
   return {
     name,
+    m,
     classId: m?.classId ?? null,
-    href: m ? goatHref(m) : null,
     cls,
     hex: (cls && CLASS_HEX[cls]) || '#c9ccd6',
     bis,
+    on: bis.have + bis.alt,
     cells: [...bis.slots].sort((a, b) => order[a.status] - order[b.status]),
   };
 });
 
-// Scene size in SVG units
+// ---- Scene, in SVG units ----
 const VW = 520;
-const VH = 150;
-const base = { x: 44, y: 132 };
-const peak = { x: 468, y: 44 };
+const VH = 300;
+const GROUND = 280;
+const TOWER = { left: 220, right: 300 };
+const CROWN = { left: 212, right: 308, top: 46 }; // the battlement platform goats stand on at the top
+const LEDGES = 16; // ledge k sits k/16 of the way up; 16 is the crown
+const ledgeY = (k: number) => Math.round(GROUND - (k * (GROUND - CROWN.top)) / LEDGES);
+const sideOf = (k: number) => (k % 2 ? 'right' : 'left'); // switchback: odd ledges on the right
 
-const STEP = 6;
-const nSteps = Math.round((peak.x - base.x) / STEP);
-const stepX = Array.from({ length: nSteps + 1 }, (_, k) => Math.round(base.x + ((peak.x - base.x) * k) / nSteps));
-const stepY = Array.from({ length: nSteps + 1 }, (_, k) => Math.round(base.y + ((peak.y - base.y) * k) / nSteps));
-const groundAt = (x: number) => {
-  const k = stepX.findIndex(sx => sx >= x);
-  return k <= 0 ? base.y : stepY[k - 1];
-};
-const stairs = (pts: [number, number][]) => {
-  let d = `M${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const [x0, y0] = pts[i - 1];
-    const [x1, y1] = pts[i];
-    const n = Math.max(1, Math.round(Math.abs(x1 - x0) / STEP));
-    for (let k = 1; k <= n; k++) d += `H${Math.round(x0 + ((x1 - x0) * k) / n)}V${Math.round(y0 + ((y1 - y0) * k) / n)}`;
+// Seeded pseudo-random, so the stars and bricks are the same every build
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const stars = Array.from({ length: 70 }, () => ({ x: Math.floor(rand() * VW), y: Math.floor(rand() * 200), bright: rand() < 0.2 }));
+
+// Everyone at their ledge; goats sharing a ledge stand in a row out along it
+const placed: Record<number, number> = {};
+const goats = rows.map(x => {
+  const k = Math.max(0, Math.min(LEDGES, Math.floor(onList(x.bis) * LEDGES + 1e-9)));
+  const j = (placed[k] = (placed[k] ?? -1) + 1);
+  return { x, k, j };
+});
+const crowd = (k: number) => goats.filter(g => g.k === k).length;
+const scene = goats.map(({ x, k, j }) => {
+  let cx: number;
+  let ground: number;
+  let flip = false;
+  if (k === 0) {
+    // The trailhead, at the foot of the spire
+    cx = TOWER.left - 40 - j * (SPRITE_W + 4);
+    ground = GROUND;
+  } else if (k === LEDGES) {
+    cx = Math.round((CROWN.left + CROWN.right) / 2 + (j - (crowd(k) - 1) / 2) * (SPRITE_W + 3));
+    ground = CROWN.top;
+  } else if (sideOf(k) === 'right') {
+    cx = TOWER.right + 6 + Math.floor(SPRITE_W / 2) + j * (SPRITE_W + 3);
+    ground = ledgeY(k);
+    flip = true; // face the wall
+  } else {
+    cx = TOWER.left - 6 - Math.ceil(SPRITE_W / 2) - j * (SPRITE_W + 3);
+    ground = ledgeY(k);
   }
-  return d;
-};
-const farRange = stairs([[0, VH], [0, 118], [90, 92], [170, 120], [260, 70], [340, 112], [420, 84], [VW, 124]]) + `V${VH}Z`;
-const mountain = stairs([[0, VH], [0, base.y], [base.x, base.y], [peak.x, peak.y], [VW, 108]]) + `V${VH}Z`;
+  return { x, k, cx, gx: cx - Math.floor(SPRITE_W / 2), gy: ground - SPRITE_H + 1, headY: ground - SPRITE_H + 2, flip, sprite: `gg-bis-${x.cls ?? 'none'}` };
+}).sort((a, b) => a.headY - b.headY || a.cx - b.cx).map((g, i) => ({ ...g, tier: i % 2 }));
+
+// Ledges, wide enough for whoever stands on them
+const ledges = Array.from({ length: LEDGES - 1 }, (_, i) => i + 1).map(k => {
+  const len = Math.max(26, 8 + crowd(k) * (SPRITE_W + 3));
+  const y = ledgeY(k);
+  return sideOf(k) === 'right' ? { k, x: TOWER.right, y, len, right: true } : { k, x: TOWER.left - len, y, len, right: false };
+});
+
+// Bricks: staggered courses up the wall
+const bricks: { x: number; y: number; w: number }[] = [];
+for (let y = CROWN.top + 14, row = 0; y < GROUND - 2; y += 6, row++) {
+  for (let x = TOWER.left + (row % 2 ? 0 : 7); x < TOWER.right; x += 14) {
+    if (rand() < 0.55) bricks.push({ x, y, w: Math.min(13, TOWER.right - x) });
+  }
+}
+// Lit windows on a few floors, alternating sides of the wall
+const windows = [3, 6, 9, 12, 14].map((k, i) => ({ x: i % 2 ? TOWER.right - 22 : TOWER.left + 14, y: ledgeY(k) - 12 }));
+
+// Distant spires either side: [x, top, width]
+const farSpires = [[20, 150, 16], [60, 190, 12], [96, 170, 10], [400, 160, 14], [446, 120, 18], [488, 185, 12]];
 
 const spriteClasses = [...new Set(rows.map(x => x.cls ?? 'none'))];
 const sprites = spriteClasses.map(cls => ({ id: `gg-bis-${cls}`, paths: renderSprite(cls === 'none' ? null : cls) }));
 
-// Place goats by the share of their list they wear; goats on the same step stand side by side
-const share = (x: (typeof rows)[number]) => onList(x.bis);
-const spot: Record<number, number> = {};
-const same: Record<number, number> = {};
-rows.forEach(x => { const k = Math.round(share(x) * nSteps); same[k] = (same[k] ?? 0) + 1; });
-const goats = rows
-  .map(x => {
-    const t = share(x);
-    const k = Math.round(t * nSteps);
-    const j = (spot[k] = (spot[k] ?? -1) + 1);
-    const cx = Math.round(base.x + (peak.x - base.x) * t + (j - (same[k] - 1) / 2) * (SPRITE_W + 3));
-    const top = t >= 1;
-    const ground = top ? peak.y : groundAt(cx);
-    return { x, top, cx, gx: cx - Math.floor(SPRITE_W / 2), gy: ground - SPRITE_H + 1, headY: ground - SPRITE_H };
-  })
-  .sort((a, b) => a.cx - b.cx)
-  .map((g, i) => ({ ...g, tier: i % 3 }));
-
-const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
-
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const totalOn = rows.reduce((s, x) => s + x.bis.have + x.bis.alt, 0);
+const totalOn = rows.reduce((s, x) => s + x.on, 0);
 const lead = rows[0];
 const headline =
   totalOn === 0
-    ? `${plural(rows.length, 'goat', 'goats')} at the cap, nothing from the lists yet. Everyone is still at the trailhead.`
-    : `${plural(rows.length, 'goat', 'goats')} at the cap. ${lead.name} is furthest along, ${lead.bis.have + lead.bis.alt} of ${lead.bis.total}.`;
+    ? `${plural(rows.length, 'goat', 'goats')} at the cap, nothing from the lists yet. Everyone is still at the foot of the spire.`
+    : `${plural(rows.length, 'goat', 'goats')} at the cap. ${lead?.name} is highest, ${lead?.on} of ${lead?.bis.total}.`;
 ---
 
 {rows.length > 0 && (
   <div class="panel panel-inset overflow-hidden mb-8">
     <div class="grid md:grid-cols-5">
-      <div class="md:col-span-3 bg-[#2a2150]">
-       <div class="relative">
-        <svg viewBox={`0 0 ${VW} ${VH}`} class="w-full h-auto block select-none" shape-rendering="crispEdges" role="img" aria-label={`${rows.length} goats at the level cap, placed on a mountain by pre-raid best-in-slot pieces worn`}>
+      <ZoomScene w={VW} h={VH} namesAt={0} hint="Scroll to zoom" class="md:col-span-3 bg-[#1c163d]">
+        <svg viewBox={`0 0 ${VW} ${VH}`} class="w-full h-auto block select-none" shape-rendering="crispEdges" role="img" aria-label={`${rows.length} goats at the level cap on a spire, higher for more of their BiS list worn`}>
           <defs>
             {sprites.map(s => (
               <g id={s.id}>{s.paths.map(p => <path d={p.d} fill={p.fill} />)}</g>
             ))}
           </defs>
-          <rect width={VW} height="50" fill="#0f0b20" />
-          <rect y="50" width={VW} height="50" fill="#140f2a" />
-          <rect y="100" width={VW} height={VH - 100} fill="#191334" />
-          <path d={farRange} fill="#221a44" />
-          <path d={mountain} fill="#4a3c7e" />
-          <path d={mountain} fill="#2a2150" transform="translate(0 3)" />
-          <!-- the trailhead: level 60, where the first climb ended -->
-          <rect x={base.x - 20} y={base.y - 16} width="2" height="16" fill="#FFC20E" />
-          <path d={`M${base.x - 18} ${base.y - 16}h9v2h-3v2h3v2h-9z`} fill="#FFC20E" />
-          <text x={base.x - 22} y={base.y - 9} text-anchor="end" fill="#FFC20E" font-size="10" font-family="Silkscreen, monospace">60</text>
-          <!-- quarter marks along the ridge -->
-          {[0.25, 0.5, 0.75].map(t => (
-            <text x={base.x + (peak.x - base.x) * t + 6} y={base.y + (peak.y - base.y) * t + 13} fill="#9a8fc9" font-size="10" font-family="Silkscreen, monospace">{t * 100}%</text>
+          <!-- sky -->
+          <rect width={VW} height="80" fill="#0d0a1f" />
+          <rect y="80" width={VW} height="80" fill="#120d28" />
+          <rect y="160" width={VW} height="70" fill="#171233" />
+          <rect y="230" width={VW} height={VH - 230} fill="#1c163d" />
+          <!-- aurora, in steps -->
+          <path d="M0 58h40v-4h50v-6h60v4h70v-8h80v6h60v-4h70v8h50v-4h40" fill="none" stroke="#3fd0a0" stroke-width="4" opacity="0.18" />
+          <path d="M0 70h60v-6h70v4h60v-8h90v6h70v-4h80v6h90" fill="none" stroke="#a335ee" stroke-width="5" opacity="0.16" />
+          {stars.map(s => (
+            <rect x={s.x} y={s.y} width="1" height="1" fill={s.bright ? '#FFE7A8' : '#8b93bd'} class={s.bright ? 'spire-twinkle' : undefined} style={s.bright ? `animation-delay: -${(s.x % 9) * 0.6}s` : undefined} />
           ))}
-          <!-- the summit: the whole list, flagged in epic purple -->
-          <path d={`M${peak.x - 18} ${peak.y + 6}h6v-3h6v-3h12v3h6v3h6v3h-6v-3h-12v3h-12z`} fill="#c9bdf0" />
-          <rect x={peak.x - 1} y={peak.y - 24} width="2" height="24" fill="#a335ee" />
-          <path d={`M${peak.x + 1} ${peak.y - 24}h14v3h-4v3h4v3h-14z`} fill="#a335ee" />
-          <text x={peak.x - 6} y={peak.y - 14} text-anchor="end" fill="#c58cff" font-size="12" font-weight="700" font-family="'Pixelify Sans', monospace">BiS</text>
-          {goats.map(g => (
-            <g transform={`translate(${g.gx} ${g.gy})`}>
-              <use href={`#gg-bis-${g.x.cls ?? 'none'}`}>
-                <title>{`${g.x.name}, ${g.x.bis.have + g.x.bis.alt} of ${g.x.bis.total} on the list, ${g.x.bis.have} BiS`}</title>
-              </use>
+          <!-- moon -->
+          <path d="M432 34h12v2h4v2h2v4h2v12h-2v4h-2v2h-4v2h-12v-2h-4v-2h-2v-4h-2v-12h2v-4h2v-2h4z" fill="#e8e2ff" />
+          <rect x="436" y="42" width="4" height="3" fill="#c9c1ee" />
+          <rect x="446" y="50" width="3" height="3" fill="#c9c1ee" />
+          <!-- distant spires -->
+          {farSpires.map(([x, top, w]) => (
+            <path d={`M${x} ${GROUND}V${top}h${w / 2 - 2}v-6h4v6h${w / 2 - 2}V${GROUND}z`} fill="#211a45" />
+          ))}
+          <!-- ground -->
+          <path d={`M0 ${GROUND}h120v-2h60v2h${VW - 180}V${VH}H0z`} fill="#2a2147" />
+          <rect y={GROUND} width={VW} height="2" fill="#463a75" />
+          <!-- the spire -->
+          <rect x={TOWER.left} y={CROWN.top} width={TOWER.right - TOWER.left} height={GROUND - CROWN.top} fill="#3a3160" />
+          <rect x={TOWER.left} y={CROWN.top} width="3" height={GROUND - CROWN.top} fill="#4b4178" />
+          <rect x={TOWER.right - 3} y={CROWN.top} width="3" height={GROUND - CROWN.top} fill="#2c2550" />
+          {bricks.map(b => <rect x={b.x} y={b.y} width={b.w} height="1" fill="#2e2650" />)}
+          {windows.map(w => (
+            <g>
+              <path d={`M${w.x} ${w.y + 10}v-7h1v-2h1v-1h4v1h1v2h1v7z`} fill="#ffb347" opacity="0.85" />
+              <rect x={w.x + 3} y={w.y + 3} width="2" height="7" fill="#2e2650" />
             </g>
           ))}
+          <!-- crown and battlements -->
+          <rect x={CROWN.left} y={CROWN.top} width={CROWN.right - CROWN.left} height="10" fill="#4b4178" />
+          <rect x={CROWN.left} y={CROWN.top + 10} width={CROWN.right - CROWN.left} height="2" fill="#2c2550" />
+          {Array.from({ length: 7 }, (_, i) => CROWN.left + i * 14).map(x => <rect x={x} y={CROWN.top - 8} width="8" height="8" fill="#4b4178" />)}
+          <!-- ledges, with a bracket under each -->
+          {ledges.map(l => (
+            <g>
+              <rect x={l.x} y={l.y} width={l.len} height="3" fill="#6b5fa3" />
+              <rect x={l.x} y={l.y + 3} width={l.len} height="2" fill="#463a75" />
+              <path d={l.right ? `M${l.x} ${l.y + 5}h6v2h-2v2h-2v2h-2z` : `M${l.x + l.len} ${l.y + 5}h-6v2h2v2h2v2h2z`} fill="#463a75" />
+              {l.k % 4 === 0 && (
+                <text x={l.right ? l.x + l.len + 4 : l.x - 4} y={l.y + 5} text-anchor={l.right ? 'start' : 'end'} fill="#9a8fc9" font-size="9" font-family="Silkscreen, monospace">{(l.k / LEDGES) * 100}%</text>
+              )}
+            </g>
+          ))}
+          <!-- the trailhead flag: level 60, where the first climb ended -->
+          <rect x={TOWER.left - 70} y={GROUND - 18} width="2" height="18" fill="#FFC20E" />
+          <path d={`M${TOWER.left - 68} ${GROUND - 18}h9v2h-3v2h3v2h-9z`} fill="#FFC20E" />
+          <text x={TOWER.left - 74} y={GROUND - 10} text-anchor="end" fill="#FFC20E" font-size="10" font-family="Silkscreen, monospace">60</text>
+          <!-- the banner on top, in epic purple, flapping between two frames -->
+          <rect x="259" y={CROWN.top - 38} width="2" height="30" fill="#c9bdf0" />
+          <path class="spire-flag-a" d={`M261 ${CROWN.top - 38}h16v3h-4v3h4v3h-16z`} fill="#a335ee" />
+          <path class="spire-flag-b" d={`M261 ${CROWN.top - 38}h14v2h3v3h-3v2h2v2h-16z`} fill="#a335ee" />
+          <text x="255" y={CROWN.top - 28} text-anchor="end" fill="#c58cff" font-size="12" font-weight="700" font-family="'Pixelify Sans', monospace">BiS</text>
+          <!-- the goats -->
+          {scene.map(g => (
+            <g transform={`translate(${g.gx} ${g.gy})`}>
+              <g class={g.k === LEDGES ? 'spire-hop' : undefined}>
+                <use href={`#${g.sprite}`} transform={g.flip ? `translate(${SPRITE_W} 0) scale(-1 1)` : undefined}>
+                  <title>{`${g.x.name}: ${g.x.on} of ${g.x.bis.total} on the list, ${g.x.bis.have} BiS`}</title>
+                </use>
+              </g>
+            </g>
+          ))}
+          <!-- name tags, kept at screen size by ZoomScene -->
+          <g class="zs-names" shape-rendering="auto">
+            {scene.map(g => (
+              <g class="zs-name" data-x={g.cx} data-y={g.headY} data-tier={g.tier}>
+                <line x1="0" y1="-2" x2="0" y2="-2" stroke={g.x.hex} stroke-opacity="0.5" stroke-width="1" />
+                {g.x.m
+                  ? <a href={goatHref(g.x.m)}><text x="0" y="0" text-anchor="middle" fill={g.x.hex}>{g.x.name}</text></a>
+                  : <text x="0" y="0" text-anchor="middle" fill={g.x.hex}>{g.x.name}</text>}
+              </g>
+            ))}
+          </g>
         </svg>
-        <!-- name tags in screen pixels, lifted in three tiers so neighbors don't overlap -->
-        {goats.map(g => (
-          <span class="bis-tag absolute -translate-x-1/2 -translate-y-full pointer-events-none" style={`left: clamp(44px, ${pct(g.cx, VW)}, calc(100% - 44px)); top: ${pct(g.headY, VH)}; --lift: ${[2, 18, 34][g.tier]}px`}>
-            <span class="bis-tag-line" style={`background: ${g.x.hex}`}></span>
-            {g.x.href
-              ? <a href={g.x.href} class="pointer-events-auto hover:underline" style={`color: ${g.x.hex}`}>{g.x.name}</a>
-              : <span style={`color: ${g.x.hex}`}>{g.x.name}</span>}
-          </span>
-        ))}
-       </div>
-      </div>
+      </ZoomScene>
 
       <div class="md:col-span-2 p-5 md:border-l-2 border-t-2 md:border-t-0 border-midnight-600">
         <h3 class="section-title text-lg">The second climb</h3>
@@ -139,16 +201,12 @@ const headline =
             <li>
               <div class="flex items-baseline gap-2 text-sm">
                 <GoatName name={x.name} classId={x.classId} class="flex-1 truncate font-medium" />
-                <span class="tabular-nums text-gray-200">{x.bis.have + x.bis.alt}</span>
+                <span class="tabular-nums text-gray-200">{x.on}</span>
                 <span class="tabular-nums text-xs text-gray-500">/ {x.bis.total}</span>
               </div>
-              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have + x.bis.alt} of ${x.bis.total} slots on the list, ${x.bis.have} BiS`}>
+              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.on} of ${x.bis.total} slots on the list, ${x.bis.have} BiS`}>
                 {x.cells.map(c => (
-                  <span
-                    class="flex-1 h-1.5"
-                    title={`${c.label}: ${c.name}`}
-                    style={bisCellStyle(c.status, x.hex)}
-                  ></span>
+                  <span class="flex-1 h-1.5" title={`${c.label}: ${c.name}`} style={bisCellStyle(c.status, x.hex)}></span>
                 ))}
               </div>
               <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}, <span class="text-goat-gold/90">{x.bis.have} BiS</span></p>
@@ -156,7 +214,7 @@ const headline =
           ))}
         </ul>
         <p class="text-xs text-gray-500 mt-4">
-          Height is the share of slots filled from a spec's list, per Wowhead's guides. Gold is BiS; class color is a listed alternative, which counts too.
+          One ledge per sixteenth of a spec's list, per Wowhead's guides. Gold is BiS; class color is a listed alternative, which counts too.
           <a href="/wow-forever" class="link">Lists by goat</a>
         </p>
       </div>
@@ -165,21 +223,25 @@ const headline =
 )}
 
 <style>
-  .bis-tag {
-    margin-top: calc(-1 * var(--lift));
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    text-shadow: 0 0 3px #0b0e1c, 0 0 3px #0b0e1c, 0 0 2px #0b0e1c;
+  .spire-twinkle { animation: spire-twinkle 5s steps(1, end) infinite; }
+  @keyframes spire-twinkle { 0%, 70% { opacity: 1; } 75%, 85% { opacity: 0.2; } }
+  .spire-flag-a { animation: spire-flag-a 1.6s steps(1) infinite; }
+  .spire-flag-b { animation: spire-flag-b 1.6s steps(1) infinite; }
+  @keyframes spire-flag-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes spire-flag-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+  /* Goats with the whole list hop on the battlements */
+  .spire-hop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: spire-hop 2.2s steps(1, end) infinite;
   }
-  .bis-tag-line {
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 1px;
-    height: calc(var(--lift) - 1px);
-    opacity: 0.5;
+  @keyframes spire-hop {
+    0%, 30%, 100% { transform: translateY(0); }
+    10% { transform: translateY(-4px); }
+    20% { transform: translateY(-2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spire-twinkle, .spire-flag-a, .spire-flag-b, .spire-hop { animation: none; }
+    .spire-flag-b { opacity: 0; }
   }
 </style>
