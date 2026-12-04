@@ -12,6 +12,7 @@ import RopeTeams from '../components/RopeTeams.astro';
 import ParallaxSky from '../components/ParallaxSky.astro';
 import BisSummit from '../components/BisSummit.astro';
 import ModuleTabs from '../components/ModuleTabs.astro';
+import RaidGate from '../components/RaidGate.astro';
 
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
@@ -33,6 +34,9 @@ const pinnedNews = allNews.filter(n => n.pinned);
 // The news column follows the herd into Forever; retail posts wait in the Retail section.
 const recentNews = allNews.filter(n => !n.pinned && newsGame(n) === 'forever').slice(0, 4);
 const retailNews = allNews.filter(n => !n.pinned && newsGame(n) === 'retail').slice(0, 4);
+
+// WoW: Forever raids unlock Dec 9, 3:00 pm PST; the hero badge points at the countdown until then
+const raidsSoon = Date.now() < Date.parse('2026-12-09T23:00:00Z');
 
 const nextRaidFormatted = new Date(guild.nextRaidDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 // Don't advertise a raid date that has already passed
@@ -132,6 +136,9 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
       <div class="inline-flex items-center gap-2.5 bg-midnight-900/70 text-goat-moon font-pixel text-[11px] uppercase tracking-widest px-3 py-2 mb-8 panel" style="--edge: theme('colors.goat.gold-dark'); --panel: rgb(11 14 28 / 0.7)">
         <span class="h-2 w-2 bg-goat-gold animate-[blink_1.2s_steps(1)_infinite]"></span>
         Now playing: {guild.nowPlaying}
+        {raidsSoon && (
+          <a href="#raids" class="hidden sm:inline ml-1 pl-3 border-l-2 border-midnight-500 text-goat-gold hover:text-goat-moon">Raids open Dec 9</a>
+        )}
       </div>
       <img src="/images/pixel goat big.png" alt="" class="w-24 h-24 md:w-28 md:h-28 mx-auto mb-5 pixelated goat-bob" />
       <h1 class="font-display text-5xl md:text-7xl font-bold text-goat-gold mb-4 tracking-wide hero-title">
@@ -197,6 +204,9 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
   )}
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 space-y-16">
+
+    <!-- WoW: Forever raids open Dec 9 -->
+    <RaidGate />
 
     <!-- The climb to 60 and beyond -->
     <section id="leveling" class="reveal">

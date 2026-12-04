@@ -1,0 +1,201 @@
+---
+// "Raids open December 9": WoW: Forever's level 60 raids unlock on Dec 9 at 3:00 pm PST (blue post, Dec 3).
+// A stepped path of days from the announcement up to a pixel gate, the three raids, and who is at the door:
+// every goat at the cap with their BiS list progress (foreverGear.ts), then the closest goats still climbing.
+// The day count is set at build time and refreshed in the browser, so it stays right between daily builds.
+import GoatName from './GoatName.astro';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
+import { herdBis, onList } from '../data/foreverGear';
+import { CLASS_HEX } from '../data/classSprites';
+import bluePosts from '../data/generated/blue-posts.json';
+
+const OPENS = '2026-12-09T23:00:00Z'; // 3:00 pm PST
+const ANNOUNCED = '2026-12-03';
+const RAIDS = ['Barrow Deeps', 'Hyjal Summit', "Onyxia's Lair"];
+const post = bluePosts.posts.find(p => p.game === 'forever' && /raids go live/i.test(p.title));
+
+// One step per Pacific calendar day, announcement day first; the last day is the gate itself.
+const ptDay = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+const days: string[] = [];
+for (let t = Date.parse(ANNOUNCED + 'T12:00:00Z'); ptDay(t) <= '2026-12-09'; t += 86400000) days.push(ptDay(t));
+const today = ptDay(Date.now());
+const short = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const daysLeft = (from: string) => Math.round((Date.parse('2026-12-09T12:00:00Z') - Date.parse(from + 'T12:00:00Z')) / 86400000);
+const countLabel = (nowMs: number) => {
+  if (nowMs >= Date.parse(OPENS)) return 'Open';
+  const n = daysLeft(ptDay(nowMs));
+  return n <= 0 ? 'Today, 3:00 pm PST' : n === 1 ? '1 day' : `${n} days`;
+};
+
+// Who's at the door: everyone at the cap, in arrival order, with their BiS progress where it's known.
+const bisByName = new Map(herdBis().map(x => [x.name, x.bis]));
+const atCap = (r?.summit ?? []).map(m => {
+  const bis = bisByName.get(m.name) ?? null;
+  const hex = CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6';
+  return { ...m, hex, bis };
+});
+const below = (r?.members ?? []).filter(m => m.level < (r?.maxLevel ?? 60) && m.level >= (r?.maxLevel ?? 60) - 5).slice(0, 4);
+const nextLevel = below[0]?.level ?? null;
+const nextGroup = below.filter(m => m.level === nextLevel);
+const names = (xs: { name: string }[]) =>
+  xs.length <= 2 ? xs.map(x => x.name).join(' and ') : `${xs.slice(0, -1).map(x => x.name).join(', ')}, and ${xs.at(-1)!.name}`;
+
+const n = atCap.length;
+const headline = [
+  n === 0 ? 'Nobody is at 60 yet.' : `${n === 1 ? 'One goat is' : `${n} goats are`} at 60.`,
+  nextGroup.length && nextLevel != null
+    ? `${names(nextGroup)} ${nextGroup.length === 1 ? 'is' : 'are'} ${r!.maxLevel - nextLevel} ${r!.maxLevel - nextLevel === 1 ? 'level' : 'levels'} short.`
+    : '',
+].filter(Boolean).join(' ');
+
+// ---- The path: stepped stones rising to the gate ----
+const STEP_W = 14;
+const STEP_H = 4;
+const steps = days.slice(0, -1).map((d, i) => ({ d, h: (i + 1) * STEP_H, lit: d.localeCompare(today) <= 0 }));
+const GATE_X = steps.length * STEP_W + 4;
+const VW = GATE_X + 34;
+const VH = 44;
+const BASE = 40;
+---
+
+<section id="raids" class="reveal">
+  <p class="eyebrow mb-2">WoW: Forever</p>
+  <h2 class="section-title text-2xl md:text-3xl mb-2">Raids open December 9</h2>
+  <p class="text-gray-400 mb-6">
+    {headline}
+  </p>
+
+  <div class="panel panel-gold p-4 sm:p-5 md:p-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <!-- Countdown and raids -->
+    <div class="min-w-0">
+      <div class="mb-4">
+        <svg
+          viewBox={`0 0 ${VW} ${VH}`}
+          width={VW * 3}
+          height={VH * 3}
+          class="block max-w-full h-auto"
+          shape-rendering="crispEdges"
+          role="img"
+          aria-label={`Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9`}
+          data-raid-path
+        >
+          {steps.map(({ d, h, lit }, i) => {
+            return (
+              <g data-day={d}>
+                <title>{short(d)}</title>
+                <rect x={i * STEP_W} y={BASE - h} width={STEP_W - 2} height={h} fill={lit ? '#B5850A' : '#202846'} data-body />
+                <rect x={i * STEP_W} y={BASE - h} width={STEP_W - 2} height="2" fill={lit ? '#FFC20E' : '#2d3559'} data-top />
+              </g>
+            );
+          })}
+          <!-- The gate: stepped stone arch, portcullis down until it opens -->
+          <g>
+            <title>Dec 9, 3:00 pm PST</title>
+            <rect x={GATE_X} y="6" width="30" height={BASE - 6} fill="#2d3559" />
+            <rect x={GATE_X + 2} y="4" width="4" height="2" fill="#2d3559" />
+            <rect x={GATE_X + 13} y="4" width="4" height="2" fill="#2d3559" />
+            <rect x={GATE_X + 24} y="4" width="4" height="2" fill="#2d3559" />
+            <rect x={GATE_X + 7} y="16" width="16" height={BASE - 16} fill="#0b0e1c" />
+            <rect x={GATE_X + 9} y="14" width="12" height="2" fill="#0b0e1c" />
+            <rect x={GATE_X + 11} y="12" width="8" height="2" fill="#0b0e1c" />
+            <g data-portcullis>
+              {[0, 1, 2, 3].map(k => <rect x={GATE_X + 9 + k * 4} y="13" width="1" height={BASE - 13} fill="#9C5A3C" />)}
+              <rect x={GATE_X + 7} y="22" width="16" height="1" fill="#9C5A3C" />
+              <rect x={GATE_X + 7} y="31" width="16" height="1" fill="#9C5A3C" />
+            </g>
+            <rect x={GATE_X + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
+          </g>
+          <rect x="0" y={BASE} width={VW} height={VH - BASE} fill="#161b35" />
+        </svg>
+      </div>
+
+      <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Unlocks in</p>
+      <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1" data-raid-count>{countLabel(Date.now())}</p>
+      <p class="text-sm text-gray-400 mb-5">Dec 9 at 3:00 pm PST, all regions at once.</p>
+
+      <ul class="grid sm:grid-cols-3 gap-3 mb-4">
+        {RAIDS.map(name => (
+          <li class="panel panel-inset px-3 py-2.5">
+            <span class="block font-medium text-gray-100 text-sm">{name}</span>
+            <span class="tag bg-goat-gold/15 text-goat-gold mt-1.5">Level 60</span>
+          </li>
+        ))}
+      </ul>
+      {post && (
+        <a href={post.url} target="_blank" rel="noopener noreferrer" class="link text-sm">
+          Where to find them, from Blizzard
+        </a>
+      )}
+    </div>
+
+    <!-- Who's at the door -->
+    <div class="min-w-0">
+      <h3 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-3">At the door</h3>
+      {atCap.length === 0 && <p class="text-sm text-gray-400">Nobody yet. The door can wait.</p>}
+      <ul class="space-y-3 mb-5">
+        {atCap.map(g => (
+          <li>
+            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+              <GoatName name={g.name} classId={g.classId} class="font-medium" />
+              {g.bis ? (
+                <span class="text-xs text-gray-400 tabular-nums shrink-0" title={`${g.bis.title}: ${g.bis.have} BiS, ${g.bis.alt} listed alternatives, of ${g.bis.total} slots`}>
+                  {g.bis.have + g.bis.alt}/{g.bis.total} on the list
+                </span>
+              ) : (
+                <span class="text-xs text-gray-500">No list yet</span>
+              )}
+            </div>
+            {g.bis && (
+              <div class="pixel-track h-2.5 flex" aria-hidden="true">
+                <div class="pixel-fill bg-goat-gold" style={`width: ${(g.bis.have / g.bis.total) * 100}%`}></div>
+                <div class="pixel-fill" style={`width: ${(g.bis.alt / g.bis.total) * 100}%; background: ${g.hex}`}></div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      {atCap.some(g => g.bis) && (
+        <p class="text-xs text-gray-500 mb-5">
+          Gold is pre-raid BiS, class color is a listed alternative. Lists from Wowhead.
+          {atCap.every(g => !g.bis || onList(g.bis) < 1) && ' Nobody is finished, which is what raids are for.'}
+        </p>
+      )}
+
+      {below.length > 0 && (
+        <>
+          <h3 class="font-pixel text-[11px] uppercase tracking-wider text-gray-500 mb-2">Still on the climb</h3>
+          <ul class="text-sm space-y-1">
+            {below.map(m => (
+              <li class="flex items-baseline justify-between gap-3">
+                <GoatName name={m.name} classId={m.classId} class="font-medium" />
+                <span class="text-xs text-gray-400 tabular-nums">level {m.level}, {r!.maxLevel - m.level} to go</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ OPENS }}>
+  // Keep the day count and lit steps current between builds.
+  const opens = Date.parse(OPENS);
+  const ptDay = ms => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const update = () => {
+    const now = Date.now();
+    const today = ptDay(now);
+    const n = Math.round((Date.parse('2026-12-09T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
+    const label = now >= opens ? 'Open' : n <= 0 ? 'Today, 3:00 pm PST' : n === 1 ? '1 day' : `${n} days`;
+    document.querySelectorAll('[data-raid-count]').forEach(el => (el.textContent = label));
+    document.querySelectorAll('[data-raid-path] [data-day]').forEach(g => {
+      const lit = g.getAttribute('data-day').localeCompare(today) <= 0;
+      g.querySelector('[data-body]')?.setAttribute('fill', lit ? '#B5850A' : '#202846');
+      g.querySelector('[data-top]')?.setAttribute('fill', lit ? '#FFC20E' : '#2d3559');
+    });
+    if (now >= opens) document.querySelectorAll('[data-portcullis]').forEach(el => el.setAttribute('visibility', 'hidden'));
+  };
+  update();
+  setInterval(update, 60000);
+</script>

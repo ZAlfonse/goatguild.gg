@@ -24,12 +24,23 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
 
 export const news: NewsPost[] = [
   {
+    id: 'forever-raids-dec-9',
+    title: 'Raids open December 9',
+    date: '2026-12-04',
+    author: 'Billidan Stormrage',
+    category: 'announcement',
+    summary: 'Blizzard announced on Dec 3 that Barrow Deeps, Hyjal Summit, and Onyxia\'s Lair unlock in WoW: Forever on Dec 9 at 3:00 pm PST, in every region at once. Four goats are at 60 as of Dec 4. Zet Blade and Lia Valentine are at 58 and have five days. The countdown and gear standings are just below.',
+    pinned: true,
+    game: 'forever',
+    url: 'https://us.forums.blizzard.com/en/wow/t/world-of-warcraft-forever-raids-go-live-december-9/2437911',
+  },
+  {
     id: 'forever-first-60s',
     title: 'Four goats at the summit',
     date: '2026-11-24',
     author: 'Billidan Stormrage',
     category: 'milestone',
-    summary: 'Chieph Beef and Clo Vis reached level 60 first, on Nov 23. Mully Midrange followed on Nov 24, and Torcula Sinus late on Nov 29. That\'s four goats at the cap in WoW: Forever, and four stones on the cairn by the goat at the top of the page. Zet Blade and Lia Valentine are next, both at 58 since Nov 29. Still tied, four snapshots running.',
+    summary: 'Chieph Beef and Clo Vis reached level 60 first, on Nov 23. Mully Midrange followed on Nov 24, and Torcula Sinus late on Nov 29. That\'s four goats at the cap in WoW: Forever, and four stones on the cairn by the goat at the top of the page. Zet Blade and Lia Valentine are next, both at 58 since Nov 29. Still tied as of Dec 4, eight snapshots running.',
     pinned: true,
     game: 'forever',
   },
@@ -91,6 +102,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raids unlock',
+    date: '2026-12-09',
+    time: '3:00 PM PST',
+    description: "Barrow Deeps, Hyjal Summit, and Onyxia's Lair open in WoW: Forever, in every region at once.",
+    type: 'raid',
+  },
   {
     title: 'Midnight: Echoes of the Worldcore Launches',
     date: '2026-12-01',
