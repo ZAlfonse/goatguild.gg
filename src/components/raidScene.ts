@@ -21,6 +21,7 @@ const C = {
   trunk: '#2a2418',
   snow: '#d8e2f0',
   lairGlow: '#1c0906',
+  maw: '#B5361B',
   lairGlowLow: '#2e0f07',
   leaf: '#1d3328',
 };
@@ -87,15 +88,24 @@ const SPRITES = [
     '.XX.XX.',
   ],
 ];
+// Onyxia in profile, facing the tunnel: horns, open jaw (F, lit from inside), a long neck lowered at
+// whoever comes down it, raised wings with a scalloped edge, and a tail ending in a spade.
 const DRAGON = [
-  'X.............',
-  '.X..X.........',
-  '..XXXX........',
-  '.XXXXXXXXX....',
-  'XXXEEXXXXXXXX.',
-  'XXXXXXXXXXXXXX',
-  '.XXXXX..XXXXXX',
-  '..XX......XXX.',
+  '...............X.......X....',
+  '...............XX.....XX....',
+  '..X.X..........XXX...XXX....',
+  '...XXX.........XXXX.XXXX....',
+  'XXXXEXX........XXXXXXXXX....',
+  '.FFXXXXX......XXXXXXXXXX....',
+  'XXX.XXXX.....XXXXXXXXXXX....',
+  '......XXX...XX.XX.XX.XXX....',
+  '.......XXX..X..X..X..XX.....',
+  '........XXXXXXXXXXXXXXXX....',
+  '.........XXXXXXXXXXXXXXXXX..',
+  '.........XXXXXXXXXXXXXX..XX.',
+  '..........XX.XX.....XX.XX..X',
+  '..........XX.XX.....XX..XXXX',
+  '.........XXX.XX....XXX...XX.',
 ];
 
 function sprite(mask: string[], left: number, floor: number, dead: boolean, eye: string, sil: string, k = 1) {
@@ -109,7 +119,7 @@ function sprite(mask: string[], left: number, floor: number, dead: boolean, eye:
       let end = x;
       while (end < row.length && row[end] === c) end++;
       if (c !== '.') {
-        const p = { x: left + x * k, y: top + y * k, w: (end - x) * k, h: k, f: dead ? C.silDead : sil };
+        const p = { x: left + x * k, y: top + y * k, w: (end - x) * k, h: k, f: dead ? C.silDead : c === 'F' ? C.maw : sil };
         if (c === 'E' && !dead) eyes.push({ ...p, f: eye });
         else body.push(p);
       }
@@ -293,7 +303,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     const tunnel = [42, 45, 48, 51, 54, 57]; // floor of each tunnel step
     const caveFloor = 58;
     const cx = x0 + tunnel.length * TUN_STEP; // the chamber's left edge
-    const CW = 42;
+    const CW = 64;
     const end = cx + CW + 6;
     // The rock: the ground above, rising into a mound over the chamber
     const surface: [number, number, number][] = [[x0, 12, 16], [x0 + 12, 12, 19], [cx - 12, 12, 17], [cx, CW, 13], [cx + CW, end - cx - CW, 17]];
@@ -319,16 +329,16 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       { x: cx, y: caveFloor, w: CW, h: 1, f: '#3a1408' },
     );
     // Fires: two in the tunnel, two at the chamber's sides, two on the mound above
-    const spots: [number, number][] = [[x0 + 8, tunnel[1]], [x0 + 21, tunnel[3]], [cx + 3, caveFloor], [cx + CW - 3, caveFloor], [cx + 8, 13], [cx + CW - 9, 13]];
+    const spots: [number, number][] = [[x0 + 8, tunnel[1]], [x0 + 21, tunnel[3]], [cx + 2, caveFloor], [cx + CW - 2, caveFloor], [cx + 8, 13], [cx + CW - 9, 13]];
     spots.forEach(([fx, ff], k) => fires.push({ px: fire(fx, ff), delay: Math.round(k * 0.37 * 100) / 100 }));
     const r = rand(23);
     for (let k = 0; k < 18; k++) {
       const [fx, ff] = spots[k % spots.length];
       embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
     }
-    const dragonX = cx + 8;
-    addBoss(0, DRAGON, dragonX, caveFloor, cx + CW - 7, 2); // double size: she fills the chamber
+    addBoss(0, DRAGON, cx + 4, caveFloor, cx + CW - 7, 2); // double size: she fills the chamber
     const b = bosses.at(-1)!;
+    if (b.dead) b.banner = banner(cx + Math.floor(CW / 2), 13); // planted on the rock above her
     b.hit = { x: cx, y: 27, w: CW, h: caveFloor - 27, f: 'transparent' };
     // Waiting at the door, or in the chamber once she's down
     herd = frontier === -1 ? { x: x0 + 20, floor: tunnel[4] } : doorway;
