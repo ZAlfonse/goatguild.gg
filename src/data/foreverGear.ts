@@ -33,6 +33,23 @@ export interface BisSlot {
   current: { id: number; name: string; quality: string } | null; // what's in that slot now
 }
 
+/** Every item the guide lists for a slot group, in its order, with the guide's rank wording. */
+export interface BisGuideGroup {
+  label: string; // Head, Ring, Trinket, Main hand...
+  slots: number; // 2 for rings and trinkets
+  options: {
+    id: number;
+    ids?: number[]; // one row naming several items ("A or B")
+    name: string;
+    rank: string | null; // "BiS", "Great", "Good - Hit", "Other option"...
+    bis: boolean; // counts as BiS (gold)
+    source: string | null;
+    icon: string | null;
+    quality: string | null;
+    worn?: true;
+  }[];
+}
+
 export interface BisProgress {
   list: string; // "druid/feral-tank"
   title: string; // "Feral (Tank) Druid"
@@ -42,6 +59,7 @@ export interface BisProgress {
   alt: number; // slots holding another listed item; have + alt is progress through the list
   total: number;
   slots: BisSlot[];
+  guide?: BisGuideGroup[];
   offSpec?: { list: string; title: string; have: number; alt: number; total: number };
   setByHand?: boolean; // the list was chosen by hand (feral druids: bear or cat), not from talents
 }

@@ -86,7 +86,8 @@ guildie who visited yesterday notice something new today? If not, do more.
 - `src/data/generated/forever-gear.json`: gear for goats at the level cap: equipped items, set
   progress, and a permanent `log` of epics and set pieces (entries with `baseline` were already
   equipped when tracking began, so they have no real date). Item levels and icons come from Wowhead.
-  Each goat's `bis` scores their gear against the pre-raid BiS list for their active spec;
+  Each goat's `bis` scores their gear against the BiS list for their active spec (`guide` holds every
+  listed item per slot with the guide's rank, which the goat pages show);
   `bisHistory` is the daily count of BiS pieces per goat.
 - `src/data/generated/forever-bis.json`: per-spec BiS lists parsed from Wowhead's WoW: Forever BiS
   guides, refreshed weekly. Each slot has `picks` (items the guide ranks BiS; any of them counts) and

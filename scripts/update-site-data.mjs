@@ -689,7 +689,7 @@ function parseWowheadGuide(html) {
     .trim();
   // "Recipe (Leatherworking): reagent x6, reagent x20..." -> drop the reagents
   const source = (cell) => {
-    const t = text(cell).replace(/:\s[^:]*\sx\d[\s\S]*$/, '');
+    const t = text(cell).replace(/:\s[^:]*\sx\d[\s\S]*$/, '').replace(/ \/ \(/g, ' (');
     return t && t !== '-' ? (t.length > 90 ? t.slice(0, 89).trimEnd() + '…' : t) : null;
   };
   const sides = (cell) => [...cell.matchAll(/side_(horde|alliance)|icons\/(horde)\.png|images\/27798\.png/g)]
@@ -704,12 +704,17 @@ function parseWowheadGuide(html) {
     const rowFaction = /\bhorde\b/.test(rank) ? 'HORDE' : /\balliance\b/.test(rank) ? 'ALLIANCE' : null;
     const src = source(sourceCell);
     const s = sides(sourceCell);
+    // The guide's own rank wording, tidied: "BIS Defensive" -> "BiS Defensive", "Good]" -> "Good"
+    const rankLabel = text(rankCell).replace(/[\[\]]/g, '').replace(/\bbis\b/gi, 'BiS').trim() || null;
     const make = (group, faction, from = src) => {
       const info = item(group[0]);
       return {
         ids: group,
         name: info?.name_enus ?? `Item ${group[0]}`,
         source: from,
+        rank: rankLabel,
+        icon: info?.icon ?? null,
+        quality: WOWHEAD_QUALITY[info?.quality] ?? null,
         ...(faction ? { faction } : {}),
         ...(group.some((id) => item(id)?.jsonequip?.slotbak === 17) ? { twoHand: true } : {}),
       };
@@ -723,9 +728,25 @@ function parseWowheadGuide(html) {
     }
     return [{ bis, opt: make(ids, rowFaction ?? (s.length === 1 ? s[0] : null)) }];
   };
-  const rowsOf = (chunk) => [...chunk.matchAll(/\[tr\]([\s\S]*?)\[\/tr\]/g)]
-    .map((m) => [...m[1].matchAll(/\[td[^\]]*\]([\s\S]*?)\[\/td\]/g)].map((c) => c[1]))
-    .filter((cells) => cells.length >= 2 && !/^\s*\[b\]rank/i.test(cells[0]));
+  const cellsOf = (chunk) => [...chunk.matchAll(/\[tr\]([\s\S]*?)\[\/tr\]/g)]
+    .map((m) => [...m[1].matchAll(/\[td[^\]]*\]([\s\S]*?)\[\/td\]/g)].map((c) => c[1]));
+  const isHeader = (cells) => cells.some((c) => /^\s*\[b\](rank|item|source)\[\/b\]\s*$/i.test(c));
+  const rowsOf = (chunk) => cellsOf(chunk).filter((cells) => cells.length >= 2 && !isHeader(cells));
+  // Ranked rows of every table in a section as [rank, item, source], going by each table's header.
+  // Tables without a Rank column (the "Other options" lists under some tables) rank as "Other option".
+  const rankedRows = (chunk) => [...chunk.matchAll(/\[table[\s\S]*?\[\/table\]/g)].flatMap((t) => {
+    const rows = cellsOf(t[0]);
+    const head = rows.find(isHeader)?.map((c) => text(c).toLowerCase()) ?? ['rank', 'item', 'source'];
+    const col = (name, fallback) => (head.indexOf(name) >= 0 ? head.indexOf(name) : fallback);
+    // No "Rank" column: a third column ("Situation" and the like) stands in for it; with only item
+    // and source, the row is just another option
+    const other = head.findIndex((h) => h !== 'item' && h !== 'source');
+    const [r, i, so] = head.includes('rank') ? [col('rank', 0), col('item', 1), col('source', 2)]
+      : head.length > 2 && other >= 0 ? [other, col('item', 1), col('source', 2)]
+      : [-1, col('item', 0), col('source', 1)];
+    return rows.filter((cells) => cells.length >= 2 && !isHeader(cells))
+      .map((cells) => [r < 0 ? 'Other option' : cells[r] ?? '', cells[i] ?? '', cells[so] ?? '']);
+  });
 
   // The summary table: the first one whose rows are named after slots
   const SUMMARY = {
@@ -754,7 +775,7 @@ function parseWowheadGuide(html) {
     const [label, , slots] = g;
     const chunk = markup.slice(h.index, heads[i + 1]?.index ?? markup.length);
     const entry = (groups[label] ??= { label, slots, picks: [], alternatives: [] });
-    for (const cells of rowsOf(chunk)) {
+    for (const cells of rankedRows(chunk)) {
       for (const { bis, opt } of optionsOf(cells)) {
         if ([...entry.picks, ...entry.alternatives].some((o) => o.ids.join() === opt.ids.join())) continue;
         (bis ? entry.picks : entry.alternatives).push(opt);
@@ -768,9 +789,12 @@ function parseWowheadGuide(html) {
     for (const id of [...ids].reverse()) {
       const all = [...g.picks, ...g.alternatives];
       const opt = all.find((o) => o.ids.includes(id)) ?? {
-        ids: [id], name: item(id)?.name_enus ?? `Item ${id}`, source: null,
+        ids: [id], name: item(id)?.name_enus ?? `Item ${id}`, source: null, rank: 'BiS',
+        icon: item(id)?.icon ?? null, quality: WOWHEAD_QUALITY[item(id)?.quality] ?? null,
         ...(item(id)?.jsonequip?.slotbak === 17 ? { twoHand: true } : {}),
       };
+      // The summary table's pick is BiS whatever its row in the slot section said
+      if (!g.picks.includes(opt)) opt.rank = 'BiS';
       g.picks = [opt, ...g.picks.filter((o) => o !== opt)];
       g.alternatives = g.alternatives.filter((o) => o !== opt);
     }
@@ -831,6 +855,7 @@ function bisFor(gear, member, lists) {
     const known = mainGroup && mh ? [...mainGroup.picks, ...mainGroup.alternatives].find((o) => has(o, mh.id)) : null;
     const twoHanded = mh ? mh.inv === 'TWOHWEAPON' || !!known?.twoHand : !!mainGroup?.picks.filter(forFaction)[0]?.twoHand;
     const out = [];
+    const guide = []; // every listed option per slot group, in the guide's order, for the site to show
     for (const g of list.groups) {
       if (g.label === 'Off hand' && twoHanded) continue;
       let picks = g.picks.filter(forFaction);
@@ -844,6 +869,21 @@ function bisFor(gear, member, lists) {
       const rank = (w) => (picks.some((o) => has(o, w.id)) ? 0 : alts.some((o) => has(o, w.id)) ? 1 : 2);
       const queue = g.slots.map((s) => worn.get(s)).filter(Boolean).sort((a, b) => rank(a) - rank(b));
       const unused = [...listed];
+      guide.push({
+        label: g.label,
+        slots: g.slots.length,
+        options: listed.map((o) => ({
+          id: o.ids[0],
+          ...(o.ids.length > 1 ? { ids: o.ids } : {}),
+          name: o.name,
+          rank: o.rank ?? (picks.includes(o) ? 'BiS' : null),
+          bis: picks.includes(o),
+          source: o.source ?? null,
+          icon: o.icon ?? null,
+          quality: o.quality ?? null,
+          ...(queue.some((w) => has(o, w.id)) ? { worn: true } : {}),
+        })),
+      });
       for (let i = 0; i < g.slots.length; i++) {
         const w = queue[i] ?? null;
         const status = !w ? 'missing' : ['bis', 'alt', 'missing'][rank(w)];
@@ -866,7 +906,7 @@ function bisFor(gear, member, lists) {
     }
     const have = out.filter((x) => x.status === 'bis').length;
     const alt = out.filter((x) => x.status === 'alt').length;
-    return { list: key, title: list.title, url: list.url, updated: list.updated, have, alt, total: out.length, slots: out };
+    return { list: key, title: list.title, url: list.url, updated: list.updated, have, alt, total: out.length, slots: out, guide };
   };
   // Talent tree with the most points -> list key(s); Feral Combat has a tank and a DPS list
   const listFor = (trees) => {

@@ -2,6 +2,7 @@
 // A goat's road to pre-raid best in slot: the list for their active spec, scored slot by slot against
 // what they wear, the count over time, and where each missing piece comes from. Lists come from
 // Wowhead's BiS guides via the sync (generated/forever-bis.json), scored in update-site-data.mjs.
+import BisGuide from './BisGuide.astro';
 import { BIS_GOLD, bisCellStyle, iconUrl, itemInfo, qualityHex, wowheadItem, type GearView } from '../data/foreverGear';
 
 interface Props {
@@ -137,6 +138,8 @@ const info = (id: number) => itemInfo(id);
       </ul>
     </div>
   )}
+
+  <BisGuide bis={bis} hex={hex} />
 
   <p class="text-xs text-gray-500 mt-5">
     The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.setByHand ? 'set by hand, since talents only say Feral' : 'picked from active talents'}{build && <> ({build})</>}. Any item the guide ranks BiS is gold; anything else it lists for a slot counts as an alternative.

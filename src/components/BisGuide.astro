@@ -1,0 +1,67 @@
+---
+// "Slot by slot": the goat's whole BiS guide, one collapsible row per slot group, every item the
+// Wowhead guide lists in its order with its rank and source, and what the goat wears marked.
+// From bis.guide in forever-gear.json (written by the sync from forever-bis.json).
+import { bisCellStyle, iconUrl, qualityHex, wowheadItem, type BisProgress } from '../data/foreverGear';
+
+interface Props {
+  bis: BisProgress;
+  hex: string; // class color
+}
+
+const { bis, hex } = Astro.props;
+const groups = (bis.guide ?? []).map(g => {
+  const slots = bis.slots.filter(x => x.label === g.label);
+  const worn = slots.map(x => x.current).filter(Boolean);
+  return { ...g, slots, worn };
+});
+---
+
+{groups.length > 0 && (
+  <div class="mt-6">
+    <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Slot by slot</h3>
+    <p class="text-xs text-gray-500 mb-3">Everything the guide lists for each slot, best first. Gold ranks count as BiS; the rest count as alternatives.</p>
+    <div class="space-y-1">
+      {groups.map(g => (
+        <details class="bis-guide panel-inset">
+          <summary class="flex items-center gap-3 px-3 py-2 cursor-pointer select-none">
+            <span class="flex gap-0.5 shrink-0" aria-hidden="true">
+              {g.slots.map(x => <span class="block w-2.5 h-2.5" style={bisCellStyle(x.status, hex)}></span>)}
+            </span>
+            <span class="w-20 shrink-0 text-sm text-gray-200">{g.label}</span>
+            <span class="flex-1 min-w-0 truncate text-xs">
+              {g.worn.length
+                ? g.worn.map((w, i) => <><span style={`color: ${qualityHex(w!.quality)}`}>{w!.name}</span>{i < g.worn.length - 1 && <span class="text-gray-600"> / </span>}</>)
+                : <span class="text-gray-600">Empty</span>}
+            </span>
+            <span class="shrink-0 text-xs tabular-nums text-gray-500">{g.options.length} listed</span>
+            <span class="bis-guide-chevron shrink-0 text-gray-500" aria-hidden="true">+</span>
+          </summary>
+          <ol class="px-3 pb-3 pt-1 space-y-1">
+            {g.options.map(o => (
+              <li class={`flex items-center gap-3 px-2 py-1 ${o.worn ? 'bg-midnight-700/60' : ''}`} style={o.worn ? `box-shadow: inset 2px 0 0 ${hex}` : undefined}>
+                <span class={`w-24 shrink-0 text-[11px] leading-tight ${o.bis ? 'text-goat-gold' : 'text-gray-500'}`}>{o.rank ?? 'Listed'}</span>
+                <a href={wowheadItem(o.id)} target="_blank" rel="noopener" class="shrink-0">
+                  <img src={iconUrl(o.icon)} alt="" width="20" height="20" loading="lazy" class="w-5 h-5 border" style={`border-color: ${qualityHex(o.quality)}`} />
+                </a>
+                <span class="min-w-0 flex-1">
+                  <a href={wowheadItem(o.id)} target="_blank" rel="noopener" class="text-sm hover:underline" style={`color: ${qualityHex(o.quality)}`}>{o.name}</a>
+                  {o.worn && <span class="ml-2 text-[11px] text-gray-300">wearing</span>}
+                  {o.source && <span class="block truncate text-xs text-gray-500">{o.source}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .bis-guide summary { list-style: none; }
+  .bis-guide summary::-webkit-details-marker { display: none; }
+  .bis-guide summary:hover { background: rgb(255 255 255 / 0.03); }
+  .bis-guide[open] .bis-guide-chevron { transform: rotate(45deg); }
+  .bis-guide-chevron { transition: transform 0.15s; font-family: 'Pixelify Sans', monospace; }
+</style>
