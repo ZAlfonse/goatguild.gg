@@ -10,6 +10,8 @@ import ClimbTrail from '../../components/ClimbTrail.astro';
 import ActivityFeed from '../../components/ActivityFeed.astro';
 import GearPanel from '../../components/GearPanel.astro';
 import BisPanel from '../../components/BisPanel.astro';
+import PatchNotesPanel from '../../components/PatchNotesPanel.astro';
+import { activeSpec } from '../../data/foreverPatchNotes';
 import { gearFor } from '../../data/foreverGear';
 import {
   foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, type RosterRow,
@@ -43,6 +45,8 @@ const ordinal = (n: number) => {
 const seed = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 9973;
 const atCap = m.level >= maxLevel;
 const gear = atCap ? gearFor(name) : null;
+// Talents come with the gear sync, so only goats at the cap have a known spec
+const spec = activeSpec(gearFor(name)?.talents);
 
 // Summit arrival: goats that arrived in the same sync share a place
 let place = 0;
@@ -167,6 +171,8 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
 
           {gear?.bis && <BisPanel gear={gear} hex={hex} />}
           {gear && <GearPanel name={name} gear={gear} hex={hex} />}
+
+          <PatchNotesPanel cls={cls} className={cap(cls)} spec={spec} />
 
           <!-- The climb, one column per daily snapshot -->
           {levels.length > 1 && (

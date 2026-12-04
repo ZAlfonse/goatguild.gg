@@ -208,6 +208,25 @@ const BLUE_EXCLUDE = /pre-?purchase|last call|shop|sale\b|savings|bundle|twitch 
 // when Blizzard started it (post #1), which drops blue replies buried in player complaint threads.
 const BLUE_LIVE_THREADS = /hotfix|known issues|tuning/i;
 
+// Which game a blue post is about. The title and text usually say "Forever" when it is. A reply in a
+// live thread (e.g. "Class Tuning Incoming") often doesn't, so for those the topic's first post decides,
+// read once per topic and remembered in `firstPost`.
+const isForever = (text) => /forever/i.test(text);
+async function blueGame(topicId, postNum, item, existing) {
+  if (isForever(item.title + item.description)) return { game: 'forever' };
+  if (postNum === '1') return { game: 'retail' };
+  if (existing?.firstPost) return { game: existing.firstPost, firstPost: existing.firstPost };
+  try {
+    const first = await getJson(`https://us.forums.blizzard.com/en/wow/posts/by_number/${topicId}/1.json`);
+    const game = isForever(first.cooked ?? '') ? 'forever' : 'retail';
+    return { game, firstPost: game };
+  } catch (e) {
+    // Unread this time (the forums rate-limit): keep the last answer and try again on the next reply
+    console.warn(`  couldn't read the first post of topic ${topicId}: ${e.message}`);
+    return { game: existing?.game ?? 'retail' };
+  }
+}
+
 async function updateBluePosts() {
   const items = parseRss(await getText(BLUE_FEED));
   const prev = await readJson('blue-posts.json', { posts: [] });
@@ -228,7 +247,7 @@ async function updateBluePosts() {
       date: it.date,
       url: it.link.replace(/\/\d+$/, postNum === '1' ? '' : `/${postNum}`),
       summary: truncate(stripHtml(it.description), 220),
-      game: /forever/i.test(it.title + it.description) ? 'forever' : 'retail',
+      ...(await blueGame(topicId, postNum, it, existing)),
     });
   }
 

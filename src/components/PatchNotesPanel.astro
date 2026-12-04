@@ -1,0 +1,95 @@
+---
+// Recent WoW: Forever class changes for one goat: its class's lines from each batch of tuning and
+// hotfixes, each marked buff, nerf, fix or change. Lines for the goat's active spec come first when
+// the sync has its talents; other specs' lines fold away. Data in src/data/foreverPatchNotes.ts.
+import { notesFor, type NoteKind, type PatchNote } from '../data/foreverPatchNotes';
+
+interface Props {
+  cls: string | null; // class key
+  className: string; // "Rogue"
+  spec: string | null; // active talent tree, e.g. "Feral Combat"
+}
+
+const { cls, className, spec } = Astro.props;
+const groups = notesFor(cls, spec);
+const fmtDay = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const KIND: Record<NoteKind, { label: string; cls: string }> = {
+  buff: { label: 'Buff', cls: 'bg-emerald-500/20 text-emerald-300' },
+  nerf: { label: 'Nerf', cls: 'bg-rose-500/20 text-rose-300' },
+  fix: { label: 'Fix', cls: 'bg-sky-500/15 text-sky-300' },
+  change: { label: 'Change', cls: 'bg-gray-500/20 text-gray-300' },
+};
+
+// The tally counts the goat's own lines, not everyone's and not other specs'
+const own = groups.flatMap(g => g.mine.filter(n => !g.batch.all?.includes(n)));
+const buffs = own.filter(n => n.kind === 'buff').length;
+const nerfs = own.filter(n => n.kind === 'nerf').length;
+const plural = (n: number, one: string, many: string) => `${n === 0 ? 'No' : n} ${n === 1 ? one : many}`;
+const specName = (t: string) => (t === 'Feral Combat' ? 'Feral' : t);
+const who = spec ? `${specName(spec)} ${className.toLowerCase()}s` : `${className.toLowerCase()}s`;
+const oldest = groups.length ? fmtDay(groups[groups.length - 1].batch.date) : null;
+const summary =
+  own.length === 0
+    ? `No changes for ${who} since ${oldest}. Blizzard has left them alone.`
+    : buffs + nerfs === 0
+      ? `No buffs or nerfs for ${who} since ${oldest}, only fixes.`
+      : `${plural(buffs, 'buff', 'buffs')} and ${plural(nerfs, 'nerf', 'nerfs')} for ${who} since ${oldest}.` +
+      (nerfs > 0 && buffs === 0 ? ' A hard week on the mountain.' : '');
+---
+
+{cls && groups.length > 0 && (
+  <div class="panel p-5 reveal">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+      <h2 class="section-title text-xl">Patch notes</h2>
+      <span class="text-sm text-gray-400">{spec ? `${specName(spec)} ${className}` : className}</span>
+    </div>
+    <p class="text-gray-200 mb-5">{summary}</p>
+
+    <div class="space-y-5">
+      {groups.map(({ batch, mine, other }) => (
+        <section>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-pixel text-[11px] uppercase tracking-wider text-goat-gold/80">{batch.title}</h3>
+            <a href={batch.url} target="_blank" rel="noopener" class="text-xs text-gray-500 hover:text-goat-gold">Blizzard's post, {fmtDay(batch.date)}</a>
+          </div>
+          <ul class="space-y-1.5">
+            {mine.map((n: PatchNote) => (
+              <li class="panel-inset flex items-start gap-3 px-3 py-2 text-sm">
+                <span class={`tag shrink-0 w-14 text-center ${KIND[n.kind].cls}`}>{KIND[n.kind].label}</span>
+                <span class="flex-1 text-gray-200">
+                  {n.text}
+                  {n.spec && <span class="text-xs text-gray-500"> {specName(n.spec)}</span>}
+                  {batch.all?.includes(n) && <span class="text-xs text-gray-500"> All classes</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {other.length > 0 && (
+            <details class="mt-2 group">
+              <summary class="cursor-pointer text-xs text-gray-500 hover:text-gray-300 select-none">
+                {plural(other.length, 'line', 'lines')} for other {className.toLowerCase()} specs
+              </summary>
+              <ul class="space-y-1.5 mt-2 opacity-70">
+                {other.map((n: PatchNote) => (
+                  <li class="panel-inset flex items-start gap-3 px-3 py-2 text-sm">
+                    <span class={`tag shrink-0 w-14 text-center ${KIND[n.kind].cls}`}>{KIND[n.kind].label}</span>
+                    <span class="flex-1 text-gray-300">
+                      {n.text}
+                      <span class="text-xs text-gray-500"> {specName(n.spec!)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <p class="text-xs text-gray-500 mt-4">
+      From Blizzard's WoW: Forever class tuning and hotfix posts, shortened. Buff and nerf are from the player's side. A fix corrects a bug; a change is neither better nor worse.
+    </p>
+  </div>
+)}

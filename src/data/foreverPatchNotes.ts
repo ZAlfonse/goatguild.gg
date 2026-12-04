@@ -1,0 +1,213 @@
+// Recent WoW: Forever class changes, hand-copied from Blizzard's posts and labeled by what they do to
+// the player: buff, nerf, fix (a bug fixed, no balance intent) or change (neither better nor worse).
+// Each goat's page shows the lines for its class, with lines for its active spec first when talents
+// are known. Text follows Blizzard's wording. Add new batches at the top.
+
+export type NoteKind = 'buff' | 'nerf' | 'fix' | 'change';
+
+export interface PatchNote {
+  kind: NoteKind;
+  text: string;
+  /** Talent tree as the Blizzard API names it (e.g. "Feral Combat"), when Blizzard filed it under a spec. */
+  spec?: string;
+}
+
+export interface PatchBatch {
+  id: string;
+  title: string;
+  date: string; // YYYY-MM-DD, when Blizzard posted it
+  url: string;
+  /** Lines that apply to every class. */
+  all?: PatchNote[];
+  /** Lines per class key (warrior, paladin, ...). */
+  classes: Partial<Record<string, PatchNote[]>>;
+}
+
+const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
+
+export const patchBatches: PatchBatch[] = [
+  {
+    id: 'tuning-dec-4-7',
+    title: 'Class tuning, December 4 and 7',
+    date: '2026-12-04',
+    url: 'https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971',
+    classes: {
+      druid: [
+        { kind: 'buff', text: 'Natural Reaction dodge bonus increased to 2/4/6/8/10% (was 1/2/3/4/5%).' },
+        { kind: 'buff', text: 'Thick Hide armor per level increased to 1/2/3 (was 0.66/1.33/2).' },
+        { kind: 'buff', text: 'Lacerate weapon damage per stack increased to 20% (was 10%).' },
+        { kind: 'nerf', text: 'Maul threat multiplier lowered to 1.2 (was 1.75).' },
+        { kind: 'nerf', text: 'Lacerate weapon damage threat multiplier lowered to 1.5 (was 3.33).' },
+        { kind: 'nerf', text: 'Lacerate damage-over-time threat multiplier lowered to 2.3 (was 3.33).' },
+        { kind: 'nerf', text: 'Primal Bite threat multiplier lowered to 2.1 (was 3).' },
+      ],
+      hunter: [
+        { kind: 'nerf', text: 'Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot.' },
+        { kind: 'nerf', text: 'Arcane Shot damage reduced by about 30% on all ranks.' },
+        { kind: 'nerf', text: "Hunter's Mark grants 90 ranged attack power at max rank (was 143)." },
+        { kind: 'nerf', text: 'Trueshot Aura grants 90 ranged attack power at max rank (was 100).' },
+        { kind: 'nerf', text: 'Lone Wolf increases damage done with no pet by 15% (was 20%).' },
+        { kind: 'nerf', text: 'Volley now has a 30 second cooldown.' },
+        { kind: 'nerf', text: 'Summon Hawk damage reduced by about 25%, undoing an unintended increase from an earlier fix.' },
+      ],
+      paladin: [
+        { kind: 'buff', text: 'Righteous Fury threat bonus increased to 80% (was 33%).' },
+        { kind: 'nerf', text: 'Seal of Fury, Judgement of Fury, and Holy Shield damage reduced by about 18%.' },
+        { kind: 'buff', text: 'Seal of Fury converts 100% of its damage into an absorb (was 50%).' },
+        { kind: 'buff', text: 'Improved Righteous Fury reduces damage taken by 4/8/12% (was 3/6/9%).' },
+        { kind: 'buff', spec: 'Holy', text: 'Holy Shock base healing increased by 20%.' },
+        { kind: 'buff', spec: 'Holy', text: "Oath of Light's benefits increased by about 50%." },
+      ],
+      priest: [
+        { kind: 'buff', spec: 'Shadow', text: 'Shadow Weaving increases Shadow damage by 3% per stack (was 2%).' },
+        { kind: 'buff', spec: 'Shadow', text: 'Improved Mind Flay increases damage per subsequent tick by 18/25% (was 10/20%).' },
+      ],
+      rogue: [
+        { kind: 'buff', text: 'Eviscerate damage increased by 11%.' },
+        { kind: 'buff', text: 'Deadly Poison damage increased by 35%.' },
+        { kind: 'buff', text: 'Instant Poison damage increased by 20%.' },
+        { kind: 'buff', text: 'Garrote and Rupture damage increased by 18%.' },
+        { kind: 'buff', spec: 'Assassination', text: 'Mutilate deals 100% weapon damage (was 90%) and 50% more to poisoned targets (was 20%).' },
+        { kind: 'buff', spec: 'Combat', text: 'Aggression increases Eviscerate and Sinister Strike damage by 10/20/30% (was 5/10/15%).' },
+        { kind: 'buff', spec: 'Subtlety', text: 'Hemorrhage deals 145% weapon damage (was 100%), 210% with a dagger (was 145%), and raises Rupture and Garrote damage by 40% (was 15%).' },
+        { kind: 'buff', spec: 'Subtlety', text: 'Boot Knife also reduces the cost of the next finishing move by 10 Energy when it triggers.' },
+        { kind: 'buff', spec: 'Subtlety', text: "Death Mark's cap on stored damage increased by 50%." },
+      ],
+      shaman: [
+        { kind: 'buff', spec: 'Elemental', text: 'Call of Thunder also reduces the mana cost of Lightning Bolt and Chain Lightning by 50%.' },
+        { kind: 'buff', spec: 'Elemental', text: 'Lightning Mastery cooldown reduced to 2 minutes (was 3).' },
+        { kind: 'buff', spec: 'Enhancement', text: 'Maelstrom Weapon also grants 1/3/5/7/9% spell hit and 3/6/9/12/15% Lightning Bolt damage per stack.' },
+      ],
+    },
+  },
+  {
+    id: 'hotfix-dec-3',
+    title: 'Hotfixes, December 3',
+    date: '2026-12-03',
+    url: HOTFIXES,
+    all: [{ kind: 'fix', text: 'Dire Maul Tribute buffs no longer persist through death.' }],
+    classes: {
+      paladin: [
+        { kind: 'fix', spec: 'Retribution', text: 'Eye for an Eye now damages the attacker instead of the current target.' },
+        { kind: 'nerf', spec: 'Retribution', text: 'Eye for an Eye no longer deals damage when a heal over time critically heals the Paladin.' },
+        { kind: 'nerf', spec: 'Retribution', text: 'Sanctified Judgements no longer restores more mana than intended with Benediction.' },
+      ],
+      rogue: [
+        { kind: 'nerf', spec: 'Assassination', text: 'Relentless Strikes is no longer treated as always 5/5.' },
+        { kind: 'buff', spec: 'Subtlety', text: "Preparation now resets Shank's cooldown." },
+      ],
+      warlock: [
+        { kind: 'fix', spec: 'Demonology', text: 'Demonic Aegis no longer makes Demon Skin and Demon Armor fall off when entering or leaving instances.' },
+      ],
+    },
+  },
+  {
+    id: 'hotfix-dec-1',
+    title: 'Hotfixes, December 1',
+    date: '2026-12-01',
+    url: HOTFIXES,
+    all: [
+      { kind: 'buff', text: 'Stamina gives 15 health per point above 20 (was 10).' },
+      { kind: 'buff', text: 'Bandages, food, and healing potions restore 25% more health. Drinks restore 25% more mana.' },
+      { kind: 'change', text: 'Outdoor enemies deal 20% more damage, and enemies in level 50+ dungeons 10% more, to match.' },
+    ],
+    classes: {
+      druid: [
+        { kind: 'fix', text: 'Demoralizing Roar now taps its targets.' },
+        { kind: 'fix', spec: 'Feral Combat', text: 'Feral Charge (Cat) no longer breaks Prowl on No Path Available or No Line of Sight.' },
+      ],
+      mage: [
+        { kind: 'nerf', spec: 'Arcane', text: 'Frostfire Bolt no longer gets double the benefit from Arcane Blast stacks.' },
+        { kind: 'nerf', spec: 'Arcane', text: 'Blizzard no longer rolls for Clearcasting at lower ranks or twice at max rank.' },
+        { kind: 'nerf', spec: 'Fire', text: 'Back-to-back Pyroblasts no longer keep the benefit of Heating Up.' },
+        { kind: 'nerf', spec: 'Frost', text: 'Fingers of Frost rolls once per wave of Blizzard instead of once per target hit.' },
+        { kind: 'nerf', text: 'PvP: Frigid Power is now Magic and can be dispelled.' },
+      ],
+      priest: [
+        { kind: 'fix', text: 'Soulstone now works after Spirit of Redemption ends.' },
+        { kind: 'buff', text: 'Shadow Focus now increases the chance Mana Burn lands.' },
+      ],
+      rogue: [
+        { kind: 'fix', text: 'Hack and Slash reapplies correctly after resurrecting in a battleground.' },
+        { kind: 'change', text: 'Sap no longer has a chance to raise weapon skill.' },
+      ],
+      shaman: [{ kind: 'buff', text: 'Windfury Totem now grants its attack power increase.' }],
+      warlock: [
+        { kind: 'fix', text: 'Succubus and Incubus now have the correct spell critical strike chance.' },
+        { kind: 'fix', spec: 'Demonology', text: 'Demonic Sacrifice no longer drops on login with a Demonic Pact pet out.' },
+        { kind: 'fix', spec: 'Destruction', text: 'Bane of Havoc keeps working when its target changes or despawns.' },
+      ],
+    },
+  },
+  {
+    id: 'hotfix-nov-25',
+    title: 'Hotfixes, November 25',
+    date: '2026-11-25',
+    url: HOTFIXES,
+    classes: {
+      druid: [
+        { kind: 'buff', text: 'Hurricane now lands its final hit.' },
+        { kind: 'buff', spec: 'Balance', text: 'Improved Wrath renamed Starlight Wrath, and also cuts Starfire cast time by 0.1 to 0.5 seconds.' },
+        { kind: 'buff', spec: 'Balance', text: 'Improved Moonfire renamed Moon and Stars, and gives Starfire a 50/100% chance to ignore pushback.' },
+        { kind: 'change', spec: 'Balance', text: 'Improved Starfire is now 2 points for 8/15%. Druids with 3 or more points in it had their talents reset.' },
+        { kind: 'buff', spec: 'Balance', text: 'Eclipse also increases Wrath critical strike chance by 7/13/20% at all times.' },
+        { kind: 'change', spec: 'Balance', text: 'Moonfury replaced by Dreamstate: 20 to 100% of Innervate’s benefit for the Druid when cast on someone else.' },
+        { kind: 'buff', spec: 'Balance', text: 'Moonkin Form also increases Arcane and Nature damage by 10%.' },
+        { kind: 'buff', spec: 'Balance', text: 'Genesis now increases Hurricane damage and Tranquility healing.' },
+      ],
+      hunter: [
+        { kind: 'buff', text: 'Pets now have critical strike chance on melee attacks (was 0%).' },
+        { kind: 'buff', spec: 'Beast Mastery', text: 'Summoned Hawks get about 5% more critical strike chance, as intended.' },
+        { kind: 'change', spec: 'Beast Mastery', text: 'Summoned Hawks attack even with the pet on Passive, and Dismiss Pet or right-clicking their icon sends them off.' },
+      ],
+      paladin: [
+        { kind: 'buff', text: 'Judgements on enemies now refresh from attacks below 20 seconds.' },
+        { kind: 'buff', text: 'Exorcism can now critically strike.' },
+        { kind: 'buff', spec: 'Holy', text: 'Oath of Light lasts 60 minutes.' },
+      ],
+      rogue: [
+        { kind: 'change', text: 'Poisons and Blinding Powder are temporarily bind-on-pickup while Blizzard fixes a bug.' },
+        { kind: 'nerf', text: 'Poised is now removed by Sap or Distract in stealth.' },
+      ],
+      shaman: [
+        { kind: 'fix', text: 'Chain Lightning consumes Clearcasting when 5 stacks of Maelstrom Weapon are also up.' },
+      ],
+      warlock: [
+        { kind: 'buff', text: 'Pets now have critical strike chance on melee attacks (was 0%).' },
+        { kind: 'nerf', text: 'Succubus and Incubus lose 5% critical strike chance they were not meant to have.' },
+      ],
+      warrior: [
+        { kind: 'fix', spec: 'Arms', text: 'Weaponmaster reapplies after dying in a battleground.' },
+      ],
+    },
+  },
+];
+
+/** The talent tree with the most points in the active group, if the sync has talents. */
+export function activeSpec(talents: { active: boolean; trees: Record<string, number> }[] | null | undefined) {
+  const group = talents?.find(t => t.active) ?? talents?.[0];
+  if (!group) return null;
+  const [tree] = Object.entries(group.trees).sort((a, b) => b[1] - a[1])[0] ?? [];
+  return tree ?? null;
+}
+
+export interface GoatNotes {
+  batch: PatchBatch;
+  mine: PatchNote[]; // class-wide, everyone, and the goat's own spec
+  other: PatchNote[]; // filed under another spec of the class
+}
+
+/** Every batch with something for this class, split into lines for this goat and lines for other specs. */
+export function notesFor(cls: string | null, spec: string | null): GoatNotes[] {
+  return patchBatches
+    .map(batch => {
+      const classNotes = (cls && batch.classes[cls]) || [];
+      // Without talents every line of the class counts; with them, the goat's spec comes first
+      const mine = spec
+        ? [...classNotes.filter(n => n.spec === spec), ...classNotes.filter(n => !n.spec)]
+        : classNotes;
+      const other = spec ? classNotes.filter(n => n.spec && n.spec !== spec) : [];
+      return { batch, mine: [...mine, ...(batch.all ?? [])], other };
+    })
+    .filter(g => g.mine.length + g.other.length > 0);
+}
