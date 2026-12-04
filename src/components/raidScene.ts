@@ -303,15 +303,15 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     const tunnel = [42, 45, 48, 51, 54, 57]; // floor of each tunnel step
     const caveFloor = 58;
     const cx = x0 + tunnel.length * TUN_STEP; // the chamber's left edge
-    const CW = 64;
+    const CW = 88; // room to spare around her: she's 56 wide and 30 tall at 2x
     const end = cx + CW + 6;
     // The rock: the ground above, rising into a mound over the chamber
-    const surface: [number, number, number][] = [[x0, 12, 16], [x0 + 12, 12, 19], [cx - 12, 12, 17], [cx, CW, 13], [cx + CW, end - cx - CW, 17]];
+    const surface: [number, number, number][] = [[x0, 12, 16], [x0 + 12, 12, 19], [cx - 12, 12, 14], [cx, 8, 10], [cx + 8, CW - 16, 7], [cx + CW - 8, 8, 10], [cx + CW, end - cx - CW, 15]];
     for (const [sx, w, top] of surface) {
       scenery.push({ x: sx, y: top, w, h: VH - top, f: C.hill });
       scenery.push({ x: sx, y: top, w, h: 1, f: C.tread });
     }
-    scenery.push({ x: x0 + 15, y: 24, w: 3, h: 1, f: C.speck }, { x: cx + 9, y: 20, w: 3, h: 1, f: C.speck }, { x: cx + 30, y: 23, w: 2, h: 1, f: C.speck });
+    scenery.push({ x: x0 + 15, y: 24, w: 3, h: 1, f: C.speck }, { x: cx + 2, y: 18, w: 3, h: 1, f: C.speck }, { x: cx + CW - 5, y: 21, w: 2, h: 1, f: C.speck });
     // The passage, a jagged ceiling 11 above each step
     tunnel.forEach((f, i) => {
       const tx = x0 + i * TUN_STEP;
@@ -322,24 +322,26 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     });
     // The chamber, lit red from inside
     scenery.push(
-      { x: cx, y: 32, w: CW, h: caveFloor - 32, f: C.lairGlow },
-      { x: cx + 4, y: 29, w: CW - 8, h: 3, f: C.lairGlow },
-      { x: cx + 10, y: 27, w: CW - 20, h: 2, f: C.lairGlow },
+      // a vaulted ceiling, stepping up to the middle
+      { x: cx, y: 24, w: CW, h: caveFloor - 24, f: C.lairGlow },
+      { x: cx + 5, y: 20, w: CW - 10, h: 4, f: C.lairGlow },
+      { x: cx + 14, y: 16, w: CW - 28, h: 4, f: C.lairGlow },
+      { x: cx + 26, y: 13, w: CW - 52, h: 3, f: C.lairGlow },
       { x: cx, y: caveFloor - 6, w: CW, h: 6, f: C.lairGlowLow },
       { x: cx, y: caveFloor, w: CW, h: 1, f: '#3a1408' },
     );
     // Fires: two in the tunnel, two at the chamber's sides, two on the mound above
-    const spots: [number, number][] = [[x0 + 8, tunnel[1]], [x0 + 21, tunnel[3]], [cx + 2, caveFloor], [cx + CW - 2, caveFloor], [cx + 8, 13], [cx + CW - 9, 13]];
+    const spots: [number, number][] = [[x0 + 8, tunnel[1]], [x0 + 21, tunnel[3]], [cx + 3, caveFloor], [cx + CW - 3, caveFloor], [cx + 12, 7], [cx + CW - 13, 7]];
     spots.forEach(([fx, ff], k) => fires.push({ px: fire(fx, ff), delay: Math.round(k * 0.37 * 100) / 100 }));
     const r = rand(23);
     for (let k = 0; k < 18; k++) {
       const [fx, ff] = spots[k % spots.length];
       embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
     }
-    addBoss(0, DRAGON, cx + 4, caveFloor, cx + CW - 7, 2); // double size: she fills the chamber
+    addBoss(0, DRAGON, cx + 22, caveFloor, cx + 12, 2); // double size, set back from the tunnel
     const b = bosses.at(-1)!;
-    if (b.dead) b.banner = banner(cx + Math.floor(CW / 2), 13); // planted on the rock above her
-    b.hit = { x: cx, y: 27, w: CW, h: caveFloor - 27, f: 'transparent' };
+    // On a kill the banner goes in the chamber, between her and the tunnel
+    b.hit = { x: cx, y: 13, w: CW, h: caveFloor - 13, f: 'transparent' };
     // Waiting at the door, or in the chamber once she's down
     herd = frontier === -1 ? { x: x0 + 20, floor: tunnel[4] } : doorway;
     VW = end;
