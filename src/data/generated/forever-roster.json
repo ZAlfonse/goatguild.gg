@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T06:17:19.844Z",
+  "updatedAt": "2026-12-04T07:17:21.503Z",
   "maxLevel": 60,
   "members": [
     {
@@ -191,24 +191,24 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 49,
+      "level": 50,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-04T04:17:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T08:17:24.085Z"
+      "lastLevelUp": "2026-12-04T07:17:21.503Z"
     },
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 52,
+      "level": 53,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-04T03:41:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-03T23:17:22.112Z"
+      "lastLevelUp": "2026-12-04T07:17:21.503Z"
     },
     {
       "name": "Clo Vis",
@@ -301,13 +301,13 @@
     {
       "name": "Mobak Mohunt",
       "slug": "mobak-mohunt",
-      "level": 48,
+      "level": 49,
       "classId": 3,
       "rank": 2,
       "lastLogin": "2026-12-04T04:32:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T03:39:21.000Z"
+      "lastLevelUp": "2026-12-04T07:17:21.503Z"
     },
     {
       "name": "Blump Trickel",
@@ -323,13 +323,13 @@
     {
       "name": "Evil Zebra",
       "slug": "evil-zebra",
-      "level": 56,
+      "level": 57,
       "classId": 4,
       "rank": 4,
       "lastLogin": "2026-12-03T22:50:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T04:17:18.997Z"
+      "lastLevelUp": "2026-12-04T07:17:21.503Z"
     },
     {
       "name": "Hilla Kelkin",
@@ -496,13 +496,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 34,
+      "level": 35,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-03T04:09:07.000Z",
+      "lastLogin": "2026-12-04T06:33:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-03T04:09:07.000Z"
+      "lastLevelUp": "2026-12-04T06:33:54.000Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -537,6 +537,54 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-04T07:17:21.503Z",
+      "approx": true,
+      "after": "2026-12-04T06:17:19.844Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 49,
+      "to": 50
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T07:17:21.503Z",
+      "approx": true,
+      "after": "2026-12-04T06:17:19.844Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 52,
+      "to": 53
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T07:17:21.503Z",
+      "approx": true,
+      "after": "2026-12-04T06:17:19.844Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "from": 48,
+      "to": 49
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T07:17:21.503Z",
+      "approx": true,
+      "after": "2026-12-04T06:17:19.844Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "from": 56,
+      "to": 57
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T06:33:54.000Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 34,
+      "to": 35
+    },
     {
       "type": "gear",
       "at": "2026-12-04T04:36:43.000Z",
@@ -2398,53 +2446,6 @@
       "classId": 8,
       "from": 37,
       "to": 38
-    },
-    {
-      "type": "achievement",
-      "at": "2026-11-25T17:18:32.000Z",
-      "name": "Lunch Mcbox",
-      "classId": 4,
-      "achievement": "Explore Thousand Needles"
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T16:17:23.000Z",
-      "approx": true,
-      "after": "2026-11-25T15:17:25.493Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "from": 55,
-      "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T16:17:23.000Z",
-      "approx": true,
-      "after": "2026-11-25T15:17:25.493Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 46,
-      "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T08:17:17.257Z",
-      "approx": true,
-      "after": "2026-11-25T07:17:21.640Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 42,
-      "to": 43
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T08:17:17.257Z",
-      "approx": true,
-      "after": "2026-11-25T07:17:21.640Z",
-      "name": "Hobo Magemon",
-      "classId": 8,
-      "from": 33,
-      "to": 34
     }
   ],
   "explored": [
@@ -3815,8 +3816,8 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 48,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 49,
-      "Oom Athurman": 52,
+      "Gar Jon": 50,
+      "Oom Athurman": 53,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
       "Mully Midrange": 60,
@@ -3825,9 +3826,9 @@
       "Fillibuster Picklelord": 51,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 48,
+      "Mobak Mohunt": 49,
       "Blump Trickel": 28,
-      "Evil Zebra": 56,
+      "Evil Zebra": 57,
       "Hilla Kelkin": 37,
       "Zen Fuzz": 37,
       "Damelia Shadowbourn": 24,
@@ -3843,7 +3844,7 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 10,
-      "Ketchup Tom": 34,
+      "Ketchup Tom": 35,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Harvey Birdshaman": 6
