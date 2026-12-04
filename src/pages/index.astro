@@ -24,11 +24,15 @@ import { CLASS_HEX } from '../data/classSprites';
 const summitGoats = foreverRoster?.summit ?? [];
 // ...and a cairn on the hero peak with one stone per goat, in their class colors
 const cairn = summitGoats.map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
-// ...and whoever is closest behind them. Only named when it's a small group, so it stays a short line.
+// ...and the next stones for the cairn: the three goats closest behind them (plus anyone tied with the third,
+// up to four), each with one hollow stone per level still to climb.
 const belowCap = (foreverRoster?.members ?? []).filter(m => m.level < foreverRoster!.maxLevel);
-const nextLevel = belowCap[0]?.level ?? 0;
-const nextUp = belowCap.filter(m => m.level === nextLevel);
-const showNextUp = summitGoats.length > 0 && nextUp.length > 0 && nextUp.length <= 4;
+const thirdLevel = belowCap[Math.min(2, belowCap.length - 1)]?.level ?? 0;
+const nextUp = belowCap.filter(m => m.level >= thirdLevel).slice(0, 4);
+const showNextUp = summitGoats.length > 0 && nextUp.length > 0;
+const levelsLeft = (m: { level: number }) => foreverRoster!.maxLevel - m.level;
+const lastSeen = (m: { lastLogin?: string | null }) =>
+  m.lastLogin ? new Date(m.lastLogin).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : null;
 
 const pinnedNews = allNews.filter(n => n.pinned);
 // The news column follows the herd into Forever; retail posts wait in the Retail section.
@@ -167,11 +171,23 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         </div>
       )}
       {showNextUp && (
-        <p class="text-xs md:text-sm text-gray-400 mb-8">
-          <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mr-2">Next up at <span class="font-body font-semibold tabular-nums text-gray-300">{nextLevel}</span></span>
-          {nextUp.map((m, i) => (
-            <span class="font-medium"><a href={hrefFor(m.name)} class={`hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>{i < nextUp.length - 1 && <span class="text-gray-600">, </span>}</span>
-          ))}
+        <p class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs md:text-sm text-gray-400 mb-8">
+          <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">Next stones</span>
+          {nextUp.map(m => {
+            const hex = CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6';
+            const left = levelsLeft(m);
+            const seen = lastSeen(m);
+            return (
+              <span class="inline-flex items-center gap-2" title={`Level ${m.level}, ${left} to go${seen ? `. Last seen ${seen}` : ''}`}>
+                <a href={hrefFor(m.name)} class={`font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
+                <svg viewBox={`0 0 ${left * 5 - 1} 4`} width={(left * 5 - 1) * 2} height="8" shape-rendering="crispEdges" role="img" aria-label={`${left} ${left === 1 ? 'level' : 'levels'} to go`}>
+                  {Array.from({ length: left }, (_, i) => (
+                    <path d={`M${i * 5} 0h4v4h-4z M${i * 5 + 1} 1v2h2v-2z`} fill={hex} fill-rule="evenodd" />
+                  ))}
+                </svg>
+              </span>
+            );
+          })}
         </p>
       )}
 

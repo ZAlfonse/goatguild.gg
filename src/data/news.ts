@@ -40,7 +40,7 @@ export const news: NewsPost[] = [
     date: '2026-11-24',
     author: 'Billidan Stormrage',
     category: 'milestone',
-    summary: 'Chieph Beef and Clo Vis reached level 60 first, on Nov 23. Mully Midrange followed on Nov 24, and Torcula Sinus late on Nov 29. That\'s four goats at the cap in WoW: Forever, and four stones on the cairn by the goat at the top of the page. Zet Blade and Lia Valentine are next, both at 58 since Nov 29. Still tied as of Dec 4, eight snapshots running.',
+    summary: 'Chieph Beef and Clo Vis reached level 60 first, on Nov 23. Mully Midrange followed on Nov 24, and Torcula Sinus late on Nov 29. That\'s four goats at the cap in WoW: Forever, and four stones on the cairn by the goat at the top of the page. Zet Blade and Lia Valentine are next, both at 58 since Nov 29. Still tied as of Dec 4, eight snapshots running. Evil Zebra is closing in at 57, up from 51 on Nov 27.',
     pinned: true,
     game: 'forever',
   },
