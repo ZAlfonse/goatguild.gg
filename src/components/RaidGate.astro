@@ -3,15 +3,17 @@
 // A stepped path of days from the announcement up to a pixel gate, the three raids, and who is at the door:
 // every goat at the cap with their BiS list progress (foreverGear.ts), then the closest goats still climbing.
 // The day count is set at build time and refreshed in the browser, so it stays right between daily builds.
+// Once a build runs after the raids open, the portcullis is up and the path continues past the gate: one
+// stone per boss across the three raids, lit when a goat has killed it (foreverRaids.ts).
 import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX } from '../data/classSprites';
+import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
-const OPENS = '2026-12-09T23:00:00Z'; // 3:00 pm PST
 const ANNOUNCED = '2026-12-03';
-const RAIDS = ['Barrow Deeps', 'Hyjal Summit', "Onyxia's Lair"];
+const open = Date.now() >= Date.parse(OPENS);
 const post = bluePosts.posts.find(p => p.game === 'forever' && /raids go live/i.test(p.title));
 
 // One step per Pacific calendar day, announcement day first; the last day is the gate itself.
@@ -42,7 +44,11 @@ const names = (xs: { name: string }[]) =>
   xs.length <= 2 ? xs.map(x => x.name).join(' and ') : `${xs.slice(0, -1).map(x => x.name).join(', ')}, and ${xs.at(-1)!.name}`;
 
 const n = atCap.length;
-const headline = [
+const cleared = foreverRaids.filter(x => x.bosses.length >= x.totalBosses).map(x => x.name);
+const headline = open ? [
+  bossesDown === 0 ? 'The raids are open. No kills yet.' : `${bossesDown} of ${bossesTotal} bosses down.`,
+  cleared.length ? `${names(cleared.map(name => ({ name })))} cleared.` : '',
+].filter(Boolean).join(' ') : [
   n === 0 ? 'Nobody is at 60 yet.' : `${n === 1 ? 'One goat is' : `${n} goats are`} at 60.`,
   nextGroup.length && nextLevel != null
     ? `${names(nextGroup)} ${nextGroup.length === 1 ? 'is' : 'are'} ${r!.maxLevel - nextLevel} ${r!.maxLevel - nextLevel === 1 ? 'level' : 'levels'} short.`
@@ -54,14 +60,52 @@ const STEP_W = 14;
 const STEP_H = 4;
 const steps = days.slice(0, -1).map((d, i) => ({ d, h: (i + 1) * STEP_H, lit: d.localeCompare(today) <= 0 }));
 const GATE_X = steps.length * STEP_W + 4;
-const VW = GATE_X + 34;
 const VH = 44;
 const BASE = 40;
+
+// ---- After opening: the gate first, then one stone per boss, still climbing ----
+const RAID_HUE: Record<string, string> = { 'barrow-deeps': '#5E8C6A', 'hyjal-summit': '#6F9BC4', 'onyxias-lair': '#B5523B' };
+const STONE_W = 8;
+const GROUP_GAP = 6;
+const OPEN_GATE_X = 0;
+const stones: { x: number; w: number; h: number; raid: string; label: string; lit: boolean }[] = [];
+{
+  let x = OPEN_GATE_X + 36;
+  let j = 0;
+  for (const raid of foreverRaids) {
+    for (let i = 0; i < raid.totalBosses; i++) {
+      const boss = raid.bosses[i];
+      const solo = raid.totalBosses === 1;
+      const w = solo ? 12 : STONE_W - 2;
+      const killers = boss?.killers.length ?? 0;
+      stones.push({
+        x, w,
+        h: solo ? 36 : Math.round(8 + j * 1.2),
+        raid: raid.key,
+        lit: !!boss,
+        label: boss
+          ? `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}. ${killers} ${killers === 1 ? 'goat has' : 'goats have'} the kill.`
+          : `${raid.name}, boss ${i + 1} of ${raid.totalBosses}. Not yet.`,
+      });
+      x += solo ? w + 2 : STONE_W;
+      j++;
+    }
+    x += GROUP_GAP;
+  }
+}
+const groups = foreverRaids.map(raid => {
+  const own = stones.filter(s => s.raid === raid.key);
+  return { key: raid.key, x: own[0].x, w: own.at(-1)!.x + own.at(-1)!.w - own[0].x };
+});
+const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
+
+const GX = open ? OPEN_GATE_X : GATE_X;
+const VW = open ? stones.at(-1)!.x + stones.at(-1)!.w + 2 : GATE_X + 34;
 ---
 
 <section id="raids" class="reveal">
   <p class="eyebrow mb-2">WoW: Forever</p>
-  <h2 class="section-title text-2xl md:text-3xl mb-2">Raids open December 9</h2>
+  <h2 class="section-title text-2xl md:text-3xl mb-2">{open ? 'Raid progress' : 'Raids open December 9'}</h2>
   <p class="text-gray-400 mb-6">
     {headline}
   </p>
@@ -77,10 +121,19 @@ const BASE = 40;
           class="block max-w-full h-auto"
           shape-rendering="crispEdges"
           role="img"
-          aria-label={`Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9`}
+          aria-label={open
+            ? `${bossesDown} of ${bossesTotal} bosses down: ${foreverRaids.map(x => `${x.name} ${Math.min(x.bosses.length, x.totalBosses)} of ${x.totalBosses}`).join(', ')}`
+            : `Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9`}
           data-raid-path
         >
-          {steps.map(({ d, h, lit }, i) => {
+          {open && stones.map(s => (
+            <g>
+              <title>{s.label}</title>
+              <rect x={s.x} y={BASE - s.h} width={s.w} height={s.h} fill={s.lit ? '#B5850A' : '#202846'} />
+              <rect x={s.x} y={BASE - s.h} width={s.w} height="2" fill={s.lit ? '#FFC20E' : '#2d3559'} />
+            </g>
+          ))}
+          {!open && steps.map(({ d, h, lit }, i) => {
             return (
               <g data-day={d}>
                 <title>{short(d)}</title>
@@ -92,36 +145,73 @@ const BASE = 40;
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
           <g>
             <title>Dec 9, 3:00 pm PST</title>
-            <rect x={GATE_X} y="6" width="30" height={BASE - 6} fill="#2d3559" />
-            <rect x={GATE_X + 2} y="4" width="4" height="2" fill="#2d3559" />
-            <rect x={GATE_X + 13} y="4" width="4" height="2" fill="#2d3559" />
-            <rect x={GATE_X + 24} y="4" width="4" height="2" fill="#2d3559" />
-            <rect x={GATE_X + 7} y="16" width="16" height={BASE - 16} fill="#0b0e1c" />
-            <rect x={GATE_X + 9} y="14" width="12" height="2" fill="#0b0e1c" />
-            <rect x={GATE_X + 11} y="12" width="8" height="2" fill="#0b0e1c" />
-            <g data-portcullis>
-              {[0, 1, 2, 3].map(k => <rect x={GATE_X + 9 + k * 4} y="13" width="1" height={BASE - 13} fill="#9C5A3C" />)}
-              <rect x={GATE_X + 7} y="22" width="16" height="1" fill="#9C5A3C" />
-              <rect x={GATE_X + 7} y="31" width="16" height="1" fill="#9C5A3C" />
+            <rect x={GX} y="6" width="30" height={BASE - 6} fill="#2d3559" />
+            <rect x={GX + 2} y="4" width="4" height="2" fill="#2d3559" />
+            <rect x={GX + 13} y="4" width="4" height="2" fill="#2d3559" />
+            <rect x={GX + 24} y="4" width="4" height="2" fill="#2d3559" />
+            <rect x={GX + 7} y="16" width="16" height={BASE - 16} fill="#0b0e1c" />
+            <rect x={GX + 9} y="14" width="12" height="2" fill="#0b0e1c" />
+            <rect x={GX + 11} y="12" width="8" height="2" fill="#0b0e1c" />
+            {!open && (
+              <g data-portcullis>
+              {[0, 1, 2, 3].map(k => <rect x={GX + 9 + k * 4} y="13" width="1" height={BASE - 13} fill="#9C5A3C" />)}
+              <rect x={GX + 7} y="22" width="16" height="1" fill="#9C5A3C" />
+              <rect x={GX + 7} y="31" width="16" height="1" fill="#9C5A3C" />
             </g>
-            <rect x={GATE_X + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
+            )}
+            <rect x={GX + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
           </g>
           <rect x="0" y={BASE} width={VW} height={VH - BASE} fill="#161b35" />
+          {open && groups.map(gr => <rect x={gr.x} y={BASE + 1} width={gr.w} height="1" fill={RAID_HUE[gr.key]} />)}
         </svg>
       </div>
 
-      <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Unlocks in</p>
-      <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1" data-raid-count>{countLabel(Date.now())}</p>
-      <p class="text-sm text-gray-400 mb-5">Dec 9 at 3:00 pm PST, all regions at once.</p>
+      {open ? (
+        <>
+          <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bosses down</p>
+          <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1">{bossesDown}/{bossesTotal}</p>
+          <p class="text-sm text-gray-400 mb-5">Raids reset Tuesdays at 7:00 am PST.</p>
 
-      <ul class="grid sm:grid-cols-3 gap-3 mb-4">
-        {RAIDS.map(name => (
-          <li class="panel panel-inset px-3 py-2.5">
-            <span class="block font-medium text-gray-100 text-sm">{name}</span>
-            <span class="tag bg-goat-gold/15 text-goat-gold mt-1.5">Level 60</span>
-          </li>
-        ))}
-      </ul>
+          <ul class="grid sm:grid-cols-3 gap-3 mb-4">
+            {foreverRaids.map(raid => {
+              const down = Math.min(raid.bosses.length, raid.totalBosses);
+              const last = latest(raid);
+              return (
+                <li class="panel panel-inset px-3 py-2.5">
+                  <span class="flex items-baseline justify-between gap-2">
+                    <span class="font-medium text-gray-100 text-sm flex items-center gap-1.5">
+                      <span class="inline-block w-2 h-2 shrink-0" style={`background: ${RAID_HUE[raid.key]}`} aria-hidden="true"></span>
+                      {raid.name}
+                    </span>
+                    <span class="text-xs tabular-nums text-gray-300 shrink-0">{down}/{raid.totalBosses}</span>
+                  </span>
+                  <div class="pixel-track h-2 flex my-2" aria-hidden="true">
+                    <div class="pixel-fill bg-goat-gold" style={`width: ${(down / raid.totalBosses) * 100}%`}></div>
+                  </div>
+                  <span class="block text-xs text-gray-500">
+                    {last ? `${last.name}, ${short(ptDay(Date.parse(last.firstKill)))}` : `${raid.size} players. No kills yet.`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : (
+        <>
+          <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Unlocks in</p>
+          <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1" data-raid-count>{countLabel(Date.now())}</p>
+          <p class="text-sm text-gray-400 mb-5">Dec 9 at 3:00 pm PST, all regions at once.</p>
+
+          <ul class="grid sm:grid-cols-3 gap-3 mb-4">
+            {foreverRaids.map(({ name }) => (
+              <li class="panel panel-inset px-3 py-2.5">
+                <span class="block font-medium text-gray-100 text-sm">{name}</span>
+                <span class="tag bg-goat-gold/15 text-goat-gold mt-1.5">Level 60</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {post && (
         <a href={post.url} target="_blank" rel="noopener noreferrer" class="link text-sm">
           Where to find them, from Blizzard
@@ -131,7 +221,7 @@ const BASE = 40;
 
     <!-- Who's at the door -->
     <div class="min-w-0">
-      <h3 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-3">At the door</h3>
+      <h3 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-3">{open ? 'At the cap' : 'At the door'}</h3>
       {atCap.length === 0 && <p class="text-sm text-gray-400">Nobody yet. The door can wait.</p>}
       <ul class="space-y-3 mb-5">
         {atCap.map(g => (
@@ -179,7 +269,7 @@ const BASE = 40;
   </div>
 </section>
 
-<script define:vars={{ OPENS }}>
+{!open && <script define:vars={{ OPENS }}>
   // Keep the day count and lit steps current between builds.
   const opens = Date.parse(OPENS);
   const ptDay = ms => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
@@ -198,4 +288,4 @@ const BASE = 40;
   };
   update();
   setInterval(update, 60000);
-</script>
+</script>}

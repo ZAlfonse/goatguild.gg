@@ -411,6 +411,12 @@ async function updateForever(newPosts) {
     console.warn(`  gear sync failed: ${e.message}`);
   }
 
+  try {
+    await updateRaids({ api, members, newPosts, now, day, maxLevel });
+  } catch (e) {
+    console.warn(`  raid sync failed: ${e.message}`);
+  }
+
   // Daily level snapshots (last 31 days) power "levels gained this week".
   const history = { ...(prev?.history ?? {}) };
   history[day] = Object.fromEntries(members.filter((m) => m.level != null).map((m) => [m.name, m.level]));
@@ -445,6 +451,109 @@ async function updateForever(newPosts) {
   console.log(
     `  ${members.length} members, ${members.filter((m) => m.level >= maxLevel).length} at max level, ${fresh.length} new activity event(s)`,
   );
+}
+
+// ---------- 3c. WoW: Forever raid progress ----------
+//
+// forever-raids.json holds, per raid, every boss a goat has killed: its name, the guild's first kill,
+// and who has it. Forever's journal API is empty, so boss names only appear once someone kills them.
+// Source: /profile/.../encounters/raids, read for goats at the cap. Its shape is assumed to match
+// retail (expansions -> instances -> modes -> progress.encounters); if Forever differs, a raw sample
+// is logged. last_kill_timestamp is the goat's latest kill, so a first kill is dated by the earliest
+// one seen on the sync that first finds it.
+
+const FOREVER_RAIDS_OPEN = '2026-12-09T23:00:00Z';
+const FOREVER_RAIDS = { 'barrow-deeps': 'Barrow Deeps', 'hyjal-summit': 'Hyjal Summit', 'onyxias-lair': "Onyxia's Lair" };
+const raidKey = (name) => {
+  const k = String(name ?? '').replace(/^the\s+/i, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return k in FOREVER_RAIDS ? k : null;
+};
+
+async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
+  if (now < FOREVER_RAIDS_OPEN) return;
+  const prev = await readJson('forever-raids.json', null);
+  const raids = Object.fromEntries(
+    Object.entries(FOREVER_RAIDS).map(([k, name]) => [k, { name, bosses: [...(prev?.raids?.[k]?.bosses ?? [])] }]),
+  );
+
+  const atCap = members.filter((m) => (m.level ?? 0) >= maxLevel);
+  const kills = []; // { raid, id, name, goat, count, at }
+  const read = new Set(); // goats whose encounters loaded this sync
+  let failures = 0;
+  let sampled = false;
+  await mapLimit(atCap, 4, async (m) => {
+    try {
+      const data = await api(`/profile/wow/character/${encodeURIComponent(m.slug)}/encounters/raids`);
+      read.add(m.name);
+      const instances = (data.expansions ?? []).flatMap((x) => x.instances ?? []);
+      if (!instances.length && Object.keys(data).some((k) => !['_links', 'character'].includes(k)) && !sampled) {
+        sampled = true;
+        console.warn('  raid encounters in an unexpected shape; sample:', JSON.stringify(data).slice(0, 500));
+      }
+      for (const inst of instances) {
+        const raid = raidKey(inst.instance?.name);
+        if (!raid) continue;
+        for (const mode of inst.modes ?? []) {
+          for (const e of mode.progress?.encounters ?? []) {
+            if (!e.completed_count || !e.encounter?.name) continue;
+            kills.push({
+              raid,
+              id: e.encounter.id ?? null,
+              name: e.encounter.name,
+              goat: m.name,
+              count: e.completed_count,
+              at: e.last_kill_timestamp ? new Date(e.last_kill_timestamp).toISOString() : now,
+            });
+          }
+        }
+      }
+    } catch {
+      failures++;
+    }
+  });
+  if (failures) console.warn(`  ${failures} raid encounter list(s) failed to load`);
+
+  // Fold kills into the bosses. A goat read this sync gets fresh counts; anyone else (a failed fetch,
+  // or a goat who has since left) keeps what was on file, since the kill still happened.
+  const firsts = [];
+  for (const [k, raid] of Object.entries(raids)) {
+    const mine = kills.filter((x) => x.raid === k);
+    const names = [...new Set([...raid.bosses.map((b) => b.name), ...mine.map((x) => x.name)])];
+    raid.bosses = names.map((name) => {
+      const old = raid.bosses.find((b) => b.name === name);
+      const here = mine.filter((x) => x.name === name);
+      const killers = new Map((old?.killers ?? []).filter((g) => !read.has(g.name)).map((g) => [g.name, g]));
+      for (const x of here) killers.set(x.goat, { name: x.goat, kills: x.count, last: x.at });
+      const firstKill = old?.firstKill ?? here.map((x) => x.at).sort()[0] ?? now;
+      if (!old) firsts.push({ raid: k, name, firstKill, killers: [...killers.keys()] });
+      return { name, id: old?.id ?? here[0]?.id ?? null, firstKill, killers: [...killers.values()].sort((a, b) => a.name.localeCompare(b.name)) };
+    }).sort((a, b) => a.firstKill.localeCompare(b.firstKill) || a.name.localeCompare(b.name));
+  }
+
+  // One news post per raid per day of first kills; a clear gets its own line.
+  const total = { 'barrow-deeps': 8, 'hyjal-summit': 13, 'onyxias-lair': 1 };
+  for (const k of Object.keys(FOREVER_RAIDS)) {
+    const fs = firsts.filter((f) => f.raid === k);
+    if (!fs.length || !prev) continue; // the first sync records a baseline without posting
+    const raid = raids[k];
+    const down = raid.bosses.length;
+    const bosses = fs.map((f) => f.name);
+    const list = bosses.length === 1 ? bosses[0] : `${bosses.slice(0, -1).join(', ')} and ${bosses.at(-1)}`;
+    const goats = new Set(fs.flatMap((f) => f.killers)).size;
+    newPosts.push({
+      id: `forever-raid-${day}-${k}-${down}`,
+      title: down >= total[k] ? `${raid.name} cleared` : `First kill in ${raid.name}: ${list}`,
+      date: day,
+      author: CURATOR_NAME,
+      category: 'raid',
+      summary: `${down < total[k] ? `${down} of ${total[k]} bosses down.` : total[k] === 1 ? `${list} is down.` : `All ${total[k]} bosses down.`} ${goats} ${goats === 1 ? 'goat was' : 'goats were'} there.`,
+      auto: true,
+    });
+  }
+
+  await writeJson('forever-raids.json', { updatedAt: now, raids });
+  const downAll = Object.values(raids).reduce((n, r) => n + r.bosses.length, 0);
+  console.log(`  raids: ${downAll} boss(es) down, ${firsts.length} new this sync`);
 }
 
 // ---------- 3b. WoW: Forever gear (goats at the level cap) ----------
