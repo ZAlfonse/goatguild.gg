@@ -1,0 +1,170 @@
+---
+// Tabs for the homepage's secondary modules. Each tab is a named slot. Only the first is in the live
+// DOM on load; the rest wait in <template>s (parsed, never laid out or painted) until their tab is
+// opened. Opening one fires a bubbling `gg:mount` event on its panel so component scripts can set up
+// what was just inserted. Tabs whose slot renders nothing are dropped. #<id> in the URL opens a tab.
+// A tab with `src` instead of a slot is fetched from that page the first time it opens: its
+// [data-fragment] element is inserted, with any stylesheets and scripts the page needs.
+interface Props {
+  label: string;
+  tabs: { id: string; label: string; src?: string }[];
+}
+
+const { label, tabs } = Astro.props;
+const panels: { id: string; label: string; src?: string; html: string }[] = [];
+for (const t of tabs) {
+  if (t.src) { panels.push({ ...t, html: '' }); continue; }
+  if (!Astro.slots.has(t.id)) continue;
+  const html = (await Astro.slots.render(t.id)).trim();
+  if (html) panels.push({ ...t, html });
+}
+---
+
+{panels.length > 0 && (
+  <div data-module-tabs>
+    <div role="tablist" aria-label={label} class="flex flex-wrap gap-x-1 gap-y-2 mb-4 border-b-2 border-midnight-600">
+      {panels.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${p.id}`}
+          aria-controls={p.id}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="module-tab"
+        >{p.label}</button>
+      ))}
+    </div>
+    {panels.map((p, i) => (
+      <div role="tabpanel" id={p.id} aria-labelledby={`tab-${p.id}`} hidden={i !== 0} data-src={p.src} class="scroll-mt-24">
+        {p.src ? null : i === 0 ? <Fragment set:html={p.html} /> : <template set:html={p.html} />}
+      </div>
+    ))}
+  </div>
+)}
+
+<style>
+  .module-tab {
+    @apply font-pixel text-[11px] uppercase tracking-wider text-gray-400 px-3 py-2.5 -mb-[2px]
+      border-b-2 border-transparent transition-colors hover:text-gray-100;
+  }
+  .module-tab[aria-selected='true'] {
+    @apply text-goat-gold border-goat-gold;
+  }
+  .module-tab:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 2px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-module-tabs]').forEach(root => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panelOf = (tab: HTMLButtonElement) => document.getElementById(tab.getAttribute('aria-controls')!)!;
+    const mounted = (panel: HTMLElement) => {
+      panel.dispatchEvent(new CustomEvent('gg:mount', { bubbles: true }));
+      // Charts size themselves from their rendered width, which was 0 while hidden
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    // Fetched panels: one request per page, started early on hover or focus
+    const pages = new Map<string, Promise<Document>>();
+    const fetchPage = (src: string) => {
+      if (!pages.has(src)) {
+        const p = fetch(src)
+          .then(res => { if (!res.ok) throw new Error(String(res.status)); return res.text(); })
+          .then(html => new DOMParser().parseFromString(html, 'text/html'));
+        p.catch(() => pages.delete(src));
+        pages.set(src, p);
+      }
+      return pages.get(src)!;
+    };
+    const load = async (panel: HTMLElement) => {
+      const src = panel.dataset.src!;
+      if (panel.dataset.state === 'loading' || panel.dataset.state === 'done') return;
+      panel.dataset.state = 'loading';
+      panel.innerHTML = '<p class="text-sm text-gray-500 py-8 text-center">Fetching the field notes.</p>';
+      try {
+        const doc = await fetchPage(src);
+        const body = doc.querySelector('[data-fragment]');
+        if (!body) throw new Error('no fragment');
+        // Stylesheets first, so nothing shows unstyled
+        const sheets = [...doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]
+          .filter(l => !document.querySelector(`link[rel="stylesheet"][href="${l.getAttribute('href')}"]`))
+          .map(l => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = l.getAttribute('href')!;
+            document.head.append(link);
+            return new Promise(done => { link.onload = link.onerror = done; });
+          });
+        doc.querySelectorAll('style').forEach(st => document.head.append(st.cloneNode(true)));
+        await Promise.all(sheets);
+        panel.replaceChildren(...[...body.childNodes].map(n => document.importNode(n, true)));
+        panel.dataset.state = 'done';
+        // Scripts parsed from a string don't run; recreate them. Module scripts that are already on
+        // the page don't run twice, and listen for gg:mount instead.
+        doc.querySelectorAll<HTMLScriptElement>('script').forEach(old => {
+          const src = old.getAttribute('src');
+          if (src && document.querySelector(`script[src="${src}"]`)) return;
+          const s = document.createElement('script');
+          for (const a of old.attributes) s.setAttribute(a.name, a.value);
+          s.textContent = old.textContent;
+          document.body.append(s);
+        });
+        mounted(panel);
+      } catch {
+        panel.dataset.state = '';
+        panel.innerHTML = '<p class="text-sm text-gray-500 py-8 text-center">The field notes didn\'t load. Try the tab again in a moment.</p>';
+      }
+    };
+
+    const open = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panelOf(t).hidden = !on;
+      }
+      const panel = panelOf(tab);
+      const tpl = panel.querySelector(':scope > template') as HTMLTemplateElement | null;
+      if (tpl) {
+        tpl.replaceWith(tpl.content);
+        mounted(panel);
+      } else if (panel.dataset.src) {
+        load(panel);
+      } else {
+        window.dispatchEvent(new Event('resize'));
+      }
+      if (focus) tab.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      const src = panelOf(tab).dataset.src;
+      if (src) {
+        const warm = () => fetchPage(src).catch(() => {});
+        tab.addEventListener('pointerenter', warm, { once: true });
+        tab.addEventListener('focus', warm, { once: true });
+      }
+      tab.addEventListener('click', () => {
+        open(tab);
+        history.replaceState(null, '', `#${tab.getAttribute('aria-controls')}`);
+      });
+      tab.addEventListener('keydown', e => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (e.key === 'Home') open(tabs[0], true);
+        else if (e.key === 'End') open(tabs[tabs.length - 1], true);
+        else if (step) open(tabs[(i + step + tabs.length) % tabs.length], true);
+        else return;
+        e.preventDefault();
+      });
+    });
+
+    const fromHash = () => {
+      const tab = tabs.find(t => `#${t.getAttribute('aria-controls')}` === location.hash);
+      if (tab) {
+        open(tab);
+        panelOf(tab).scrollIntoView();
+      }
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  });
+</script>

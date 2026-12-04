@@ -385,7 +385,10 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
   // cursor; click the sea, the World map button, or press Escape to zoom back out. Flags and labels
   // (.fn-px) are drawn in screen pixels and rescaled on every frame so they stay the same size at
   // any zoom.
-  document.querySelectorAll<HTMLElement>('[data-fn-map]').forEach(root => {
+  // On the homepage the map can sit in an unopened tab (ModuleTabs), so set up again on gg:mount.
+  const setup = (root: HTMLElement) => {
+    if (root.dataset.fnReady) return;
+    root.dataset.fnReady = '1';
     const svg = root.querySelector('svg')!;
     const tip = root.querySelector<HTMLElement>('.fn-tip')!;
     const W = Number(root.dataset.w);
@@ -595,5 +598,9 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
     }, { passive: false });
     window.addEventListener('resize', apply);
     apply();
+  };
+  document.querySelectorAll<HTMLElement>('[data-fn-map]').forEach(setup);
+  document.addEventListener('gg:mount', e => {
+    (e.target as Element).querySelectorAll<HTMLElement>('[data-fn-map]').forEach(setup);
   });
 </script>

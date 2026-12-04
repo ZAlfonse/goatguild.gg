@@ -1,0 +1,185 @@
+---
+// "The second climb": the goats at the WoW: Forever level cap on a second mountain, placed by how much
+// of their spec's pre-raid BiS list they wear (scored by the sync, read via herdBis() in foreverGear.ts).
+// Few goats, so no zoom: names sit over heads as HTML, positioned in percentages of the scene.
+import GoatName from './GoatName.astro';
+import { herdBis } from '../data/foreverGear';
+import { foreverRoster as r, classKey, goatHref } from '../data/foreverRoster';
+import { renderSprite, CLASS_HEX, SPRITE_W, SPRITE_H } from '../data/classSprites';
+
+const rows = herdBis().map(({ name, bis }) => {
+  const m = r?.members.find(x => x.name === name);
+  const cls = classKey(m?.classId ?? null);
+  const order = { bis: 0, alt: 1, missing: 2 } as const;
+  return {
+    name,
+    classId: m?.classId ?? null,
+    href: m ? goatHref(m) : null,
+    cls,
+    hex: (cls && CLASS_HEX[cls]) || '#c9ccd6',
+    bis,
+    cells: [...bis.slots].sort((a, b) => order[a.status] - order[b.status]),
+  };
+});
+
+// Scene size in SVG units
+const VW = 520;
+const VH = 150;
+const base = { x: 44, y: 132 };
+const peak = { x: 468, y: 44 };
+
+const STEP = 6;
+const nSteps = Math.round((peak.x - base.x) / STEP);
+const stepX = Array.from({ length: nSteps + 1 }, (_, k) => Math.round(base.x + ((peak.x - base.x) * k) / nSteps));
+const stepY = Array.from({ length: nSteps + 1 }, (_, k) => Math.round(base.y + ((peak.y - base.y) * k) / nSteps));
+const groundAt = (x: number) => {
+  const k = stepX.findIndex(sx => sx >= x);
+  return k <= 0 ? base.y : stepY[k - 1];
+};
+const stairs = (pts: [number, number][]) => {
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const n = Math.max(1, Math.round(Math.abs(x1 - x0) / STEP));
+    for (let k = 1; k <= n; k++) d += `H${Math.round(x0 + ((x1 - x0) * k) / n)}V${Math.round(y0 + ((y1 - y0) * k) / n)}`;
+  }
+  return d;
+};
+const farRange = stairs([[0, VH], [0, 118], [90, 92], [170, 120], [260, 70], [340, 112], [420, 84], [VW, 124]]) + `V${VH}Z`;
+const mountain = stairs([[0, VH], [0, base.y], [base.x, base.y], [peak.x, peak.y], [VW, 108]]) + `V${VH}Z`;
+
+const spriteClasses = [...new Set(rows.map(x => x.cls ?? 'none'))];
+const sprites = spriteClasses.map(cls => ({ id: `gg-bis-${cls}`, paths: renderSprite(cls === 'none' ? null : cls) }));
+
+// Place goats by the share of their list they wear; goats on the same step stand side by side
+const share = (x: (typeof rows)[number]) => x.bis.have / x.bis.total;
+const spot: Record<number, number> = {};
+const same: Record<number, number> = {};
+rows.forEach(x => { const k = Math.round(share(x) * nSteps); same[k] = (same[k] ?? 0) + 1; });
+const goats = rows
+  .map(x => {
+    const t = share(x);
+    const k = Math.round(t * nSteps);
+    const j = (spot[k] = (spot[k] ?? -1) + 1);
+    const cx = Math.round(base.x + (peak.x - base.x) * t + (j - (same[k] - 1) / 2) * (SPRITE_W + 3));
+    const top = t >= 1;
+    const ground = top ? peak.y : groundAt(cx);
+    return { x, top, cx, gx: cx - Math.floor(SPRITE_W / 2), gy: ground - SPRITE_H + 1, headY: ground - SPRITE_H };
+  })
+  .sort((a, b) => a.cx - b.cx)
+  .map((g, i) => ({ ...g, tier: i % 3 }));
+
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const totalHave = rows.reduce((s, x) => s + x.bis.have, 0);
+const lead = rows[0];
+const headline =
+  totalHave === 0
+    ? `${plural(rows.length, 'goat', 'goats')} at the cap, no best-in-slot pieces yet. Everyone is still at the trailhead.`
+    : `${plural(rows.length, 'goat', 'goats')} at the cap. ${lead.name} is furthest along, ${lead.bis.have} of ${lead.bis.total}.`;
+---
+
+{rows.length > 0 && (
+  <div class="panel panel-inset overflow-hidden">
+    <div class="grid md:grid-cols-5">
+      <div class="md:col-span-3 bg-[#2a2150]">
+       <div class="relative">
+        <svg viewBox={`0 0 ${VW} ${VH}`} class="w-full h-auto block select-none" shape-rendering="crispEdges" role="img" aria-label={`${rows.length} goats at the level cap, placed on a mountain by pre-raid best-in-slot pieces worn`}>
+          <defs>
+            {sprites.map(s => (
+              <g id={s.id}>{s.paths.map(p => <path d={p.d} fill={p.fill} />)}</g>
+            ))}
+          </defs>
+          <rect width={VW} height="50" fill="#0f0b20" />
+          <rect y="50" width={VW} height="50" fill="#140f2a" />
+          <rect y="100" width={VW} height={VH - 100} fill="#191334" />
+          <path d={farRange} fill="#221a44" />
+          <path d={mountain} fill="#4a3c7e" />
+          <path d={mountain} fill="#2a2150" transform="translate(0 3)" />
+          <!-- the trailhead: level 60, where the first climb ended -->
+          <rect x={base.x - 20} y={base.y - 16} width="2" height="16" fill="#FFC20E" />
+          <path d={`M${base.x - 18} ${base.y - 16}h9v2h-3v2h3v2h-9z`} fill="#FFC20E" />
+          <text x={base.x - 22} y={base.y - 9} text-anchor="end" fill="#FFC20E" font-size="10" font-family="Silkscreen, monospace">60</text>
+          <!-- quarter marks along the ridge -->
+          {[0.25, 0.5, 0.75].map(t => (
+            <text x={base.x + (peak.x - base.x) * t + 6} y={base.y + (peak.y - base.y) * t + 13} fill="#9a8fc9" font-size="10" font-family="Silkscreen, monospace">{t * 100}%</text>
+          ))}
+          <!-- the summit: the whole list, flagged in epic purple -->
+          <path d={`M${peak.x - 18} ${peak.y + 6}h6v-3h6v-3h12v3h6v3h6v3h-6v-3h-12v3h-12z`} fill="#c9bdf0" />
+          <rect x={peak.x - 1} y={peak.y - 24} width="2" height="24" fill="#a335ee" />
+          <path d={`M${peak.x + 1} ${peak.y - 24}h14v3h-4v3h4v3h-14z`} fill="#a335ee" />
+          <text x={peak.x - 6} y={peak.y - 14} text-anchor="end" fill="#c58cff" font-size="12" font-weight="700" font-family="'Pixelify Sans', monospace">BiS</text>
+          {goats.map(g => (
+            <g transform={`translate(${g.gx} ${g.gy})`}>
+              <use href={`#gg-bis-${g.x.cls ?? 'none'}`}>
+                <title>{`${g.x.name}, ${g.x.bis.have} of ${g.x.bis.total} pre-raid BiS`}</title>
+              </use>
+            </g>
+          ))}
+        </svg>
+        <!-- name tags in screen pixels, lifted in three tiers so neighbors don't overlap -->
+        {goats.map(g => (
+          <span class="bis-tag absolute -translate-x-1/2 -translate-y-full pointer-events-none" style={`left: clamp(44px, ${pct(g.cx, VW)}, calc(100% - 44px)); top: ${pct(g.headY, VH)}; --lift: ${[2, 18, 34][g.tier]}px`}>
+            <span class="bis-tag-line" style={`background: ${g.x.hex}`}></span>
+            {g.x.href
+              ? <a href={g.x.href} class="pointer-events-auto hover:underline" style={`color: ${g.x.hex}`}>{g.x.name}</a>
+              : <span style={`color: ${g.x.hex}`}>{g.x.name}</span>}
+          </span>
+        ))}
+       </div>
+      </div>
+
+      <div class="md:col-span-2 p-5 md:border-l-2 border-t-2 md:border-t-0 border-midnight-600">
+        <h3 class="section-title text-lg">The second climb</h3>
+        <p class="text-sm text-gray-400 mb-4">{headline}</p>
+        <ul class="space-y-3">
+          {rows.map(x => (
+            <li>
+              <div class="flex items-baseline gap-2 text-sm">
+                <GoatName name={x.name} classId={x.classId} class="flex-1 truncate font-medium" />
+                <span class="tabular-nums text-gray-200">{x.bis.have}</span>
+                <span class="tabular-nums text-xs text-gray-500">/ {x.bis.total}</span>
+              </div>
+              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have} of ${x.bis.total} pre-raid BiS pieces, ${x.bis.alt} alternatives`}>
+                {x.cells.map(c => (
+                  <span
+                    class="flex-1 h-1.5"
+                    title={`${c.label}: ${c.name}`}
+                    style={c.status === 'bis' ? `background: ${x.hex}` : c.status === 'alt' ? `background: ${x.hex}; opacity: 0.35` : 'background: #202846'}
+                  ></span>
+                ))}
+              </div>
+              <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}{x.bis.alt > 0 && <>, {x.bis.alt} on alternatives</>}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="text-xs text-gray-500 mt-4">
+          Height is the share of a spec's pre-raid list worn. Faint cells are listed alternatives.
+          <a href="/wow-forever" class="link">Lists by goat</a>
+        </p>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .bis-tag {
+    margin-top: calc(-1 * var(--lift));
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 0 0 3px #0b0e1c, 0 0 3px #0b0e1c, 0 0 2px #0b0e1c;
+  }
+  .bis-tag-line {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: calc(var(--lift) - 1px);
+    opacity: 0.5;
+  }
+</style>
