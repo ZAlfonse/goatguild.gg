@@ -184,7 +184,7 @@ const headline =
             <g transform={`translate(${g.gx} ${g.gy})`}>
               <g class={g.k === LEDGES ? 'spire-hop' : undefined}>
                 <use href={`#${g.sprite}`} transform={g.flip ? `translate(${SPRITE_W} 0) scale(-1 1)` : undefined}>
-                  <title>{`${g.x.name}: ${g.x.on} of ${g.x.bis.total} on the list, ${g.x.bis.have} BiS`}</title>
+                  <title>{`${g.x.name}: ${g.x.on} of ${g.x.bis.total} on the list, ${g.x.bis.have} top picks`}</title>
                 </use>
               </g>
             </g>
@@ -221,17 +221,17 @@ const headline =
                 <span class="tabular-nums text-gray-200">{x.on}</span>
                 <span class="tabular-nums text-xs text-gray-500">/ {x.bis.total}</span>
               </div>
-              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.on} of ${x.bis.total} slots on the list, ${x.bis.have} BiS`}>
+              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.on} of ${x.bis.total} slots on the list, ${x.bis.have} top picks`}>
                 {x.cells.map(c => (
                   <span class="flex-1 h-1.5" title={`${c.label}: ${c.name}`} style={bisCellStyle(c.status, x.hex)}></span>
                 ))}
               </div>
-              <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}, <span class="text-goat-gold/90">{x.bis.have} BiS</span></p>
+              <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}, <span class="text-goat-gold/90">{x.bis.have} {x.bis.have === 1 ? 'top pick' : 'top picks'}</span></p>
             </li>
           ))}
         </ul>
         <p class="text-xs text-gray-500 mt-4">
-          One ledge per sixteenth of a spec's list, per Wowhead's guides. Gold is BiS; class color is a listed alternative, which counts too.
+          One ledge per sixteenth of a spec's list, per Wowhead's guides. Any listed option counts; gold marks the guide's top picks.
           <a href="/wow-forever" class="link">Lists by goat</a>
         </p>
       </div>

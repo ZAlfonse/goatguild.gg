@@ -3,7 +3,7 @@
 // what they wear, the count over time, and where each missing piece comes from. Lists come from
 // Wowhead's BiS guides via the sync (generated/forever-bis.json), scored in update-site-data.mjs.
 import BisGuide from './BisGuide.astro';
-import { BIS_GOLD, bisCellStyle, iconUrl, itemInfo, qualityHex, wowheadItem, type GearView } from '../data/foreverGear';
+import { BIS_GOLD, bisCellStyle, type GearView } from '../data/foreverGear';
 
 interface Props {
   gear: GearView;
@@ -17,18 +17,16 @@ const fmtDay = (day: string) =>
 
 const order = { bis: 0, alt: 1, missing: 2 } as const;
 const cells = [...bis.slots].sort((a, b) => order[a.status] - order[b.status]);
-const missing = bis.slots.filter(x => x.status === 'missing');
-const upgrades = bis.slots.filter(x => x.status === 'alt');
-const done = bis.slots.filter(x => x.status === 'bis');
 const on = bis.have + bis.alt;
 
-// Alternatives count toward the list; ranked BiS is the gold on top
+// Every slot has several right answers: anything the guide lists counts; its top-ranked picks are gold
+const topPicks = (n: number) => `${n} ${n === 1 ? 'top pick' : 'top picks'}`;
 const summary =
   bis.have === bis.total
-    ? `Every slot BiS, all ${bis.total}. Raids are next.`
+    ? `Every slot on a top pick, all ${bis.total}. Raids are next.`
     : on === bis.total
-      ? `Every slot filled from the list, ${bis.have} of them BiS.`
-      : `${on} of ${bis.total} slots filled from the list, ${bis.have} of them BiS.`;
+      ? `Every slot filled from the list, ${topPicks(bis.have)}.`
+      : `${on} of ${bis.total} slots filled from the list, ${topPicks(bis.have)} among them.`;
 
 // The journey: slots on the list per daily snapshot, BiS in gold at the bottom of each column
 const journey = gear.bisJourney;
@@ -37,7 +35,6 @@ const gained = journey.length ? journey[journey.length - 1].on - journey[0].on :
 
 const active = gear.talents[0];
 const build = active ? Object.values(active.trees).join('/') : null;
-const info = (id: number) => itemInfo(id);
 ---
 
 <div class="panel p-5 reveal">
@@ -47,20 +44,24 @@ const info = (id: number) => itemInfo(id);
   </div>
   <p class="text-gray-200 mb-4">{summary}</p>
 
-  <!-- One cell per slot on the list: BiS (gold), a listed alternative (class color), or still to get -->
-  <div class="flex gap-1" role="img" aria-label={`${on} of ${bis.total} slots filled from the list, ${bis.have} BiS`}>
+  <p class="text-sm text-gray-400 mb-4 max-w-2xl">
+    No slot has just one answer. The guide lists several items for each, all of which count. Gold marks the ones it ranks highest, and there's often more than one of those too.
+  </p>
+
+  <!-- One cell per slot: a top pick (gold), another listed option (class color), or open -->
+  <div class="flex gap-1" role="img" aria-label={`${on} of ${bis.total} slots filled from the list, ${topPicks(bis.have)}`}>
     {cells.map(x => (
       <span
         class="flex-1 h-4"
-        title={`${x.label}: ${x.status === 'bis' ? `${x.name}, BiS` : x.status === 'alt' ? `${x.current?.name}, a listed alternative. BiS is ${x.name}` : `${x.name} (still to get)`}`}
+        title={`${x.label}: ${x.status === 'missing' ? (x.current ? `${x.current.name}, not on the list` : 'empty') : `${x.current?.name}, ${x.status === 'bis' ? 'a top pick' : 'a listed option'}`}`}
         style={bisCellStyle(x.status, hex)}
       ></span>
     ))}
   </div>
   <p class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-gray-500">
-    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5" style={bisCellStyle('bis', hex)}></span>BiS</span>
-    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5" style={`background: ${hex}`}></span>Listed alternative</span>
-    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-midnight-600"></span>Still to get</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5" style={bisCellStyle('bis', hex)}></span>Top pick</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5" style={`background: ${hex}`}></span>Another listed option</span>
+    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-midnight-600"></span>Nothing from the list yet</span>
   </p>
 
   {journey.length > 1 && (
@@ -85,64 +86,14 @@ const info = (id: number) => itemInfo(id);
           ))}
         </div>
       </div>
-      <p class="text-xs text-gray-500 mt-1.5">One column per day, gold for BiS. Brighter columns filled a slot. The dashed line is the full list.</p>
-    </div>
-  )}
-
-  {[
-    { title: 'Still to get', rows: missing },
-    { title: 'On an alternative, BiS still out there', rows: upgrades },
-  ].filter(g => g.rows.length > 0).map(g => (
-    <div class="mt-6">
-      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">{g.title}</h3>
-      <ul class="space-y-1.5">
-        {g.rows.map(x => (
-          <li class="panel-inset flex items-center gap-3 px-2 py-1.5">
-            <a href={wowheadItem(x.id)} target="_blank" rel="noopener" class="shrink-0">
-              <img src={iconUrl(info(x.id)?.icon)} alt="" width="32" height="32" loading="lazy" class="w-8 h-8 border-2" style={`border-color: ${qualityHex(info(x.id)?.quality)}`} />
-            </a>
-            <span class="min-w-0 flex-1">
-              <span class="block truncate text-sm">
-                <a href={wowheadItem(x.id)} target="_blank" rel="noopener" class="font-medium hover:underline" style={`color: ${qualityHex(info(x.id)?.quality)}`}>{x.name}</a>
-                <span class="text-xs text-gray-500"> · {x.label}</span>
-              </span>
-              {x.source && <span class="block truncate text-xs text-gray-400">{x.source}</span>}
-            </span>
-            <span class="hidden sm:block w-44 shrink-0 text-right text-xs truncate">
-              {x.current ? (
-                <>
-                  <span class="text-gray-500">{x.status === 'alt' ? 'Wearing: ' : 'Now: '}</span>
-                  <a href={wowheadItem(x.current.id)} target="_blank" rel="noopener" class="hover:underline" style={`color: ${qualityHex(x.current.quality)}`}>{x.current.name}</a>
-                </>
-              ) : <span class="text-gray-600">Empty</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ))}
-
-  {done.length > 0 && (
-    <div class="mt-6">
-      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-goat-gold/80 mb-2">BiS, done</h3>
-      <ul class="grid sm:grid-cols-2 gap-1.5">
-        {done.map(x => (
-          <li>
-            <a href={wowheadItem(x.id)} target="_blank" rel="noopener" class="flex items-center gap-2 text-sm hover:underline">
-              <img src={iconUrl(info(x.id)?.icon)} alt="" width="20" height="20" loading="lazy" class="w-5 h-5 border" style={`border-color: ${qualityHex(info(x.id)?.quality)}`} />
-              <span class="truncate" style={`color: ${qualityHex(info(x.id)?.quality)}`}>{x.name}</span>
-              <span class="text-xs text-gray-500 shrink-0">{x.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p class="text-xs text-gray-500 mt-1.5">One column per day, gold for top picks. Brighter columns filled a slot. The dashed line is the full list.</p>
     </div>
   )}
 
   <BisGuide bis={bis} hex={hex} />
 
   <p class="text-xs text-gray-500 mt-5">
-    The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.setByHand ? 'set by hand, since talents only say Feral' : 'picked from active talents'}{build && <> ({build})</>}. Any item the guide ranks BiS is gold; anything else it lists for a slot counts as an alternative.
+    The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.setByHand ? 'set by hand, since talents only say Feral' : 'picked from active talents'}{build && <> ({build})</>}. Items it ranks BiS show as top picks; everything else it lists counts as an option.
     {bis.offSpec && <> Off-spec, {bis.offSpec.title}: <span class="tabular-nums">{bis.offSpec.have + bis.offSpec.alt}</span> of <span class="tabular-nums">{bis.offSpec.total}</span>.</>}
     {bis.list.startsWith('hunter/') && ' Ammo and quivers aren\'t tracked.'}
   </p>

@@ -27,7 +27,7 @@ const totalGold = rows.reduce((s, x) => s + x.bis.have, 0);
     <p class="text-sm text-gray-400 mb-4">
       {totalOn === 0
         ? 'Nobody at the cap wears anything from their list yet. The list is long and the herd is patient.'
-        : <>Slots filled from each goat's BiS list, by spec. <span class="tabular-nums text-gray-200">{totalOn}</span> so far, <span class="tabular-nums text-goat-gold">{totalGold}</span> of them BiS.</>}
+        : <>Slots filled from each goat's BiS list, by spec. <span class="tabular-nums text-gray-200">{totalOn}</span> so far, <span class="tabular-nums text-goat-gold">{totalGold}</span> of them top picks.</>}
     </p>
     <ul class="space-y-3">
       {rows.map(x => (
@@ -37,7 +37,7 @@ const totalGold = rows.reduce((s, x) => s + x.bis.have, 0);
             <span class="tabular-nums text-gray-200">{x.bis.have + x.bis.alt}</span>
             <span class="tabular-nums text-xs text-gray-500">/ {x.bis.total}</span>
           </div>
-          <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have + x.bis.alt} of ${x.bis.total} slots on the list, ${x.bis.have} BiS`}>
+          <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have + x.bis.alt} of ${x.bis.total} slots on the list, ${x.bis.have} top picks`}>
             {x.cells.map(c => (
               <span
                 class="flex-1 h-2"
@@ -46,10 +46,10 @@ const totalGold = rows.reduce((s, x) => s + x.bis.have, 0);
               ></span>
             ))}
           </div>
-          <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}, <span class="text-goat-gold/90">{x.bis.have} BiS</span></p>
+          <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}, <span class="text-goat-gold/90">{x.bis.have} {x.bis.have === 1 ? 'top pick' : 'top picks'}</span></p>
         </li>
       ))}
     </ul>
-    <p class="text-xs text-gray-500 mt-4">Gold is BiS. Class color is a listed alternative, which still counts. Lists from Wowhead's BiS guides.</p>
+    <p class="text-xs text-gray-500 mt-4">Each slot has several listed options and any of them counts. Gold marks the guide's top picks. Lists from Wowhead's BiS guides.</p>
   </div>
 )}

@@ -1,8 +1,9 @@
 ---
-// "Slot by slot": the goat's whole BiS guide, one collapsible row per slot group, every item the
-// Wowhead guide lists in its order with its rank and source, and what the goat wears marked.
+// "Slot by slot": the goat's whole BiS guide. Each slot row shows what they wear and every item the
+// Wowhead guide lists for it as icons: the top-ranked picks first in a gold frame (often several),
+// then the other listed options, with the worn one ringed. Opening a row lists them with rank and source.
 // From bis.guide in forever-gear.json (written by the sync from forever-bis.json).
-import { bisCellStyle, iconUrl, qualityHex, wowheadItem, type BisProgress } from '../data/foreverGear';
+import { BIS_GOLD, bisCellStyle, iconUrl, qualityHex, wowheadItem, type BisProgress } from '../data/foreverGear';
 
 interface Props {
   bis: BisProgress;
@@ -10,32 +11,72 @@ interface Props {
 }
 
 const { bis, hex } = Astro.props;
+const MAX_ICONS = 9;
 const groups = (bis.guide ?? []).map(g => {
   const slots = bis.slots.filter(x => x.label === g.label);
-  const worn = slots.map(x => x.current).filter(Boolean);
-  return { ...g, slots, worn };
+  const top = g.options.filter(o => o.bis);
+  const rest = g.options.filter(o => !o.bis);
+  // Keep worn options visible even when the strip is cut short
+  const restShown = [...rest.filter(o => o.worn), ...rest.filter(o => !o.worn)].slice(0, Math.max(0, MAX_ICONS - top.length));
+  return {
+    ...g,
+    slots,
+    top,
+    rest: rest.filter(o => restShown.includes(o)),
+    more: g.options.length - top.length - restShown.length,
+  };
 });
+const statusWord = { bis: 'top pick', alt: 'listed option', missing: 'not on the list' } as const;
+// White for what's worn: class colors like druid orange sit too close to the gold of top picks
+const WORN = '#f3f4f6';
 ---
 
 {groups.length > 0 && (
   <div class="mt-6">
-    <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Slot by slot</h3>
-    <p class="text-xs text-gray-500 mb-3">Everything the guide lists for each slot, best first. Gold ranks count as BiS; the rest count as alternatives.</p>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3">
+      <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">Slot by slot</h3>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 border-2" style={`border-color: ${BIS_GOLD}`}></span>Top picks</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 border border-gray-500"></span>Other listed options</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5" style={`outline: 2px solid ${WORN}; outline-offset: 1px`}></span>Wearing</span>
+      </p>
+    </div>
     <div class="space-y-1">
       {groups.map(g => (
         <details class="bis-guide panel-inset">
-          <summary class="flex items-center gap-3 px-3 py-2 cursor-pointer select-none">
-            <span class="flex gap-0.5 shrink-0" aria-hidden="true">
+          <summary class="grid grid-cols-[auto_5rem_1fr_auto] sm:grid-cols-[auto_5.5rem_minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-2 px-3 py-2 cursor-pointer select-none">
+            <span class="flex gap-0.5" aria-hidden="true">
               {g.slots.map(x => <span class="block w-2.5 h-2.5" style={bisCellStyle(x.status, hex)}></span>)}
             </span>
-            <span class="w-20 shrink-0 text-sm text-gray-200">{g.label}</span>
-            <span class="flex-1 min-w-0 truncate text-xs">
-              {g.worn.length
-                ? g.worn.map((w, i) => <><span style={`color: ${qualityHex(w!.quality)}`}>{w!.name}</span>{i < g.worn.length - 1 && <span class="text-gray-600"> / </span>}</>)
-                : <span class="text-gray-600">Empty</span>}
+            <span class="text-sm text-gray-200">{g.label}</span>
+            <span class="min-w-0 text-xs leading-snug">
+              {g.slots.map(x => (
+                <span class="block truncate">
+                  {x.current
+                    ? <><span style={`color: ${qualityHex(x.current.quality)}`}>{x.current.name}</span><span class={x.status === 'bis' ? 'text-goat-gold/90' : 'text-gray-500'}>, {statusWord[x.status]}</span></>
+                    : <span class="text-gray-600">Empty</span>}
+                </span>
+              ))}
             </span>
-            <span class="shrink-0 text-xs tabular-nums text-gray-500">{g.options.length} listed</span>
-            <span class="bis-guide-chevron shrink-0 text-gray-500" aria-hidden="true">+</span>
+            <!-- every listed option, top picks first -->
+            <span class="col-span-4 sm:col-span-1 sm:col-start-4 flex flex-wrap items-center gap-1.5 sm:justify-end" aria-label={`${g.options.length} listed for ${g.label}`}>
+              {g.top.length > 0 && (
+                <span class="flex gap-1 p-0.5" style={`box-shadow: inset 0 0 0 2px ${BIS_GOLD}`} title="Top picks">
+                  {g.top.map(o => (
+                    <a href={wowheadItem(o.id)} target="_blank" rel="noopener" class="bis-opt block" title={`${o.rank ?? 'Top pick'}: ${o.name}${o.worn ? ' (wearing)' : ''}`}>
+                      <img src={iconUrl(o.icon)} alt={o.name} width="24" height="24" loading="lazy" class="w-6 h-6" style={o.worn ? `outline: 2px solid ${WORN}; outline-offset: 1px` : `opacity: 0.9`} />
+                    </a>
+                  ))}
+                </span>
+              )}
+              {g.rest.map(o => (
+                <a href={wowheadItem(o.id)} target="_blank" rel="noopener" class="bis-opt block" title={`${o.rank ?? 'Listed'}: ${o.name}${o.worn ? ' (wearing)' : ''}`}>
+                  <img src={iconUrl(o.icon)} alt={o.name} width="24" height="24" loading="lazy" class="w-6 h-6 border" style={o.worn ? `border-color: ${WORN}; outline: 2px solid ${WORN}; outline-offset: 1px` : `border-color: ${qualityHex(o.quality)}55; opacity: 0.75`} />
+                </a>
+              ))}
+              {g.more > 0 && <span class="text-[11px] text-gray-500 tabular-nums">+{g.more}</span>}
+            </span>
+            <span class="bis-guide-chevron hidden sm:block text-gray-500" aria-hidden="true">+</span>
           </summary>
           <ol class="px-3 pb-3 pt-1 space-y-1">
             {g.options.map(o => (
@@ -55,6 +96,7 @@ const groups = (bis.guide ?? []).map(g => {
         </details>
       ))}
     </div>
+    <p class="text-xs text-gray-500 mt-2">Open a slot for each item's rank in the guide and where it drops. Hover an icon for its tooltip.</p>
   </div>
 )}
 
@@ -64,4 +106,6 @@ const groups = (bis.guide ?? []).map(g => {
   .bis-guide summary:hover { background: rgb(255 255 255 / 0.03); }
   .bis-guide[open] .bis-guide-chevron { transform: rotate(45deg); }
   .bis-guide-chevron { transition: transform 0.15s; font-family: 'Pixelify Sans', monospace; }
+  .bis-opt img { transition: opacity 0.1s; }
+  .bis-opt:hover img { opacity: 1 !important; }
 </style>
