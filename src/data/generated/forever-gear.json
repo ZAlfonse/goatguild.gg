@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T05:59:26.694Z",
+  "updatedAt": "2026-12-04T06:17:19.844Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-04T05:17:20.148Z",
@@ -1173,7 +1173,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-03T23:33:10.384Z",
+      "checkedAt": "2026-12-04T06:17:19.844Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1191,52 +1191,61 @@
           "slot": "HEAD",
           "id": 18421,
           "name": "Backwood Helm",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
           "id": 15411,
           "name": "Mark of Fordring",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
           "id": 16679,
           "name": "Beaststalker's Mantle",
           "quality": "RARE",
+          "inv": "SHOULDER",
           "setId": 186
         },
         {
           "slot": "SHIRT",
           "id": 127,
           "name": "Trapper's Shirt",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "BODY"
         },
         {
           "slot": "CHEST",
           "id": 16674,
           "name": "Beaststalker's Tunic",
           "quality": "RARE",
+          "inv": "CHEST",
           "setId": 186
         },
         {
           "slot": "WAIST",
           "id": 272397,
           "name": "Ranger's Belt",
-          "quality": "EPIC"
+          "quality": "EPIC",
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
           "id": 15062,
           "name": "Devilsaur Leggings",
           "quality": "RARE",
-          "setId": 143
+          "inv": "LEGS",
+          "setId": 143,
+          "enchant": "Attack Speed +1%"
         },
         {
           "slot": "FEET",
           "id": 16711,
           "name": "Shadowcraft Boots",
           "quality": "RARE",
+          "inv": "FEET",
           "setId": 184
         },
         {
@@ -1244,6 +1253,7 @@
           "id": 16681,
           "name": "Beaststalker's Bindings",
           "quality": "RARE",
+          "inv": "WRIST",
           "setId": 186
         },
         {
@@ -1251,6 +1261,7 @@
           "id": 15063,
           "name": "Devilsaur Gauntlets",
           "quality": "RARE",
+          "inv": "HAND",
           "setId": 143,
           "enchant": "Agility +7"
         },
@@ -1258,57 +1269,66 @@
           "slot": "FINGER_1",
           "id": 13098,
           "name": "Painweaver Band",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
           "id": 272408,
           "name": "Cutthroat's Signet",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
           "id": 19120,
           "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON"
+          "quality": "UNCOMMON",
+          "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
           "id": 13965,
           "name": "Blackhand's Breadth",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "TRINKET"
         },
         {
           "slot": "BACK",
           "id": 272414,
           "name": "Howler's Furs",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
           "id": 6622,
           "name": "Sword of Zeal",
           "quality": "RARE",
+          "inv": "WEAPONMAINHAND",
           "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
           "id": 18737,
           "name": "Bone Slicing Hatchet",
-          "quality": "RARE"
+          "quality": "RARE",
+          "inv": "WEAPON"
         },
         {
           "slot": "RANGED",
           "id": 18388,
           "name": "Stoneshatter",
           "quality": "RARE",
+          "inv": "RANGEDRIGHT",
           "enchant": "Scope (+2 Damage)"
         },
         {
           "slot": "AMMO",
           "id": 11285,
           "name": "Jagged Arrow",
-          "quality": "COMMON"
+          "quality": "COMMON",
+          "inv": "AMMO"
         }
       ],
       "sets": [
@@ -7476,6 +7496,72 @@
     }
   },
   "log": [
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 18421,
+      "item": "Backwood Helm",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-04T06:17:19.844Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 15411,
+      "item": "Mark of Fordring",
+      "quality": "RARE",
+      "slot": "NECK",
+      "bis": true,
+      "at": "2026-12-04T06:17:19.844Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 13098,
+      "item": "Painweaver Band",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-04T06:17:19.844Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 19120,
+      "item": "Rune of the Guard Captain",
+      "quality": "UNCOMMON",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-04T06:17:19.844Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 272414,
+      "item": "Howler's Furs",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-04T06:17:19.844Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 6622,
+      "item": "Sword of Zeal",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-04T06:17:19.844Z",
+      "baseline": true
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
