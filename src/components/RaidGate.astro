@@ -98,6 +98,16 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
           data-raid-path
         >
           {scene.back.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+          <!-- Snow over Hyjal falls behind the ridge, so the ground hides it -->
+          <clipPath id="raid-snow-clip">
+            <rect x={scene.snowClip.x} y={scene.snowClip.y} width={scene.snowClip.w} height={scene.snowClip.h} />
+          </clipPath>
+          <g clip-path="url(#raid-snow-clip)">
+            {scene.snow.map(p => (
+              <rect x={p.x} y={p.y} width="1" height="1" fill="#e8eef8" opacity="0.85" class="raid-snow"
+                style={`--y: ${p.y}; --drift: ${p.drift}px; animation-duration: ${p.dur}s; animation-delay: ${p.delay}s`} />
+            ))}
+          </g>
           {scene.scenery.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
           {scene.steps.map(st => (
             <g data-day={st.d}>
@@ -117,6 +127,15 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
               {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class="raid-eye" style={`animation-delay: ${b.delay}s`} />)}
               {b.banner.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
             </g>
+          ))}
+          {scene.fires.map(fi => (
+            <g class="raid-fire" style={`animation-delay: ${fi.delay}s`}>
+              {fi.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+            </g>
+          ))}
+          {scene.embers.map(p => (
+            <rect x={p.x} y={p.y} width="1" height="1" fill="#FF7A1A" class="raid-ember"
+              style={`--drift: ${p.drift}px; animation-duration: ${p.dur}s; animation-delay: ${p.delay}s`} />
           ))}
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
           <g transform={`translate(0 ${scene.GATE_DY})`}>
@@ -286,7 +305,25 @@ const bossLabel = (b: (typeof scene.bosses)[number]) => {
     0%, 93%, 100% { opacity: 1; }
     95%, 97% { opacity: 0; }
   }
+  /* Snow over Hyjal: each flake starts above the top and falls past the ground. */
+  .raid-snow { animation: raid-snow linear infinite; }
+  @keyframes raid-snow {
+    from { transform: translate(0, calc(var(--y) * -1px - 4px)); }
+    to { transform: translate(var(--drift), calc((64 - var(--y)) * 1px)); }
+  }
+  /* Fires around Onyxia flicker in two steps; embers rise and fade. */
+  .raid-fire { transform-box: fill-box; transform-origin: 50% 100%; animation: raid-flicker 0.5s steps(1) infinite alternate; }
+  @keyframes raid-flicker {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(0.75); }
+  }
+  .raid-ember { opacity: 0; animation: raid-ember ease-out infinite; }
+  @keyframes raid-ember {
+    0% { opacity: 1; transform: translate(0, 0); }
+    100% { opacity: 0; transform: translate(var(--drift), -18px); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .raid-eye { animation: none; }
+    .raid-eye, .raid-snow, .raid-fire { animation: none; }
+    .raid-ember { animation: none; opacity: 0; }
   }
 </style>

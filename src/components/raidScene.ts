@@ -19,6 +19,9 @@ const C = {
   post: '#5b4636',
   ember: '#FF7A1A',
   trunk: '#2a2418',
+  snow: '#d8e2f0',
+  lairGlow: '#1c0906',
+  lairGlowLow: '#2e0f07',
   leaf: '#1d3328',
 };
 const EYE: Record<ForeverRaid['key'], string> = {
@@ -31,7 +34,7 @@ const EYE: Record<ForeverRaid['key'], string> = {
 const SIL: Record<ForeverRaid['key'], string> = {
   'barrow-deeps': '#141932',
   'hyjal-summit': '#090b17',
-  'onyxias-lair': '#141932',
+  'onyxias-lair': '#080306', // black against the glow of her cave
 };
 export const RAID_HUE: Record<ForeverRaid['key'], string> = {
   'barrow-deeps': '#5E8C6A',
@@ -122,10 +125,29 @@ const banner = (x: number, floor: number): Px[] => [
   { x: x + 1, y: floor - 8, w: 2, h: 1, f: C.gold },
 ];
 
-const ground = (x: number, w: number, floor: number, vh: number): Px[] => [
+const ground = (x: number, w: number, floor: number, vh: number, tread = C.tread): Px[] => [
   { x, y: floor, w, h: vh - floor, f: C.hill },
-  { x, y: floor, w, h: 1, f: C.tread },
+  { x, y: floor, w, h: 1, f: tread },
 ];
+
+// A small fire: rows from the tip down, Y tip, G gold, E ember, R deep red.
+const FIRE = ['.Y.', '.G.', 'EGE', 'RER'];
+const FIRE_HUE: Record<string, string> = { Y: '#FFE38A', G: '#FFC20E', E: '#FF7A1A', R: '#B5361B' };
+const fire = (cx: number, floor: number): Px[] =>
+  FIRE.flatMap((row, y) =>
+    [...row].flatMap((c, x) => (c === '.' ? [] : [{ x: cx - 1 + x, y: floor - FIRE.length + y, w: 1, h: 1, f: FIRE_HUE[c] }])),
+  );
+
+// Deterministic scatter, so every build draws the same snow.
+const rand = (seed: number) => {
+  let t = seed;
+  return () => {
+    t = (t * 1103515245 + 12345) % 2147483648;
+    return t / 2147483648;
+  };
+};
+
+export interface Particle { x: number; y: number; dur: number; delay: number; drift: number }
 
 export interface DayStep {
   d: string;
@@ -156,6 +178,10 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
   const steps: DayStep[] = [];
   const bosses: BossSpot[] = [];
   const spans: { key: ForeverRaid['key']; x: number; w: number }[] = [];
+  const snow: Particle[] = [];
+  let snowClip: Px = { x: 0, y: 0, w: 0, h: 0, f: 'none' };
+  const fires: { px: Px[]; delay: number }[] = [];
+  const embers: Particle[] = [];
 
   // ---- The hillside up to the gate ----
   const dayFloor = (i: number) => 60 - (i + 1) * 3;
@@ -245,19 +271,33 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
     for (let i = 0; i < n; i++) {
       const sx = x0 + i * SLOT;
       f = start - Math.round(2.8 * (i + 1));
-      scenery.push(...ground(sx, SLOT, f, VH));
+      scenery.push(...ground(sx, SLOT, f, VH, C.snow));
       if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
       const mask = SPRITES[(i + 1) % SPRITES.length];
       addBoss(raid, i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
+      // Snow settled on their heads
+      const b = bosses.at(-1)!;
+      const headY = Math.min(...b.body.map(r => r.y));
+      for (const r of b.body) if (r.y === headY) r.f = C.snow;
     }
     // Nordrassil at the top
     const tx = x0 + n * SLOT;
-    scenery.push(...ground(tx, 16, f, VH));
+    scenery.push(...ground(tx, 16, f, VH, C.snow));
     scenery.push({ x: tx + 7, y: f - 8, w: 2, h: 8, f: C.trunk });
     scenery.push({ x: tx + 2, y: f - 13, w: 12, h: 5, f: C.leaf });
     scenery.push({ x: tx + 4, y: f - 16, w: 8, h: 3, f: C.leaf });
     scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.leaf });
-    spans.push({ key: raid.key, x: x0, w: n * SLOT + 16 });
+    scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.snow });
+    scenery.push({ x: tx + 4, y: f - 16, w: 2, h: 1, f: C.snow }, { x: tx + 10, y: f - 16, w: 2, h: 1, f: C.snow });
+    scenery.push({ x: tx + 2, y: f - 13, w: 2, h: 1, f: C.snow }, { x: tx + 12, y: f - 13, w: 2, h: 1, f: C.snow });
+    const W = n * SLOT + 16;
+    spans.push({ key: raid.key, x: x0, w: W });
+    // Falling snow over the whole ridge
+    snowClip = { x: x0, y: 0, w: W, h: VH, f: 'none' };
+    const r = rand(9);
+    for (let k = 0; k < 46; k++) {
+      snow.push({ x: x0 + Math.floor(r() * W), y: Math.floor(r() * VH), dur: 5 + Math.round(r() * 40) / 10, delay: -Math.round(r() * 90) / 10, drift: Math.round(r() * 6) - 3 });
+    }
     x = tx + 16;
     // The way down to Dustwallow
     for (let k = 0; k < 4; k++) scenery.push(...ground(x + k * 4, 4, f + (k + 1) * 6, VH));
@@ -278,11 +318,20 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
       { x: o + 34, y: 26, w: 6, h: 1, f: C.tread },
       { x: o + 6, y: 40, w: 3, h: 1, f: C.speck },
       { x: o + 37, y: 46, w: 3, h: 1, f: C.speck },
-      // the mouth
-      { x: o + 8, y: 38, w: 28, h: caveFloor - 38, f: C.cave },
-      { x: o + 11, y: 36, w: 22, h: 2, f: C.cave },
-      { x: o + 15, y: 35, w: 14, h: 1, f: C.cave },
+      // the mouth, lit red from inside
+      { x: o + 8, y: 38, w: 28, h: caveFloor - 38, f: C.lairGlow },
+      { x: o + 11, y: 36, w: 22, h: 2, f: C.lairGlow },
+      { x: o + 15, y: 35, w: 14, h: 1, f: C.lairGlow },
+      { x: o + 8, y: caveFloor - 6, w: 28, h: 6, f: C.lairGlowLow },
     );
+    // Fires on the mound and at the mouth, embers rising
+    const spots: [number, number][] = [[o + 2, 30], [o + 6, 26], [o + 13, 23], [o + 30, 23], [o + 37, 26], [o + 42, 30], [o + 10, caveFloor], [o + 34, caveFloor]];
+    spots.forEach(([fx, ff], k) => fires.push({ px: fire(fx, ff), delay: Math.round(k * 0.37 * 100) / 100 }));
+    const r = rand(23);
+    for (let k = 0; k < 18; k++) {
+      const [fx, ff] = spots[k % spots.length];
+      embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
+    }
     addBoss(raid, 0, DRAGON, o + 8, caveFloor, o + 21, 2); // double size: she fills the mouth
     const b = bosses.at(-1)!;
     if (b.dead) b.banner = banner(o + 21, 23);
@@ -291,5 +340,5 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
     x = o + 44;
   }
 
-  return { VW: x + 2, VH, GX, GATE_DY: GATE_FLOOR - 40, back, scenery, steps, bosses, spans };
+  return { VW: x + 2, VH, GX, GATE_DY: GATE_FLOOR - 40, back, scenery, steps, bosses, spans, snow, snowClip, fires, embers };
 }
