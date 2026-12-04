@@ -68,9 +68,10 @@ const RAID_HUE: Record<string, string> = { 'barrow-deeps': '#5E8C6A', 'hyjal-sum
 const STONE_W = 8;
 const GROUP_GAP = 6;
 const OPEN_GATE_X = 0;
+const GX = open ? OPEN_GATE_X : GATE_X;
 const stones: { x: number; w: number; h: number; raid: string; label: string; lit: boolean }[] = [];
 {
-  let x = OPEN_GATE_X + 36;
+  let x = GX + 36;
   let j = 0;
   for (const raid of foreverRaids) {
     for (let i = 0; i < raid.totalBosses; i++) {
@@ -85,7 +86,7 @@ const stones: { x: number; w: number; h: number; raid: string; label: string; li
         lit: !!boss,
         label: boss
           ? `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}. ${killers} ${killers === 1 ? 'goat has' : 'goats have'} the kill.`
-          : `${raid.name}, boss ${i + 1} of ${raid.totalBosses}. Not yet.`,
+          : open ? `${raid.name}, boss ${i + 1} of ${raid.totalBosses}. Not yet.` : `${raid.name}, boss ${i + 1} of ${raid.totalBosses}. Behind the gate until Dec 9.`,
       });
       x += solo ? w + 2 : STONE_W;
       j++;
@@ -99,8 +100,7 @@ const groups = foreverRaids.map(raid => {
 });
 const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
 
-const GX = open ? OPEN_GATE_X : GATE_X;
-const VW = open ? stones.at(-1)!.x + stones.at(-1)!.w + 2 : GATE_X + 34;
+const VW = stones.at(-1)!.x + stones.at(-1)!.w + 2;
 ---
 
 <section id="raids" class="reveal">
@@ -123,11 +123,11 @@ const VW = open ? stones.at(-1)!.x + stones.at(-1)!.w + 2 : GATE_X + 34;
           role="img"
           aria-label={open
             ? `${bossesDown} of ${bossesTotal} bosses down: ${foreverRaids.map(x => `${x.name} ${Math.min(x.bosses.length, x.totalBosses)} of ${x.totalBosses}`).join(', ')}`
-            : `Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9`}
+            : `Days from the announcement on ${short(ANNOUNCED)} to the raids opening on Dec 9, and the ${bossesTotal} bosses behind the gate`}
           data-raid-path
         >
-          {open && stones.map(s => (
-            <g>
+          {stones.map(s => (
+            <g opacity={open ? undefined : 0.35}>
               <title>{s.label}</title>
               <rect x={s.x} y={BASE - s.h} width={s.w} height={s.h} fill={s.lit ? '#B5850A' : '#202846'} />
               <rect x={s.x} y={BASE - s.h} width={s.w} height="2" fill={s.lit ? '#FFC20E' : '#2d3559'} />
@@ -162,7 +162,7 @@ const VW = open ? stones.at(-1)!.x + stones.at(-1)!.w + 2 : GATE_X + 34;
             <rect x={GX + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
           </g>
           <rect x="0" y={BASE} width={VW} height={VH - BASE} fill="#161b35" />
-          {open && groups.map(gr => <rect x={gr.x} y={BASE + 1} width={gr.w} height="1" fill={RAID_HUE[gr.key]} />)}
+          {groups.map(gr => <rect x={gr.x} y={BASE + 1} width={gr.w} height="1" fill={RAID_HUE[gr.key]} />)}
         </svg>
       </div>
 
@@ -203,9 +203,12 @@ const VW = open ? stones.at(-1)!.x + stones.at(-1)!.w + 2 : GATE_X + 34;
           <p class="text-sm text-gray-400 mb-5">Dec 9 at 3:00 pm PST, all regions at once.</p>
 
           <ul class="grid sm:grid-cols-3 gap-3 mb-4">
-            {foreverRaids.map(({ name }) => (
+            {foreverRaids.map(({ name, totalBosses, size }) => (
               <li class="panel panel-inset px-3 py-2.5">
                 <span class="block font-medium text-gray-100 text-sm">{name}</span>
+                <span class="block text-xs text-gray-400 mt-1">
+                  {totalBosses === 1 ? 'One boss' : `${totalBosses} bosses`}, {size} players.
+                </span>
                 <span class="tag bg-goat-gold/15 text-goat-gold mt-1.5">Level 60</span>
               </li>
             ))}
