@@ -29,7 +29,7 @@ export interface BisSlot {
   source: string | null; // where it comes from, e.g. "Baron Rivendare (Stratholme Undead)"
   enchant?: string;
   alternatives: { name: string; source: string | null }[];
-  status: 'bis' | 'alt' | 'missing'; // the pick is equipped / a listed alternative is / neither
+  status: 'bis' | 'alt' | 'missing'; // a ranked-BiS item is equipped / another listed item is / neither
   current: { id: number; name: string; quality: string } | null; // what's in that slot now
 }
 
@@ -38,8 +38,8 @@ export interface BisProgress {
   title: string; // "Feral (Tank) Druid"
   url: string;
   updated: string | null; // YYYY-MM-DD, when the source last changed the list
-  have: number;
-  alt: number;
+  have: number; // slots holding an item the guide ranks BiS
+  alt: number; // slots holding another listed item; have + alt is progress through the list
   total: number;
   slots: BisSlot[];
   offSpec?: { list: string; title: string; have: number; alt: number; total: number };
@@ -68,7 +68,8 @@ export interface GearLogEntry {
   approx?: boolean;
   after?: string;
   baseline?: true; // already worn before it counted (first read, or before it was on their list)
-  bis?: true; // on the goat's pre-raid BiS list
+  bis?: true; // ranked BiS on the goat's list
+  listed?: true; // a listed alternative on the goat's list
 }
 
 interface GearFile {
@@ -76,7 +77,7 @@ interface GearFile {
   goats: Record<string, GoatGear>;
   items: Record<string, { ilvl: number | null; icon: string | null; quality: string | null }>;
   log: GearLogEntry[];
-  bisHistory?: Record<string, Record<string, number>>; // day -> name -> BiS pieces equipped
+  bisHistory?: Record<string, Record<string, number | [number, number]>>; // day -> name -> [slots on the list, of which BiS] (older days: BiS only)
 }
 
 const files = import.meta.glob<GearFile>('./generated/forever-gear.json', { eager: true, import: 'default' });
@@ -122,7 +123,7 @@ export interface GearView {
   sets: GearSet[];
   log: GearLogEntry[]; // this goat's notable gear, newest first
   bis: BisProgress | null;
-  bisJourney: { day: string; have: number }[]; // daily BiS count, oldest first
+  bisJourney: { day: string; on: number; bis: number }[]; // slots on the list per day, and how many BiS, oldest first
   talents: { active: boolean; trees: Record<string, number> }[];
 }
 
@@ -157,15 +158,26 @@ export const itemInfo = (id: number) => file?.items?.[id] ?? null;
 
 function bisJourney(name: string) {
   const h = file?.bisHistory ?? {};
-  return Object.keys(h).sort().filter(d => h[d][name] != null).map(day => ({ day, have: h[day][name] }));
+  return Object.keys(h).sort().filter(d => h[d][name] != null).map(day => {
+    const v = h[day][name];
+    return Array.isArray(v) ? { day, on: v[0], bis: v[1] } : { day, on: v, bis: v };
+  });
 }
+
+/** Share of the list worn: ranked BiS and listed alternatives both count. */
+export const onList = (b: BisProgress) => (b.have + b.alt) / b.total;
+/** True BiS is gold; listed alternatives take the class color. */
+export const BIS_GOLD = '#FFC20E';
+export const bisCellStyle = (status: BisSlot['status'], hex: string) =>
+  // a light top edge keeps gold apart from yellow-ish class colors (rogue, druid)
+  status === 'bis' ? `background: ${BIS_GOLD}; box-shadow: inset 0 2px 0 #FFE7A8` : status === 'alt' ? `background: ${hex}` : 'background: #202846';
 
 /** Everyone at the cap with a BiS list, furthest along first. */
 export function herdBis() {
   return Object.entries(file?.goats ?? {})
     .filter(([, g]) => g.bis)
     .map(([name, g]) => ({ name, bis: g.bis! }))
-    .sort((a, b) => b.bis.have / b.bis.total - a.bis.have / a.bis.total || b.bis.alt - a.bis.alt || a.name.localeCompare(b.name));
+    .sort((a, b) => onList(b.bis) - onList(a.bis) || b.bis.have - a.bis.have || a.name.localeCompare(b.name));
 }
 
 export const foreverGear = file;

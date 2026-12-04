@@ -496,10 +496,10 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
       };
       gear.bis = bisFor(gear, m, bisLists);
       goats[m.name] = gear;
-      // Worn pieces that count as BiS (a slot can have several acceptable picks)
-      const bisIds = new Set((gear.bis?.slots ?? []).filter((x) => x.status === 'bis').map((x) => x.id));
+      // Worn pieces on the goat's list: ranked BiS, or a listed alternative. Both count toward it.
+      const onList = new Map((gear.bis?.slots ?? []).filter((x) => x.status !== 'missing').map((x) => [x.current.id, x.status]));
       const bisTotal = gear.bis?.slots.length ?? 0;
-      const bisHave = gear.bis?.slots.filter((x) => x.status === 'bis').length ?? 0;
+      const bisOn = onList.size;
 
       // When it happened: the session that started inside the window, else somewhere in the window.
       const since = before?.checkedAt;
@@ -509,8 +509,9 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
 
       for (const item of gear.items) {
         const key = `${m.name}|${item.id}`;
-        const isBis = bisIds.has(item.id);
-        if (!(notable(item) || isBis) || logged.has(key)) continue;
+        const listedAs = onList.get(item.id);
+        const isBis = listedAs === 'bis';
+        if (!(notable(item) || listedAs) || logged.has(key)) continue;
         // New since the last read? Anything already worn then (say a blue that only now counts, because
         // it's on the goat's BiS list) is logged without a date, like the first read.
         const isNew = !!before && !before.items.some((i) => i.id === item.id);
@@ -525,6 +526,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           slot: item.slot,
           ...(set ? { set: set.name } : {}),
           ...(isBis ? { bis: true } : {}),
+          ...(listedAs === 'alt' ? { listed: true } : {}),
           // The first read of a goat's gear is a baseline: we know they have it, not when they got it.
           ...(isNew ? t : { at: now, baseline: true }),
         };
@@ -537,7 +539,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           classId: m.classId,
           item: { id: item.id, name: item.name, quality: item.quality },
           ...(set ? { set: { name: set.name, equipped: set.equipped, total: set.total } } : {}),
-          ...(isBis ? { bis: { have: bisHave, total: bisTotal } } : {}),
+          ...(listedAs ? { bis: { have: bisOn, total: bisTotal, ...(isBis ? { gold: true } : {}) } } : {}),
         });
         if (item.quality === 'LEGENDARY') {
           newPosts.push({
@@ -582,10 +584,10 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
   const byName = new Map(atCap.map((m) => [m.name, m]));
   for (const [name, g] of Object.entries(goats)) g.bis = bisFor(g, byName.get(name), bisLists);
 
-  // Pieces from the BiS list, per goat per day (last 120 days), for the journey chart.
+  // Slots on the list per goat per day (last 120 days), for the journey chart: [listed, of which BiS]
   const bisHistory = { ...(prev?.bisHistory ?? {}) };
   bisHistory[day] = Object.fromEntries(
-    Object.entries(goats).filter(([, g]) => g.bis).map(([name, g]) => [name, g.bis.slots.filter((x) => x.status === 'bis').length]),
+    Object.entries(goats).filter(([, g]) => g.bis).map(([name, g]) => [name, [g.bis.have + g.bis.alt, g.bis.have]]),
   );
   for (const d of Object.keys(bisHistory).sort().slice(0, -120)) delete bisHistory[d];
 
@@ -811,8 +813,9 @@ async function updateBisLists() {
 }
 
 /** The goat's list (by active talents; set by hand or best-matching for Feral) scored slot by slot:
- *  status 'bis' (a pick is equipped), 'alt' (a listed alternative is), or 'missing'. Rings and
- *  trinkets fill two slots each: wearing any two of the picks counts for both. The off hand counts
+ *  status 'bis' (an item the guide ranks BiS is equipped), 'alt' (any other item the guide lists for
+ *  the slot is), or 'missing'. Both count toward the list; only 'bis' is gold on the site. Rings and
+ *  trinkets fill two slots each, from the same pool of picks and alternatives. The off hand counts
  *  only when the main hand isn't a two-hander. Also scores the inactive talent group. */
 function bisFor(gear, member, lists) {
   const cls = CLASS_SLUG[member?.classId];
@@ -836,25 +839,23 @@ function bisFor(gear, member, lists) {
       if (g.label === 'Main hand' && picks.some((o) => o.twoHand) && picks.some((o) => !o.twoHand)) {
         picks = [...picks.filter((o) => !!o.twoHand === twoHanded), ...picks.filter((o) => !!o.twoHand !== twoHanded)];
       }
-      // Two-slot groups with a single pick take the next-ranked item as the second target
-      const targets = [...picks, ...alts].slice(0, Math.max(picks.length, g.slots.length));
-      const isTarget = (id) => targets.some((o) => has(o, id));
-      const wornHere = g.slots.map((s) => worn.get(s)).filter(Boolean);
-      // Best first: on target, then listed, then anything
-      const rank = (w) => (isTarget(w.id) ? 0 : alts.some((o) => has(o, w.id)) || picks.some((o) => has(o, w.id)) ? 1 : 2);
-      const queue = [...wornHere].sort((a, b) => rank(a) - rank(b));
-      const unused = [...targets];
+      // Every listed item counts toward the list: ranked BiS ('bis') or any listed alternative ('alt')
+      const listed = [...picks, ...alts];
+      const rank = (w) => (picks.some((o) => has(o, w.id)) ? 0 : alts.some((o) => has(o, w.id)) ? 1 : 2);
+      const queue = g.slots.map((s) => worn.get(s)).filter(Boolean).sort((a, b) => rank(a) - rank(b));
+      const unused = [...listed];
       for (let i = 0; i < g.slots.length; i++) {
         const w = queue[i] ?? null;
-        const status = !w ? 'missing' : rank(w) === 0 ? 'bis' : rank(w) === 1 ? 'alt' : 'missing';
-        // Show the target that's worn, else the best one not already shown
-        const t = (status === 'bis' && unused.find((o) => has(o, w.id))) || unused.find((o) => !queue.some((x) => has(o, x.id))) || unused[0] || targets[0];
+        const status = !w ? 'missing' : ['bis', 'alt', 'missing'][rank(w)];
+        // The piece to show: the worn pick, else the best-ranked one nobody in the group is wearing
+        const t = (status === 'bis' && unused.find((o) => has(o, w.id)))
+          || unused.find((o) => !queue.some((x) => has(o, x.id)))
+          || unused[0] || listed[0];
         if (!t) continue;
         unused.splice(unused.indexOf(t), 1);
-        const id = status === 'bis' ? w.id : t.ids[0];
         out.push({
           label: g.label,
-          id,
+          id: status === 'bis' ? w.id : t.ids[0],
           name: status === 'bis' ? w.name : t.name,
           source: t.source ?? null,
           alternatives: alts.slice(0, 3).map((o) => ({ name: o.name, source: o.source ?? null })),
@@ -875,7 +876,7 @@ function bisFor(gear, member, lists) {
     const keys = slug === 'feral-combat' ? ['feral-tank', 'feral-dps'] : [slug];
     return keys.map((k) => `${cls}/${k}`).filter((k) => lists[k]);
   };
-  const best = (keys) => keys.map(score).filter(Boolean).sort((a, b) => b.have - a.have || b.alt - a.alt)[0] ?? null;
+  const best = (keys) => keys.map(score).filter(Boolean).sort((a, b) => b.have + b.alt - (a.have + a.alt) || b.have - a.have)[0] ?? null;
   const set = BIS_ROLE[member.name];
   const activeKeys = listFor(gear.talents[0].trees);
   // The hand-set role wins when it's one of the lists the active talents allow

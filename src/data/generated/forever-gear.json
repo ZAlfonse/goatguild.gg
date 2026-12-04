@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:18:54.128Z",
+  "updatedAt": "2026-12-04T03:29:29.103Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-03T23:33:10.384Z",
@@ -1611,8 +1611,8 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
-        "have": 5,
-        "alt": 9,
+        "have": 4,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -1877,32 +1877,6 @@
           },
           {
             "label": "Ring",
-            "id": 272408,
-            "name": "Cutthroat's Signet",
-            "source": "75 Tarnished Undermine Real",
-            "alternatives": [
-              {
-                "name": "Cutthroat's Signet",
-                "source": "75 Tarnished Undermine Real"
-              },
-              {
-                "name": "Blackstone Ring",
-                "source": "Princess Theradras"
-              },
-              {
-                "name": "Magni's Will",
-                "source": "The Princess's Surprise"
-              }
-            ],
-            "status": "bis",
-            "current": {
-              "id": 272408,
-              "name": "Cutthroat's Signet",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Ring",
             "id": 19325,
             "name": "Don Julio's Band",
             "source": "Exalted with Stormpike Guard",
@@ -1924,6 +1898,32 @@
             "current": {
               "id": 17713,
               "name": "Blackstone Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 12548,
+            "name": "Magni's Will",
+            "source": "The Princess's Surprise",
+            "alternatives": [
+              {
+                "name": "Cutthroat's Signet",
+                "source": "75 Tarnished Undermine Real"
+              },
+              {
+                "name": "Blackstone Ring",
+                "source": "Princess Theradras"
+              },
+              {
+                "name": "Magni's Will",
+                "source": "The Princess's Surprise"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 272408,
+              "name": "Cutthroat's Signet",
               "quality": "RARE"
             }
           },
@@ -2777,6 +2777,11 @@
       "quality": "RARE"
     },
     "12545": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_ring_05",
+      "quality": "RARE"
+    },
+    "12548": {
       "ilvl": 60,
       "icon": "inv_jewelry_ring_05",
       "quality": "RARE"
@@ -3682,10 +3687,22 @@
   ],
   "bisHistory": {
     "2026-12-03": {
-      "Chieph Beef": 6,
-      "Mully Midrange": 4,
-      "Clo Vis": 5,
-      "Torcula Sinus": 1
+      "Chieph Beef": [
+        11,
+        6
+      ],
+      "Mully Midrange": [
+        13,
+        4
+      ],
+      "Clo Vis": [
+        14,
+        4
+      ],
+      "Torcula Sinus": [
+        7,
+        1
+      ]
     }
   }
 }

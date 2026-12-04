@@ -3,7 +3,7 @@
 // of their spec's pre-raid BiS list they wear (scored by the sync, read via herdBis() in foreverGear.ts).
 // Few goats, so no zoom: names sit over heads as HTML, positioned in percentages of the scene.
 import GoatName from './GoatName.astro';
-import { herdBis } from '../data/foreverGear';
+import { herdBis, onList, bisCellStyle } from '../data/foreverGear';
 import { foreverRoster as r, classKey, goatHref } from '../data/foreverRoster';
 import { renderSprite, CLASS_HEX, SPRITE_W, SPRITE_H } from '../data/classSprites';
 
@@ -53,7 +53,7 @@ const spriteClasses = [...new Set(rows.map(x => x.cls ?? 'none'))];
 const sprites = spriteClasses.map(cls => ({ id: `gg-bis-${cls}`, paths: renderSprite(cls === 'none' ? null : cls) }));
 
 // Place goats by the share of their list they wear; goats on the same step stand side by side
-const share = (x: (typeof rows)[number]) => x.bis.have / x.bis.total;
+const share = (x: (typeof rows)[number]) => onList(x.bis);
 const spot: Record<number, number> = {};
 const same: Record<number, number> = {};
 rows.forEach(x => { const k = Math.round(share(x) * nSteps); same[k] = (same[k] ?? 0) + 1; });
@@ -73,12 +73,12 @@ const goats = rows
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const totalHave = rows.reduce((s, x) => s + x.bis.have, 0);
+const totalOn = rows.reduce((s, x) => s + x.bis.have + x.bis.alt, 0);
 const lead = rows[0];
 const headline =
-  totalHave === 0
-    ? `${plural(rows.length, 'goat', 'goats')} at the cap, no best-in-slot pieces yet. Everyone is still at the trailhead.`
-    : `${plural(rows.length, 'goat', 'goats')} at the cap. ${lead.name} is furthest along, ${lead.bis.have} of ${lead.bis.total}.`;
+  totalOn === 0
+    ? `${plural(rows.length, 'goat', 'goats')} at the cap, nothing from the lists yet. Everyone is still at the trailhead.`
+    : `${plural(rows.length, 'goat', 'goats')} at the cap. ${lead.name} is furthest along, ${lead.bis.have + lead.bis.alt} of ${lead.bis.total}.`;
 ---
 
 {rows.length > 0 && (
@@ -114,7 +114,7 @@ const headline =
           {goats.map(g => (
             <g transform={`translate(${g.gx} ${g.gy})`}>
               <use href={`#gg-bis-${g.x.cls ?? 'none'}`}>
-                <title>{`${g.x.name}, ${g.x.bis.have} of ${g.x.bis.total} pre-raid BiS`}</title>
+                <title>{`${g.x.name}, ${g.x.bis.have + g.x.bis.alt} of ${g.x.bis.total} on the list, ${g.x.bis.have} BiS`}</title>
               </use>
             </g>
           ))}
@@ -139,24 +139,24 @@ const headline =
             <li>
               <div class="flex items-baseline gap-2 text-sm">
                 <GoatName name={x.name} classId={x.classId} class="flex-1 truncate font-medium" />
-                <span class="tabular-nums text-gray-200">{x.bis.have}</span>
+                <span class="tabular-nums text-gray-200">{x.bis.have + x.bis.alt}</span>
                 <span class="tabular-nums text-xs text-gray-500">/ {x.bis.total}</span>
               </div>
-              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have} of ${x.bis.total} pre-raid BiS pieces, ${x.bis.alt} alternatives`}>
+              <div class="flex gap-px mt-1" role="img" aria-label={`${x.name}: ${x.bis.have + x.bis.alt} of ${x.bis.total} slots on the list, ${x.bis.have} BiS`}>
                 {x.cells.map(c => (
                   <span
                     class="flex-1 h-1.5"
                     title={`${c.label}: ${c.name}`}
-                    style={c.status === 'bis' ? `background: ${x.hex}` : c.status === 'alt' ? `background: ${x.hex}; opacity: 0.35` : 'background: #202846'}
+                    style={bisCellStyle(c.status, x.hex)}
                   ></span>
                 ))}
               </div>
-              <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}{x.bis.alt > 0 && <>, {x.bis.alt} on alternatives</>}</p>
+              <p class="text-[11px] text-gray-500 mt-0.5">{x.bis.title}, <span class="text-goat-gold/90">{x.bis.have} BiS</span></p>
             </li>
           ))}
         </ul>
         <p class="text-xs text-gray-500 mt-4">
-          Height is the share of a spec's BiS list worn, per Wowhead's guides. Faint cells are listed alternatives.
+          Height is the share of slots filled from a spec's list, per Wowhead's guides. Gold is BiS; class color is a listed alternative, which counts too.
           <a href="/wow-forever" class="link">Lists by goat</a>
         </p>
       </div>

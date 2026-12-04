@@ -25,7 +25,7 @@ export type ActivityEvent =
       classId: number | null;
       item: { id: number; name: string; quality: string };
       set?: { name: string; equipped: number; total: number };
-      bis?: { have: number; total: number }; // the piece is on their pre-raid BiS list
+      bis?: { have: number; total: number; gold?: true }; // the piece is on their BiS list (have: slots on it now); gold if ranked BiS
     });
 
 interface RosterFile {

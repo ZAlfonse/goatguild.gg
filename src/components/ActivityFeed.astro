@@ -35,7 +35,7 @@ const shown = events.slice(0, limit);
             <>
               {' '}equipped <a href={wowheadItem(e.item.id)} target="_blank" rel="noopener" class="hover:underline" style={`color: ${qualityHex(e.item.quality)}`}>{e.item.name}</a>
               {e.bis ? (
-                <span class="text-gray-500">, pre-raid BiS <span class="tabular-nums text-gray-300">{e.bis.have}</span> of <span class="tabular-nums">{e.bis.total}</span></span>
+                <span class="text-gray-500">, {e.bis.gold ? <span class="text-goat-gold">BiS</span> : 'a listed alternative'}, <span class="tabular-nums text-gray-300">{e.bis.have}</span> of <span class="tabular-nums">{e.bis.total}</span> on the list</span>
               ) : e.set && (
                 e.set.equipped === e.set.total
                   ? <span class="text-goat-gold">, completing {e.set.name}</span>
