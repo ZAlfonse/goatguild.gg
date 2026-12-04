@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T02:17:20.322Z",
+  "updatedAt": "2026-12-04T03:17:25.890Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-03T23:33:10.384Z",
@@ -1963,9 +1963,9 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-03T23:33:10.384Z",
-      "render": "https://render.worldofwarcraft.com/forever-us/character/244/5128436-main-raw.png",
-      "avatar": "https://render.worldofwarcraft.com/forever-us/character/244/5128436-avatar.jpg",
+      "checkedAt": "2026-12-04T03:17:25.890Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
         {
           "active": true,
@@ -2082,13 +2082,13 @@
           "id": 280023,
           "name": "Nanaya's Control Spire",
           "quality": "RARE",
-          "enchant": "Revelation, Precision"
+          "enchant": "Revelation"
         },
         {
           "slot": "RANGED",
-          "id": 275837,
-          "name": "Felflick's Fire Flicker",
-          "quality": "UNCOMMON"
+          "id": 18301,
+          "name": "Lethtendris's Wand",
+          "quality": "RARE"
         }
       ],
       "sets": [
@@ -2518,9 +2518,9 @@
               }
             ],
             "current": {
-              "id": 275837,
-              "name": "Felflick's Fire Flicker",
-              "quality": "UNCOMMON"
+              "id": 18301,
+              "name": "Lethtendris's Wand",
+              "quality": "RARE"
             }
           }
         ],
@@ -2773,6 +2773,11 @@
     "17713": {
       "ilvl": 54,
       "icon": "inv_jewelry_ring_17",
+      "quality": "RARE"
+    },
+    "18301": {
+      "ilvl": 58,
+      "icon": "inv_wand_06",
       "quality": "RARE"
     },
     "18368": {

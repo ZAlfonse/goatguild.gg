@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-04T02:17:20.322Z",
+  "updatedAt": "2026-12-04T03:17:25.890Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 45,
+      "level": 46,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-03T18:00:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T04:17:18.997Z"
+      "lastLevelUp": "2026-12-04T03:17:25.890Z"
     },
     {
       "name": "Chieph Beef",
@@ -49,13 +49,13 @@
     {
       "name": "Mako Blade",
       "slug": "mako-blade",
-      "level": 34,
+      "level": 35,
       "classId": 4,
       "rank": 3,
-      "lastLogin": "2026-12-04T01:51:52.000Z",
+      "lastLogin": "2026-12-04T03:08:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T23:17:22.112Z"
+      "lastLevelUp": "2026-12-04T03:08:44.000Z"
     },
     {
       "name": "Zet Blade",
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-03T15:51:13.000Z",
+      "lastLogin": "2026-12-04T02:23:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -356,13 +356,13 @@
     {
       "name": "Damelia Shadowbourn",
       "slug": "damelia-shadowbourn",
-      "level": 23,
+      "level": 24,
       "classId": 5,
       "rank": 5,
       "lastLogin": "2026-12-04T02:09:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-01T04:16:30.000Z"
+      "lastLevelUp": "2026-12-04T03:17:25.890Z"
     },
     {
       "name": "Ten Zion",
@@ -370,7 +370,7 @@
       "level": 52,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-03T23:25:51.000Z",
+      "lastLogin": "2026-12-04T02:52:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-03T03:37:05.000Z"
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 45,
+      "level": 46,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-03T23:49:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-03T04:17:18.997Z"
+      "lastLevelUp": "2026-12-04T03:17:25.890Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -537,6 +537,44 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-04T03:17:25.890Z",
+      "approx": true,
+      "after": "2026-12-04T02:17:20.322Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 45,
+      "to": 46
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T03:17:25.890Z",
+      "approx": true,
+      "after": "2026-12-04T02:17:20.322Z",
+      "name": "Damelia Shadowbourn",
+      "classId": 5,
+      "from": 23,
+      "to": 24
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T03:17:25.890Z",
+      "approx": true,
+      "after": "2026-12-04T02:17:20.322Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 45,
+      "to": 46
+    },
+    {
+      "type": "level",
+      "at": "2026-12-04T03:08:44.000Z",
+      "name": "Mako Blade",
+      "classId": 4,
+      "from": 34,
+      "to": 35
+    },
     {
       "type": "level",
       "at": "2026-12-03T23:17:22.112Z",
@@ -2391,44 +2429,6 @@
       "classId": 4,
       "from": 13,
       "to": 14
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T04:17:17.147Z",
-      "approx": true,
-      "after": "2026-11-25T03:17:20.387Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "from": 54,
-      "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T04:17:17.147Z",
-      "approx": true,
-      "after": "2026-11-25T03:17:20.387Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T04:17:17.147Z",
-      "approx": true,
-      "after": "2026-11-25T03:17:20.387Z",
-      "name": "Lionhart Tayrona",
-      "classId": 3,
-      "from": 15,
-      "to": 16
-    },
-    {
-      "type": "level",
-      "at": "2026-11-25T04:00:44.000Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 38,
-      "to": 39
     }
   ],
   "explored": [
@@ -3726,11 +3726,11 @@
       "Harvey Birdshaman": 6
     },
     "2026-12-03": {
-      "Za Kk": 45,
+      "Za Kk": 46,
       "Chieph Beef": 60,
       "Turb Low": 46,
       "Malanyr Malafjar": 23,
-      "Mako Blade": 34,
+      "Mako Blade": 35,
       "Zet Blade": 58,
       "Lia Valentine": 58,
       "Bloolust Jadebreaker": 54,
@@ -3758,14 +3758,14 @@
       "Evil Zebra": 56,
       "Hilla Kelkin": 37,
       "Zen Fuzz": 37,
-      "Damelia Shadowbourn": 23,
+      "Damelia Shadowbourn": 24,
       "Ten Zion": 52,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 45,
+      "Dunka Dunka": 46,
       "Lunch Mcbox": 31,
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
