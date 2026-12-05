@@ -14,7 +14,7 @@ import PatchNotesPanel from '../../components/PatchNotesPanel.astro';
 import { activeSpec } from '../../data/foreverPatchNotes';
 import { gearFor } from '../../data/foreverGear';
 import {
-  foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, type RosterRow,
+  foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, reachedLevelAt, type RosterRow,
 } from '../../data/foreverRoster';
 import { CLASS_HEX } from '../../data/classSprites';
 
@@ -88,8 +88,10 @@ const newcomer = r.newcomers.find(n => n.name === name);
 const above = index > 0 ? r.members[index - 1] : null;
 const below = index < r.members.length - 1 ? r.members[index + 1] : null;
 const sameLevel = r.members.filter(x => x.level === m.level && x.name !== name);
-// Standing by level, so goats at the same level share a place
-const standing = r.members.filter(x => x.level > m.level).length + 1;
+// Standing by level, then by who reached it first. Goats that leveled in the same sync share a place.
+const reached = reachedLevelAt(m);
+const standing = r.members.filter(x => x.level > m.level || (x.level === m.level && reachedLevelAt(x) < reached)).length + 1;
+const tied = sameLevel.some(x => reachedLevelAt(x) === reached);
 
 // Goats that arrived in the same sync
 const arrivedWith = arrival ? r.summit.filter(a => a.sort === arrival.sort && a.name !== name).map(a => a.name) : [];
@@ -123,7 +125,7 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
         Level <span class={`tabular-nums font-semibold ${atCap ? 'text-goat-gold' : 'text-gray-100'}`}>{m.level}</span>
         {cls && <> {cap(cls)}</>}
         <span class="text-gray-500"> · </span>
-        {sameLevel.length > 0 && 'tied '}<span class="tabular-nums">{ordinal(standing)}</span> of <span class="tabular-nums">{r.total}</span> on the roster
+        {tied && 'tied '}<span class="tabular-nums">{ordinal(standing)}</span> of <span class="tabular-nums">{r.total}</span> on the roster
       </p>
     </div>
   </ParallaxSky>

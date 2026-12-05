@@ -66,6 +66,10 @@ export const goatSlug = (m: { name: string; slug?: string }) =>
   m.slug || m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const goatHref = (m: { name: string; slug?: string }) => `/wow-forever/${goatSlug(m)}`;
 
+/** When a goat reached its current level: the last level-up, or the day it first showed up if the sync
+ *  has never seen it level (it has been at that level the whole time). Sorts earliest first. */
+export const reachedLevelAt = (m: { lastLevelUp: string | null; firstSeen: string }) => m.lastLevelUp ?? m.firstSeen;
+
 export const nameClass = (id: number | null) => classText[classKey(id) ?? ''] ?? 'text-gray-200';
 
 /** "3h ago", "2d ago", relative to the build (the site rebuilds at least daily). */
@@ -330,7 +334,8 @@ function build(f: RosterFile) {
       const level = confirmedAtMax.has(m.name) ? maxLevel : m.level;
       return { ...m, level, gainedThisWeek: Math.max(0, level - (base[m.name] ?? level)), trail: trailOf(m.name) };
     })
-    .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
+    // Same level: whoever got there first ranks higher
+    .sort((a, b) => b.level - a.level || reachedLevelAt(a).localeCompare(reachedLevelAt(b)) || a.name.localeCompare(b.name));
 
   const daily = dailyClimb(f);
 
