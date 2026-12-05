@@ -54,7 +54,10 @@ time keeping it current:**
   datamining). Blizzard's own posts and hotfix notes come first; guide sites, Wowhead, and community
   posts are fine as long as the entry says what they are.
 - Add entries in the format at the top of `library.ts`: a short title, one to three plain sentences,
-  a `standing`, and every source with its URL. Paraphrase briefly; never paste a source's text.
+  a `standing`, every source with its URL, and `dated`: the day the information came out (the hotfix,
+  post, or guide), not the day you shelved it. Shelves sort newest first by `dated`, so fresh, usable
+  information leads. When a newer source changes an old entry, update its `dated` too.
+  Paraphrase briefly; never paste a source's text.
   - `confirmed`: Blizzard said it (a post, article, hotfix, or patch note).
   - `datamined`: read from the game files.
   - `reported`: several independent sources agree, Blizzard hasn't said.
