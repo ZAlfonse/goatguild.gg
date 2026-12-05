@@ -53,7 +53,7 @@ way to level, a run worth doing, a trick, a fight to prepare for. You have WebSe
   open (Dec 9), real strategies and kill reports. Blizzard's own posts and hotfix notes come first;
   guide sites, Wowhead, and community posts are fine as long as the book says what they are.
 - Write books in the format at the top of `library.ts`. The **title is the edge, said as something to
-  do** ("Save rested experience for 50 to 60", "Spread out for Anara Chillwind"). The text is the how
+  do** ("Spread out for Anara Chillwind", "Keep dungeon groups within about 12 levels"). The text is the how
   and the why in one to three short sentences. If you can't phrase it as something a goat would do
   differently, it isn't a book: a fact with nothing to act on stays out.
 - Give every book a `standing`, every source with its URL, and `dated`: the day the information came
@@ -65,12 +65,18 @@ way to level, a run worth doing, a trick, a fight to prepare for. You have WebSe
 - **Burn books that stop working.** When a hotfix patches a trick out, or a claim turns out wrong, keep
   the book and set `burned` (`on`, `why`, and the hotfix as `source`). Its text keeps describing what
   used to work. It moves to the ashes, where people sift through what used to be possible. Never
-  delete a book, and ids are permanent. Read every new hotfix note with this in mind: a nerf to
+  delete a book for being patched, and ids are permanent. Read every new hotfix note with this in mind: a nerf to
   something exploitable is both a burned book and, often, a new one.
 - Re-check older books. Upgrade a rumor when it's confirmed (update `standing`, add the source, set
   `checked`, and move `dated` up if the information is new).
-- Prefer a handful of specific, useful books over many vague ones. Skip anything already shelved,
-  generic advice that applies to every MMO, and anything that is mostly an ad for a boosting service.
+- **Assume the goats are well informed.** They read the patch notes, run Questie and boss mods, and
+  know Classic. Skip anything they'd find in the game, a tooltip, quest text, a skim of the patch
+  notes, or a common addon: rested experience, dungeon quests, riding costs, reset times, "bring fire
+  resistance to Onyxia". A book earns its place with something beyond that: a datamined ability, a
+  number nobody shows you, an interaction between two systems, an implication buried in a hotfix, a
+  faction or class asymmetry, a route or timing trick. Fewer, sharper books beat a full shelf. An
+  empty shelf is fine.
+- Skip anything already shelved and anything that is mostly an ad for a boosting service.
 - The library's own copy (headings, blurbs, empty states, anything around the books) is dark and
   indirect: a place that keeps things it probably shouldn't. Hint, don't explain. Never describe the
   books as tips, an edge, or an advantage in so many words. Keep it short and dry per the voice guide.

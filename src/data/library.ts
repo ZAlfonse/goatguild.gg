@@ -4,12 +4,16 @@
 // .github/site-curator.md).
 //
 // Rules for books:
-// - The title is the edge, said as something to do ("Save rested experience for 50 to 60"). The text is the
+// - The title is the edge, said as something to do ("Spread out for Anara Chillwind"). The text is the
 //   how and the why, in one to three short sentences. A fact with nothing to act on is not a book.
+// - The goats are well informed. Nothing they'd find in the game, a tooltip, quest text, the patch notes
+//   at a glance, or a common addon (Questie, a leveling guide addon, boss mods). No rested experience, no
+//   "do the dungeon quests". Books supplement what they already know.
 // - Paraphrase, briefly. Never paste a source's text. Every book cites where it came from.
 // - `standing` says how solid it is. Upgrade it when Blizzard confirms something.
 // - When a trick is patched out, or a claim turns out wrong, the book burns: keep it and set `burned`.
-//   It moves to the ashes, where people can still read what used to be possible. Never delete a book.
+//   It moves to the ashes, where people can still read what used to be possible. Don't delete a book
+//   because it stopped working; only remove one that turns out to be common knowledge.
 // - Ids are permanent. Never reuse one.
 // - Each shelf shows the newest information first, by `dated`. When a newer source changes a book, update
 //   `dated` with it so the book moves back up.
@@ -54,12 +58,9 @@ export const standings: Record<Standing, { label: string; note: string }> = {
 };
 
 // Sources used more than once
-const BLIZZ_RAIDS: Source = { label: 'Blizzard: Forever raids go live Dec 9', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24320506' };
 const HOTFIXES: Source = { label: 'Blizzard: WoW: Forever hotfixes', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-4-2026/2403040' };
 const BALD: Source = { label: 'Bald.gg leveling guide', url: 'https://bald.gg/wow-forever/blog/wow-forever-leveling-guide' };
 const LDSHOP: Source = { label: 'LDShop leveling guide', url: 'https://www.ldshop.gg/blog/wow-forever/wow-forever-leveling-guide.html' };
-const LORE: Source = { label: 'Lore Forever leveling tips', url: 'https://loreforeverwow.com/guides/wow-forever-leveling-tips' };
-const MMONSTER: Source = { label: 'Mmonster leveling guide', url: 'https://mmonster.co/wow-forever/guides/leveling/1-60' };
 const MYTHIC_BD: Source = { label: 'Mythic Store: Barrow Deeps', url: 'https://mythic-store.com/blog/barrow-deeps-raid-guide-wow-forever-s-10-player-prison' };
 const CONQ_BD: Source = { label: 'ConquestCapped: Barrow Deeps', url: 'https://conquestcapped.com/guides/wow-forever/wow-forever-barrow-deeps-guide/' };
 const MMOEXP_BD: Source = { label: 'MMOEXP: Barrow Deeps', url: 'https://www.mmoexp.com/News/wow-forever-barrow-deeps-raid-guide-bosses-watchers-reputation-brooch-of-the-wardens.html' };
@@ -72,16 +73,6 @@ const SEEDED = '2026-12-05';
 export const tomes: Tome[] = [
   // ---- Leveling ----
   {
-    id: 'lvl-stamina-dec1',
-    shelf: 'leveling',
-    title: 'Take the Stamina upgrade',
-    text: 'Since December 1, Stamina above 20 gives 15 health a point instead of 10, and food, drink, bandages, and potions restore 25% more. Outdoor enemies hit 20% harder, so the extra health is not optional.',
-    standing: 'confirmed',
-    sources: [HOTFIXES],
-    dated: '2026-12-01',
-    added: SEEDED,
-  },
-  {
     id: 'lvl-level-band',
     shelf: 'leveling',
     title: 'Keep dungeon groups within about 12 levels',
@@ -89,66 +80,6 @@ export const tomes: Tome[] = [
     standing: 'confirmed',
     sources: [HOTFIXES, BALD],
     dated: '2026-11-13',
-    added: SEEDED,
-  },
-  {
-    id: 'lvl-dungeon-kill-xp',
-    shelf: 'leveling',
-    title: 'Clear the trash in dungeons',
-    text: 'An early November hotfix raised the experience from every dungeon enemy by 50%. Skipping packs now costs more than it did at launch.',
-    standing: 'confirmed',
-    sources: [HOTFIXES, BALD],
-    dated: '2026-11-09',
-    added: SEEDED,
-  },
-  {
-    id: 'lvl-rested',
-    shelf: 'leveling',
-    title: 'Save rested experience for 50 to 60',
-    text: 'Inns, capitals, and a Cozy Sleeping Bag build 5% of a level every 8 hours, logged out included, up to a level and a half. It doubles kill experience only. Levels 50 to 60 cost about as much as 30 to 50, so that is where it pays most.',
-    standing: 'reported',
-    sources: [LORE, BALD, LDSHOP],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'lvl-cozy-bag',
-    shelf: 'leveling',
-    title: 'Get the Cozy Sleeping Bag early',
-    text: 'A quest chain across both continents rewards it: up to three stacks of Well Rested at 1% kill experience each, kept through death. One guide says it starts around 14 and takes two to three hours.',
-    standing: 'reported',
-    sources: [LORE, BALD, LDSHOP],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'lvl-well-fed-tent',
-    shelf: 'leveling',
-    title: 'Eat before you pull, and pitch a tent',
-    text: 'Well Fed from the new cooking recipes adds 5% kill experience for about 15 minutes, until you die. The Leatherworking Camp Tent tops up rested experience by about 5% of a level, once an hour.',
-    standing: 'reported',
-    sources: [LORE, BALD, LDSHOP],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'lvl-riding',
-    shelf: 'leveling',
-    title: 'Have 100 gold ready at 40',
-    text: 'Apprentice riding opens at 40 for 100 gold with a first mount included. Journeyman is 1,000 gold at 60. Paladins and warlocks get a mount from a class quest. There is no flying, so there is nothing to save for beyond that.',
-    standing: 'reported',
-    sources: [BALD, LDSHOP, MMONSTER],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'lvl-pet-classes',
-    shelf: 'leveling',
-    title: 'Let the pet take the hits',
-    text: 'Guides rank hunters and warlocks fastest solo, since the pet tanks and there is little downtime. Past that they disagree. One ranks warriors slowest alone; they do fine in pairs.',
-    standing: 'rumor',
-    sources: [BALD, MMONSTER],
-    dated: '2026-11-17',
     added: SEEDED,
   },
   {
@@ -187,26 +118,6 @@ export const tomes: Tome[] = [
 
   // ---- Dungeons ----
   {
-    id: 'dng-once-with-quests',
-    shelf: 'dungeons',
-    title: 'Collect every quest before you zone in',
-    text: 'The quests are most of a dungeon\'s reward. Run each one once with all of them. A second run without quests pays less than questing outside.',
-    standing: 'reported',
-    sources: [BALD, LDSHOP, LORE],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'dng-drowned-city',
-    shelf: 'dungeons',
-    title: 'Run The Drowned City at 35 to 40, all eight quests',
-    text: 'One guide counts about 48,000 experience in its quests. Since November 13 its regular enemies take 2 hours to respawn, so a slow group won\'t get overrun.',
-    standing: 'reported',
-    sources: [LDSHOP, HOTFIXES],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
     id: 'dng-ruins-lordaeron',
     shelf: 'dungeons',
     title: 'Horde: run Ruins of Lordaeron around 17 to 19',
@@ -224,16 +135,6 @@ export const tomes: Tome[] = [
     standing: 'rumor',
     sources: [LDSHOP],
     dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'dng-new-ladder',
-    shelf: 'dungeons',
-    title: 'Run the new dungeons at the right level',
-    text: 'Guides put Excavation Site: Wetlands at 24 to 29, City of Dalaran 28 to 33 (it needs an attunement and the Sewer Key), The Drowned City 35 to 40, Krol\'dok Stronghold 40 to 45, Alcaz Prison 48 to 53, Blackmaw Hold 55 to 60, and The Shaper\'s Terrace 58 to 60.',
-    standing: 'reported',
-    sources: [BALD, MMONSTER],
-    dated: '2026-11-17',
     added: SEEDED,
   },
   {
@@ -272,16 +173,6 @@ export const tomes: Tome[] = [
 
   // ---- All raids ----
   {
-    id: 'raid-reset',
-    shelf: 'raids',
-    title: 'Plan the raid week from Tuesday morning',
-    text: 'All three raids open December 9 at 3:00 pm PST and reset together every Tuesday at 7:00 am PST in the Americas.',
-    standing: 'confirmed',
-    sources: [BLIZZ_RAIDS],
-    dated: '2026-12-03',
-    added: SEEDED,
-  },
-  {
     id: 'raid-tier-split',
     shelf: 'raids',
     title: 'Run all three raids for tier, and disenchant the rest',
@@ -299,16 +190,6 @@ export const tomes: Tome[] = [
     standing: 'reported',
     sources: [TIMESAVER_HS, MYTHIC_BD],
     dated: '2026-11-23',
-    added: SEEDED,
-  },
-  {
-    id: 'raid-flasks',
-    shelf: 'raids',
-    title: 'Stock the Hyjal flasks before December 9',
-    text: 'Four new flasks give 30 Stamina for two hours, kept through death, plus 2% hit, crit, haste, or less chance to be dodged and parried. The bonus only works in Mount Hyjal, Hyjal Summit, and Barrow Deeps. Each takes a Death Lotus and Alchemy 300.',
-    standing: 'reported',
-    sources: [ALLTHINGS_HS, MYTHIC_BD],
-    dated: '2026-11-08',
     added: SEEDED,
   },
 
@@ -354,26 +235,6 @@ export const tomes: Tome[] = [
     added: SEEDED,
   },
   {
-    id: 'bd-group',
-    shelf: 'barrow-deeps',
-    title: 'Settle who sits out before the night',
-    text: 'Ten means ten. Guides suggest two tanks, two or three healers, and the rest damage, with as few repeated classes as possible. Bring an enchanter.',
-    standing: 'reported',
-    sources: [MYTHIC_BD, MMOEXP_BD],
-    dated: '2026-12-04',
-    added: SEEDED,
-  },
-  {
-    id: 'bd-basics',
-    shelf: 'barrow-deeps',
-    title: 'Pick the closest of three entrances',
-    text: 'Barrow Deeps sits beneath Mount Hyjal, with entrances connected through Mount Hyjal, Winterspring, and Blackmaw Hold.',
-    standing: 'confirmed',
-    sources: [BLIZZ_RAIDS],
-    dated: '2026-12-03',
-    added: SEEDED,
-  },
-  {
     id: 'bd-brooch',
     shelf: 'barrow-deeps',
     title: 'Plan for five bosses in week one',
@@ -386,32 +247,12 @@ export const tomes: Tome[] = [
 
   // ---- Hyjal Summit ----
   {
-    id: 'hs-basics',
-    shelf: 'hyjal-summit',
-    title: 'Agree on the route before the first pull',
-    text: 'Hyjal Summit opens with an ancient guardian, then splits into paths through ruins above and below ground before the last fights. Blizzard\'s own advice is to choose a route and coordinate.',
-    standing: 'confirmed',
-    sources: [BLIZZ_RAIDS],
-    dated: '2026-12-03',
-    added: SEEDED,
-  },
-  {
     id: 'hs-names',
     shelf: 'hyjal-summit',
     title: 'Read up on the thirteen',
     text: 'From the raid\'s Legacy achievement: Bandalar, Ancient of Decay, Time-Lost Battalion, Sylvestris Dusksong, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, and The Wild King. Not a kill order.',
     standing: 'datamined',
     sources: [TIMESAVER_HS, ALLTHINGS_HS],
-    dated: '2026-12-02',
-    added: SEEDED,
-  },
-  {
-    id: 'hs-route',
-    shelf: 'hyjal-summit',
-    title: 'Learn both Hyjal flight points first',
-    text: 'From Everlook, walk into Darkwhisper Gorge for Tainted Foothills, then take Summit of Eternity in the north-east. The raid portal itself has not been shown.',
-    standing: 'reported',
-    sources: [TIMESAVER_HS, MMONSTER],
     dated: '2026-12-02',
     added: SEEDED,
   },
@@ -467,24 +308,4 @@ export const tomes: Tome[] = [
   },
 
   // ---- Onyxia's Lair ----
-  {
-    id: 'ony-basics',
-    shelf: 'onyxias-lair',
-    title: 'Build fire resistance before Onyxia',
-    text: 'Forty players, three phases, a lot of fire. Blizzard\'s advice is fire resistance and being ready to move.',
-    standing: 'confirmed',
-    sources: [BLIZZ_RAIDS],
-    dated: '2026-12-03',
-    added: SEEDED,
-  },
-  {
-    id: 'ony-amulet',
-    shelf: 'onyxias-lair',
-    title: 'Start the amulet chain now, with four friends',
-    text: 'Every raider needs the Drakefire Amulet in their bags; it does not have to be worn. Both chains end in Upper Blackrock Spire, which needs a full group again. The attunements page has every step.',
-    standing: 'confirmed',
-    sources: [BLIZZ_RAIDS, HOTFIXES, { label: 'Goat Guild attunements', url: '/attunements#onyxias-lair' }],
-    dated: '2026-12-03',
-    added: SEEDED,
-  },
 ];
