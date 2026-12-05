@@ -43,30 +43,38 @@ redrawn, so later runs pick up where you left off.
 
 ## Standing task: the Dark Library
 
-`/library` (`src/pages/library.astro`, entries in `src/data/library.ts`) is a torch-lit goat library of
-tips, rumors, and early findings about WoW: Forever: efficient leveling, dungeons worth running, and what
-is known about the raid bosses. You have WebSearch and WebFetch for this. **Every run, spend part of your
-time keeping it current:**
+`/library` (`src/pages/library.astro`, books in `src/data/library.ts`) is a torch-lit goat library for
+WoW: Forever. **It is not a news feed.** Every book on it gives the goat who reads it an edge: a faster
+way to level, a run worth doing, a trick, a fight to prepare for. You have WebSearch and WebFetch for this.
+**Every run, spend part of your time keeping it current:**
 
-- Search for what's new since the last entries: leveling tips and routes, hotfixes that change
-  experience or dungeons, datamined boss names and abilities, developer interviews and podcast teases,
-  strategies once the raids are open (Dec 9 onward, real kill reports and boss guides replace the
-  datamining). Blizzard's own posts and hotfix notes come first; guide sites, Wowhead, and community
-  posts are fine as long as the entry says what they are.
-- Add entries in the format at the top of `library.ts`: a short title, one to three plain sentences,
-  a `standing`, every source with its URL, and `dated`: the day the information came out (the hotfix,
-  post, or guide), not the day you shelved it. Shelves sort newest first by `dated`, so fresh, usable
-  information leads. When a newer source changes an old entry, update its `dated` too.
-  Paraphrase briefly; never paste a source's text.
+- Search for what's new: leveling routes and tricks, hotfixes that open or close a shortcut, dungeons
+  that pay well, datamined boss abilities, developer interviews and podcast teases, and once the raids
+  open (Dec 9), real strategies and kill reports. Blizzard's own posts and hotfix notes come first;
+  guide sites, Wowhead, and community posts are fine as long as the book says what they are.
+- Write books in the format at the top of `library.ts`. The **title is the edge, said as something to
+  do** ("Save rested experience for 50 to 60", "Spread out for Anara Chillwind"). The text is the how
+  and the why in one to three short sentences. If you can't phrase it as something a goat would do
+  differently, it isn't a book: a fact with nothing to act on stays out.
+- Give every book a `standing`, every source with its URL, and `dated`: the day the information came
+  out, not the day you shelved it. Shelves sort newest first by `dated`. Paraphrase; never paste text.
   - `confirmed`: Blizzard said it (a post, article, hotfix, or patch note).
   - `datamined`: read from the game files.
   - `reported`: several independent sources agree, Blizzard hasn't said.
   - `rumor`: one source, a guess, a single streamer's claim, or sources that disagree. Say they disagree.
-- Re-check older entries. Upgrade a rumor when it's confirmed (update `standing`, add the source, set
-  `checked`). When a claim turns out wrong, don't delete it: set `disproven` to what actually happened
-  and it moves to the back room. Entry ids are permanent.
-- Prefer a handful of useful, specific entries over many vague ones. Skip anything already shelved,
+- **Burn books that stop working.** When a hotfix patches a trick out, or a claim turns out wrong, keep
+  the book and set `burned` (`on`, `why`, and the hotfix as `source`). Its text keeps describing what
+  used to work. It moves to the ashes, where people sift through what used to be possible. Never
+  delete a book, and ids are permanent. Read every new hotfix note with this in mind: a nerf to
+  something exploitable is both a burned book and, often, a new one.
+- Re-check older books. Upgrade a rumor when it's confirmed (update `standing`, add the source, set
+  `checked`, and move `dated` up if the information is new).
+- Prefer a handful of specific, useful books over many vague ones. Skip anything already shelved,
   generic advice that applies to every MMO, and anything that is mostly an ad for a boosting service.
+- The library's own copy (headings, blurbs, empty states, anything around the books) is dark and
+  indirect: a place that keeps things it probably shouldn't. Hint, don't explain. Never describe the
+  books as tips, an edge, or an advantage in so many words. Keep it short and dry per the voice guide.
+  The books themselves stay plain and exact.
 - The scene's visitors come from the pasture on their own; leave that logic alone unless it breaks.
   Small additions to the scene for raid nights or holidays are welcome, in the same style.
 

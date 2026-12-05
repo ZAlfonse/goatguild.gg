@@ -1,51 +1,56 @@
 ---
-// The Dark Library: tips, rumors, and early findings about WoW: Forever, one shelf per topic, each entry
-// marked with how far to trust it. Entries live in src/data/library.ts; the daily curator adds to them.
+// The Dark Library: tips that give the goat who reads them an edge in WoW: Forever, one shelf per topic, each
+// drawn as an open book and marked with how far to trust it. Tricks that get patched out burn, and stay
+// readable in the ashes at the bottom. Books live in src/data/library.ts; the daily curator adds to them.
 import Layout from '../layouts/Layout.astro';
 import LibraryScene from '../components/LibraryScene.astro';
 import { tomes, shelves, standings, type Standing, type Tome } from '../data/library';
 import { foreverRoster } from '../data/foreverRoster';
 
 const ORDER: Standing[] = ['confirmed', 'datamined', 'reported', 'rumor'];
-const TAG: Record<Standing, string> = {
-  confirmed: 'bg-goat-gold text-midnight-900',
-  datamined: 'bg-midnight-400 text-goat-moon',
-  reported: 'bg-midnight-600 text-gray-200',
-  rumor: 'text-gray-400 outline outline-1 outline-dashed outline-midnight-400 -outline-offset-1',
-};
 
-// "New" means shelved in the last three days before the build's data. The first shelving doesn't count.
+// A ribbon marks books shelved in the last three days. The first shelving doesn't count.
 const SEEDED = '2026-12-05';
 const buildDay = (foreverRoster?.updatedAt ?? new Date().toISOString()).slice(0, 10);
 const isNew = (t: Tome) => t.added > SEEDED && (Date.parse(buildDay) - Date.parse(t.added)) / 864e5 < 3;
 
-const open = tomes.filter(t => !t.disproven);
-const backRoom = tomes.filter(t => t.disproven);
+const live = tomes.filter(t => !t.burned);
+const ashes = tomes.filter(t => t.burned).sort((a, b) => b.burned!.on.localeCompare(a.burned!.on));
 const byShelf = shelves.map(s => ({
   ...s,
-  tomes: open
-    .filter(t => t.shelf === s.key)
-    // Newest information first: what has just changed is what's worth acting on
-    .sort((a, b) => b.dated.localeCompare(a.dated)),
+  // Newest information first: what has just changed is what's worth acting on
+  tomes: live.filter(t => t.shelf === s.key).sort((a, b) => b.dated.localeCompare(a.dated)),
+  burned: ashes.filter(t => t.shelf === s.key).length,
 }));
-const counts = Object.fromEntries(ORDER.map(s => [s, open.filter(t => t.standing === s).length])) as Record<Standing, number>;
+const counts = Object.fromEntries(ORDER.map(s => [s, live.filter(t => t.standing === s).length])) as Record<Standing, number>;
 const lastAdded = tomes.reduce((d, t) => (t.added > d ? t.added : d), '');
-const lastChecked = tomes.reduce((d, t) => ((t.checked ?? t.added) > d ? (t.checked ?? t.added) : d), '');
 
 const fmtDay = (day: string) =>
   new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const shelfName = Object.fromEntries(shelves.map(s => [s.key, s.name]));
+const shelfOf = Object.fromEntries(shelves.map(s => [s.key, s]));
+// Pixelify draws 3 and 5 like an S, so numbers in titles use the body font
+const parts = (title: string) => title.split(/(\d[\d,]*)/).map((text, i) => ({ text, num: i % 2 === 1 }));
+// A small goat's head in ink, the library's mark at the foot of each left page
+const MARK = ['X.....X', '.XXXXX.', '.X.X.X.', '..XXX..', '...X...'];
+const external = (url: string) => (url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' });
+
+// The ash heap: a stepped mound with a few half-burned books and embers
+const heap = [
+  [0, 30, 320, 10], [16, 26, 288, 4], [40, 22, 240, 4], [76, 18, 168, 4], [112, 14, 96, 4], [138, 11, 44, 3],
+];
+const charred = [[58, 19, 18, 5], [150, 9, 16, 4], [214, 21, 20, 5], [96, 25, 14, 4], [250, 27, 16, 4]];
+const embers = [[70, 21], [160, 12], [224, 23], [104, 27], [188, 16], [132, 20], [258, 29], [40, 31], [284, 33]];
 ---
 
-<Layout title="The Dark Library" description="Tips, rumors, and early findings about WoW: Forever leveling, dungeons, and raids, each marked with how far to trust it.">
+<Layout title="The Dark Library" description="Tips, shortcuts, and raid preparation for WoW: Forever, each marked with how far to trust it. Patched-out tricks burn and stay readable in the ashes.">
   <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
     <p class="eyebrow mb-3">WoW: Forever</p>
     <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">The Dark Library</h1>
     <p class="text-base md:text-lg text-gray-300 max-w-2xl mb-2">
-      Leveling tips, dungeon notes, and what is known about the raids, gathered from around the web and shelved by how far to trust it.
+      Some of what is written here was never meant to be written down. Read what you came for. Put it back where you found it.
     </p>
     <p class="text-sm text-gray-400 max-w-2xl mb-8">
-      Every entry cites its source. Most of the paper in here is unverified. Mind the torches.
+      Every volume names its sources and how far it can be trusted. Anything Blizzard finds out about is burned.
     </p>
 
     <LibraryScene />
@@ -56,87 +61,226 @@ const shelfName = Object.fromEntries(shelves.map(s => [s.key, s.name]));
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {ORDER.map(s => (
           <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class={`tag ${TAG[s]}`}>{standings[s].label}</span>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="parchment-chip"><span class={`stamp stamp-${s}`}>{standings[s].label}</span></span>
               <span class="tabular-nums text-sm text-gray-400">{counts[s]}</span>
             </div>
             <p class="text-xs text-gray-400 leading-snug">{standings[s].note}</p>
           </div>
         ))}
       </div>
-      <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm mt-5 pt-4 border-t-2 border-midnight-600" aria-label="Shelves">
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm mt-5 pt-4 border-t-2 border-midnight-600" aria-label="Shelves">
         {byShelf.map(s => (
           <a href={`#${s.key}`} class="group flex items-center gap-2 text-gray-300 hover:text-goat-gold">
+            <span class="w-2 h-3 inline-block" style={`background:${s.cover}`} aria-hidden="true"></span>
             <span class="font-medium">{s.name}</span>
             <span class="tabular-nums text-xs text-gray-500 group-hover:text-goat-gold">{s.tomes.length}</span>
           </a>
         ))}
-        <a href="#back-room" class="group flex items-center gap-2 text-gray-500 hover:text-goat-gold">
-          <span>The back room</span>
-          <span class="tabular-nums text-xs">{backRoom.length}</span>
+        <a href="#ashes" class="group flex items-center gap-2 text-gray-400 hover:text-goat-gold">
+          <span class="w-2 h-3 inline-block bg-[#2a201a]" aria-hidden="true"></span>
+          <span>The ashes</span>
+          <span class="tabular-nums text-xs text-gray-500">{ashes.length}</span>
         </a>
-        <span class="ml-auto text-xs text-gray-500">Last shelved {fmtDay(lastAdded)}{lastChecked > lastAdded && <>, checked {fmtDay(lastChecked)}</>}</span>
+        <span class="ml-auto text-xs text-gray-500">Last shelved {fmtDay(lastAdded)}</span>
       </nav>
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12 pb-16">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-14">
     {byShelf.map(s => (
       <div id={s.key} class="scroll-mt-24 reveal">
         <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
           <h2 class="section-title text-2xl">{s.name}</h2>
-          <span class="text-sm text-gray-400">{s.blurb} Newest first.</span>
+          <span class="text-sm text-gray-400">
+            {s.blurb} Newest first.
+            {s.burned > 0 && <> <a href="#ashes" class="text-gray-500 hover:text-goat-gold"><span class="tabular-nums">{s.burned}</span> burned.</a></>}
+          </span>
         </div>
         {s.tomes.length === 0 ? (
-          <p class="text-sm text-gray-500">An empty shelf. Nothing worth repeating yet.</p>
+          <p class="text-sm text-gray-500">This shelf is empty. For now.</p>
         ) : (
-          <div class="grid md:grid-cols-2 gap-4">
+          <div class="grid lg:grid-cols-2 gap-x-6 gap-y-7">
             {s.tomes.map(t => (
-              <article id={t.id} class="panel panel-inset p-4 flex flex-col scroll-mt-24">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class={`tag ${TAG[t.standing]}`} title={standings[t.standing].note}>{standings[t.standing].label}</span>
-                  {isNew(t) && <span class="font-pixel text-[10px] uppercase tracking-wider text-goat-gold">New</span>}
+              <article id={t.id} class="book scroll-mt-24" style={`--cover:${s.cover}`}>
+                {isNew(t) && <span class="ribbon" title="Shelved in the last three days"><span class="sr-only">New</span></span>}
+                <div class="book-spread">
+                  <div class="page page-left">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="font-pixel text-[9px] uppercase tracking-wider text-[#7a6a52]">{s.name}</span>
+                      <span class={`stamp stamp-${t.standing}`} title={standings[t.standing].note}>{standings[t.standing].label}</span>
+                    </div>
+                    <h3 class="font-display text-xl leading-snug text-[#2b2117]">{parts(t.title).map(p => (p.num ? <span class="font-sans font-semibold tabular-nums">{p.text}</span> : p.text))}</h3>
+                    <svg viewBox="0 0 7 5" width="21" height="15" class="mt-auto pt-4 box-content" shape-rendering="crispEdges" aria-hidden="true">
+                      {MARK.flatMap((row, y) => [...row].map((c, x) => (c === 'X' ? <rect x={x} y={y} width="1" height="1" fill="#b3a585" /> : null)))}
+                    </svg>
+                  </div>
+                  <div class="page page-right">
+                    <p class="text-sm leading-relaxed text-[#3a2e22] mb-3">{t.text}</p>
+                    <p class="mt-auto text-[11px] leading-relaxed text-[#6b5b44]">
+                      {t.sources.map((src, i) => (
+                        <span>
+                          <a href={src.url} class="underline decoration-dotted underline-offset-2 hover:text-[#2b2117]" {...external(src.url)}>{src.label}</a>{i < t.sources.length - 1 && <span class="mx-1" aria-hidden="true">/</span>}
+                        </span>
+                      ))}
+                      <span class="text-[#8a7a62]"> · {fmtDay(t.dated)}</span>
+                    </p>
+                  </div>
                 </div>
-                <h3 class="font-display text-lg text-gray-100 leading-snug mb-1.5">{t.title}</h3>
-                <p class="text-sm text-gray-300 leading-relaxed mb-3">{t.text}</p>
-                <p class="mt-auto text-xs text-gray-500">
-                  {t.sources.map((src, i) => (
-                    <span>
-                      <a href={src.url} class="hover:text-goat-gold underline decoration-dotted underline-offset-4"
-                        {...(src.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{src.label}</a>{i < t.sources.length - 1 && <span class="mx-1.5" aria-hidden="true">/</span>}
-                    </span>
-                  ))}
-                  <span class="text-gray-600"> · {fmtDay(t.dated)}</span>
-                </p>
+                <div class="page-edges" aria-hidden="true"></div>
               </article>
             ))}
           </div>
         )}
       </div>
     ))}
+  </section>
 
-    <div id="back-room" class="scroll-mt-24 reveal">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
-        <h2 class="section-title text-2xl">The back room</h2>
-        <span class="text-sm text-gray-400">Things the library believed for a while.</span>
-      </div>
-      {backRoom.length === 0 ? (
-        <p class="text-sm text-gray-500">Nothing here has been proven wrong yet. Give it a week.</p>
-      ) : (
-        <div class="grid md:grid-cols-2 gap-4">
-          {backRoom.map(t => (
-            <article id={t.id} class="panel panel-inset p-4 opacity-80 scroll-mt-24">
-              <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">{shelfName[t.shelf]} · was {standings[t.standing].label.toLowerCase()}</p>
-              <h3 class="font-display text-lg text-gray-400 line-through decoration-gray-600 leading-snug mb-1.5">{t.title}</h3>
-              <p class="text-sm text-gray-500 leading-relaxed mb-2">{t.text}</p>
-              <p class="text-sm text-gray-300"><span class="text-gray-500">What happened: </span>{t.disproven}</p>
-            </article>
-          ))}
-        </div>
-      )}
-      <p class="text-xs text-gray-500 mt-8 max-w-2xl">
-        None of this comes from the guild's own testing. Several of the guide sites also sell gold or boosts. The library repeats what they agree on, and says so when they don't.
-      </p>
+  <section id="ashes" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pb-16 scroll-mt-24 reveal">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+      <h2 class="section-title text-2xl">The ashes</h2>
+      <span class="text-sm text-gray-400">What used to work, before someone noticed. Sift carefully.</span>
     </div>
+
+    <div class="panel panel-inset overflow-hidden">
+      <svg viewBox="0 0 320 40" class="w-full h-auto block bg-midnight-900" shape-rendering="crispEdges" aria-hidden="true">
+        {heap.map(([x, y, w, h], i) => <rect x={x} y={y} width={w} height={h} fill={['#2a2420', '#332c27', '#3b332d', '#433a33', '#4b4139', '#544940'][i]} />)}
+        {charred.map(([x, y, w, h]) => (
+          <g>
+            <rect x={x} y={y} width={w} height={h} fill="#1a1411" />
+            <rect x={x + 1} y={y} width={w - 2} height="1" fill="#6e5f4e" />
+            <rect x={x + w - 3} y={y + 1} width="2" height={h - 1} fill="#0e0b09" />
+          </g>
+        ))}
+        {embers.map(([x, y], i) => <rect x={x} y={y} width={i % 3 ? 1 : 2} height="1" fill={i % 2 ? '#d9622b' : '#FFC20E'} class="ember" style={`animation-delay: -${i * 0.7}s`} />)}
+      </svg>
+      <div class="p-4 sm:p-5 border-t-2 border-midnight-600">
+        <label class="flex items-center gap-3 mb-4">
+          <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 shrink-0">Sift</span>
+          <input type="search" data-sift placeholder="A word, a dungeon, a quest" autocomplete="off"
+            class="w-full bg-midnight-900 border-2 border-midnight-600 focus:border-goat-gold-dark outline-none px-3 py-1.5 text-sm text-gray-200 placeholder:text-gray-600" />
+        </label>
+        {ashes.length === 0 ? (
+          <p class="text-sm text-gray-500">Nothing has burned yet. Give it a patch.</p>
+        ) : (
+          <div class="space-y-2" data-ashes>
+            {ashes.map(t => (
+              <details id={t.id} class="ash scroll-mt-24" data-text={`${t.title} ${t.text} ${t.burned!.why} ${shelfOf[t.shelf].name}`.toLowerCase()}>
+                <summary class="flex items-center gap-3 cursor-pointer px-3 py-2.5">
+                  <span class="ash-book" aria-hidden="true"></span>
+                  <span class="flex-1 min-w-0 font-display text-[#a8957c] line-through decoration-[#d9622b]/70 decoration-1 truncate">{parts(t.title).map(p => (p.num ? <span class="font-sans tabular-nums">{p.text}</span> : p.text))}</span>
+                  <span class="hidden sm:inline text-xs text-gray-500">{shelfOf[t.shelf].name}</span>
+                  <span class="text-xs text-[#d9622b] whitespace-nowrap">Burned {fmtDay(t.burned!.on)}</span>
+                </summary>
+                <div class="px-3 pb-3 pt-1 sm:pl-11 text-sm space-y-1.5">
+                  <p class="text-gray-300"><span class="text-gray-500">What it used to do: </span>{t.text}</p>
+                  <p class="text-gray-300">
+                    <span class="text-gray-500">What burned it: </span>{t.burned!.why}
+                    {t.burned!.source && <> <a href={t.burned!.source.url} class="text-gray-500 hover:text-goat-gold underline decoration-dotted underline-offset-4" {...external(t.burned!.source.url)}>{t.burned!.source.label}</a></>}
+                  </p>
+                </div>
+              </details>
+            ))}
+            <p class="text-sm text-gray-500 hidden" data-sift-empty>Nothing in the ashes matches.</p>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <p class="text-xs text-gray-500 mt-8 max-w-2xl">
+      None of this comes from the guild's own testing. Several of the guide sites also sell gold or boosts. The library repeats what they agree on, and says so when they don't.
+    </p>
   </section>
 </Layout>
+
+<script>
+  // Sift: filter the burned books by any word in them
+  const input = document.querySelector<HTMLInputElement>('[data-sift]');
+  const books = [...document.querySelectorAll<HTMLDetailsElement>('[data-ashes] details')];
+  const empty = document.querySelector<HTMLElement>('[data-sift-empty]');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const b of books) {
+      const hit = !q || (b.dataset.text ?? '').includes(q);
+      b.hidden = !hit;
+      if (hit) shown++;
+      b.open = Boolean(q) && hit;
+    }
+    empty?.classList.toggle('hidden', shown > 0);
+  });
+</script>
+
+<style>
+  /* A book: leather cover with notched corners, two parchment pages with a stepped gutter, page edges below. */
+  .book {
+    position: relative;
+    background: var(--cover);
+    padding: 6px 6px 0;
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.08), inset 0 -3px 0 rgb(0 0 0 / 0.3);
+  }
+  .book { display: flex; flex-direction: column; }
+  .book-spread { display: grid; flex: 1; }
+  @media (min-width: 640px) { .book-spread { grid-template-columns: 1fr 1fr; } }
+  .page { background: #d9d0b5; padding: 14px 16px; display: flex; flex-direction: column; }
+  .page-left { box-shadow: inset 0 -2px 0 #c4b999; }
+  @media (min-width: 640px) {
+    .page-left { box-shadow: inset -2px 0 0 #bdb291, inset -4px 0 0 #cbc1a3; }
+    .page-right { box-shadow: inset 2px 0 0 #b3a888, inset 4px 0 0 #c6bc9d; }
+  }
+  .page-edges {
+    height: 6px;
+    margin: 0 2px;
+    background: #c9be9f;
+    box-shadow: inset 0 -2px 0 #a99d7e, inset 0 -4px 0 #bcb090;
+  }
+  .ribbon {
+    position: absolute;
+    top: 0;
+    right: 22px;
+    width: 8px;
+    height: 26px;
+    background: #FFC20E;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+    z-index: 1;
+  }
+
+  /* Ink stamps for how far to trust a book */
+  .stamp {
+    display: inline-block;
+    font-family: Silkscreen, monospace;
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 5px;
+    border: 2px solid currentColor;
+    white-space: nowrap;
+  }
+  .stamp-confirmed { color: #2b2117; background: #FFC20E; border-color: #B5850A; }
+  .stamp-datamined { color: #26345c; }
+  .stamp-reported { color: #5c3d1a; }
+  .stamp-rumor { color: #7a6d5a; border-style: dashed; }
+  .parchment-chip { background: #d9d0b5; padding: 3px; display: inline-block; }
+
+  /* Burned books */
+  .ash {
+    background: #15110f;
+    box-shadow: inset 0 2px 0 #2a201a, inset 0 -2px 0 #0c0907;
+  }
+  .ash summary { list-style: none; }
+  .ash summary::-webkit-details-marker { display: none; }
+  .ash summary:hover .ash-book { background: #3a2a20; }
+  .ash[open] summary { box-shadow: inset 0 -2px 0 #2a201a; }
+  .ash-book {
+    flex: none;
+    width: 14px;
+    height: 18px;
+    background: #2a201a;
+    box-shadow: inset 0 3px 0 #0c0907, inset -3px 0 0 #1a1411, 2px 0 0 #d9622b;
+  }
+  .ember { animation: ember 2.4s steps(1, end) infinite; }
+  @keyframes ember { 0%, 100% { opacity: 1; } 40% { opacity: 0.3; } 60% { opacity: 0.8; } }
+  @media (prefers-reduced-motion: reduce) { .ember { animation: none; } }
+</style>

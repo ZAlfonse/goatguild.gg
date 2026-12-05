@@ -319,6 +319,18 @@ const goatTransform = (g: (typeof goats)[number]) =>
       </g>
     ))}
 
+    <!-- a brazier where patched-out books are burned -->
+    <rect x="101" y="100" width="22" height="16" fill="#FFC20E" opacity="0.04" class="lib-glow" />
+    <rect x="106" y="111" width="1" height="6" fill="#2b2b33" />
+    <rect x="116" y="111" width="1" height="6" fill="#2b2b33" />
+    <rect x="104" y="108" width="15" height="3" fill="#2b2b33" />
+    <rect x="105" y="107" width="13" height="1" fill="#544940" />
+    <rect x="109" y="105" width="5" height="2" fill="#1a1411" />
+    <rect x="109" y="105" width="5" height="1" fill="#6e5f4e" />
+    <rect x="107" y="106" width="1" height="1" fill="#d9622b" class="lib-candle" />
+    <rect x="114" y="105" width="1" height="2" fill="#FFC20E" class="lib-glow" />
+    <rect x="116" y="106" width="1" height="1" fill="#d9622b" class="lib-candle" style="animation-delay:-0.8s" />
+
     <!-- rug, back visitors, then the table -->
     {rug.paths().map(p => <path d={p.d} fill={p.fill} />)}
     {fringe.map(x => <rect x={x} y="160" width="2" height="2" fill="#B5850A" />)}
