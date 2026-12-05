@@ -50,8 +50,13 @@ way to level, a run worth doing, a trick, a fight to prepare for. You have WebSe
 
 - Search for what's new: leveling routes and tricks, hotfixes that open or close a shortcut, dungeons
   that pay well, datamined boss abilities, developer interviews and podcast teases, and once the raids
-  open (Dec 9), real strategies and kill reports. Blizzard's own posts and hotfix notes come first;
-  guide sites, Wowhead, and community posts are fine as long as the book says what they are.
+  open (Dec 9), real strategies and kill reports. Blizzard's own posts and hotfix notes come first.
+  After that: Wowhead, Warcraft Tavern, Icy Veins, Reddit and the official forums, datamining sites,
+  and fan sites that sell nothing.
+- **Never use or link a site that sells gold, boosts, carries, accounts, or piloting**, even when its
+  guide is the only one that says something (bald.gg, ldshop, mmonster, timesaver, mythic-store,
+  conquestcapped, mmoexp, skycoach, expcarry, and anything like them; check a site's menu or footer if
+  unsure). If only a seller says it, it doesn't go on the shelf.
 - Write books in the format at the top of `library.ts`. The **title is the edge, said as something to
   do** ("Spread out for Anara Chillwind", "Keep dungeon groups within about 12 levels"). The text is the how
   and the why in one to three short sentences. If you can't phrase it as something a goat would do

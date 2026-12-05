@@ -59,14 +59,13 @@ export const standings: Record<Standing, { label: string; note: string }> = {
 
 // Sources used more than once
 const HOTFIXES: Source = { label: 'Blizzard: WoW: Forever hotfixes', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-4-2026/2403040' };
-const BALD: Source = { label: 'Bald.gg leveling guide', url: 'https://bald.gg/wow-forever/blog/wow-forever-leveling-guide' };
-const LDSHOP: Source = { label: 'LDShop leveling guide', url: 'https://www.ldshop.gg/blog/wow-forever/wow-forever-leveling-guide.html' };
-const MYTHIC_BD: Source = { label: 'Mythic Store: Barrow Deeps', url: 'https://mythic-store.com/blog/barrow-deeps-raid-guide-wow-forever-s-10-player-prison' };
-const CONQ_BD: Source = { label: 'ConquestCapped: Barrow Deeps', url: 'https://conquestcapped.com/guides/wow-forever/wow-forever-barrow-deeps-guide/' };
-const MMOEXP_BD: Source = { label: 'MMOEXP: Barrow Deeps', url: 'https://www.mmoexp.com/News/wow-forever-barrow-deeps-raid-guide-bosses-watchers-reputation-brooch-of-the-wardens.html' };
-const TIMESAVER_HS: Source = { label: 'Timesaver: Hyjal Summit', url: 'https://timesaver.gg/blog/wow-forever-hyjal-summit-raid-guide' };
+const XP_POST: Source = { label: 'Blizzard: dungeon XP adjustment', url: 'https://us.forums.blizzard.com/en/wow/t/player-level-dungeon-xp-adjustment-november-14/2416343' };
+const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wowforeverraid.com/barrow-deeps' };
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
-const ALLTHINGS_HS: Source = { label: 'allthings.how: Hyjal Summit', url: 'https://allthings.how/wow-forever-hyjal-summit/' };
+const WFR_TIER: Source = { label: 'wowforeverraid: tier 1 sets', url: 'https://wowforeverraid.com/news/wow-forever-tier-1-sets' };
+const CODEX_BD: Source = { label: 'WoW Forever Codex: Barrow Deeps', url: 'https://wowforevercodex.com/raids/barrow-deeps' };
+const CODEX_HS: Source = { label: 'WoW Forever Codex: Hyjal Summit', url: 'https://wowforevercodex.com/raids/hyjal-summit' };
+const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const SEEDED = '2026-12-05';
 
@@ -75,11 +74,11 @@ export const tomes: Tome[] = [
   {
     id: 'lvl-level-band',
     shelf: 'leveling',
-    title: 'Keep dungeon groups within about 12 levels',
-    text: 'If an enemy is trivial to anyone in the party, nobody gets experience for it. One high-level friend costs the whole group its kills.',
+    title: 'Keep dungeon groups within 12 levels of the enemies',
+    text: 'A dungeon enemy gives nobody in the party experience if anyone is more than 12 levels above it. One high friend costs the whole group its kills.',
     standing: 'confirmed',
-    sources: [HOTFIXES, BALD],
-    dated: '2026-11-13',
+    sources: [XP_POST, HOTFIXES],
+    dated: '2026-11-15',
     added: SEEDED,
   },
   {
@@ -88,7 +87,7 @@ export const tomes: Tome[] = [
     title: 'Get dragged through dungeons by a 60',
     text: 'A high-level friend cleared the dungeon while you collected the kill experience.',
     standing: 'confirmed',
-    sources: [HOTFIXES, BALD],
+    sources: [HOTFIXES],
     dated: '2026-11-13',
     added: SEEDED,
     burned: { on: '2026-11-13', why: 'Hotfix: an enemy trivial to anyone in the party gives nobody experience.', source: HOTFIXES },
@@ -117,26 +116,6 @@ export const tomes: Tome[] = [
   },
 
   // ---- Dungeons ----
-  {
-    id: 'dng-ruins-lordaeron',
-    shelf: 'dungeons',
-    title: 'Horde: run Ruins of Lordaeron around 17 to 19',
-    text: 'Testers reported close to two levels from one full run with the quests.',
-    standing: 'rumor',
-    sources: [LDSHOP],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
-  {
-    id: 'dng-krol-dok',
-    shelf: 'dungeons',
-    title: "Alliance: don't skip Krol'dok Stronghold",
-    text: 'Its quests are reportedly worth about 61,500 experience for the Alliance and 37,000 for the Horde.',
-    standing: 'rumor',
-    sources: [LDSHOP],
-    dated: '2026-11-18',
-    added: SEEDED,
-  },
   {
     id: 'dng-blackmaw-purge',
     shelf: 'dungeons',
@@ -176,19 +155,19 @@ export const tomes: Tome[] = [
     id: 'raid-tier-split',
     shelf: 'raids',
     title: 'Run all three raids for tier, and disenchant the rest',
-    text: 'No single raid completes a set, and item levels are about the same at 10, 20, and 40 players. Disenchanted Barrow Deeps and Hyjal gear gives Malleable Essence of Nature, which goes into crafted tier.',
+    text: 'The tier one set is split across all three raids, and item levels are about the same at 10, 20, and 40 players. Disenchanted Barrow Deeps and Hyjal gear gives Malleable Essence of Nature, which goes into crafted pieces.',
     standing: 'reported',
-    sources: [MYTHIC_BD, CONQ_BD, TIMESAVER_HS],
-    dated: '2026-12-04',
+    sources: [WFR_TIER],
+    dated: '2026-11-30',
     added: SEEDED,
   },
   {
     id: 'raid-world-buffs',
     shelf: 'raids',
     title: "Don't spend the evening collecting world buffs",
-    text: 'They fall off when you enter a raid instance. Guides cite a November 23 hotfix note.',
-    standing: 'reported',
-    sources: [TIMESAVER_HS, MYTHIC_BD],
+    text: 'They no longer fall off when you change zones, but they still fall off when you enter a raid instance.',
+    standing: 'confirmed',
+    sources: [HOTFIXES],
     dated: '2026-11-23',
     added: SEEDED,
   },
@@ -198,9 +177,9 @@ export const tomes: Tome[] = [
     id: 'bd-names',
     shelf: 'barrow-deeps',
     title: 'Read up on the eight before the night',
-    text: 'The raid\'s Legacy challenge lists Chillhowl (one build calls it Deepscar Matriarch), Elder Tangleclaw, Khalith the Dreadspinner, the Well of Sorrow, Amethrax, Ravus and Darlissa, Del\'lynar Songwood, and Sonya Darkhallow. Not a kill order.',
+    text: 'The raid\'s Legacy challenge lists Chillhowl (one datamine calls it Deepscar Matriarch), Elder Tangleclaw, Khalith the Dreadspinner, the Well of Sorrow, Amethrax, Del\'lynar Songwood, Ravus and Darlissa, and Sonya Darkhallow. Not a kill order.',
     standing: 'datamined',
-    sources: [MYTHIC_BD, MMOEXP_BD, CONQ_BD],
+    sources: [WFR_BD, CODEX_BD],
     dated: '2026-12-04',
     added: SEEDED,
   },
@@ -210,7 +189,7 @@ export const tomes: Tome[] = [
     title: 'Expect Sonya Darkhallow last',
     text: 'She is the only boss in the raid with her own kill statistic, which is usually how the final boss is marked.',
     standing: 'datamined',
-    sources: [MYTHIC_BD],
+    sources: [WFR_BD],
     dated: '2026-12-04',
     added: SEEDED,
   },
@@ -218,19 +197,9 @@ export const tomes: Tome[] = [
     id: 'bd-teases',
     shelf: 'barrow-deeps',
     title: 'Prepare for two spiders and a costly buff',
-    text: 'Developers teased one fight with a pair of spiders and another built around a damage buff that comes at a cost. Guides disagree on whether the spiders are Ravus and Darlissa or Khalith.',
+    text: 'On the official podcast, lead encounter designer Michael Nuthals teased a fight built around a damage buff that comes at a cost, and a pair of spiders.',
     standing: 'rumor',
-    sources: [MYTHIC_BD, CONQ_BD],
-    dated: '2026-12-04',
-    added: SEEDED,
-  },
-  {
-    id: 'bd-watchers',
-    shelf: 'barrow-deeps',
-    title: 'Start Watchers reputation in Winterspring',
-    text: 'A new level 60 faction for both sides, with a camp in Winterspring. The quartermaster, Nelanna Keeneye, reportedly sells rings at each standing. The Unsullied Owl Statuette starts the only known quest outside the raid.',
-    standing: 'rumor',
-    sources: [MYTHIC_BD],
+    sources: [WFR_BD],
     dated: '2026-12-04',
     added: SEEDED,
   },
@@ -238,10 +207,10 @@ export const tomes: Tome[] = [
     id: 'bd-brooch',
     shelf: 'barrow-deeps',
     title: 'Plan for five bosses in week one',
-    text: 'The last three are said to wait in Vord\'anaar Prison, behind a door that takes the Brooch of the Wardens. It is built from fragments the first five drop, and Watchers reputation is involved. Bring the same ten each week.',
+    text: 'The first five bosses each drop a fragment of the Brooch of the Wardens, which is reforged with Watchers reputation. The last three wait behind a sealed door that only the brooch opens. Its tooltip names Vord\'anaar Prison.',
     standing: 'reported',
-    sources: [MYTHIC_BD, CONQ_BD, MMOEXP_BD],
-    dated: '2026-12-03',
+    sources: [OUTPUTLAG_BD, WFR_BD],
+    dated: '2026-12-01',
     added: SEEDED,
   },
 
@@ -250,19 +219,19 @@ export const tomes: Tome[] = [
     id: 'hs-names',
     shelf: 'hyjal-summit',
     title: 'Read up on the thirteen',
-    text: 'From the raid\'s Legacy achievement: Bandalar, Ancient of Decay, Time-Lost Battalion, Sylvestris Dusksong, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, and The Wild King. Not a kill order.',
+    text: 'From the raid challenge Conqueror of the Wilds: Bandalar, Ancient of Decay, Time-Lost Battalion, Sylvestris Dusksong, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, and The Wild King. Not a kill order. Four of them have no spells in the files yet.',
     standing: 'datamined',
-    sources: [TIMESAVER_HS, ALLTHINGS_HS],
-    dated: '2026-12-02',
+    sources: [WFR_HS, CODEX_HS],
+    dated: '2026-11-30',
     added: SEEDED,
   },
   {
     id: 'hs-wild-king',
     shelf: 'hyjal-summit',
     title: 'Bring fear immunity and big heals for The Wild King',
-    text: 'Likely the last boss. His spells include Dreadful Screech, a fear within 30 yards, and Dire Laceration, which halves healing taken for 20 seconds. Wild Form is a 15 second cast.',
+    text: 'Dreadful Screech fears everyone within 30 yards, and Dire Laceration halves healing taken for 20 seconds. Wild Form is a 15 second cast that changes the fight.',
     standing: 'datamined',
-    sources: [TIMESAVER_HS, WFR_HS],
+    sources: [WFR_HS],
     dated: '2026-11-30',
     added: SEEDED,
   },
@@ -270,9 +239,9 @@ export const tomes: Tome[] = [
     id: 'hs-anara',
     shelf: 'hyjal-summit',
     title: 'Spread out for Anara Chillwind',
-    text: 'Her Lunar and Umbral Marks leave a collapsing star or a black hole where they come off. Singularity is a gravity well that kills anyone inside.',
+    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies.',
     standing: 'datamined',
-    sources: [TIMESAVER_HS, WFR_HS],
+    sources: [WFR_HS],
     dated: '2026-11-30',
     added: SEEDED,
   },
@@ -287,23 +256,13 @@ export const tomes: Tome[] = [
     added: SEEDED,
   },
   {
-    id: 'hs-fears',
-    shelf: 'hyjal-summit',
-    title: 'Bring a tremor totem for Kathris',
-    text: 'Kathris the Haunted has an Aura of Fear. Anything that breaks or prevents fear will be busy.',
-    standing: 'datamined',
-    sources: [TIMESAVER_HS, WFR_HS],
-    dated: '2026-11-30',
-    added: SEEDED,
-  },
-  {
     id: 'hs-crocolisk',
     shelf: 'hyjal-summit',
     title: 'Watch for the spirit leaving the crocolisk',
-    text: 'Blizzard\'s lead encounter designer described a boss whose possessing spirit pops out of an undead crocolisk, switching the fight between two phases. One site matches it to Gharalis the Abyssal, who has Unstable Possession.',
+    text: 'Blizzard\'s lead encounter designer described a boss whose possessing spirit pops out of an undead crocolisk. The name fits Gharalis the Abyssal, who has a spell called Unstable Possession. Blizzard hasn\'t said.',
     standing: 'rumor',
     sources: [WFR_HS],
-    dated: '2026-10-26',
+    dated: '2026-11-30',
     added: SEEDED,
   },
 
