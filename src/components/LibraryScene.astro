@@ -320,7 +320,7 @@ const goatTransform = (g: (typeof goats)[number]) =>
     ))}
 
     <!-- a brazier where patched-out books are burned -->
-    <rect x="101" y="100" width="22" height="16" fill="#FFC20E" opacity="0.04" class="lib-glow" />
+    <g class="lib-glow"><rect x="101" y="100" width="22" height="16" fill="#FFC20E" opacity="0.04" /></g>
     <rect x="106" y="111" width="1" height="6" fill="#2b2b33" />
     <rect x="116" y="111" width="1" height="6" fill="#2b2b33" />
     <rect x="104" y="108" width="15" height="3" fill="#2b2b33" />
@@ -343,7 +343,7 @@ const goatTransform = (g: (typeof goats)[number]) =>
     {onTable.paths().map(p => <path d={p.d} fill={p.fill} />)}
     <rect x="153" y="127" width="7" height="1" fill="#8a8473" />
     <rect x="163" y="127" width="6" height="1" fill="#8a8473" />
-    <rect x="174" y="106" width="15" height="16" fill="#FFC20E" opacity="0.06" class="lib-glow" />
+    <g class="lib-glow"><rect x="174" y="106" width="15" height="16" fill="#FFC20E" opacity="0.06" /></g>
     <rect x="181" y="113" width="1" height="4" fill="#FFC20E" class="lib-candle" />
     <rect x="181" y="116" width="1" height="1" fill="#FFE7A8" />
 
@@ -378,7 +378,8 @@ const goatTransform = (g: (typeof goats)[number]) =>
 </div>
 
 <style>
-  /* Two flame frames trade places; the glow and candles step between two brightnesses. Nothing slides. */
+  /* Two flame frames trade places; the glow and candles step between two brightnesses. Nothing slides.
+     .lib-glow animates opacity, so put it on a wrapping <g> around a faint rect, never on the rect itself. */
   .lib-flame-a { animation: lib-flame-a 0.9s steps(1, end) infinite; }
   .lib-flame-b { opacity: 0; animation: lib-flame-b 0.9s steps(1, end) infinite; }
   @keyframes lib-flame-a { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
