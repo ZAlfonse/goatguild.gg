@@ -13,7 +13,8 @@
 // - `standing` says how solid it is. Upgrade it when Blizzard confirms something.
 // - When a trick is patched out, or a claim turns out wrong, the book burns: keep it and set `burned`.
 //   It moves to the ashes, where people can still read what used to be possible. Don't delete a book
-//   because it stopped working; only remove one that turns out to be common knowledge.
+//   because it stopped working; only remove one that turns out to be common knowledge or general advice
+//   (a list of boss names, "read up on the bosses", a tease with nothing to act on).
 // - Ids are permanent. Never reuse one.
 // - Each shelf shows the newest information first, by `dated`. When a newer source changes a book, update
 //   `dated` with it so the book moves back up.
@@ -63,8 +64,6 @@ const XP_POST: Source = { label: 'Blizzard: dungeon XP adjustment', url: 'https:
 const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wowforeverraid.com/barrow-deeps' };
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const WFR_TIER: Source = { label: 'wowforeverraid: tier 1 sets', url: 'https://wowforeverraid.com/news/wow-forever-tier-1-sets' };
-const CODEX_BD: Source = { label: 'WoW Forever Codex: Barrow Deeps', url: 'https://wowforevercodex.com/raids/barrow-deeps' };
-const CODEX_HS: Source = { label: 'WoW Forever Codex: Hyjal Summit', url: 'https://wowforevercodex.com/raids/hyjal-summit' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const SEEDED = '2026-12-05';
@@ -174,36 +173,6 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
-    id: 'bd-names',
-    shelf: 'barrow-deeps',
-    title: 'Read up on the eight before the night',
-    text: 'The raid\'s Legacy challenge lists Chillhowl (one datamine calls it Deepscar Matriarch), Elder Tangleclaw, Khalith the Dreadspinner, the Well of Sorrow, Amethrax, Del\'lynar Songwood, Ravus and Darlissa, and Sonya Darkhallow. Not a kill order.',
-    standing: 'datamined',
-    sources: [WFR_BD, CODEX_BD],
-    dated: '2026-12-04',
-    added: SEEDED,
-  },
-  {
-    id: 'bd-sonya',
-    shelf: 'barrow-deeps',
-    title: 'Expect Sonya Darkhallow last',
-    text: 'She is the only boss in the raid with her own kill statistic, which is usually how the final boss is marked.',
-    standing: 'datamined',
-    sources: [WFR_BD],
-    dated: '2026-12-04',
-    added: SEEDED,
-  },
-  {
-    id: 'bd-teases',
-    shelf: 'barrow-deeps',
-    title: 'Prepare for two spiders and a costly buff',
-    text: 'On the official podcast, lead encounter designer Michael Nuthals teased a fight built around a damage buff that comes at a cost, and a pair of spiders.',
-    standing: 'rumor',
-    sources: [WFR_BD],
-    dated: '2026-12-04',
-    added: SEEDED,
-  },
-  {
     id: 'bd-brooch',
     shelf: 'barrow-deeps',
     title: 'Plan for five bosses in week one',
@@ -215,16 +184,6 @@ export const tomes: Tome[] = [
   },
 
   // ---- Hyjal Summit ----
-  {
-    id: 'hs-names',
-    shelf: 'hyjal-summit',
-    title: 'Read up on the thirteen',
-    text: 'From the raid challenge Conqueror of the Wilds: Bandalar, Ancient of Decay, Time-Lost Battalion, Sylvestris Dusksong, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, and The Wild King. Not a kill order. Four of them have no spells in the files yet.',
-    standing: 'datamined',
-    sources: [WFR_HS, CODEX_HS],
-    dated: '2026-11-30',
-    added: SEEDED,
-  },
   {
     id: 'hs-wild-king',
     shelf: 'hyjal-summit',
@@ -251,16 +210,6 @@ export const tomes: Tome[] = [
     title: 'Save cooldowns for the frozen and the stunned',
     text: 'Elder Minderel\'s Crystallize freezes him for 10 seconds while he takes 25% more fire damage. Nythus the Dreambound\'s Dreamless Waking stuns him for 10 seconds at double damage taken.',
     standing: 'datamined',
-    sources: [WFR_HS],
-    dated: '2026-11-30',
-    added: SEEDED,
-  },
-  {
-    id: 'hs-crocolisk',
-    shelf: 'hyjal-summit',
-    title: 'Watch for the spirit leaving the crocolisk',
-    text: 'Blizzard\'s lead encounter designer described a boss whose possessing spirit pops out of an undead crocolisk. The name fits Gharalis the Abyssal, who has a spell called Unstable Possession. Blizzard hasn\'t said.',
-    standing: 'rumor',
     sources: [WFR_HS],
     dated: '2026-11-30',
     added: SEEDED,

@@ -97,7 +97,8 @@ way to level, a run worth doing, a trick, a fight to prepare for. You have WebSe
   empty shelf is fine.
 - **The test for every book: would a goat do something different tonight after reading it?** Be
   concrete: name the quest, the mob, the zone, the level, the number, the class, the pull. "Read up on
-  the bosses" or a list of names fails the test; "Interrupt X's Y, it one-shots the healer" passes.
+  the bosses", a list of names, or a tease with nothing to act on fails the test (those were removed
+  from the shelves; don't bring them back); "Interrupt X's Y, it one-shots the healer" passes.
   Prefer what players measured and argued out over what a guide restates. When an existing book is
   vague, sharpen it with what you've found (same id, new `dated`) rather than adding a second one.
   After Dec 9, kill threads and their comments are the best source the raid shelves will get.
