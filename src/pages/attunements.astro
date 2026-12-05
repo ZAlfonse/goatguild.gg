@@ -1,0 +1,254 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { raidGuides, ATTUNEMENT_SOURCE, type Faction, type StepGroup, type Step } from '../data/attunements';
+import { guild } from '../data/guild';
+
+const defaultFaction: Faction = guild.faction.toLowerCase() === 'alliance' ? 'alliance' : 'horde';
+const factions: Faction[] = ['horde', 'alliance'];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Each raid as a list of blocks, one per faction when the chain differs
+const raids = raidGuides.map(r => ({
+  ...r,
+  blocks: Array.isArray(r.groups)
+    ? [{ faction: null as Faction | null, groups: r.groups }]
+    : factions.map(f => ({ faction: f as Faction | null, groups: (r.groups as Record<Faction, StepGroup[]>)[f] })),
+}));
+
+const tagLabel: Record<NonNullable<Step['tags']>[number], string> = {
+  dungeon: 'Dungeon',
+  elite: 'Elite',
+  group: 'Bring friends',
+  travel: 'Travel',
+};
+---
+
+<Layout title="Raid Attunements" description="Step-by-step attunement checklists for the WoW: Forever raids. Progress saves in your browser.">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
+    <p class="eyebrow mb-3">WoW: Forever</p>
+    <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">Attunements</h1>
+    <p class="text-base md:text-lg text-gray-300 max-w-2xl mb-2">
+      What each raid asks of you before it lets you in, one step at a time. Click a step when it's done.
+    </p>
+    <p class="text-sm text-gray-400 max-w-2xl mb-8">
+      Progress saves in this browser only. Nobody else sees it, including the officers.
+    </p>
+
+    <div class="panel p-4 sm:p-5 flex flex-wrap items-center gap-x-6 gap-y-3" data-att-toolbar>
+      <div class="flex items-center gap-3">
+        <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500">Faction</span>
+        <div class="flex" role="radiogroup" aria-label="Faction">
+          {factions.map(f => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={f === defaultFaction ? 'true' : 'false'}
+              data-faction-btn={f}
+              class="faction-btn font-display text-sm px-4 py-1.5"
+            >{cap(f)}</button>
+          ))}
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Raids">
+        {raids.map(r => (
+          <a href={`#${r.key}`} class="group flex items-center gap-2 text-gray-300 hover:text-goat-gold">
+            <span class="font-medium">{r.name}</span>
+            <span class="tabular-nums text-xs text-gray-500 group-hover:text-goat-gold" data-raid-count={r.key}></span>
+          </a>
+        ))}
+      </nav>
+      <button type="button" class="ml-auto text-xs text-gray-500 hover:text-goat-gold underline underline-offset-4 decoration-dotted" data-att-reset>
+        Clear all progress
+      </button>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-10">
+    {raids.map(r => (
+      <article id={r.key} class="panel overflow-hidden scroll-mt-24 reveal" data-raid={r.key}>
+        <header class="px-5 py-4 border-b-2 border-midnight-600">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="section-title text-2xl">{r.name}</h2>
+            <span class="text-sm text-gray-400">{r.size} players · {r.bosses} {r.bosses === 1 ? 'boss' : 'bosses'} · {r.where}</span>
+          </div>
+          <p class="text-sm text-gray-300 mt-2">{r.summary}</p>
+          <div class="flex items-center gap-3 mt-3">
+            <div class="flex-1 pixel-track h-3">
+              <div class="pixel-fill bg-goat-gold transition-[width] duration-300" style="width: 0%" data-raid-bar></div>
+            </div>
+            <span class="text-xs tabular-nums text-gray-400 w-20 text-right" data-raid-text></span>
+          </div>
+          <p class="hidden text-sm text-goat-gold mt-2" data-raid-done>Attuned. The door is open.</p>
+        </header>
+
+        {r.blocks.map(b => (
+          <div data-faction={b.faction ?? undefined} class:list={[b.faction && b.faction !== defaultFaction && 'hidden']}>
+            {b.faction && (
+              <p class="px-5 pt-4 font-pixel text-[10px] uppercase tracking-wider text-gray-500">{cap(b.faction)} chain</p>
+            )}
+            {b.groups.map((g, gi) => (
+              <div class="px-5 pt-4 pb-2">
+                <h3 class="font-display text-sm text-gray-400 mb-2">
+                  <span class="tabular-nums text-gray-600 mr-2">{gi + 1}.</span>{g.label}
+                </h3>
+                <ol class="space-y-1.5">
+                  {g.steps.map(s => (
+                    <li>
+                      <label class="att-step group flex items-start gap-3 px-3 py-2.5 cursor-pointer bg-midnight-900/40 hover:bg-midnight-600/40 transition-colors">
+                        <input type="checkbox" class="peer sr-only" data-step={s.id} />
+                        <span class="att-box mt-0.5 shrink-0" aria-hidden="true"></span>
+                        <span class="min-w-0 flex-1">
+                          <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span class="att-title font-medium text-gray-100">{s.title}</span>
+                            {s.where && <span class="text-xs text-gray-500">{s.where}</span>}
+                            {s.tags?.map(t => (
+                              <span class={`tag ${t === 'dungeon' ? 'bg-accent-purple/15 text-accent-purple' : t === 'elite' ? 'bg-goat-gold/10 text-goat-gold' : t === 'group' ? 'bg-accent-blue/15 text-accent-blue' : 'bg-midnight-600 text-gray-400'}`}>{tagLabel[t]}</span>
+                            ))}
+                            <span class="att-next tag bg-goat-gold text-midnight-900 hidden">Next</span>
+                          </span>
+                          <span class="att-detail block text-sm text-gray-400 mt-0.5">{s.detail}</span>
+                          {s.classic && (
+                            <span class="att-detail block text-xs text-gray-500 mt-1"><span class="text-gray-400">In the original game:</span> {s.classic}</span>
+                          )}
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        ))}
+        <div class="h-3"></div>
+      </article>
+    ))}
+
+    <p class="text-xs text-gray-500 px-1 max-w-3xl">
+      Quest names and order are from Blizzard's <a href={ATTUNEMENT_SOURCE} target="_blank" rel="noopener noreferrer" class="link">Dec 3 raid article</a>.
+      Lines marked "In the original game" are how it worked in 2005. Forever may have changed them, and if it has, the herd will find out the long way.
+    </p>
+  </section>
+</Layout>
+
+<script>
+  const KEY = 'goatguild.attunements.v1';
+  type Saved = { faction?: 'horde' | 'alliance'; done: string[] };
+
+  const load = (): Saved => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) ?? '');
+      return { faction: v.faction, done: Array.isArray(v.done) ? v.done : [] };
+    } catch {
+      return { done: [] };
+    }
+  };
+  const state = load();
+  const done = new Set(state.done);
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ faction: state.faction, done: [...done] }));
+    } catch {
+      // Private mode or storage full: the page still works, it just forgets.
+    }
+  };
+
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('input[data-step]')];
+
+  const visible = (el: Element) => !el.closest('[data-faction].hidden');
+
+  const render = () => {
+    for (const b of boxes) b.checked = done.has(b.dataset.step!);
+    document.querySelectorAll<HTMLElement>('[data-raid]').forEach(raid => {
+      const key = raid.dataset.raid!;
+      const mine = [...raid.querySelectorAll<HTMLInputElement>('input[data-step]')].filter(visible);
+      const n = mine.filter(b => b.checked).length;
+      const pct = mine.length ? Math.round((n / mine.length) * 100) : 0;
+      raid.querySelector<HTMLElement>('[data-raid-bar]')!.style.width = `${pct}%`;
+      raid.querySelector<HTMLElement>('[data-raid-text]')!.textContent = `${n} of ${mine.length}`;
+      raid.querySelector<HTMLElement>('[data-raid-done]')!.classList.toggle('hidden', n < mine.length || !mine.length);
+      const count = document.querySelector<HTMLElement>(`[data-raid-count="${key}"]`);
+      if (count) count.textContent = n === mine.length ? 'done' : `${n}/${mine.length}`;
+      // Mark the first open step in each raid
+      raid.querySelectorAll('.att-next').forEach(t => t.classList.add('hidden'));
+      mine.find(b => !b.checked)?.closest('label')?.querySelector('.att-next')?.classList.remove('hidden');
+    });
+  };
+
+  const setFaction = (f: 'horde' | 'alliance') => {
+    document.querySelectorAll<HTMLElement>('[data-faction]').forEach(el => el.classList.toggle('hidden', el.dataset.faction !== f));
+    document.querySelectorAll<HTMLElement>('[data-faction-btn]').forEach(btn =>
+      btn.setAttribute('aria-checked', String(btn.dataset.factionBtn === f)),
+    );
+  };
+
+  if (state.faction) setFaction(state.faction);
+  render();
+
+  document.querySelectorAll<HTMLElement>('[data-faction-btn]').forEach(btn =>
+    btn.addEventListener('click', () => {
+      state.faction = btn.dataset.factionBtn as 'horde' | 'alliance';
+      setFaction(state.faction);
+      save();
+      render();
+    }),
+  );
+
+  for (const b of boxes) {
+    b.addEventListener('change', () => {
+      // The same step can appear twice (shared Onyxia prep); keep both copies in step
+      if (b.checked) done.add(b.dataset.step!);
+      else done.delete(b.dataset.step!);
+      save();
+      render();
+    });
+  }
+
+  document.querySelector('[data-att-reset]')?.addEventListener('click', () => {
+    if (!confirm('Clear every checked step on this page?')) return;
+    done.clear();
+    save();
+    render();
+  });
+</script>
+
+<style>
+  .faction-btn {
+    @apply text-gray-400 bg-midnight-900 transition-colors;
+    box-shadow: inset 0 0 0 2px theme('colors.midnight.600');
+  }
+  .faction-btn:hover { @apply text-gray-100; }
+  .faction-btn[aria-checked='true'] {
+    @apply bg-goat-gold text-midnight-900;
+    box-shadow: inset 0 0 0 2px theme('colors.goat.gold');
+  }
+  .faction-btn:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 2px; }
+
+  /* Pixel checkbox: an empty notched square, gold with a pixel check when done */
+  .att-box {
+    width: 20px;
+    height: 20px;
+    background: theme('colors.midnight.900');
+    box-shadow: inset 0 0 0 2px theme('colors.midnight.400');
+    position: relative;
+  }
+  .att-step:hover .att-box { box-shadow: inset 0 0 0 2px theme('colors.goat.gold-dark'); }
+  .peer:checked ~ .att-box { background: theme('colors.goat.gold'); box-shadow: inset 0 0 0 2px theme('colors.goat.gold'); }
+  .peer:checked ~ .att-box::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 10px;
+    width: 2px;
+    height: 2px;
+    background: theme('colors.midnight.900');
+    box-shadow:
+      2px 2px 0 theme('colors.midnight.900'),
+      4px 0 0 theme('colors.midnight.900'),
+      6px -2px 0 theme('colors.midnight.900'),
+      8px -4px 0 theme('colors.midnight.900'),
+      10px -6px 0 theme('colors.midnight.900');
+  }
+  .peer:focus-visible ~ .att-box { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 2px; }
+  .peer:checked ~ span .att-title { @apply text-gray-500 line-through decoration-goat-gold/60; }
+  .peer:checked ~ span .att-detail { @apply text-gray-600; }
+</style>

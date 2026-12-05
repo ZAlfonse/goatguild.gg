@@ -49,14 +49,15 @@ const pageTitle = title === guild.name ? title : `${title} | ${guild.name}`;
         <div class="flex items-center justify-between h-16">
           <a href="/" class="group flex items-center gap-3">
             <img src="/images/pixel goat small.png" alt="" class="w-8 h-8 pixelated transition-transform duration-150 group-hover:-translate-y-0.5" />
-            <span class="font-display font-semibold text-xl text-goat-gold tracking-wide">{guild.name}</span>
+            <span class="font-display font-semibold text-xl text-goat-gold tracking-wide whitespace-nowrap">{guild.name}</span>
           </a>
-          <nav class="hidden md:flex items-center gap-7 font-display text-[15px]">
+          <nav class="hidden md:flex items-center gap-4 lg:gap-7 whitespace-nowrap font-display text-sm lg:text-[15px]">
             <a href="/#leveling" class="nav-link">Leveling</a>
             <a href="/#news" class="nav-link">News</a>
             <a href="/#retail" class="nav-link">Retail</a>
             <a href="/wow-forever" class="nav-link">Roster</a>
             <a href="/raid-team" class="nav-link">Raid team</a>
+            <a href="/attunements" class="nav-link">Attunements</a>
             <a href={guild.discordLink} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
               Discord
             </a>
@@ -77,6 +78,7 @@ const pageTitle = title === guild.name ? title : `${title} | ${guild.name}`;
           <a href="/#retail" class="block py-2 text-gray-300 hover:text-goat-gold">Retail</a>
           <a href="/wow-forever" class="block py-2 text-gray-300 hover:text-goat-gold">Roster</a>
           <a href="/raid-team" class="block py-2 text-gray-300 hover:text-goat-gold">Raid team</a>
+          <a href="/attunements" class="block py-2 text-gray-300 hover:text-goat-gold">Attunements</a>
           <a href={guild.discordLink} target="_blank" rel="noopener noreferrer" class="btn btn-gold w-[calc(100%-6px)] mt-2">Join the Discord</a>
         </div>
       </div>
