@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T02:17:19.030Z",
+  "updatedAt": "2026-12-05T03:17:17.906Z",
   "maxLevel": 60,
   "members": [
     {
@@ -63,7 +63,7 @@
       "level": 58,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-04T21:35:23.000Z",
+      "lastLogin": "2026-12-05T02:26:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T12:17:19.386Z"
@@ -74,7 +74,7 @@
       "level": 58,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-11-29T10:47:13.000Z",
+      "lastLogin": "2026-12-05T02:27:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T08:17:17.509Z"
@@ -140,7 +140,7 @@
       "level": 50,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-04T04:50:49.000Z",
+      "lastLogin": "2026-12-05T03:08:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-02T04:25:43.000Z"
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-05T01:22:31.000Z",
+      "lastLogin": "2026-12-05T03:07:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -271,7 +271,7 @@
       "level": 52,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-04T23:56:48.000Z",
+      "lastLogin": "2026-12-05T03:12:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-04T16:27:38.000Z"
@@ -537,6 +537,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-05T03:08:52.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "achievement": "Explore Moonglade"
+    },
     {
       "type": "achievement",
       "at": "2026-12-05T01:32:00.000Z",
@@ -2423,16 +2430,6 @@
       "classId": 8,
       "from": 38,
       "to": 39
-    },
-    {
-      "type": "level",
-      "at": "2026-11-26T08:17:22.948Z",
-      "approx": true,
-      "after": "2026-11-26T07:17:20.388Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 38,
-      "to": 39
     }
   ],
   "explored": [
@@ -3165,6 +3162,11 @@
       "name": "Ten Zion",
       "zone": "Moonglade",
       "at": "2026-12-04T10:56:46.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "zone": "Moonglade",
+      "at": "2026-12-05T03:08:52.000Z"
     }
   ],
   "history": {
