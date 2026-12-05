@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T19:17:21.782Z",
+  "updatedAt": "2026-12-05T20:17:23.473Z",
   "maxLevel": 60,
   "members": [
     {
@@ -137,13 +137,13 @@
     {
       "name": "Krazykiller Forever",
       "slug": "krazykiller-forever",
-      "level": 52,
+      "level": 53,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-05T18:03:26.000Z",
+      "lastLogin": "2026-12-05T19:58:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T09:17:19.621Z"
+      "lastLevelUp": "2026-12-05T19:58:05.000Z"
     },
     {
       "name": "De Bank",
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-05T06:48:00.000Z",
+      "lastLogin": "2026-12-05T19:33:37.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-05T06:10:21.000Z",
+      "lastLogin": "2026-12-05T19:37:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -537,6 +537,14 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-05T19:58:05.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "from": 52,
+      "to": 53
+    },
     {
       "type": "level",
       "at": "2026-12-05T16:17:21.167Z",
@@ -2422,16 +2430,6 @@
       "classId": 5,
       "from": 34,
       "to": 35
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T04:17:17.292Z",
-      "approx": true,
-      "after": "2026-11-27T03:17:21.842Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "from": 11,
-      "to": 13
     }
   ],
   "explored": [
@@ -3873,7 +3871,7 @@
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
       "Thomans Zu": 24,
-      "Krazykiller Forever": 52,
+      "Krazykiller Forever": 53,
       "De Bank": 1,
       "Pryme Priest": 21,
       "Alder Stormhide": 49,
