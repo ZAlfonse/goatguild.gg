@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:17:23.473Z",
+  "updatedAt": "2026-12-05T21:17:20.527Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-05T04:58:34.000Z",
+      "lastLogin": "2026-12-05T21:14:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -537,6 +537,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-05T21:14:30.000Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "item": {
+        "id": 22339,
+        "name": "Rune Band of Wizardry",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-05T19:58:05.000Z",
@@ -2420,16 +2436,6 @@
       "classId": 4,
       "from": 49,
       "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T04:17:17.292Z",
-      "approx": true,
-      "after": "2026-11-27T03:17:21.842Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 34,
-      "to": 35
     }
   ],
   "explored": [

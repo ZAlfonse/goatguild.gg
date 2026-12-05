@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:17:23.473Z",
+  "updatedAt": "2026-12-05T21:17:20.527Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-04T19:17:30.341Z",
@@ -5060,7 +5060,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-05T05:17:27.043Z",
+      "checkedAt": "2026-12-05T21:17:20.527Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -5090,9 +5090,9 @@
         },
         {
           "slot": "NECK",
-          "id": 16787,
-          "name": "Amulet of Draconic Subversion",
-          "quality": "COMMON",
+          "id": 279833,
+          "name": "Courier's Clasp",
+          "quality": "RARE",
           "inv": "NECK"
         },
         {
@@ -5156,8 +5156,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 270081,
-          "name": "Purified Ring",
+          "id": 22339,
+          "name": "Rune Band of Wizardry",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -5282,8 +5282,8 @@
         "title": "Arcane Mage",
         "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
         "updated": "2026-12-01",
-        "have": 1,
-        "alt": 6,
+        "have": 2,
+        "alt": 7,
         "total": 16,
         "slots": [
           {
@@ -5331,11 +5331,11 @@
                 "source": "Sunken Temple Mage Quest"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16787,
-              "name": "Amulet of Draconic Subversion",
-              "quality": "COMMON"
+              "id": 279833,
+              "name": "Courier's Clasp",
+              "quality": "RARE"
             }
           },
           {
@@ -5544,9 +5544,9 @@
           },
           {
             "label": "Ring",
-            "id": 272406,
-            "name": "Channeler's Ring",
-            "source": "75 Tarnished Undermine Real",
+            "id": 22339,
+            "name": "Rune Band of Wizardry",
+            "source": "Lord Valthalak - Blackrock Spire",
             "alternatives": [
               {
                 "name": "Jereman's Bauble",
@@ -5561,18 +5561,18 @@
                 "source": "Darkmaster Gandling - Scholomance"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 270081,
-              "name": "Purified Ring",
+              "id": 22339,
+              "name": "Rune Band of Wizardry",
               "quality": "RARE"
             }
           },
           {
             "label": "Ring",
-            "id": 12545,
-            "name": "Eye of Orgrimmar",
-            "source": "The Princess's Surprise The Princess Saved?",
+            "id": 272406,
+            "name": "Channeler's Ring",
+            "source": "75 Tarnished Undermine Real",
             "alternatives": [
               {
                 "name": "Jereman's Bauble",
@@ -5799,7 +5799,8 @@
                 "bis": false,
                 "source": "Thrall Needs to Know Shaw Needs To Know",
                 "icon": "inv_jewelry_necklace_15",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 20037,
@@ -6391,7 +6392,8 @@
                 "bis": true,
                 "source": "Lord Valthalak - Blackrock Spire",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 275738,
@@ -6764,7 +6766,7 @@
         "offSpec": {
           "list": "mage/frost",
           "title": "Frost Mage",
-          "have": 1,
+          "have": 2,
           "alt": 5,
           "total": 16
         }
@@ -8682,6 +8684,11 @@
       "icon": "inv_jewelry_ring_33",
       "quality": "RARE"
     },
+    "22339": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_ring_35",
+      "quality": "RARE"
+    },
     "22403": {
       "ilvl": 61,
       "icon": "inv_jewelry_necklace_10",
@@ -9049,6 +9056,16 @@
     }
   },
   "log": [
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 22339,
+      "item": "Rune Band of Wizardry",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "bis": true,
+      "at": "2026-12-05T21:14:30.000Z"
+    },
     {
       "name": "Evil Zebra",
       "classId": 4,
@@ -9746,8 +9763,8 @@
         4
       ],
       "Torcula Sinus": [
-        7,
-        1
+        9,
+        2
       ],
       "Evil Zebra": [
         3,
