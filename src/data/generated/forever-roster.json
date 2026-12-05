@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T01:17:24.680Z",
+  "updatedAt": "2026-12-05T02:17:19.030Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 46,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-03T09:30:18.000Z",
+      "lastLogin": "2026-12-05T02:03:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-02T04:32:50.910Z"
@@ -85,7 +85,7 @@
       "level": 54,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-05T00:19:35.000Z",
+      "lastLogin": "2026-12-05T01:20:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-03T03:39:30.000Z"
@@ -227,7 +227,7 @@
       "level": 34,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-02T02:09:31.000Z",
+      "lastLogin": "2026-12-05T01:47:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T08:17:17.257Z"
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-05T00:43:21.000Z",
+      "lastLogin": "2026-12-05T01:22:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -282,7 +282,7 @@
       "level": 10,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-05T01:10:17.000Z",
+      "lastLogin": "2026-12-05T01:39:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T23:46:04.000Z"
@@ -466,7 +466,7 @@
       "level": 12,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-05T01:11:43.000Z",
+      "lastLogin": "2026-12-05T01:35:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
@@ -537,6 +537,20 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-05T01:32:00.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "achievement": "Journeyman Tailor"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-05T01:32:00.000Z",
+      "name": "Yeti Wintermane",
+      "classId": 11,
+      "achievement": "Journeyman Tailor"
+    },
     {
       "type": "level",
       "at": "2026-12-05T01:17:24.680Z",
@@ -2419,26 +2433,6 @@
       "classId": 7,
       "from": 38,
       "to": 39
-    },
-    {
-      "type": "level",
-      "at": "2026-11-26T08:17:22.948Z",
-      "approx": true,
-      "after": "2026-11-26T07:17:20.388Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 31,
-      "to": 32
-    },
-    {
-      "type": "level",
-      "at": "2026-11-26T08:17:22.948Z",
-      "approx": true,
-      "after": "2026-11-26T07:17:20.388Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 17,
-      "to": 18
     }
   ],
   "explored": [
