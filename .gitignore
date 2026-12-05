@@ -26,3 +26,6 @@ yarn-error.log*
 
 # Astro
 .astro/
+
+# Reddit threads gathered for the curator (scripts/fetch-reddit.mjs)
+.reddit-digest/

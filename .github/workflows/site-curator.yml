@@ -45,6 +45,16 @@ jobs:
         id: today
         run: echo "date=$(TZ=America/New_York date '+%A, %B %-d, %Y')" >> "$GITHUB_OUTPUT"
 
+      # Reddit blocks anonymous server requests and Claude's web fetch, so the threads and their
+      # comments are read here with an app-only API token and left for the curator in a git-ignored
+      # file. Without the two secrets it writes a note saying so, and the curator carries on.
+      - name: Gather Reddit threads for the Dark Library
+        continue-on-error: true
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: node scripts/fetch-reddit.mjs
+
       - name: Let Claude curate the site
         id: claude
         uses: anthropics/claude-code-action@v1
@@ -58,6 +68,8 @@ jobs:
             Today is ${{ steps.today.outputs.date }}. Read .github/site-curator.md and follow it exactly.
             Then read .github/site-curator-log.md and the generated data, decide whether the site
             should change today, and make the changes (or none).
+            This week's Reddit threads and their top comments are in .reddit-digest/reddit.json,
+            for the Dark Library.
           # File tools, the build, and read-only web access (for the Dark Library's tips and rumors).
           # No shell, no git. The workflow below commits and opens the PR, so the AI never holds
           # push access itself, and a human reviews whatever it brings back from the web.
