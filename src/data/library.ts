@@ -60,26 +60,14 @@ export const standings: Record<Standing, { label: string; note: string }> = {
 
 // Sources used more than once
 const HOTFIXES: Source = { label: 'Blizzard: WoW: Forever hotfixes', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-4-2026/2403040' };
-const XP_POST: Source = { label: 'Blizzard: dungeon XP adjustment', url: 'https://us.forums.blizzard.com/en/wow/t/player-level-dungeon-xp-adjustment-november-14/2416343' };
 const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wowforeverraid.com/barrow-deeps' };
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
-const WFR_TIER: Source = { label: 'wowforeverraid: tier 1 sets', url: 'https://wowforeverraid.com/news/wow-forever-tier-1-sets' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const SEEDED = '2026-12-05';
 
 export const tomes: Tome[] = [
   // ---- Leveling ----
-  {
-    id: 'lvl-level-band',
-    shelf: 'leveling',
-    title: 'Keep dungeon groups within 12 levels of the enemies',
-    text: 'A dungeon enemy gives nobody in the party experience if anyone is more than 12 levels above it. One high friend costs the whole group its kills.',
-    standing: 'confirmed',
-    sources: [XP_POST, HOTFIXES],
-    dated: '2026-11-15',
-    added: SEEDED,
-  },
   {
     id: 'lvl-no-carries',
     shelf: 'leveling',
@@ -150,16 +138,6 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
-  {
-    id: 'raid-tier-split',
-    shelf: 'raids',
-    title: 'Run all three raids for tier, and disenchant the rest',
-    text: 'The tier one set is split across all three raids, and item levels are about the same at 10, 20, and 40 players. Disenchanted Barrow Deeps and Hyjal gear gives Malleable Essence of Nature, which goes into crafted pieces.',
-    standing: 'reported',
-    sources: [WFR_TIER],
-    dated: '2026-11-30',
-    added: SEEDED,
-  },
   {
     id: 'raid-world-buffs',
     shelf: 'raids',
