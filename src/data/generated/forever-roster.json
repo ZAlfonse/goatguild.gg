@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T08:17:21.991Z",
+  "updatedAt": "2026-12-05T09:17:19.621Z",
   "maxLevel": 60,
   "members": [
     {
@@ -60,24 +60,24 @@
     {
       "name": "Zet Blade",
       "slug": "zet-blade",
-      "level": 58,
+      "level": 59,
       "classId": 1,
       "rank": 3,
       "lastLogin": "2026-12-05T06:56:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T12:17:19.386Z"
+      "lastLevelUp": "2026-12-05T09:17:19.621Z"
     },
     {
       "name": "Lia Valentine",
       "slug": "lia-valentine",
-      "level": 58,
+      "level": 59,
       "classId": 3,
       "rank": 3,
       "lastLogin": "2026-12-05T06:58:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-29T08:17:17.509Z"
+      "lastLevelUp": "2026-12-05T09:17:19.621Z"
     },
     {
       "name": "Bloolust Jadebreaker",
@@ -137,13 +137,13 @@
     {
       "name": "Krazykiller Forever",
       "slug": "krazykiller-forever",
-      "level": 51,
+      "level": 52,
       "classId": 1,
       "rank": 3,
       "lastLogin": "2026-12-05T07:23:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T05:17:27.043Z"
+      "lastLevelUp": "2026-12-05T09:17:19.621Z"
     },
     {
       "name": "De Bank",
@@ -323,13 +323,13 @@
     {
       "name": "Evil Zebra",
       "slug": "evil-zebra",
-      "level": 59,
+      "level": 60,
       "classId": 4,
       "rank": 4,
       "lastLogin": "2026-12-05T06:21:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T05:17:27.043Z"
+      "lastLevelUp": "2026-12-05T09:17:19.621Z"
     },
     {
       "name": "Hilla Kelkin",
@@ -496,13 +496,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 37,
+      "level": 38,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-05T05:23:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-05T01:17:24.680Z"
+      "lastLevelUp": "2026-12-05T09:17:19.621Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -537,6 +537,56 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-05T09:17:19.621Z",
+      "approx": true,
+      "after": "2026-12-05T08:17:21.991Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-05T09:17:19.621Z",
+      "approx": true,
+      "after": "2026-12-05T08:17:21.991Z",
+      "name": "Lia Valentine",
+      "classId": 3,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-05T09:17:19.621Z",
+      "approx": true,
+      "after": "2026-12-05T08:17:21.991Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "from": 51,
+      "to": 52
+    },
+    {
+      "type": "level",
+      "at": "2026-12-05T09:17:19.621Z",
+      "approx": true,
+      "after": "2026-12-05T08:17:21.991Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-05T09:17:19.621Z",
+      "approx": true,
+      "after": "2026-12-05T08:17:21.991Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 37,
+      "to": 38
+    },
     {
       "type": "level",
       "at": "2026-12-05T05:17:27.043Z",
@@ -2380,56 +2430,6 @@
       "classId": 8,
       "from": 33,
       "to": 34
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T00:17:19.605Z",
-      "approx": true,
-      "after": "2026-11-26T23:17:17.478Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "from": 55,
-      "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T00:17:19.605Z",
-      "approx": true,
-      "after": "2026-11-26T23:17:17.478Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 40,
-      "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T00:17:19.605Z",
-      "approx": true,
-      "after": "2026-11-26T23:17:17.478Z",
-      "name": "Tensor Fang",
-      "classId": 11,
-      "from": 24,
-      "to": 25
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T00:17:19.605Z",
-      "approx": true,
-      "after": "2026-11-26T23:17:17.478Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 32,
-      "to": 33
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T00:17:19.605Z",
-      "approx": true,
-      "after": "2026-11-26T23:17:17.478Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 33,
-      "to": 34
     }
   ],
   "explored": [
@@ -3859,14 +3859,14 @@
       "Turb Low": 46,
       "Malanyr Malafjar": 23,
       "Mako Blade": 37,
-      "Zet Blade": 58,
-      "Lia Valentine": 58,
+      "Zet Blade": 59,
+      "Lia Valentine": 59,
       "Bloolust Jadebreaker": 55,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
       "Thomans Zu": 24,
-      "Krazykiller Forever": 51,
+      "Krazykiller Forever": 52,
       "De Bank": 1,
       "Pryme Priest": 21,
       "Alder Stormhide": 49,
@@ -3883,7 +3883,7 @@
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 49,
       "Blump Trickel": 28,
-      "Evil Zebra": 59,
+      "Evil Zebra": 60,
       "Hilla Kelkin": 37,
       "Zen Fuzz": 38,
       "Damelia Shadowbourn": 24,
@@ -3899,7 +3899,7 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 10,
-      "Ketchup Tom": 37,
+      "Ketchup Tom": 38,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Harvey Birdshaman": 6
