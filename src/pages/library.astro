@@ -1,0 +1,141 @@
+---
+// The Dark Library: tips, rumors, and early findings about WoW: Forever, one shelf per topic, each entry
+// marked with how far to trust it. Entries live in src/data/library.ts; the daily curator adds to them.
+import Layout from '../layouts/Layout.astro';
+import LibraryScene from '../components/LibraryScene.astro';
+import { tomes, shelves, standings, type Standing, type Tome } from '../data/library';
+import { foreverRoster } from '../data/foreverRoster';
+
+const ORDER: Standing[] = ['confirmed', 'datamined', 'reported', 'rumor'];
+const TAG: Record<Standing, string> = {
+  confirmed: 'bg-goat-gold text-midnight-900',
+  datamined: 'bg-midnight-400 text-goat-moon',
+  reported: 'bg-midnight-600 text-gray-200',
+  rumor: 'text-gray-400 outline outline-1 outline-dashed outline-midnight-400 -outline-offset-1',
+};
+
+// "New" means shelved in the last three days before the build's data. The first shelving doesn't count.
+const SEEDED = '2026-12-05';
+const buildDay = (foreverRoster?.updatedAt ?? new Date().toISOString()).slice(0, 10);
+const isNew = (t: Tome) => t.added > SEEDED && (Date.parse(buildDay) - Date.parse(t.added)) / 864e5 < 3;
+
+const open = tomes.filter(t => !t.disproven);
+const backRoom = tomes.filter(t => t.disproven);
+const byShelf = shelves.map(s => ({
+  ...s,
+  tomes: open
+    .filter(t => t.shelf === s.key)
+    .sort((a, b) => ORDER.indexOf(a.standing) - ORDER.indexOf(b.standing)),
+}));
+const counts = Object.fromEntries(ORDER.map(s => [s, open.filter(t => t.standing === s).length])) as Record<Standing, number>;
+const lastAdded = tomes.reduce((d, t) => (t.added > d ? t.added : d), '');
+const lastChecked = tomes.reduce((d, t) => ((t.checked ?? t.added) > d ? (t.checked ?? t.added) : d), '');
+
+const fmtDay = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const shelfName = Object.fromEntries(shelves.map(s => [s.key, s.name]));
+---
+
+<Layout title="The Dark Library" description="Tips, rumors, and early findings about WoW: Forever leveling, dungeons, and raids, each marked with how far to trust it.">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
+    <p class="eyebrow mb-3">WoW: Forever</p>
+    <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">The Dark Library</h1>
+    <p class="text-base md:text-lg text-gray-300 max-w-2xl mb-2">
+      Leveling tips, dungeon notes, and what is known about the raids, gathered from around the web and shelved by how far to trust it.
+    </p>
+    <p class="text-sm text-gray-400 max-w-2xl mb-8">
+      Every entry cites its source. Most of the paper in here is unverified. Mind the torches.
+    </p>
+
+    <LibraryScene />
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+    <div class="panel p-4 sm:p-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {ORDER.map(s => (
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class={`tag ${TAG[s]}`}>{standings[s].label}</span>
+              <span class="tabular-nums text-sm text-gray-400">{counts[s]}</span>
+            </div>
+            <p class="text-xs text-gray-400 leading-snug">{standings[s].note}</p>
+          </div>
+        ))}
+      </div>
+      <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm mt-5 pt-4 border-t-2 border-midnight-600" aria-label="Shelves">
+        {byShelf.map(s => (
+          <a href={`#${s.key}`} class="group flex items-center gap-2 text-gray-300 hover:text-goat-gold">
+            <span class="font-medium">{s.name}</span>
+            <span class="tabular-nums text-xs text-gray-500 group-hover:text-goat-gold">{s.tomes.length}</span>
+          </a>
+        ))}
+        <a href="#back-room" class="group flex items-center gap-2 text-gray-500 hover:text-goat-gold">
+          <span>The back room</span>
+          <span class="tabular-nums text-xs">{backRoom.length}</span>
+        </a>
+        <span class="ml-auto text-xs text-gray-500">Last shelved {fmtDay(lastAdded)}{lastChecked > lastAdded && <>, checked {fmtDay(lastChecked)}</>}</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12 pb-16">
+    {byShelf.map(s => (
+      <div id={s.key} class="scroll-mt-24 reveal">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+          <h2 class="section-title text-2xl">{s.name}</h2>
+          <span class="text-sm text-gray-400">{s.blurb}</span>
+        </div>
+        {s.tomes.length === 0 ? (
+          <p class="text-sm text-gray-500">An empty shelf. Nothing worth repeating yet.</p>
+        ) : (
+          <div class="grid md:grid-cols-2 gap-4">
+            {s.tomes.map(t => (
+              <article id={t.id} class="panel panel-inset p-4 flex flex-col scroll-mt-24">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class={`tag ${TAG[t.standing]}`} title={standings[t.standing].note}>{standings[t.standing].label}</span>
+                  {isNew(t) && <span class="font-pixel text-[10px] uppercase tracking-wider text-goat-gold">New</span>}
+                </div>
+                <h3 class="font-display text-lg text-gray-100 leading-snug mb-1.5">{t.title}</h3>
+                <p class="text-sm text-gray-300 leading-relaxed mb-3">{t.text}</p>
+                <p class="mt-auto text-xs text-gray-500">
+                  {t.sources.map((src, i) => (
+                    <span>
+                      <a href={src.url} class="hover:text-goat-gold underline decoration-dotted underline-offset-4"
+                        {...(src.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{src.label}</a>{i < t.sources.length - 1 && <span class="mx-1.5" aria-hidden="true">/</span>}
+                    </span>
+                  ))}
+                  <span class="text-gray-600"> · shelved {fmtDay(t.added)}</span>
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+
+    <div id="back-room" class="scroll-mt-24 reveal">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+        <h2 class="section-title text-2xl">The back room</h2>
+        <span class="text-sm text-gray-400">Things the library believed for a while.</span>
+      </div>
+      {backRoom.length === 0 ? (
+        <p class="text-sm text-gray-500">Nothing here has been proven wrong yet. Give it a week.</p>
+      ) : (
+        <div class="grid md:grid-cols-2 gap-4">
+          {backRoom.map(t => (
+            <article id={t.id} class="panel panel-inset p-4 opacity-80 scroll-mt-24">
+              <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">{shelfName[t.shelf]} · was {standings[t.standing].label.toLowerCase()}</p>
+              <h3 class="font-display text-lg text-gray-400 line-through decoration-gray-600 leading-snug mb-1.5">{t.title}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-2">{t.text}</p>
+              <p class="text-sm text-gray-300"><span class="text-gray-500">What happened: </span>{t.disproven}</p>
+            </article>
+          ))}
+        </div>
+      )}
+      <p class="text-xs text-gray-500 mt-8 max-w-2xl">
+        None of this comes from the guild's own testing. Several of the guide sites also sell gold or boosts. The library repeats what they agree on, and says so when they don't.
+      </p>
+    </div>
+  </section>
+</Layout>

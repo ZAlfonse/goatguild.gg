@@ -369,3 +369,13 @@ export type ForeverRoster = NonNullable<typeof foreverRoster>;
 
 /** A goat's page by name, using the synced slug when the goat is on the roster. */
 export const hrefFor = (name: string) => goatHref(foreverRoster?.members.find(m => m.name === name) ?? { name });
+
+/** Eastern-time day (YYYY-MM-DD) of an ISO timestamp, the guild's calendar. */
+export const etDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+
+/** The pasture: every goat whose character logged in on the day of the last sync (Eastern time). */
+export const pastureGoats = (): RosterRow[] => {
+  if (!foreverRoster) return [];
+  const today = etDay(foreverRoster.updatedAt);
+  return foreverRoster.members.filter(m => m.lastLogin && etDay(m.lastLogin) === today);
+};

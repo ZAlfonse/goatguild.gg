@@ -3,16 +3,15 @@
 // standing in a small pixel pasture, plus the goats nobody has seen in a while.
 // Built from lastLogin and level-up activity in generated/forever-roster.json.
 import GoatName from './GoatName.astro';
-import { foreverRoster as r, classKey } from '../data/foreverRoster';
+import { foreverRoster as r, classKey, etDay, pastureGoats } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 
 const TZ = 'America/New_York';
-const etDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ }); // YYYY-MM-DD
 const short = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: TZ });
 
 const today = r ? etDay(r.updatedAt) : '';
 const members = r?.members ?? [];
-const seen = members.filter(m => m.lastLogin && etDay(m.lastLogin) === today);
+const seen = pastureGoats();
 
 // Levels gained today, from level-up events that landed on the same Eastern day
 const levelsToday = (r?.activity ?? [])
