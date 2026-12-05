@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:24:52.184Z",
+  "updatedAt": "2026-12-05T05:17:27.043Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-04T19:17:30.341Z",
@@ -1173,7 +1173,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-05T04:17:20.785Z",
+      "checkedAt": "2026-12-05T05:17:27.043Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -5060,7 +5060,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-04T22:17:21.038Z",
+      "checkedAt": "2026-12-05T05:17:27.043Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -5090,9 +5090,9 @@
         },
         {
           "slot": "NECK",
-          "id": 279833,
-          "name": "Courier's Clasp",
-          "quality": "RARE",
+          "id": 16787,
+          "name": "Amulet of Draconic Subversion",
+          "quality": "COMMON",
           "inv": "NECK"
         },
         {
@@ -5283,7 +5283,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
         "updated": "2026-12-01",
         "have": 1,
-        "alt": 7,
+        "alt": 6,
         "total": 16,
         "slots": [
           {
@@ -5331,11 +5331,11 @@
                 "source": "Sunken Temple Mage Quest"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 279833,
-              "name": "Courier's Clasp",
-              "quality": "RARE"
+              "id": 16787,
+              "name": "Amulet of Draconic Subversion",
+              "quality": "COMMON"
             }
           },
           {
@@ -5799,8 +5799,7 @@
                 "bis": false,
                 "source": "Thrall Needs to Know Shaw Needs To Know",
                 "icon": "inv_jewelry_necklace_15",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 20037,
@@ -7043,6 +7042,11 @@
       "icon": "inv_boots_plate_03",
       "quality": "RARE"
     },
+    "16787": {
+      "ilvl": 1,
+      "icon": "inv_misc_armorkit_14",
+      "quality": "COMMON"
+    },
     "16996": {
       "ilvl": 62,
       "icon": "inv_weapon_bow_04",
@@ -8148,6 +8152,24 @@
       ],
       "Torcula Sinus": [
         8,
+        1
+      ]
+    },
+    "2026-12-05": {
+      "Chieph Beef": [
+        12,
+        7
+      ],
+      "Mully Midrange": [
+        14,
+        4
+      ],
+      "Clo Vis": [
+        14,
+        4
+      ],
+      "Torcula Sinus": [
+        7,
         1
       ]
     }
