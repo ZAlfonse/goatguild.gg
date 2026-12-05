@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RaidHill from '../components/RaidHill.astro';
+import ClassSprite from '../components/ClassSprite.astro';
+import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
+import { raidTeam, raidTeamPickedByHand } from '../data/raidTeam';
+import { goatHref, nameClass, classText, classBg } from '../data/foreverRoster';
+import { RAIDS_OPEN } from '../data/foreverRaids';
+
+const n = raidTeam.length;
+const open = Date.now() >= Date.parse(RAIDS_OPEN);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const since = (v: string | null) =>
+  v ? new Date(v.length === 10 ? v + 'T12:00:00Z' : v).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : null;
+
+// Class counts, biggest first
+const classes = Object.entries(
+  raidTeam.reduce<Record<string, number>>((acc, g) => {
+    const k = g.cls ?? 'unknown';
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {}),
+).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+const intro = n === 0
+  ? 'Nobody is at 60 yet. The hill is empty.'
+  : `${n === 1 ? 'One goat is' : `${n} goats are`} on the team. ${open ? 'The raids are open.' : 'The raids open December 9.'} The castle has not been told.`;
+---
+
+<Layout title="Raid Team" description="The Goat Guild raid team for WoW: Forever, drawn up on the hill above the castle.">
+  <ClassSpriteDefs />
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
+    <p class="eyebrow mb-3">WoW: Forever</p>
+    <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">The Raid Team</h1>
+    <p class="text-base md:text-lg text-gray-300 max-w-2xl mb-8">{intro}</p>
+
+    <div class="panel panel-gold overflow-hidden">
+      <div class="overflow-x-auto" tabindex="0" aria-label="The raid team on the hill, scrolls sideways on small screens" data-hill-scroll>
+        <RaidHill />
+      </div>
+    </div>
+    <p class="text-xs text-gray-500 mt-2 px-1">
+      {raidTeamPickedByHand
+        ? 'First to 60 stands at the front. Each goat links to their page.'
+        : 'For now, reaching 60 is the whole tryout. First to 60 stands at the front. Each goat links to their page.'}
+    </p>
+  </section>
+
+  {n > 0 && (
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 panel overflow-hidden reveal">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4 border-b-2 border-midnight-600">
+          <h2 class="section-title text-xl">Roll call</h2>
+          <span class="text-sm text-gray-400">In the order they reached 60.</span>
+        </div>
+        <ol>
+          {raidTeam.map((g, i) => (
+            <li class="group flex items-center gap-3 px-5 py-2.5 border-b border-midnight-600/60 last:border-0 hover:bg-midnight-600/30 transition-colors">
+              <span class="w-6 text-right tabular-nums text-gray-600 text-sm">{i + 1}</span>
+              <ClassSprite cls={g.cls} class="roster-goat" />
+              <div class="min-w-0 flex-1">
+                <a href={goatHref(g)} class={`font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(g.classId)}`}>{g.name}</a>
+                <div class="text-xs text-gray-500">
+                  {g.cls ? cap(g.cls) : 'Class unknown'}{since(g.since) && <span> · 60 since {since(g.since)}</span>}
+                </div>
+              </div>
+              {g.bis ? (
+                <div class="w-32 sm:w-44 shrink-0" title={`${g.bis.title}: ${g.bis.have} BiS and ${g.bis.alt} listed alternatives of ${g.bis.total} slots`}>
+                  <div class="flex justify-between text-[10px] font-pixel uppercase tracking-wider text-gray-500 mb-1">
+                    <span>BiS list</span>
+                    <span class="tabular-nums text-gray-300">{g.bis.have + g.bis.alt}/{g.bis.total}</span>
+                  </div>
+                  <div class="pixel-track h-2">
+                    <div class={`pixel-fill ${g.cls ? classBg[g.cls] : 'bg-gray-400'}`} style={`width: ${((g.bis.have + g.bis.alt) / g.bis.total) * 100}%`}></div>
+                  </div>
+                </div>
+              ) : (
+                <span class="w-32 sm:w-44 shrink-0 text-right text-xs text-gray-600">No gear read yet</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="space-y-6">
+        <div class="panel p-5 reveal">
+          <h2 class="section-title text-lg mb-4">By class</h2>
+          <ul class="space-y-2">
+            {classes.map(([cls, count]) => (
+              <li class="flex items-center gap-3 text-sm">
+                <ClassSprite cls={cls === 'unknown' ? null : cls} />
+                <span class={`flex-1 font-medium ${classText[cls] ?? 'text-gray-300'}`}>{cls === 'unknown' ? 'Unknown' : cap(cls)}</span>
+                <span class="tabular-nums text-gray-300">{count}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="text-sm text-gray-400 px-1">
+          Boss progress lives in the <a href="/#raids" class="text-goat-gold hover:underline underline-offset-4">raid section</a> on the homepage.
+        </p>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<script>
+  // On narrow screens the scene scrolls; start at the front of the army and the castle.
+  const box = document.querySelector<HTMLElement>('[data-hill-scroll]');
+  if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = (box.scrollWidth - box.clientWidth) * 0.55;
+</script>
+
+<style is:global>
+  .group:hover .roster-goat { animation: roster-hop 0.45s steps(1, end); }
+  @keyframes roster-hop {
+    0%   { transform: translateY(0); }
+    25%  { transform: translateY(-3px); }
+    50%  { transform: translateY(-5px); }
+    75%  { transform: translateY(-2px); }
+    100% { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group:hover .roster-goat { animation: none; }
+  }
+</style>

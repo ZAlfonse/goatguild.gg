@@ -1,0 +1,353 @@
+---
+// The raid team drawn up on a hill at night, looking down at a castle in the valley.
+// Every raider is a class sprite in ranks on the hilltop, first to the cap at the front, nearest the castle.
+// The ranks, sprite size, and spacing adapt to the size of the team, so the scene works for 1 goat or 50.
+// Everything is placed at build time from a fixed seed and the goats' names, so it doesn't shuffle.
+import { raidTeam } from '../data/raidTeam';
+import { goatHref } from '../data/foreverRoster';
+import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
+
+const W = 320;
+const H = 170;
+
+let seed = 41;
+const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const R = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`;
+
+// ---- Sky ----
+const bands = ['#070915', '#090c1b', '#0c1022', '#10142a', '#141933', '#19193b', '#201c42', '#281f47'];
+const bandH = 12;
+const stars = Array.from({ length: 70 }, () => ({
+  x: Math.floor(rand() * W),
+  y: Math.floor(rand() * 70),
+  c: ['#e8ecff', '#aab4e8', '#7c86c0', '#FFE7A8'][Math.floor(rand() * 4)],
+  tw: rand() < 0.15,
+  d: Math.round(rand() * 50) / 10,
+}));
+const MOON = { x: 262, y: 24, r: 9 };
+const disc = (cx: number, cy: number, r: number) => {
+  let d = '';
+  for (let y = -r; y < r; y++) {
+    const half = Math.round(Math.sqrt(r * r - (y + 0.5) ** 2));
+    d += R(cx - half, cy + y, half * 2, 1);
+  }
+  return d;
+};
+
+// ---- Mountains behind the valley: two stepped ridges ----
+function ridge(base: number, amp: number, step: number) {
+  let d = `M0 ${H}V${base}`;
+  let y = base;
+  for (let x = 0; x < W; x += step) {
+    y = Math.max(base - amp, Math.min(base + 4, y + Math.round((rand() - 0.5) * amp * 0.6)));
+    d += `V${y}H${x + step}`;
+  }
+  return d + `V${H}z`;
+}
+const farRidge = ridge(84, 22, 6);
+const nearRidge = ridge(102, 12, 5);
+
+// ---- The castle: centered on CX, standing on the valley floor at CB ----
+const CX = 254;
+const CB = 126;
+const LIFT = -10; // the castle is drawn on a 126 floor and lifted onto the valley
+const stone = '#2d3559';
+const stoneLit = '#3a4370';
+const stoneDark = '#202846';
+const roof = '#5a2433';
+const roofLit = '#7a2e3a';
+const castle: { d: string; fill: string }[] = [];
+const add = (fill: string, d: string) => castle.push({ fill, d });
+
+// Merlons along a top edge
+const merlons = (x0: number, x1: number, top: number, fill: string) => {
+  let d = '';
+  for (let x = x0; x < x1; x += 4) d += R(x, top - 2, 2, 2);
+  add(fill, d);
+};
+// A stepped cone roof over a tower, with a pennant
+const cone = (x0: number, w: number, top: number, flag: string) => {
+  let dark = '';
+  let lit = '';
+  const steps = Math.ceil(w / 2);
+  for (let i = 0; i < steps; i++) {
+    const rw = w + 2 - i * 2;
+    if (rw <= 0) break;
+    dark += R(x0 - 1 + i, top - (i + 1) * 2, rw, 2);
+    lit += R(x0 - 1 + i, top - (i + 1) * 2, Math.max(1, Math.floor(rw / 3)), 2);
+  }
+  add(roof, dark);
+  add(roofLit, lit);
+  const peak = top - steps * 2;
+  const px = x0 + Math.floor(w / 2);
+  add('#9C5A3C', R(px, peak - 7, 1, 7));
+  add(flag, R(px + 1, peak - 7, 4, 2) + R(px + 1, peak - 5, 2, 1));
+};
+const tower = (x0: number, w: number, top: number, flag: string) => {
+  add(stone, R(x0, top, w, CB - top));
+  add(stoneLit, R(x0, top, 2, CB - top));
+  add(stoneDark, R(x0 + w - 3, top, 3, CB - top));
+  cone(x0, w, top, flag);
+};
+
+// Back towers, darker, for depth
+add('#1c2242', R(CX - 34, 92, 8, CB - 92) + R(CX + 26, 90, 8, CB - 90));
+add('#3f1a26', R(CX - 35, 90, 10, 2) + R(CX - 33, 88, 6, 2) + R(CX + 25, 88, 10, 2) + R(CX + 27, 86, 6, 2));
+// Keep
+add(stone, R(CX - 16, 86, 32, CB - 86));
+add(stoneLit, R(CX - 16, 86, 3, CB - 86));
+add(stoneDark, R(CX + 12, 86, 4, CB - 86));
+merlons(CX - 16, CX + 16, 86, stone);
+// Spire on the keep
+tower(CX - 6, 12, 66, '#c0392b');
+// Curtain wall
+add(stone, R(CX - 46, 106, 92, CB - 106));
+add(stoneDark, R(CX - 46, CB - 3, 92, 3) + R(CX - 46, 106, 92, 1));
+merlons(CX - 46, CX + 46, 106, stone);
+// Corner towers
+tower(CX - 54, 14, 94, '#c0392b');
+tower(CX + 40, 14, 94, '#c0392b');
+// Gate: an arch, dark, with firelight behind the portcullis
+add('#05070f', R(CX - 5, 114, 10, CB - 114) + R(CX - 4, 113, 8, 1) + R(CX - 3, 112, 6, 1));
+add('#6b3d0a', R(CX - 4, CB - 4, 8, 4));
+add('#434c78', R(CX - 3, 113, 1, CB - 113) + R(CX, 112, 1, CB - 112) + R(CX + 2, 113, 1, CB - 113) + R(CX - 4, 117, 8, 1) + R(CX - 4, 121, 8, 1));
+
+// Lit windows, a few of them flicker
+const windows: { x: number; y: number; flicker: boolean; d: number }[] = [
+  [CX - 10, 92], [CX + 8, 92], [CX - 10, 100], [CX - 1, 76], [CX + 1, 76], [CX + 8, 100],
+  [CX - 50, 100], [CX - 48, 110], [CX + 46, 100], [CX + 44, 110], [CX - 30, 112], [CX + 28, 112], [CX - 20, 114],
+].map(([x, y], i) => ({ x, y, flicker: i % 3 === 0, d: (i * 0.7) % 4 }));
+
+// Braziers either side of the gate
+const braziers = [CX - 9, CX + 8];
+
+// The road from the gate, winding down and off toward the hill
+const road: string[] = [];
+{
+  let x = CX - 3;
+  const lane = [0, -2, -4, -7, -10, -14, -19, -25, -31, -38, -45, -52, -58, -63, -67, -70, -72, -73];
+  lane.forEach((dx, i) => road.push(R(x + dx - Math.floor(i / 3), CB + i * 2, 6 + Math.floor(i / 2), 2)));
+}
+
+// ---- The hill: a plateau on the left falling away toward the valley ----
+const CREST = 112;
+const EDGE = 148; // where the plateau starts to fall
+const FOOT = 204; // where the slope meets the bottom of the scene
+const slopeX = (y: number) => (y <= CREST ? EDGE : EDGE + (FOOT - EDGE) * Math.pow((y - CREST) / (H - CREST), 0.75));
+let hill = `M0 ${H}V${CREST - 2}H22V${CREST - 4}H58V${CREST - 3}H96V${CREST - 1}H130V${CREST}`;
+for (let y = CREST; y <= H; y += 2) hill += `H${Math.round(slopeX(y))}V${y + 2}`;
+hill += `H0z`;
+const grass = Array.from({ length: 26 }, () => {
+  const y = CREST + 4 + Math.floor(rand() * (H - CREST - 6));
+  const x = Math.floor(rand() * (slopeX(y) - 8)) + 2;
+  return `M${x} ${y}h1v-2h1v2h1v-1h1v1h1v1h-5z`;
+}).join('');
+
+// ---- The army ----
+const n = raidTeam.length;
+const K = n <= 6 ? 2 : n <= 18 ? 1.5 : 1; // sprite scale in scene units
+const gw = SPRITE_W * K;
+const gh = SPRITE_H * K;
+const spacing = 13 * K;
+const rankGap = 9 * K;
+const maxRanks = Math.max(1, Math.floor((H - 6 - (CREST + 8)) / rankGap) + 1);
+const ranks = Math.min(maxRanks, Math.max(1, Math.round(Math.sqrt(n / 2.5))));
+const perRank = Math.ceil(n / ranks);
+const FRONT = H - 6; // feet line of the front rank
+const BANNER_ROOM = 12; // the standard-bearer stands in front of the front rank
+
+const placed = raidTeam.map((g, i) => {
+  const rank = Math.floor(i / perRank); // 0 = front
+  const k = i % perRank; // 0 = rightmost
+  const feet = FRONT - rank * rankGap;
+  const right = slopeX(feet) - 4 - (rank === 0 ? BANNER_ROOM : 0);
+  const h = hash(g.name);
+  const x = Math.round(right - gw - k * spacing - (rank % 2) * (spacing / 2) + ((h % 3) - 1));
+  const y = Math.round(feet - gh + ((h >> 3) % 2));
+  return {
+    g, x, y, rank,
+    sprite: `raid-hill-${g.cls ?? 'none'}`,
+    dur: 2.2 + ((h >> 5) % 9) / 3,
+    delay: ((h >> 9) % 23) / 5,
+  };
+});
+// Back ranks first, so the front rank stands in front of them
+const drawOrder = [...placed].sort((a, b) => a.y - b.y || b.x - a.x);
+const spriteClasses = [...new Set(raidTeam.map(g => g.cls ?? 'none'))];
+const sprites = spriteClasses.map(cls => ({ id: `raid-hill-${cls}`, paths: renderSprite(cls === 'none' ? null : cls) }));
+
+// Standard-bearer's banner at the front, just past the leader
+const lead = placed[0];
+const banner = lead
+  ? { x: Math.round(lead.x + gw + 4), foot: FRONT + 1, h: Math.round(34 + 6 * K) }
+  : { x: EDGE - 8, foot: CREST + 30, h: 36 };
+const bTop = banner.foot - banner.h;
+// The flag in two frames, so it waves in hard steps
+const flagA = R(banner.x + 1, bTop + 1, 13, 9) + R(banner.x + 1, bTop + 10, 5, 3) + R(banner.x + 9, bTop + 10, 5, 3);
+const flagB = R(banner.x + 1, bTop + 2, 13, 9) + R(banner.x + 1, bTop + 11, 5, 2) + R(banner.x + 9, bTop + 11, 5, 3) + R(banner.x + 12, bTop + 1, 2, 1);
+// A horned emblem on the flag
+const emblem = (dy: number) =>
+  R(banner.x + 4, bTop + 3 + dy, 1, 2) + R(banner.x + 5, bTop + 5 + dy, 1, 1) + R(banner.x + 10, bTop + 3 + dy, 1, 2) + R(banner.x + 9, bTop + 5 + dy, 1, 1);
+const emblemFace = (dy: number) => R(banner.x + 6, bTop + 5 + dy, 3, 3) + R(banner.x + 7, bTop + 8 + dy, 1, 1);
+
+// Torches at the back corners of the formation, or by the camp when there's no army
+const backFeet = FRONT - (ranks - 1) * rankGap;
+const leftmost = placed.length ? Math.min(...placed.map(p => p.x)) : 60;
+const torches = [
+  { x: Math.max(6, leftmost - 8), foot: backFeet - 2 },
+  { x: Math.round(slopeX(backFeet) - 8), foot: backFeet - 4 },
+];
+
+// The camp behind the lines: a tent and a fire, at the far left of the hilltop
+const TENT = { x: 6, foot: CREST + 18 };
+
+const label = n === 0
+  ? 'An empty hilltop above a castle at night.'
+  : `${n} ${n === 1 ? 'goat' : 'goats'} drawn up on a hilltop at night, facing a castle in the valley: ${raidTeam.map(g => g.name).join(', ')}.`;
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} class="block w-full h-auto min-w-[720px]" shape-rendering="crispEdges" role="img" aria-label={label}>
+  <defs>
+    {sprites.map(s => (
+      <g id={s.id}>{s.paths.map(p => <path d={p.d} fill={p.fill} />)}</g>
+    ))}
+    <clipPath id="raid-hill-clip"><path d={hill} /></clipPath>
+  </defs>
+
+  <!-- sky -->
+  {bands.map((c, i) => <rect y={i * bandH} width={W} height={i === bands.length - 1 ? H : bandH} fill={c} />)}
+  {stars.map(s => (
+    <rect x={s.x} y={s.y} width="1" height="1" fill={s.c} class={s.tw ? 'hill-twinkle' : undefined} style={s.tw ? `animation-delay: -${s.d}s` : undefined} />
+  ))}
+  <path d={disc(MOON.x, MOON.y, MOON.r + 4)} fill="#FFE7A8" opacity="0.06" />
+  <path d={disc(MOON.x, MOON.y, MOON.r + 2)} fill="#FFE7A8" opacity="0.1" />
+  <path d={disc(MOON.x, MOON.y, MOON.r)} fill="#FFE7A8" />
+  <path d={R(MOON.x - 4, MOON.y - 3, 3, 2) + R(MOON.x + 2, MOON.y + 2, 2, 2) + R(MOON.x - 1, MOON.y + 4, 1, 1)} fill="#e8c97a" />
+
+  <!-- mountains and the valley floor -->
+  <path d={farRidge} fill="#161b35" />
+  <path d={nearRidge} fill="#141933" />
+  <rect y={CB + LIFT - 4} width={W} height={H} fill="#10142a" />
+  <rect y={CB + LIFT + 14} width={W} height={H} fill="#0d1124" />
+
+  <!-- the castle -->
+  <g transform={`translate(0 ${LIFT})`}>
+  {castle.map(p => <path d={p.d} fill={p.fill} />)}
+  {windows.map(w => (
+    <rect x={w.x} y={w.y} width="1" height="2" fill="#FFC20E" class={w.flicker ? 'hill-flicker' : undefined} style={w.flicker ? `animation-delay: -${w.d}s` : undefined} />
+  ))}
+  {braziers.map((x, i) => (
+    <g>
+      <rect x={x - 1} y={CB - 12} width="3" height="3" fill="#FFC20E" opacity="0.18" />
+      <rect x={x} y={CB - 11} width="1" height="2" fill="#FFE7A8" class="hill-flicker" style={`animation-delay: -${i * 1.3}s`} />
+      <rect x={x} y={CB - 9} width="1" height="9" fill="#434c78" />
+    </g>
+  ))}
+  <path d={road.join('')} fill="#2d3559" />
+  </g>
+
+  <!-- the hill -->
+  <path d={hill} fill="#434c78" />
+  <g clip-path="url(#raid-hill-clip)">
+    <rect y={CREST - 1} width={W} height={H} fill="#202846" transform="translate(0 2)" />
+    <rect y={CREST + 20} width={W} height={H} fill="#1a2040" />
+    <rect y={CREST + 40} width={W} height={H} fill="#161b35" />
+    <path d={grass} fill="#2d3559" />
+  </g>
+
+  <!-- the camp behind the lines -->
+  <g>
+    <path d={R(TENT.x + 6, TENT.foot - 16, 2, 16)} fill="#9C5A3C" />
+    <path d={R(TENT.x, TENT.foot - 4, 14, 4) + R(TENT.x + 1, TENT.foot - 7, 12, 3) + R(TENT.x + 3, TENT.foot - 10, 8, 3) + R(TENT.x + 5, TENT.foot - 13, 4, 3)} fill="#B5850A" />
+    <path d={R(TENT.x + 1, TENT.foot - 7, 2, 3) + R(TENT.x, TENT.foot - 4, 3, 4) + R(TENT.x + 3, TENT.foot - 10, 2, 3)} fill="#FFC20E" />
+    <path d={R(TENT.x + 6, TENT.foot - 5, 3, 5)} fill="#05070f" />
+    <path d={R(TENT.x + 8, TENT.foot - 19, 4, 2) + R(TENT.x + 8, TENT.foot - 17, 2, 1)} fill="#FFC20E" />
+    <path d={R(TENT.x + 18, TENT.foot - 1, 7, 1)} fill="#9C5A3C" />
+    <path d={R(TENT.x + 19, TENT.foot - 4, 5, 3)} fill="#FFC20E" opacity="0.2" />
+    <path d={R(TENT.x + 20, TENT.foot - 3, 3, 2) + R(TENT.x + 21, TENT.foot - 4, 1, 1)} fill="#FFC20E" class="hill-flicker" />
+    <path d={R(TENT.x + 21, TENT.foot - 2, 1, 1)} fill="#FFE7A8" />
+  </g>
+
+  <!-- torches -->
+  {torches.map((t, i) => (
+    <g>
+      <rect x={t.x - 2} y={t.foot - 17} width="5" height="5" fill="#FFC20E" opacity="0.15" />
+      <rect x={t.x} y={t.foot - 12} width="1" height="12" fill="#9C5A3C" />
+      <rect x={t.x - 1} y={t.foot - 15} width="3" height="3" fill="#FFC20E" class="hill-flicker" style={`animation-delay: -${i * 0.9}s`} />
+      <rect x={t.x} y={t.foot - 16} width="1" height="2" fill="#FFE7A8" />
+    </g>
+  ))}
+
+  <!-- the raid team -->
+  {drawOrder.map(p => (
+    <a href={goatHref(p.g)} class="hill-goat">
+      <title>{`${p.g.name}, level ${p.g.level}`}</title>
+      <g transform={`translate(${p.x} ${p.y}) scale(${K})`}>
+        <use href={`#${p.sprite}`} class="hill-stamp" style={`animation-duration: ${p.dur}s; animation-delay: -${p.delay}s`} />
+      </g>
+    </a>
+  ))}
+
+  <!-- the standard -->
+  {n > 0 && (
+    <g>
+      <rect x={banner.x} y={bTop} width="1" height={banner.h} fill="#9C5A3C" />
+      <rect x={banner.x - 1} y={bTop - 2} width="3" height="2" fill="#FFE7A8" />
+      <g class="hill-wave-a">
+        <path d={flagA} fill="#FFC20E" />
+        <path d={R(banner.x + 1, bTop + 1, 13, 1)} fill="#FFE7A8" />
+        <path d={emblem(0)} fill="#9C5A3C" />
+        <path d={emblemFace(0)} fill="#0b0e1c" />
+      </g>
+      <g class="hill-wave-b">
+        <path d={flagB} fill="#FFC20E" />
+        <path d={R(banner.x + 1, bTop + 2, 11, 1)} fill="#FFE7A8" />
+        <path d={emblem(1)} fill="#9C5A3C" />
+        <path d={emblemFace(1)} fill="#0b0e1c" />
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  .hill-goat { cursor: pointer; }
+  .hill-goat:hover use, .hill-goat:focus-visible use { filter: brightness(1.25); }
+  .hill-goat:focus { outline: none; }
+  .hill-goat:focus-visible use { outline: 1px solid #FFC20E; }
+
+  /* Each goat stamps a hoof now and then, to its own rhythm. */
+  .hill-stamp {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation-name: hill-stamp;
+    animation-iteration-count: infinite;
+    animation-timing-function: steps(1, end);
+  }
+  @keyframes hill-stamp {
+    0%, 80%, 100% { transform: translateY(0); }
+    84%, 90% { transform: translateY(-1px); }
+  }
+
+  .hill-wave-a { animation: hill-wave-a 1.6s steps(1, end) infinite; }
+  .hill-wave-b { animation: hill-wave-b 1.6s steps(1, end) infinite; }
+  @keyframes hill-wave-a { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes hill-wave-b { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+  .hill-flicker { animation: hill-flicker 2.3s steps(1, end) infinite; }
+  @keyframes hill-flicker {
+    0%, 100% { opacity: 1; }
+    30% { opacity: 0.6; }
+    45% { opacity: 1; }
+    70% { opacity: 0.75; }
+  }
+  .hill-twinkle { animation: hill-twinkle 5s steps(1, end) infinite; }
+  @keyframes hill-twinkle {
+    0%, 60%, 100% { opacity: 1; }
+    65%, 80% { opacity: 0.25; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hill-stamp, .hill-wave-a, .hill-flicker, .hill-twinkle { animation: none; }
+    .hill-wave-b { animation: none; opacity: 0; }
+  }
+</style>
