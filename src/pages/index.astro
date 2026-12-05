@@ -13,6 +13,7 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 import BisSummit from '../components/BisSummit.astro';
 import ModuleTabs from '../components/ModuleTabs.astro';
 import RaidGate from '../components/RaidGate.astro';
+import LastStretch from '../components/LastStretch.astro';
 
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
@@ -218,7 +219,10 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         { id: 'to-60', label: 'To 60', icon: 'mountain', note: `${foreverRoster?.members.length ?? 0} goats, ${summitGoats.length} at the top` },
         { id: 'after-60', label: 'After 60', icon: 'tower', note: `${summitGoats.length} on the gear spire` },
       ]}>
-        <SummitWatch slot="to-60" />
+        <div slot="to-60">
+          <SummitWatch />
+          <LastStretch />
+        </div>
         <BisSummit slot="after-60" />
       </ModuleTabs>
       <ForeverLeveling />
