@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T00:17:20.247Z",
+  "updatedAt": "2026-12-05T01:17:24.680Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-04T19:17:30.341Z",
@@ -1173,7 +1173,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-04T19:17:30.341Z",
+      "checkedAt": "2026-12-05T01:17:24.680Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1310,23 +1310,30 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 18737,
-          "name": "Bone Slicing Hatchet",
+          "id": 280021,
+          "name": "Tooth of the Matriarch",
           "quality": "RARE",
           "inv": "WEAPON"
         },
         {
           "slot": "RANGED",
-          "id": 18388,
-          "name": "Stoneshatter",
+          "id": 280020,
+          "name": "Deep Jungle Rifle",
           "quality": "RARE",
           "inv": "RANGEDRIGHT",
-          "enchant": "Scope (+2 Damage)"
+          "enchant": "Scope (+7 Damage)"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON",
+          "inv": "TABARD"
         },
         {
           "slot": "AMMO",
-          "id": 11285,
-          "name": "Jagged Arrow",
+          "id": 11284,
+          "name": "Accurate Slugs",
           "quality": "COMMON",
           "inv": "AMMO"
         }
@@ -1503,7 +1510,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-02",
         "have": 4,
-        "alt": 9,
+        "alt": 10,
         "total": 16,
         "slots": [
           {
@@ -1915,10 +1922,10 @@
                 "source": "Nerub'enkan (Stratholme)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18388,
-              "name": "Stoneshatter",
+              "id": 280020,
+              "name": "Deep Jungle Rifle",
               "quality": "RARE"
             }
           }
@@ -3205,7 +3212,8 @@
                 "bis": false,
                 "source": "Thunderhoof (The Shaper's Terrace)",
                 "icon": "inv_weapon_rifle_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13040,
@@ -6810,6 +6818,11 @@
       "icon": "inv_boots_08",
       "quality": "UNCOMMON"
     },
+    "11284": {
+      "ilvl": 45,
+      "icon": "inv_ammo_bullet_01",
+      "quality": "COMMON"
+    },
     "11285": {
       "ilvl": 45,
       "icon": "inv_weapon_shortblade_25",
@@ -7470,6 +7483,11 @@
       "icon": "inv_weapon_rifle_04",
       "quality": "RARE"
     },
+    "280021": {
+      "ilvl": 63,
+      "icon": "spell_shadow_vampiricaura",
+      "quality": "RARE"
+    },
     "280022": {
       "ilvl": 63,
       "icon": "inv_sword_33",
@@ -7507,6 +7525,16 @@
     }
   },
   "log": [
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 280020,
+      "item": "Deep Jungle Rifle",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-05T00:17:45.000Z"
+    },
     {
       "name": "Torcula Sinus",
       "classId": 8,
@@ -8111,7 +8139,7 @@
         7
       ],
       "Mully Midrange": [
-        13,
+        14,
         4
       ],
       "Clo Vis": [
