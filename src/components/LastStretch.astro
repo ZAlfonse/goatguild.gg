@@ -1,0 +1,180 @@
+---
+// "The last stretch": every goat at the cap or within 3 levels of it, one stepped line per goat across
+// the daily snapshots. A line stops on the day its goat reached the cap and leaves a small flag there.
+// The headline names the latest arrival when they passed goats who started ahead of them.
+// Built from `history` and `summit` in foreverRoster.ts (generated/forever-roster.json).
+import GoatName from './GoatName.astro';
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+
+const maxLevel = r?.maxLevel ?? 60;
+const WITHIN = 3;
+const history = r?.history ?? {};
+const days = Object.keys(history).sort();
+const hex = (id: number | null) => CLASS_HEX[classKey(id) ?? ''] ?? '#c9ccd6';
+const fmt = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+// Summit goats in arrival order, then the closest goats below the cap
+const summit = r?.summit ?? [];
+const members = r?.members ?? [];
+const close = members.filter(m => m.level < maxLevel && m.level >= maxLevel - WITHIN);
+const picked = [
+  ...summit.map(s => members.find(m => m.name === s.name)).filter(m => m != null),
+  ...close,
+];
+
+const goats = picked.map(m => {
+  const levels = days.map(d => history[d]?.[m.name] ?? null);
+  const firstIdx = levels.findIndex(l => l != null);
+  const arrivedIdx = levels.findIndex(l => l != null && l >= maxLevel);
+  return { m, levels, firstIdx, arrivedIdx, start: firstIdx >= 0 ? levels[firstIdx]! : m.level, color: hex(m.classId) };
+}).filter(g => g.firstIdx >= 0);
+
+// Chart geometry (viewBox units)
+const lo = Math.min(maxLevel - WITHIN, ...goats.map(g => g.start)) - 1;
+const ROW = 10;
+const COL = 26;
+const LEFT = 22;
+const TOP = 16;
+const BOTTOM = 16;
+const W = LEFT + days.length * COL + 6;
+const H = TOP + (maxLevel - lo) * ROW + BOTTOM;
+const LANES = 4;
+const laneOff = (i: number) => (i % LANES) * 2 - 3;
+const y = (lvl: number) => TOP + (maxLevel - lvl) * ROW;
+const x = (i: number) => LEFT + i * COL;
+
+const lines = goats.map((g, i) => {
+  const off = laneOff(i);
+  const end = g.arrivedIdx >= 0 ? g.arrivedIdx : days.length - 1;
+  let d = '';
+  for (let k = g.firstIdx; k <= end; k++) {
+    const lvl = g.levels[k] ?? g.levels[k - 1] ?? g.start;
+    const yy = y(lvl) + off;
+    d += k === g.firstIdx ? `M${x(k)} ${yy}` : `V${yy}`;
+    // The arrival day is drawn as a short stub up to the flag, not a full day
+    d += `H${k === g.arrivedIdx ? x(k) + COL / 2 : x(k + 1)}`;
+  }
+  const flag = g.arrivedIdx >= 0 ? { x: x(g.arrivedIdx) + COL / 2 + off, y: y(maxLevel) + off } : null;
+  return { ...g, d, flag, label: g.arrivedIdx >= 0 ? `${g.m.name} reached ${maxLevel} on ${fmt(days[g.arrivedIdx])}` : `${g.m.name}, level ${g.m.level}` };
+});
+
+const yTicks = Array.from({ length: maxLevel - lo + 1 }, (_, k) => lo + k).filter(l => l % 5 === 0);
+const xTicks = days.map((d, i) => ({ d, i })).filter(({ i }) => i === 0 || i === days.length - 1 || i % 7 === 0);
+
+// Headline: did the latest arrival pass anyone who started ahead of them?
+let headline = '';
+const latest = summit.length > 0 ? goats.find(g => g.m.name === summit[summit.length - 1].name) : null;
+if (latest) {
+  const passed = goats.filter(g =>
+    g.arrivedIdx < 0 &&
+    g.firstIdx <= latest.firstIdx &&
+    (g.levels[latest.firstIdx] ?? 0) > latest.start,
+  );
+  if (passed.length > 0) {
+    const gaps = passed.map(g => g.levels[latest.firstIdx]! - latest.start);
+    const gap = Math.max(...gaps);
+    const names = passed.length <= 2 ? passed.map(g => g.m.name).join(' and ') : `${passed.length} goats`;
+    const behind = gaps.every(n => n === gap) ? `${gap} levels` : `up to ${gap} levels`;
+    headline = `${latest.m.name} was ${behind} behind ${names} on ${fmt(days[latest.firstIdx])} and got to ${maxLevel} first.`;
+  } else {
+    headline = `${summit.length} ${summit.length === 1 ? 'goat' : 'goats'} at ${maxLevel}. ${latest.m.name} arrived last, on ${latest.arrivedIdx >= 0 ? fmt(days[latest.arrivedIdx]) : 'an unknown day'}.`;
+  }
+}
+---
+
+{lines.length > 1 && days.length > 1 && (
+  <div class="panel panel-inset p-5 mb-8" data-last-stretch>
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+      <h3 class="section-title text-lg">The last stretch</h3>
+      <span class="text-xs text-gray-500 tabular-nums">{fmt(days[0])} – {fmt(days[days.length - 1])}</span>
+    </div>
+    <p class="text-sm text-gray-400 mb-4">{headline} Lines stop at the summit.</p>
+
+    <div class="grid md:grid-cols-5 gap-5 items-start">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        class="md:col-span-3 block w-full h-auto select-none"
+        shape-rendering="crispEdges"
+        role="img"
+        aria-label={`Daily levels from ${fmt(days[0])}. ${lines.map(l => l.label).join('. ')}.`}
+      >
+        <rect width={W} height={H} fill="#0b0e1c" />
+        {yTicks.map(l => (
+          <>
+            <rect x={LEFT} y={y(l)} width={W - LEFT - 6} height="1" fill={l === maxLevel ? '#B5850A' : '#1c2244'} />
+            <text x={LEFT - 4} y={y(l) + 3} text-anchor="end" font-size="9" font-family="Silkscreen, monospace" fill={l === maxLevel ? '#FFC20E' : '#5b6390'}>{l}</text>
+          </>
+        ))}
+        {xTicks.map(({ d, i }) => (
+          <text x={x(i) + COL / 2} y={H - 4} text-anchor="middle" font-size="8" font-family="Silkscreen, monospace" fill="#5b6390">{fmt(d)}</text>
+        ))}
+        {lines.map(l => (
+          <g class="ls-line" data-goat={l.m.name}>
+            <title>{l.label}</title>
+            <path d={l.d} fill="none" stroke={l.color} stroke-width="2" />
+            {l.flag && (
+              <>
+                <rect x={l.flag.x} y={l.flag.y - 9} width="1" height="9" fill="#9C5A3C" />
+                <rect x={l.flag.x + 1} y={l.flag.y - 9} width="5" height="3" fill={l.color} />
+              </>
+            )}
+            {!l.flag && <rect x={x(days.length - 1) + COL - 3} y={y(l.m.level) + laneOff(lines.indexOf(l)) - 2} width="4" height="4" fill={l.color} />}
+          </g>
+        ))}
+      </svg>
+
+      <ol class="md:col-span-2 space-y-1.5 text-sm">
+        {lines.map(l => (
+          <li class="ls-row flex items-center gap-2" data-goat={l.m.name}>
+            <span class="h-2 w-2 shrink-0" style={`background: ${l.color}`} aria-hidden="true"></span>
+            <GoatName name={l.m.name} classId={l.m.classId} class="flex-1 truncate font-medium" />
+            <span class="text-xs text-gray-500 tabular-nums whitespace-nowrap">
+              <span class="text-gray-400">{l.start}</span> to{' '}
+              {l.arrivedIdx >= 0 ? (
+                <span class="text-goat-gold font-semibold">{maxLevel}</span>
+              ) : (
+                <span class="text-gray-200">{l.m.level}</span>
+              )}
+            </span>
+            <span class="w-14 text-right text-xs tabular-nums">
+              {l.arrivedIdx >= 0 ? <span class="text-goat-gold">{fmt(days[l.arrivedIdx])}</span> : <span class="text-gray-500">{maxLevel - l.m.level} to go</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+)}
+
+<style>
+  [data-last-stretch][data-focus] .ls-line { opacity: 0.2; }
+  [data-last-stretch][data-focus] .ls-line.is-focus { opacity: 1; }
+  .ls-row { cursor: default; }
+  .ls-row.is-focus { background: rgb(255 194 14 / 0.06); }
+</style>
+
+<script>
+  // Point at a goat in the list to pick out their line. Runs on load and when the tab is opened.
+  const setup = (root: ParentNode) => {
+    root.querySelectorAll<HTMLElement>('[data-last-stretch]:not([data-ready])').forEach(box => {
+      box.dataset.ready = '';
+      const focus = (name: string | null) => {
+        if (name) box.dataset.focus = name;
+        else delete box.dataset.focus;
+        box.querySelectorAll<HTMLElement | SVGElement>('[data-goat]').forEach(el => {
+          el.classList.toggle('is-focus', el.dataset.goat === name);
+        });
+      };
+      box.querySelectorAll<HTMLElement>('.ls-row').forEach(row => {
+        row.addEventListener('mouseenter', () => focus(row.dataset.goat ?? null));
+        row.addEventListener('mouseleave', () => focus(null));
+        row.addEventListener('focusin', () => focus(row.dataset.goat ?? null));
+        row.addEventListener('focusout', () => focus(null));
+      });
+    });
+  };
+  setup(document);
+  document.addEventListener('gg:mount', e => setup(e.target as ParentNode));
+</script>
