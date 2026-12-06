@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T23:17:22.243Z",
+  "updatedAt": "2026-12-06T00:17:19.305Z",
   "maxLevel": 60,
   "members": [
     {
@@ -137,13 +137,13 @@
     {
       "name": "Krazykiller Forever",
       "slug": "krazykiller-forever",
-      "level": 53,
+      "level": 54,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-05T21:17:45.000Z",
+      "lastLogin": "2026-12-05T23:43:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T19:58:05.000Z"
+      "lastLevelUp": "2026-12-05T23:43:33.000Z"
     },
     {
       "name": "De Bank",
@@ -202,13 +202,13 @@
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 55,
+      "level": 56,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-05T17:41:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-05T05:17:27.043Z"
+      "lastLevelUp": "2026-12-06T00:17:19.305Z"
     },
     {
       "name": "Clo Vis",
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-05T19:37:30.000Z",
+      "lastLogin": "2026-12-05T23:53:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -304,7 +304,7 @@
       "level": 49,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-05T16:42:15.000Z",
+      "lastLogin": "2026-12-05T23:28:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-04T07:17:21.503Z"
@@ -345,13 +345,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 38,
+      "level": 39,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-05T21:29:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T04:43:54.000Z"
+      "lastLevelUp": "2026-12-06T00:17:19.305Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -367,13 +367,13 @@
     {
       "name": "Ten Zion",
       "slug": "ten-zion",
-      "level": 54,
+      "level": 55,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-05T16:49:49.000Z",
+      "lastLogin": "2026-12-05T23:26:22.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T05:17:27.043Z"
+      "lastLevelUp": "2026-12-05T23:26:22.000Z"
     },
     {
       "name": "Anz Zu",
@@ -537,6 +537,42 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-06T00:17:19.305Z",
+      "approx": true,
+      "after": "2026-12-05T23:17:22.243Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 55,
+      "to": 56
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T00:17:19.305Z",
+      "approx": true,
+      "after": "2026-12-05T23:17:22.243Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 38,
+      "to": 39
+    },
+    {
+      "type": "level",
+      "at": "2026-12-05T23:43:33.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-05T23:26:22.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "from": 54,
+      "to": 55
+    },
     {
       "type": "gear",
       "at": "2026-12-05T21:14:30.000Z",
@@ -2396,46 +2432,6 @@
       "classId": 7,
       "from": 29,
       "to": 31
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T04:17:17.292Z",
-      "approx": true,
-      "after": "2026-11-27T03:17:21.842Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 39,
-      "to": 40
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T04:17:17.292Z",
-      "approx": true,
-      "after": "2026-11-27T03:17:21.842Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "from": 49,
-      "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T04:17:17.292Z",
-      "approx": true,
-      "after": "2026-11-27T03:17:21.842Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 39,
-      "to": 40
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T04:17:17.292Z",
-      "approx": true,
-      "after": "2026-11-27T03:17:21.842Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "from": 49,
-      "to": 50
     }
   ],
   "explored": [
@@ -3877,13 +3873,13 @@
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
       "Thomans Zu": 24,
-      "Krazykiller Forever": 53,
+      "Krazykiller Forever": 54,
       "De Bank": 1,
       "Pryme Priest": 21,
       "Alder Stormhide": 49,
       "Zari Spiritwalker": 10,
       "Gar Jon": 50,
-      "Oom Athurman": 55,
+      "Oom Athurman": 56,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
       "Mully Midrange": 60,
@@ -3896,9 +3892,9 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 37,
-      "Zen Fuzz": 38,
+      "Zen Fuzz": 39,
       "Damelia Shadowbourn": 24,
-      "Ten Zion": 54,
+      "Ten Zion": 55,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
