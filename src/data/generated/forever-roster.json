@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:17:21.273Z",
+  "updatedAt": "2026-12-06T12:17:20.794Z",
   "maxLevel": 60,
   "members": [
     {
@@ -49,24 +49,24 @@
     {
       "name": "Mako Blade",
       "slug": "mako-blade",
-      "level": 37,
+      "level": 38,
       "classId": 4,
       "rank": 3,
       "lastLogin": "2026-12-06T08:56:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T01:15:16.000Z"
+      "lastLevelUp": "2026-12-06T12:17:20.794Z"
     },
     {
       "name": "Zet Blade",
       "slug": "zet-blade",
-      "level": 59,
+      "level": 60,
       "classId": 1,
       "rank": 3,
       "lastLogin": "2026-12-06T08:24:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T09:17:19.621Z"
+      "lastLevelUp": "2026-12-06T12:17:20.794Z"
     },
     {
       "name": "Lia Valentine",
@@ -268,13 +268,13 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 54,
+      "level": 55,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-06T07:59:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T03:58:40.532Z"
+      "lastLevelUp": "2026-12-06T12:17:20.794Z"
     },
     {
       "name": "Tommy Masala",
@@ -537,6 +537,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-06T12:17:20.794Z",
+      "approx": true,
+      "after": "2026-12-06T11:17:21.273Z",
+      "name": "Mako Blade",
+      "classId": 4,
+      "from": 37,
+      "to": 38
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T12:17:20.794Z",
+      "approx": true,
+      "after": "2026-12-06T11:17:21.273Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T12:17:20.794Z",
+      "approx": true,
+      "after": "2026-12-06T11:17:21.273Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 54,
+      "to": 55
+    },
     {
       "type": "level",
       "at": "2026-12-06T08:17:16.349Z",
@@ -2449,36 +2479,6 @@
       "classId": 8,
       "from": 40,
       "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T04:17:19.845Z",
-      "approx": true,
-      "after": "2026-11-28T03:17:21.878Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "from": 56,
-      "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T04:17:19.845Z",
-      "approx": true,
-      "after": "2026-11-28T03:17:21.878Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 41,
-      "to": 42
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T04:17:19.845Z",
-      "approx": true,
-      "after": "2026-11-28T03:17:21.878Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 42,
-      "to": 43
     }
   ],
   "explored": [
@@ -3983,8 +3983,8 @@
       "Chieph Beef": 60,
       "Turb Low": 48,
       "Malanyr Malafjar": 23,
-      "Mako Blade": 37,
-      "Zet Blade": 59,
+      "Mako Blade": 38,
+      "Zet Blade": 60,
       "Lia Valentine": 60,
       "Bloolust Jadebreaker": 55,
       "Bone Danger": 25,
@@ -4003,7 +4003,7 @@
       "Mully Midrange": 60,
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 54,
+      "Fillibuster Picklelord": 55,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 50,
