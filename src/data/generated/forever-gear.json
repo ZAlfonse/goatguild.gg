@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T07:17:22.948Z",
+  "updatedAt": "2026-12-06T08:17:16.349Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-04T19:17:30.341Z",
@@ -1173,7 +1173,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-06T00:17:19.305Z",
+      "checkedAt": "2026-12-06T08:17:16.349Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1203,11 +1203,11 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 16679,
-          "name": "Beaststalker's Mantle",
+          "id": 226884,
+          "name": "Beastmaster's Mantle",
           "quality": "RARE",
           "inv": "SHOULDER",
-          "setId": 186
+          "setId": 1669
         },
         {
           "slot": "SHIRT",
@@ -1242,19 +1242,19 @@
         },
         {
           "slot": "FEET",
-          "id": 16711,
-          "name": "Shadowcraft Boots",
-          "quality": "RARE",
+          "id": 226881,
+          "name": "Beastmaster's Treads",
+          "quality": "EPIC",
           "inv": "FEET",
-          "setId": 184
+          "setId": 1669
         },
         {
           "slot": "WRIST",
-          "id": 16681,
-          "name": "Beaststalker's Bindings",
+          "id": 226885,
+          "name": "Beastmaster's Bindings",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 186
+          "setId": 1669
         },
         {
           "slot": "HANDS",
@@ -1340,79 +1340,9 @@
       ],
       "sets": [
         {
-          "id": 184,
-          "name": "Shadowcraft Armor",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16713,
-              "name": "Shadowcraft Belt",
-              "equipped": false
-            },
-            {
-              "id": 16711,
-              "name": "Shadowcraft Boots",
-              "equipped": true
-            },
-            {
-              "id": 16710,
-              "name": "Shadowcraft Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16721,
-              "name": "Shadowcraft Tunic",
-              "equipped": false
-            },
-            {
-              "id": 16708,
-              "name": "Shadowcraft Spaulders",
-              "equipped": false
-            },
-            {
-              "id": 16709,
-              "name": "Shadowcraft Pants",
-              "equipped": false
-            },
-            {
-              "id": 16712,
-              "name": "Shadowcraft Gloves",
-              "equipped": false
-            },
-            {
-              "id": 16707,
-              "name": "Shadowcraft Cap",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "+30 Attack Power."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Chance on melee attack to restore 20 Energy."
-            },
-            {
-              "count": 6,
-              "text": "Restores 15 health per 5 sec."
-            }
-          ]
-        },
-        {
           "id": 186,
           "name": "Beaststalker Armor",
-          "equipped": 3,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
@@ -1428,7 +1358,7 @@
             {
               "id": 16681,
               "name": "Beaststalker's Bindings",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16677,
@@ -1448,7 +1378,7 @@
             {
               "id": 16679,
               "name": "Beaststalker's Mantle",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16676,
@@ -1476,6 +1406,76 @@
             {
               "count": 6,
               "text": "Restores 8 mana per 5 sec."
+            }
+          ]
+        },
+        {
+          "id": 1669,
+          "name": "Beastmaster Armor",
+          "equipped": 3,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226881,
+              "name": "Beastmaster's Treads",
+              "equipped": true
+            },
+            {
+              "id": 226904,
+              "name": "Beastmaster's Chest",
+              "equipped": false
+            },
+            {
+              "id": 226902,
+              "name": "Beastmaster's Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226901,
+              "name": "Beastmaster's Helm",
+              "equipped": false
+            },
+            {
+              "id": 226900,
+              "name": "Beastmaster's Legs",
+              "equipped": false
+            },
+            {
+              "id": 226884,
+              "name": "Beastmaster's Mantle",
+              "equipped": true
+            },
+            {
+              "id": 226898,
+              "name": "Beastmaster's Waist",
+              "equipped": false
+            },
+            {
+              "id": 226885,
+              "name": "Beastmaster's Bindings",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "+40 Attack Power."
             }
           ]
         },
@@ -1510,7 +1510,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-02",
         "have": 4,
-        "alt": 10,
+        "alt": 9,
         "total": 16,
         "slots": [
           {
@@ -1586,8 +1586,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16679,
-              "name": "Beaststalker's Mantle",
+              "id": 226884,
+              "name": "Beastmaster's Mantle",
               "quality": "RARE"
             }
           },
@@ -1664,8 +1664,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 16681,
-              "name": "Beaststalker's Bindings",
+              "id": 226885,
+              "name": "Beastmaster's Bindings",
               "quality": "RARE"
             }
           },
@@ -1766,11 +1766,11 @@
                 "source": "Mongoose Boots (Leatherworking)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 16711,
-              "name": "Shadowcraft Boots",
-              "quality": "RARE"
+              "id": 226881,
+              "name": "Beastmaster's Treads",
+              "quality": "EPIC"
             }
           },
           {
@@ -2398,7 +2398,8 @@
                 "bis": false,
                 "source": "Quest Vendor: 25g",
                 "icon": "inv_bracer_17",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 270125,
@@ -2434,8 +2435,7 @@
                 "bis": false,
                 "source": "Drop",
                 "icon": "inv_bracer_17",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 15679,
@@ -2732,8 +2732,7 @@
                 "bis": false,
                 "source": "Rattlegore (Scholomance) Black Market",
                 "icon": "inv_boots_08",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18506,
@@ -8213,6 +8212,1648 @@
           }
         ]
       }
+    },
+    "Lia Valentine": {
+      "checkedAt": "2026-12-06T08:17:16.349Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/6794/85/3986261-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/85/3986261-avatar.jpg",
+      "talents": [
+        {
+          "active": true,
+          "trees": {
+            "Beast Mastery": 16,
+            "Marksmanship": 31,
+            "Survival": 4
+          }
+        },
+        {
+          "active": false,
+          "trees": {
+            "Beast Mastery": 7,
+            "Marksmanship": 39,
+            "Survival": 5
+          }
+        }
+      ],
+      "items": [
+        {
+          "slot": "HEAD",
+          "id": 11124,
+          "name": "Helm of Exile",
+          "quality": "RARE",
+          "inv": "HEAD"
+        },
+        {
+          "slot": "NECK",
+          "id": 19159,
+          "name": "Woven Ivy Necklace",
+          "quality": "RARE",
+          "inv": "NECK"
+        },
+        {
+          "slot": "SHOULDER",
+          "id": 276741,
+          "name": "Defias Enforcer's Shoulderpads",
+          "quality": "RARE",
+          "inv": "SHOULDER",
+          "setId": 2136
+        },
+        {
+          "slot": "CHEST",
+          "id": 276739,
+          "name": "Cutthroat Chestguard",
+          "quality": "RARE",
+          "inv": "CHEST"
+        },
+        {
+          "slot": "WAIST",
+          "id": 16680,
+          "name": "Beaststalker's Belt",
+          "quality": "RARE",
+          "inv": "WAIST",
+          "setId": 186
+        },
+        {
+          "slot": "LEGS",
+          "id": 15062,
+          "name": "Devilsaur Leggings",
+          "quality": "RARE",
+          "inv": "LEGS",
+          "setId": 143
+        },
+        {
+          "slot": "FEET",
+          "id": 17728,
+          "name": "Albino Crocscale Boots",
+          "quality": "RARE",
+          "inv": "FEET",
+          "enchant": "Stamina +3 and Armor +24"
+        },
+        {
+          "slot": "WRIST",
+          "id": 16681,
+          "name": "Beaststalker's Bindings",
+          "quality": "RARE",
+          "inv": "WRIST",
+          "setId": 186
+        },
+        {
+          "slot": "HANDS",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
+          "quality": "RARE",
+          "inv": "HAND",
+          "setId": 143
+        },
+        {
+          "slot": "FINGER_1",
+          "id": 275044,
+          "name": "Bloodsport Band",
+          "quality": "RARE",
+          "inv": "FINGER"
+        },
+        {
+          "slot": "FINGER_2",
+          "id": 276734,
+          "name": "Wrex's Pinky Ring",
+          "quality": "RARE",
+          "inv": "FINGER"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON",
+          "inv": "TRINKET"
+        },
+        {
+          "slot": "TRINKET_2",
+          "id": 19991,
+          "name": "Devilsaur Eye",
+          "quality": "RARE",
+          "inv": "TRINKET"
+        },
+        {
+          "slot": "BACK",
+          "id": 274035,
+          "name": "Staghide Drape",
+          "quality": "UNCOMMON",
+          "inv": "CLOAK"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "id": 20083,
+          "name": "Hunting Spear",
+          "quality": "RARE",
+          "inv": "TWOHWEAPON"
+        },
+        {
+          "slot": "RANGED",
+          "id": 17717,
+          "name": "Megashot Rifle",
+          "quality": "RARE",
+          "inv": "RANGEDRIGHT",
+          "enchant": "Scope (+3 Damage)"
+        },
+        {
+          "slot": "AMMO",
+          "id": 11284,
+          "name": "Accurate Slugs",
+          "quality": "COMMON",
+          "inv": "AMMO"
+        }
+      ],
+      "sets": [
+        {
+          "id": 186,
+          "name": "Beaststalker Armor",
+          "equipped": 2,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16680,
+              "name": "Beaststalker's Belt",
+              "equipped": true
+            },
+            {
+              "id": 16675,
+              "name": "Beaststalker's Boots",
+              "equipped": false
+            },
+            {
+              "id": 16681,
+              "name": "Beaststalker's Bindings",
+              "equipped": true
+            },
+            {
+              "id": 16677,
+              "name": "Beaststalker's Cap",
+              "equipped": false
+            },
+            {
+              "id": 16674,
+              "name": "Beaststalker's Tunic",
+              "equipped": false
+            },
+            {
+              "id": 16678,
+              "name": "Beaststalker's Pants",
+              "equipped": false
+            },
+            {
+              "id": 16679,
+              "name": "Beaststalker's Mantle",
+              "equipped": false
+            },
+            {
+              "id": 16676,
+              "name": "Beaststalker's Gloves",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+30 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
+        },
+        {
+          "id": 2136,
+          "name": "Defias Enforcer's Garb",
+          "equipped": 1,
+          "total": 5,
+          "pieces": [
+            {
+              "id": 287019,
+              "name": "Defias Enforcer's Mask",
+              "equipped": false
+            },
+            {
+              "id": 276741,
+              "name": "Defias Enforcer's Shoulderpads",
+              "equipped": true
+            },
+            {
+              "id": 287020,
+              "name": "Defias Enforcer's Chest",
+              "equipped": false
+            },
+            {
+              "id": 276746,
+              "name": "Defias Enforcer's Legguards",
+              "equipped": false
+            },
+            {
+              "id": 287021,
+              "name": "Defias Enforcer's Prowlers",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+10 Fire Resistance."
+            },
+            {
+              "count": 3,
+              "text": "+15 Stamina."
+            },
+            {
+              "count": 4,
+              "text": "Increased Swords +1."
+            },
+            {
+              "count": 5,
+              "text": "Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps."
+            }
+          ]
+        },
+        {
+          "id": 143,
+          "name": "Devilsaur Armor",
+          "equipped": 2,
+          "total": 2,
+          "pieces": [
+            {
+              "id": 15062,
+              "name": "Devilsaur Leggings",
+              "equipped": true
+            },
+            {
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Improves your chance to hit by 2.0%."
+            }
+          ]
+        }
+      ],
+      "bis": {
+        "list": "hunter/marksmanship",
+        "title": "Marksmanship Hunter",
+        "url": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/bis-gear",
+        "updated": "2026-12-02",
+        "have": 2,
+        "alt": 1,
+        "total": 16,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 252605,
+            "name": "Black Dragonscale Helm",
+            "source": "Black Dragonscale Helm (Leatherworking)",
+            "alternatives": [
+              {
+                "name": "Backwood Helm",
+                "source": "Quest (Dire Maul)"
+              },
+              {
+                "name": "Beastmaster's Cap",
+                "source": "Saving the Best for Last (Ironforge) Vendor: 100g"
+              },
+              {
+                "name": "Dinofrill Casque",
+                "source": "Thunderhoof"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 11124,
+              "name": "Helm of Exile",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 22340,
+            "name": "Pendant of Celerity",
+            "source": "Lord Valthalak (Blackrock Spire)",
+            "alternatives": [
+              {
+                "name": "Beads of Ogre Might",
+                "source": "Falrin's Vendetta (Dire Maul)"
+              },
+              {
+                "name": "Mark of Fordring",
+                "source": "In Dreams (Western Plaguelands)"
+              },
+              {
+                "name": "Amulet of the Darkmoon",
+                "source": "1200 Tickets - Amulet of the Darkmoon Gelvas Grimegate: 1200 currency"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 19159,
+              "name": "Woven Ivy Necklace",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 271956,
+            "name": "Theramore Epaulets",
+            "source": "Bryanna Embreeze (The Barrens), Theramore Expeditionary Force (Exalted): 19g",
+            "alternatives": [
+              {
+                "name": "Bone Golem Shoulders",
+                "source": "Rattlegore (Scholomance)"
+              },
+              {
+                "name": "Stratholme Militia Shoulderguard",
+                "source": "Zone Drop (Stratholme)"
+              },
+              {
+                "name": "Spaulders of the Unseen",
+                "source": "Drop"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276741,
+              "name": "Defias Enforcer's Shoulderpads",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 13340,
+            "name": "Cape of the Black Baron",
+            "source": "Baron Rivendare (Stratholme)",
+            "alternatives": [
+              {
+                "name": "Heliotrope Cloak",
+                "source": "Zone Drop (Dire Maul)"
+              },
+              {
+                "name": "Shifting Cloak",
+                "source": "Shifting Cloak (Leatherworking)"
+              },
+              {
+                "name": "Shadow Prowler's Cloak",
+                "source": "General Drakkisath (Blackrock Spire)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 274035,
+              "name": "Staghide Drape",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 252483,
+            "name": "Dawn Armor",
+            "source": "Dawn Armor (Leatherworking)",
+            "alternatives": [
+              {
+                "name": "Beastmaster's Tunic",
+                "source": "Saving the Best for Last (Ironforge) Vendor: 100g"
+              },
+              {
+                "name": "Shadowcraft Tunic",
+                "source": "General Drakkisath (Blackrock Spire) Black Market"
+              },
+              {
+                "name": "Ogre Forged Hauberk",
+                "source": "Zone Drop (Dire Maul)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276739,
+              "name": "Cutthroat Chestguard",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 22011,
+            "name": "Beastmaster's Bindings",
+            "source": "Quest",
+            "alternatives": [
+              {
+                "name": "Satyrhide Armbands",
+                "source": "Quest (Dire Maul)"
+              },
+              {
+                "name": "Bracers of the Eclipse",
+                "source": "Prince Tortheldrin (Dire Maul)"
+              },
+              {
+                "name": "Shadowcraft Bracers",
+                "source": "Drop"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 16681,
+              "name": "Beaststalker's Bindings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 15063,
+            "name": "Devilsaur Gauntlets",
+            "source": "Devilsaur Gauntlets (Leatherworking)",
+            "alternatives": [
+              {
+                "name": "Gauntlets of Accuracy",
+                "source": "Illyanna Ravenoak (Dire Maul)"
+              },
+              {
+                "name": "Voone's Vice Grips",
+                "source": "Quest (Blackrock Spire)"
+              },
+              {
+                "name": "Gordok's Gloves",
+                "source": "Unfinished Gordok Business (Dire Maul) Unfinished Gordok Business (Dire Maul)"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 272397,
+            "name": "Ranger's Belt",
+            "source": "Pix Xizzix (Stranglethorn Vale): 100 currency",
+            "alternatives": [
+              {
+                "name": "Warpwood Binding",
+                "source": "Tendris Warpwood (Dire Maul)"
+              },
+              {
+                "name": "Highlander's Chain Girdle",
+                "source": "Samuel Hawke (Arathi Highlands), The League of Arathor (Honored): 9g"
+              },
+              {
+                "name": "Defiler's Chain Girdle",
+                "source": "Rutherford Twing (Arathi Highlands), The Defilers (Honored): 8g"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 16680,
+              "name": "Beaststalker's Belt",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 15062,
+            "name": "Devilsaur Leggings",
+            "source": "Devilsaur Leggings (Leatherworking)",
+            "alternatives": [
+              {
+                "name": "Plaguehound Leggings",
+                "source": "Unknown"
+              },
+              {
+                "name": "Legguards of the Chromatic Defier",
+                "source": "Legplates of the Chromatic Defier (Western Plaguelands)"
+              },
+              {
+                "name": "Beastmaster's Pants",
+                "source": "Anthion's Parting Words (Alliance) (Ironforge) Anthion's Parting Words (Horde) (Orgrimmar…"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 15062,
+              "name": "Devilsaur Leggings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 13967,
+            "name": "Windreaver Greaves",
+            "source": "Kirtonos the Herald (Scholomance)",
+            "alternatives": [
+              {
+                "name": "Beastmaster's Treads",
+                "source": "Quest Vendor: 50g"
+              },
+              {
+                "name": "Bloodmail Boots",
+                "source": "Zone Drop (Scholomance)"
+              },
+              {
+                "name": "Timmy's Galoshes",
+                "source": "Timmy the Cruel (Stratholme)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 17728,
+              "name": "Albino Crocscale Boots",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 19325,
+            "name": "Don Julio's Band",
+            "source": "Stormpike Guard (Alliance): Requires Exalted, 76g Frostwolf Clan (Horde): Requires Exalte…",
+            "alternatives": [
+              {
+                "name": "Tarnished Elven Ring",
+                "source": "Zone Drop (Dire Maul)"
+              },
+              {
+                "name": "Channeler's Ring",
+                "source": "Pix Xizzix (Stranglethorn Vale): 75 currency"
+              },
+              {
+                "name": "Blackstone Ring",
+                "source": "Princess Theradras (Maraudon)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 275044,
+              "name": "Bloodsport Band",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272408,
+            "name": "Cutthroat's Signet",
+            "source": "Pix Xizzix (Stranglethorn Vale): 75 currency",
+            "alternatives": [
+              {
+                "name": "Tarnished Elven Ring",
+                "source": "Zone Drop (Dire Maul)"
+              },
+              {
+                "name": "Channeler's Ring",
+                "source": "Pix Xizzix (Stranglethorn Vale): 75 currency"
+              },
+              {
+                "name": "Blackstone Ring",
+                "source": "Princess Theradras (Maraudon)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276734,
+              "name": "Wrex's Pinky Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 13965,
+            "name": "Blackhand's Breadth",
+            "source": "Quest (Blackrock Spire)",
+            "alternatives": [
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward (Azshara)"
+              },
+              {
+                "name": "Flamebreak Talisman",
+                "source": "Unbound Spirit (Blackmaw Hold)"
+              },
+              {
+                "name": "Behemoth Bones",
+                "source": "Blackmaw Behemoth"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 22321,
+            "name": "Heart of Wyrmthalak",
+            "source": "Overlord Wyrmthalak (Blackrock Spire)",
+            "alternatives": [
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward (Azshara)"
+              },
+              {
+                "name": "Flamebreak Talisman",
+                "source": "Unbound Spirit (Blackmaw Hold)"
+              },
+              {
+                "name": "Behemoth Bones",
+                "source": "Blackmaw Behemoth"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 19991,
+              "name": "Devilsaur Eye",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Main hand",
+            "id": 250619,
+            "name": "Legionite Glaive",
+            "source": "Legionite Glaive (Blacksmithing)",
+            "alternatives": [
+              {
+                "name": "Shadowblade",
+                "source": "Drop"
+              },
+              {
+                "name": "Tooth of the Matriarch",
+                "source": "Direhorn Matriarch"
+              },
+              {
+                "name": "King Mosh's Tooth",
+                "source": "King Mosh (Un'Goro Crater)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 20083,
+              "name": "Hunting Spear",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 280020,
+            "name": "Deep Jungle Rifle",
+            "source": "Thunderhoof (The Shaper's Terrace)",
+            "alternatives": [
+              {
+                "name": "Bloodseeker",
+                "source": "Quest (Alterac Valley)"
+              },
+              {
+                "name": "Dwarven Hand Cannon",
+                "source": "Drop"
+              },
+              {
+                "name": "Hawkeye Bow",
+                "source": "Drop"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 17717,
+              "name": "Megashot Rifle",
+              "quality": "RARE"
+            }
+          }
+        ],
+        "guide": [
+          {
+            "label": "Head",
+            "slots": 1,
+            "options": [
+              {
+                "id": 252605,
+                "name": "Black Dragonscale Helm",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Black Dragonscale Helm (Leatherworking)",
+                "icon": "inv_helmet_09",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18421,
+                "name": "Backwood Helm",
+                "rank": "Good",
+                "bis": false,
+                "source": "Quest (Dire Maul)",
+                "icon": "inv_helmet_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 226887,
+                "name": "Beastmaster's Cap",
+                "rank": "Good",
+                "bis": false,
+                "source": "Saving the Best for Last (Ironforge) Vendor: 100g",
+                "icon": "inv_helmet_24",
+                "quality": "EPIC"
+              },
+              {
+                "id": 280019,
+                "name": "Dinofrill Casque",
+                "rank": "Option",
+                "bis": false,
+                "source": "Thunderhoof",
+                "icon": "inv_helmet_56",
+                "quality": "RARE"
+              },
+              {
+                "id": 15439,
+                "name": "Supreme Crown",
+                "rank": "Option",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_crown_01",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 15684,
+                "name": "Triumphant Skullcap",
+                "rank": "Option",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_helmet_12",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Neck",
+            "slots": 1,
+            "options": [
+              {
+                "id": 22340,
+                "name": "Pendant of Celerity",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Lord Valthalak (Blackrock Spire)",
+                "icon": "inv_jewelry_necklace_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 22150,
+                "name": "Beads of Ogre Might",
+                "rank": "Great",
+                "bis": false,
+                "source": "Falrin's Vendetta (Dire Maul)",
+                "icon": "inv_jewelry_amulet_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 15411,
+                "name": "Mark of Fordring",
+                "rank": "Great",
+                "bis": false,
+                "source": "In Dreams (Western Plaguelands)",
+                "icon": "inv_jewelry_talisman_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 19491,
+                "name": "Amulet of the Darkmoon",
+                "rank": "Good",
+                "bis": false,
+                "source": "1200 Tickets - Amulet of the Darkmoon Gelvas Grimegate: 1200 currency",
+                "icon": "inv_jewelry_necklace_14",
+                "quality": "EPIC"
+              },
+              {
+                "id": 12103,
+                "name": "Star of Mystaria",
+                "rank": "Good",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_jewelry_talisman_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 12048,
+                "name": "Prismatic Pendant",
+                "rank": "Option",
+                "bis": false,
+                "source": "Baron Rivendare (Stratholme)",
+                "icon": "inv_jewelry_necklace_11",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Shoulders",
+            "slots": 1,
+            "options": [
+              {
+                "id": 271956,
+                "name": "Theramore Epaulets",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Bryanna Embreeze (The Barrens), Theramore Expeditionary Force (Exalted): 19g",
+                "icon": "inv_shoulder_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 272106,
+                "name": "Darkspear Epaulets",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Creeg Bothunk (The Barrens), Darkspear Raiders (Exalted): 20g",
+                "icon": "inv_shoulder_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18686,
+                "name": "Bone Golem Shoulders",
+                "rank": "Good",
+                "bis": false,
+                "source": "Rattlegore (Scholomance)",
+                "icon": "inv_shoulder_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 18742,
+                "name": "Stratholme Militia Shoulderguard",
+                "rank": "Good",
+                "bis": false,
+                "source": "Zone Drop (Stratholme)",
+                "icon": "inv_shoulder_14",
+                "quality": "RARE"
+              },
+              {
+                "id": 13116,
+                "name": "Spaulders of the Unseen",
+                "rank": "Good",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_shoulder_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 13358,
+                "name": "Wyrmtongue Shoulders",
+                "rank": "Good",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_shoulder_24",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Back",
+            "slots": 1,
+            "options": [
+              {
+                "id": 13340,
+                "name": "Cape of the Black Baron",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Baron Rivendare (Stratholme)",
+                "icon": "inv_misc_cape_20",
+                "quality": "RARE"
+              },
+              {
+                "id": 18496,
+                "name": "Heliotrope Cloak",
+                "rank": "Great",
+                "bis": false,
+                "source": "Zone Drop (Dire Maul)",
+                "icon": "inv_misc_cape_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 18511,
+                "name": "Shifting Cloak",
+                "rank": "Great",
+                "bis": false,
+                "source": "Shifting Cloak (Leatherworking)",
+                "icon": "inv_misc_cape_20",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22269,
+                "name": "Shadow Prowler's Cloak",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath (Blackrock Spire)",
+                "icon": "inv_misc_cape_20",
+                "quality": "RARE"
+              },
+              {
+                "id": 13122,
+                "name": "Dark Phantom Cape",
+                "rank": "Good",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_misc_cape_21",
+                "quality": "RARE"
+              },
+              {
+                "id": 15437,
+                "name": "Supreme Cape",
+                "rank": "Good",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_misc_cape_02",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Chest",
+            "slots": 1,
+            "options": [
+              {
+                "id": 252483,
+                "name": "Dawn Armor",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Dawn Armor (Leatherworking)",
+                "icon": "inv_chest_leather_08",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226886,
+                "name": "Beastmaster's Tunic",
+                "rank": "Good",
+                "bis": false,
+                "source": "Saving the Best for Last (Ironforge) Vendor: 100g",
+                "icon": "inv_chest_chain_03",
+                "quality": "EPIC"
+              },
+              {
+                "id": 16721,
+                "name": "Shadowcraft Tunic",
+                "rank": "Option",
+                "bis": false,
+                "source": "General Drakkisath (Blackrock Spire) Black Market",
+                "icon": "inv_chest_leather_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 18530,
+                "name": "Ogre Forged Hauberk",
+                "rank": "Option",
+                "bis": false,
+                "source": "Zone Drop (Dire Maul)",
+                "icon": "inv_chest_chain_12",
+                "quality": "RARE"
+              },
+              {
+                "id": 10784,
+                "name": "Atal'ai Breastplate",
+                "rank": "Option",
+                "bis": false,
+                "source": "Zone Drop (The Temple of Atal'Hakkar)",
+                "icon": "inv_chest_chain_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 11726,
+                "name": "Savage Gladiator Chain",
+                "rank": "Option",
+                "bis": false,
+                "source": "Gorosh the Dervish (Blackrock Depths)",
+                "icon": "inv_chest_chain_15",
+                "quality": "EPIC"
+              }
+            ]
+          },
+          {
+            "label": "Wrists",
+            "slots": 1,
+            "options": [
+              {
+                "id": 22011,
+                "name": "Beastmaster's Bindings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Quest",
+                "icon": "inv_bracer_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 270125,
+                "name": "Satyrhide Armbands",
+                "rank": "Great",
+                "bis": false,
+                "source": "Quest (Dire Maul)",
+                "icon": "inv_bracer_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 18375,
+                "name": "Bracers of the Eclipse",
+                "rank": "Good",
+                "bis": false,
+                "source": "Prince Tortheldrin (Dire Maul)",
+                "icon": "inv_bracer_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 16710,
+                "name": "Shadowcraft Bracers",
+                "rank": "Option",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_bracer_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 16681,
+                "name": "Beaststalker's Bindings",
+                "rank": "Option",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_bracer_17",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 15679,
+                "name": "Triumphant Bracers",
+                "rank": "Option",
+                "bis": false,
+                "source": "Zone Drop (Dire Maul)",
+                "icon": "inv_bracer_03",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Hands",
+            "slots": 1,
+            "options": [
+              {
+                "id": 15063,
+                "name": "Devilsaur Gauntlets",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Devilsaur Gauntlets (Leatherworking)",
+                "icon": "inv_gauntlets_26",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 18349,
+                "name": "Gauntlets of Accuracy",
+                "rank": "Good",
+                "bis": false,
+                "source": "Illyanna Ravenoak (Dire Maul)",
+                "icon": "inv_gauntlets_12",
+                "quality": "RARE"
+              },
+              {
+                "id": 13963,
+                "name": "Voone's Vice Grips",
+                "rank": "Good",
+                "bis": false,
+                "source": "Quest (Blackrock Spire)",
+                "icon": "inv_gauntlets_15",
+                "quality": "RARE"
+              },
+              {
+                "id": 18368,
+                "name": "Gordok's Gloves",
+                "rank": "Good",
+                "bis": false,
+                "source": "Unfinished Gordok Business (Dire Maul) Unfinished Gordok Business (Dire Maul)",
+                "icon": "inv_gauntlets_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 271948,
+                "name": "Theramore Gloves",
+                "rank": "Good",
+                "bis": false,
+                "source": "Bryanna Embreeze (The Barrens), Theramore Expeditionary Force (Exalted): 10g",
+                "icon": "inv_gauntlets_27",
+                "quality": "EPIC"
+              },
+              {
+                "id": 272099,
+                "name": "Raider Gloves",
+                "rank": "Good",
+                "bis": false,
+                "source": "Creeg Bothunk (The Barrens), Darkspear Raiders (Exalted): 11g",
+                "icon": "inv_gauntlets_27",
+                "quality": "EPIC"
+              },
+              {
+                "id": 21278,
+                "name": "Stormshroud Gloves",
+                "rank": "Option",
+                "bis": false,
+                "source": "Stormshroud Gloves (Leatherworking)",
+                "icon": "inv_gauntlets_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Waist",
+            "slots": 1,
+            "options": [
+              {
+                "id": 272397,
+                "name": "Ranger's Belt",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix (Stranglethorn Vale): 100 currency",
+                "icon": "inv_belt_25",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18393,
+                "name": "Warpwood Binding",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tendris Warpwood (Dire Maul)",
+                "icon": "inv_belt_34",
+                "quality": "RARE"
+              },
+              {
+                "id": 20043,
+                "name": "Highlander's Chain Girdle",
+                "rank": "Good",
+                "bis": false,
+                "source": "Samuel Hawke (Arathi Highlands), The League of Arathor (Honored): 9g",
+                "icon": "inv_belt_20",
+                "quality": "RARE"
+              },
+              {
+                "id": 20150,
+                "name": "Defiler's Chain Girdle",
+                "rank": "Good",
+                "bis": false,
+                "source": "Rutherford Twing (Arathi Highlands), The Defilers (Honored): 8g",
+                "icon": "inv_belt_20",
+                "quality": "RARE"
+              },
+              {
+                "id": 22232,
+                "name": "Marksman's Girdle",
+                "rank": "Option",
+                "bis": false,
+                "source": "Urok Doomhowl (Blackrock Spire)",
+                "icon": "inv_belt_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 22325,
+                "name": "Belt of the Trickster",
+                "rank": "Option",
+                "bis": false,
+                "source": "Mor Grayhoof (Blackrock Spire)",
+                "icon": "inv_belt_26",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Legs",
+            "slots": 1,
+            "options": [
+              {
+                "id": 15062,
+                "name": "Devilsaur Leggings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Devilsaur Leggings (Leatherworking)",
+                "icon": "inv_pants_wolf",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 18736,
+                "name": "Plaguehound Leggings",
+                "rank": "Great",
+                "bis": false,
+                "source": "Unknown",
+                "icon": "inv_pants_12",
+                "quality": "RARE"
+              },
+              {
+                "id": 12903,
+                "name": "Legguards of the Chromatic Defier",
+                "rank": "Good",
+                "bis": false,
+                "source": "Legplates of the Chromatic Defier (Western Plaguelands)",
+                "icon": "inv_pants_03",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226882,
+                "name": "Beastmaster's Pants",
+                "rank": "Good",
+                "bis": false,
+                "source": "Anthion's Parting Words (Alliance) (Ironforge) Anthion's Parting Words (Horde) (Orgrimmar…",
+                "icon": "inv_pants_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 18524,
+                "name": "Leggings of Destruction",
+                "rank": "Option",
+                "bis": false,
+                "source": "King Gordok (Dire Maul)",
+                "icon": "inv_pants_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 16678,
+                "name": "Beaststalker's Pants",
+                "rank": "Option",
+                "bis": false,
+                "source": "Baron Rivendare (Stratholme) Black Market",
+                "icon": "inv_pants_03",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Feet",
+            "slots": 1,
+            "options": [
+              {
+                "id": 13967,
+                "name": "Windreaver Greaves",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Kirtonos the Herald (Scholomance)",
+                "icon": "inv_boots_plate_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 226881,
+                "name": "Beastmaster's Treads",
+                "rank": "Great",
+                "bis": false,
+                "source": "Quest Vendor: 50g",
+                "icon": "inv_boots_plate_07",
+                "quality": "EPIC"
+              },
+              {
+                "id": 14616,
+                "name": "Bloodmail Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Zone Drop (Scholomance)",
+                "icon": "inv_boots_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 13402,
+                "name": "Timmy's Galoshes",
+                "rank": "Good",
+                "bis": false,
+                "source": "Timmy the Cruel (Stratholme)",
+                "icon": "inv_boots_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 16711,
+                "name": "Shadowcraft Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Rattlegore (Scholomance) Black Market",
+                "icon": "inv_boots_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 11627,
+                "name": "Fleetfoot Greaves",
+                "rank": "Option",
+                "bis": false,
+                "source": "Houndmaster Grebmar (Blackrock Depths)",
+                "icon": "inv_boots_01",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Ring",
+            "slots": 2,
+            "options": [
+              {
+                "id": 19325,
+                "name": "Don Julio's Band",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Stormpike Guard (Alliance): Requires Exalted, 76g Frostwolf Clan (Horde): Requires Exalte…",
+                "icon": "inv_jewelry_ring_35",
+                "quality": "EPIC"
+              },
+              {
+                "id": 272408,
+                "name": "Cutthroat's Signet",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix (Stranglethorn Vale): 75 currency",
+                "icon": "inv_jewelry_ring_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 18500,
+                "name": "Tarnished Elven Ring",
+                "rank": "Great",
+                "bis": false,
+                "source": "Zone Drop (Dire Maul)",
+                "icon": "inv_jewelry_ring_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 272406,
+                "name": "Channeler's Ring",
+                "rank": "Great",
+                "bis": false,
+                "source": "Pix Xizzix (Stranglethorn Vale): 75 currency",
+                "icon": "inv_jewelry_ring_24",
+                "quality": "RARE"
+              },
+              {
+                "id": 17713,
+                "name": "Blackstone Ring",
+                "rank": "Great",
+                "bis": false,
+                "source": "Princess Theradras (Maraudon)",
+                "icon": "inv_jewelry_ring_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 260217,
+                "name": "Eagle's Head Signet",
+                "rank": "Great",
+                "bis": false,
+                "source": "Blackmaw Reclamation (Blackmaw Hold)",
+                "icon": "inv_jewelry_ring_zulgurub_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 13098,
+                "name": "Painweaver Band",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath (Blackrock Spire)",
+                "icon": "inv_jewelry_ring_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 12017,
+                "name": "Prismatic Band",
+                "rank": "Option",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_jewelry_ring_09",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 11980,
+                "name": "Opal Ring",
+                "rank": "Option",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_jewelry_ring_05",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Trinket",
+            "slots": 2,
+            "options": [
+              {
+                "id": 13965,
+                "name": "Blackhand's Breadth",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Quest (Blackrock Spire)",
+                "icon": "inv_misc_armorkit_09",
+                "quality": "RARE"
+              },
+              {
+                "id": 22321,
+                "name": "Heart of Wyrmthalak",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Overlord Wyrmthalak (Blackrock Spire)",
+                "icon": "inv_misc_gem_bloodstone_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 260205,
+                "name": "Highborne Research Tablet",
+                "rank": "Great",
+                "bis": false,
+                "source": "Your Final Reward (Azshara)",
+                "icon": "inv_misc_stonetablet_10",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 280071,
+                "name": "Flamebreak Talisman",
+                "rank": "Good",
+                "bis": false,
+                "source": "Unbound Spirit (Blackmaw Hold)",
+                "icon": "inv_misc_qirajicrystal_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 280065,
+                "name": "Behemoth Bones",
+                "rank": "Good",
+                "bis": false,
+                "source": "Blackmaw Behemoth",
+                "icon": "inv_misc_bone_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 18537,
+                "name": "Counterattack Lodestone",
+                "rank": "Good",
+                "bis": false,
+                "source": "Zone Drop (Dire Maul)",
+                "icon": "inv_stone_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 18473,
+                "name": "Royal Seal of Eldre'Thalas",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Greatest Race of Hunters (Dire Maul)",
+                "icon": "inv_jewelry_talisman_10",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Main hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 250619,
+                "name": "Legionite Glaive",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Legionite Glaive (Blacksmithing)",
+                "icon": "inv_spear_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 2163,
+                "name": "Shadowblade",
+                "rank": "Great",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_sword_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 280021,
+                "name": "Tooth of the Matriarch",
+                "rank": "Great",
+                "bis": false,
+                "source": "Direhorn Matriarch",
+                "icon": "spell_shadow_vampiricaura",
+                "quality": "RARE"
+              },
+              {
+                "id": 286613,
+                "name": "King Mosh's Tooth",
+                "rank": "Great",
+                "bis": false,
+                "source": "King Mosh (Un'Goro Crater)",
+                "icon": "inv_weapon_shortblade_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 12783,
+                "name": "Heartseeker",
+                "rank": "Great",
+                "bis": false,
+                "source": "Heartseeker (Blacksmithing)",
+                "icon": "inv_sword_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 12527,
+                "name": "Ribsplitter",
+                "rank": "Good",
+                "bis": false,
+                "source": "Zone Drop (Blackrock Depths)",
+                "icon": "inv_axe_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 279910,
+                "name": "Beastslayer's Trident",
+                "rank": "Great",
+                "bis": false,
+                "source": "Mapping the Way Forward (Alliance) The Dark Crystal (Horde)",
+                "icon": "inv_spear_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 18725,
+                "name": "Peacemaker",
+                "rank": "Option",
+                "bis": false,
+                "source": "Magistrate Barthilas (Stratholme)",
+                "icon": "inv_spear_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 22314,
+                "name": "Huntsman's Harpoon",
+                "rank": "Option",
+                "bis": false,
+                "source": "Isalien (Dire Maul)",
+                "icon": "inv_spear_06",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Ranged",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280020,
+                "name": "Deep Jungle Rifle",
+                "rank": "BiS (when AoE involved)",
+                "bis": true,
+                "source": "Thunderhoof (The Shaper's Terrace)",
+                "icon": "inv_weapon_rifle_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 13023,
+                "name": "Eaglehorn Long Bow",
+                "rank": "BiS (Pure single target)",
+                "bis": true,
+                "source": "Drop",
+                "icon": "inv_weapon_bow_11",
+                "quality": "RARE"
+              },
+              {
+                "id": 19107,
+                "name": "Bloodseeker",
+                "rank": "Great (when AoE involved)",
+                "bis": false,
+                "source": "Quest (Alterac Valley)",
+                "icon": "inv_weapon_crossbow_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 2099,
+                "name": "Dwarven Hand Cannon",
+                "rank": "Great",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_weapon_rifle_09",
+                "quality": "EPIC"
+              },
+              {
+                "id": 15296,
+                "name": "Hawkeye Bow",
+                "rank": "Good (Pure single target)",
+                "bis": false,
+                "source": "Drop",
+                "icon": "inv_weapon_bow_12",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18680,
+                "name": "Ancient Bone Bow",
+                "rank": "Option",
+                "bis": false,
+                "source": "Zone Drop (Scholomance)",
+                "icon": "inv_weapon_bow_08",
+                "quality": "RARE"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "items": {
@@ -8290,6 +9931,11 @@
       "ilvl": 61,
       "icon": "inv_boots_08",
       "quality": "UNCOMMON"
+    },
+    "11124": {
+      "ilvl": 55,
+      "icon": "inv_helmet_21",
+      "quality": "RARE"
     },
     "11284": {
       "ilvl": 45,
@@ -8526,6 +10172,11 @@
       "icon": "inv_shoulder_10",
       "quality": "RARE"
     },
+    "16680": {
+      "ilvl": 58,
+      "icon": "inv_belt_28",
+      "quality": "RARE"
+    },
     "16681": {
       "ilvl": 57,
       "icon": "inv_bracer_17",
@@ -8584,6 +10235,11 @@
     "17713": {
       "ilvl": 54,
       "icon": "inv_jewelry_ring_17",
+      "quality": "RARE"
+    },
+    "17717": {
+      "ilvl": 53,
+      "icon": "inv_weapon_rifle_05",
       "quality": "RARE"
     },
     "17728": {
@@ -8701,6 +10357,11 @@
       "icon": "inv_misc_cape_17",
       "quality": "RARE"
     },
+    "19159": {
+      "ilvl": 51,
+      "icon": "inv_misc_herb_15",
+      "quality": "RARE"
+    },
     "19321": {
       "ilvl": 60,
       "icon": "spell_frost_chillingarmor",
@@ -8716,9 +10377,19 @@
       "icon": "inv_jewelry_necklace_14",
       "quality": "EPIC"
     },
+    "19991": {
+      "ilvl": 52,
+      "icon": "inv_misc_eye_01",
+      "quality": "RARE"
+    },
     "20072": {
       "ilvl": 63,
       "icon": "inv_jewelry_talisman_05",
+      "quality": "RARE"
+    },
+    "20083": {
+      "ilvl": 52,
+      "icon": "inv_spear_02",
       "quality": "RARE"
     },
     "20220": {
@@ -8729,6 +10400,11 @@
     "21278": {
       "ilvl": 62,
       "icon": "inv_gauntlets_05",
+      "quality": "RARE"
+    },
+    "22011": {
+      "ilvl": 65,
+      "icon": "inv_bracer_17",
       "quality": "RARE"
     },
     "22267": {
@@ -8754,6 +10430,11 @@
     "22339": {
       "ilvl": 63,
       "icon": "inv_jewelry_ring_35",
+      "quality": "RARE"
+    },
+    "22340": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_necklace_04",
       "quality": "RARE"
     },
     "22403": {
@@ -8866,6 +10547,16 @@
       "icon": "inv_chest_plate03",
       "quality": "EPIC"
     },
+    "226881": {
+      "ilvl": 60,
+      "icon": "inv_boots_plate_07",
+      "quality": "EPIC"
+    },
+    "226884": {
+      "ilvl": 65,
+      "icon": "inv_shoulder_10",
+      "quality": "RARE"
+    },
     "226885": {
       "ilvl": 65,
       "icon": "inv_bracer_17",
@@ -8966,6 +10657,11 @@
       "icon": "inv_shirt_05",
       "quality": "COMMON"
     },
+    "271956": {
+      "ilvl": 65,
+      "icon": "inv_shoulder_12",
+      "quality": "EPIC"
+    },
     "272099": {
       "ilvl": 65,
       "icon": "inv_gauntlets_27",
@@ -9031,6 +10727,11 @@
       "icon": "ui_profession_engineering",
       "quality": "RARE"
     },
+    "274035": {
+      "ilvl": 57,
+      "icon": "inv_misc_cape_10",
+      "quality": "UNCOMMON"
+    },
     "275043": {
       "ilvl": 45,
       "icon": "inv_jewelry_ring_25",
@@ -9050,6 +10751,21 @@
       "ilvl": 58,
       "icon": "inv_wand_11",
       "quality": "UNCOMMON"
+    },
+    "276734": {
+      "ilvl": 52,
+      "icon": "inv_jewelry_ring_64",
+      "quality": "RARE"
+    },
+    "276739": {
+      "ilvl": 54,
+      "icon": "inv_chest_plate12",
+      "quality": "RARE"
+    },
+    "276741": {
+      "ilvl": 53,
+      "icon": "inv_shoulder_08",
+      "quality": "RARE"
     },
     "277981": {
       "ilvl": 44,
@@ -9128,6 +10844,95 @@
     }
   },
   "log": [
+    {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 276741,
+      "item": "Defias Enforcer's Shoulderpads",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Defias Enforcer's Garb",
+      "at": "2026-12-06T08:17:16.349Z",
+      "baseline": true
+    },
+    {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 16680,
+      "item": "Beaststalker's Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Beaststalker Armor",
+      "at": "2026-12-06T08:17:16.349Z",
+      "baseline": true
+    },
+    {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 15062,
+      "item": "Devilsaur Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Devilsaur Armor",
+      "bis": true,
+      "at": "2026-12-06T08:17:16.349Z",
+      "baseline": true
+    },
+    {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 16681,
+      "item": "Beaststalker's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Beaststalker Armor",
+      "listed": true,
+      "at": "2026-12-06T08:17:16.349Z",
+      "baseline": true
+    },
+    {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 15063,
+      "item": "Devilsaur Gauntlets",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Devilsaur Armor",
+      "bis": true,
+      "at": "2026-12-06T08:17:16.349Z",
+      "baseline": true
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 226884,
+      "item": "Beastmaster's Mantle",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Beastmaster Armor",
+      "at": "2026-12-06T07:19:02.000Z"
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 226881,
+      "item": "Beastmaster's Treads",
+      "quality": "EPIC",
+      "slot": "FEET",
+      "set": "Beastmaster Armor",
+      "at": "2026-12-06T07:19:02.000Z"
+    },
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 226885,
+      "item": "Beastmaster's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Beastmaster Armor",
+      "listed": true,
+      "at": "2026-12-06T07:19:02.000Z"
+    },
     {
       "name": "Evil Zebra",
       "classId": 4,
@@ -9871,7 +11676,7 @@
         7
       ],
       "Mully Midrange": [
-        14,
+        13,
         4
       ],
       "Clo Vis": [
@@ -9885,6 +11690,10 @@
       "Evil Zebra": [
         4,
         4
+      ],
+      "Lia Valentine": [
+        3,
+        2
       ]
     }
   }

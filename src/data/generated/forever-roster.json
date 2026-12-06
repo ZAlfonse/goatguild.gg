@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-06T07:17:22.948Z",
+  "updatedAt": "2026-12-06T08:17:16.349Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 46,
+      "level": 47,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-06T05:09:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-04T03:17:25.890Z"
+      "lastLevelUp": "2026-12-06T08:17:16.349Z"
     },
     {
       "name": "Chieph Beef",
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 47,
+      "level": 48,
       "classId": 7,
       "rank": 4,
       "lastLogin": "2026-12-06T05:39:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T03:58:40.532Z"
+      "lastLevelUp": "2026-12-06T08:17:16.349Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -71,13 +71,13 @@
     {
       "name": "Lia Valentine",
       "slug": "lia-valentine",
-      "level": 59,
+      "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-06T06:43:04.000Z",
+      "lastLogin": "2026-12-06T07:41:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T09:17:19.621Z"
+      "lastLevelUp": "2026-12-06T07:41:18.000Z"
     },
     {
       "name": "Bloolust Jadebreaker",
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-05T23:53:15.000Z",
+      "lastLogin": "2026-12-06T07:19:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -271,7 +271,7 @@
       "level": 54,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-06T05:50:09.000Z",
+      "lastLogin": "2026-12-06T07:59:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T03:58:40.532Z"
@@ -345,13 +345,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 40,
+      "level": 41,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-06T02:18:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T03:58:40.532Z"
+      "lastLevelUp": "2026-12-06T08:17:16.349Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -537,6 +537,96 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-06T08:17:16.349Z",
+      "approx": true,
+      "after": "2026-12-06T07:17:22.948Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 46,
+      "to": 47
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T08:17:16.349Z",
+      "approx": true,
+      "after": "2026-12-06T07:17:22.948Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T08:17:16.349Z",
+      "approx": true,
+      "after": "2026-12-06T07:17:22.948Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 40,
+      "to": 41
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T07:41:18.000Z",
+      "name": "Lia Valentine",
+      "classId": 3,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-06T07:19:02.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 226884,
+        "name": "Beastmaster's Mantle",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Beastmaster Armor",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-06T07:19:02.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 226881,
+        "name": "Beastmaster's Treads",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Beastmaster Armor",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-06T07:19:02.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 226885,
+        "name": "Beastmaster's Bindings",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Beastmaster Armor",
+        "equipped": 3,
+        "total": 8
+      },
+      "bis": {
+        "have": 13,
+        "total": 16
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-06T06:37:00.000Z",
@@ -2389,70 +2479,6 @@
       "classId": 3,
       "from": 42,
       "to": 43
-    },
-    {
-      "type": "joined",
-      "at": "2026-11-28T04:17:19.845Z",
-      "approx": true,
-      "after": "2026-11-28T03:17:21.878Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "level": 21
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T00:17:24.536Z",
-      "approx": true,
-      "after": "2026-11-27T23:29:21.434Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "from": 50,
-      "to": 51
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T00:17:24.536Z",
-      "approx": true,
-      "after": "2026-11-27T23:29:21.434Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 19,
-      "to": 20
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T00:11:58.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 42,
-      "to": 43
-    },
-    {
-      "type": "joined",
-      "at": "2026-11-27T23:49:14.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "level": 43
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T20:17:24.463Z",
-      "approx": true,
-      "after": "2026-11-27T19:17:20.907Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 41,
-      "to": 42
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T20:17:24.463Z",
-      "approx": true,
-      "after": "2026-11-27T19:17:20.907Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 31,
-      "to": 32
     }
   ],
   "explored": [
@@ -3943,13 +3969,13 @@
       "Harvey Birdshaman": 6
     },
     "2026-12-06": {
-      "Za Kk": 46,
+      "Za Kk": 47,
       "Chieph Beef": 60,
-      "Turb Low": 47,
+      "Turb Low": 48,
       "Malanyr Malafjar": 23,
       "Mako Blade": 37,
       "Zet Blade": 59,
-      "Lia Valentine": 59,
+      "Lia Valentine": 60,
       "Bloolust Jadebreaker": 55,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
@@ -3974,7 +4000,7 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 37,
-      "Zen Fuzz": 40,
+      "Zen Fuzz": 41,
       "Damelia Shadowbourn": 24,
       "Ten Zion": 55,
       "Anz Zu": 13,
