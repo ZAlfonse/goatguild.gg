@@ -1,0 +1,210 @@
+---
+// Loot reserves. Reserves are made in Discord; this page only shows them. The reserves file is fetched
+// in the browser (RESERVES_URL) so changes appear without a rebuild. Item and roster details are baked
+// in at build time. ?sample loads made-up data for checking the layout.
+import Layout from '../../layouts/Layout.astro';
+import { RESERVES_URL } from '../../data/reserves';
+import { itemsPayload } from '../../data/publicData';
+import { foreverRoster, classKey, goatHref } from '../../data/foreverRoster';
+import { foreverRaids } from '../../data/foreverRaids';
+import { QUALITY_HEX } from '../../data/foreverGear';
+
+const items = itemsPayload().items;
+const goats = Object.fromEntries(
+  (foreverRoster?.members ?? []).map(m => [m.name, { cls: classKey(m.classId), href: goatHref(m) }]),
+);
+const raids = Object.fromEntries(foreverRaids.map(r => [r.key, r.name]));
+const boot = { url: RESERVES_URL, sampleUrl: '/data/reserves-sample.json', items, goats, raids, quality: QUALITY_HEX };
+---
+
+<Layout title="Loot Reserves" description="Who has reserved what for the next Goat Guild raid in WoW: Forever.">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16">
+    <p class="eyebrow mb-3"><a href="/raid-team" class="hover:underline underline-offset-4">Raid team</a></p>
+    <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">Loot Reserves</h1>
+    <p class="text-base md:text-lg text-gray-300 max-w-2xl mb-2">
+      Who has called dibs on what. Reserves are made in Discord; this page just keeps score.
+    </p>
+    <p class="text-sm text-gray-500 max-w-2xl mb-8" data-res-meta></p>
+
+    <div data-res-root aria-live="polite">
+      <p class="text-sm text-gray-400" data-res-loading>Loading reserves.</p>
+    </div>
+    <noscript>
+      <p class="text-sm text-gray-400">This page needs JavaScript to load reserves.</p>
+    </noscript>
+  </section>
+</Layout>
+
+<script type="application/json" id="reserves-boot" set:html={JSON.stringify(boot).replace(/</g, '\\u003c')}></script>
+
+<script>
+  import type { ReservesFile, Lockout, Reserve } from '../../data/reserves';
+  import type { PublicItem } from '../../data/publicData';
+
+  interface Boot {
+    url: string;
+    sampleUrl: string;
+    items: Record<string, PublicItem>;
+    goats: Record<string, { cls: string | null; href: string }>;
+    raids: Record<string, string>;
+    quality: Record<string, string>;
+  }
+  const boot: Boot = JSON.parse(document.getElementById('reserves-boot')!.textContent!);
+  const root = document.querySelector<HTMLElement>('[data-res-root]')!;
+  const meta = document.querySelector<HTMLElement>('[data-res-meta]')!;
+
+  // Tailwind sees these class names here, so they survive the build.
+  const CLASS_TEXT: Record<string, string> = {
+    warrior: 'text-class-warrior', paladin: 'text-class-paladin', hunter: 'text-class-hunter',
+    rogue: 'text-class-rogue', priest: 'text-class-priest', shaman: 'text-class-shaman',
+    mage: 'text-class-mage', warlock: 'text-class-warlock', druid: 'text-class-druid',
+  };
+  const STATUS: Record<Lockout['status'], { label: string; cls: string }> = {
+    open: { label: 'Open', cls: 'bg-emerald-500/15 text-emerald-300' },
+    locked: { label: 'Locked', cls: 'bg-goat-gold/15 text-goat-gold' },
+    closed: { label: 'Closed', cls: 'bg-midnight-600 text-gray-400' },
+  };
+
+  // Small DOM helper. Text always goes in as text, never HTML: names and notes come from Discord.
+  type Child = Node | string | null | false | undefined;
+  function h(tag: string, props: Record<string, string> = {}, ...children: (Child | Child[])[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+    for (const c of children.flat()) if (c) el.append(c);
+    return el;
+  }
+
+  const dateFmt = (iso: string) =>
+    new Date(iso).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' });
+
+  function goatLink(name: string) {
+    const g = boot.goats[name];
+    const color = (g?.cls && CLASS_TEXT[g.cls]) || 'text-gray-200';
+    return g
+      ? h('a', { href: g.href, class: `font-medium hover:underline underline-offset-4 ${color}` }, name)
+      : h('span', { class: `font-medium ${color}` }, name);
+  }
+
+  function itemCell(r: Reserve) {
+    const info = boot.items[r.itemId];
+    const hex = boot.quality[info?.quality ?? ''] ?? boot.quality.COMMON;
+    const icon = `https://wow.zamimg.com/images/wow/icons/medium/${info?.icon || 'inv_misc_questionmark'}.jpg`;
+    return h('a', { href: `https://www.wowhead.com/forever/item=${r.itemId}`, target: '_blank', rel: 'noopener', class: 'flex items-center gap-2.5 min-w-0 hover:underline underline-offset-4' },
+      h('img', { src: icon, alt: '', width: '28', height: '28', loading: 'lazy', class: 'w-7 h-7 shrink-0 border-2', style: `border-color: ${hex}` }),
+      h('span', { class: 'min-w-0' },
+        h('span', { class: 'block truncate text-sm font-medium', style: `color: ${hex}` }, info?.name ?? r.itemName),
+        info?.ilvl != null ? h('span', { class: 'block text-[11px] text-gray-500 tabular-nums' }, `Item level ${info.ilvl}`) : null,
+      ),
+    );
+  }
+
+  function joinGoats(names: string[]) {
+    const out: Child[] = [];
+    names.forEach((n, i) => { if (i) out.push(', '); out.push(goatLink(n)); });
+    return out;
+  }
+
+  function lockoutPanel(l: Lockout) {
+    const status = STATUS[l.status];
+    const byItem = new Map<number, Reserve[]>();
+    for (const r of l.reserves) byItem.set(r.itemId, [...(byItem.get(r.itemId) ?? []), r]);
+    const bosses = new Map<string, number[]>();
+    for (const [id, rs] of byItem) {
+      const boss = rs.find(r => r.boss)?.boss ?? 'Boss not listed';
+      bosses.set(boss, [...(bosses.get(boss) ?? []), id]);
+    }
+    const bossOrder = [...bosses.keys()].sort((a, b) => (a === 'Boss not listed' ? 1 : b === 'Boss not listed' ? -1 : 0));
+
+    const softCount = new Map<string, Reserve[]>();
+    for (const r of l.reserves) if (r.type === 'soft') softCount.set(r.character, [...(softCount.get(r.character) ?? []), r]);
+    const hardOwners = [...new Set(l.reserves.filter(r => r.type === 'hard').map(r => r.character))];
+    const people = [...new Set([...softCount.keys(), ...hardOwners])].sort((a, b) => a.localeCompare(b));
+
+    const itemRows = bossOrder.map(boss =>
+      h('div', { class: 'border-b border-midnight-600/60 last:border-0' },
+        h('h3', { class: 'px-5 pt-4 pb-1 font-pixel text-[11px] uppercase tracking-wider text-gray-500' }, boss),
+        h('ul', {}, bosses.get(boss)!.map(id => {
+          const rs = byItem.get(id)!;
+          const hard = rs.filter(r => r.type === 'hard');
+          const soft = rs.filter(r => r.type === 'soft').sort((a, b) => a.at.localeCompare(b.at));
+          return h('li', { class: 'grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-x-4 gap-y-1 items-center px-5 py-2' },
+            itemCell(rs[0]),
+            h('div', { class: 'text-sm text-gray-400' },
+              hard.length
+                ? h('div', {}, h('span', { class: 'tag bg-goat-gold/15 text-goat-gold mr-2 align-middle' }, 'Hard reserve'), ...joinGoats(hard.map(r => r.character)),
+                    hard[0].note ? h('span', { class: 'text-gray-500' }, ` · ${hard[0].note}`) : null)
+                : null,
+              soft.length
+                ? h('div', {}, ...joinGoats(soft.map(r => r.character)),
+                    soft.length > 1 ? h('span', { class: 'text-gray-500' }, ` · ${soft.length} rolling`) : null)
+                : null,
+            ),
+          );
+        })),
+      ),
+    );
+
+    const peopleRows = people.map(name => {
+      const n = softCount.get(name)?.length ?? 0;
+      const over = n > l.softLimit;
+      return h('li', { class: 'flex items-center justify-between gap-3 text-sm' },
+        goatLink(name),
+        h('span', { class: `tabular-nums ${over ? 'text-red-400' : 'text-gray-400'}` },
+          hardOwners.includes(name) ? h('span', { class: 'text-goat-gold mr-2' }, 'HR') : null,
+          `${n}/${l.softLimit}`),
+      );
+    });
+
+    return h('article', { class: 'grid gap-6 lg:grid-cols-3 mb-12' },
+      h('div', { class: 'lg:col-span-2 panel overflow-hidden' },
+        h('div', { class: 'flex flex-wrap items-baseline justify-between gap-2 px-5 py-4 border-b-2 border-midnight-600' },
+          h('h2', { class: 'section-title text-xl' }, boot.raids[l.raid] ?? l.raid),
+          h('span', { class: 'text-sm text-gray-400 flex items-center gap-2' },
+            h('span', { class: `tag ${status.cls}` }, status.label),
+            l.raidNight ? dateFmt(l.raidNight) : 'Date not set'),
+        ),
+        l.reserves.length
+          ? itemRows
+          : h('p', { class: 'px-5 py-6 text-sm text-gray-400' }, 'Nothing reserved yet. Everything is still up for grabs.'),
+      ),
+      h('div', { class: 'panel p-5 self-start' },
+        h('h2', { class: 'section-title text-lg mb-1' }, 'By goat'),
+        h('p', { class: 'text-xs text-gray-500 mb-4' }, `${l.softLimit} soft ${l.softLimit === 1 ? 'reserve' : 'reserves'} each.`),
+        people.length
+          ? h('ul', { class: 'space-y-2' }, peopleRows)
+          : h('p', { class: 'text-sm text-gray-500' }, 'Nobody yet.'),
+      ),
+    );
+  }
+
+  function render(file: ReservesFile) {
+    const shown = file.lockouts
+      .filter(l => l.status !== 'closed')
+      .sort((a, b) => (a.raidNight ?? '9').localeCompare(b.raidNight ?? '9'));
+
+    const by = file.source === 'goatbot' ? 'Kept by GoatBot' : 'Kept by the officers';
+    meta.textContent = `${by}. Updated ${dateFmt(file.updatedAt)}.`;
+
+    root.replaceChildren(
+      file.sample ? h('p', { class: 'panel panel-inset px-4 py-3 mb-8 text-sm text-goat-gold' }, 'Sample data. None of these reserves are real.') : '',
+      ...(shown.length
+        ? shown.map(lockoutPanel)
+        : [h('p', { class: 'text-sm text-gray-400' }, 'No reserves are open. The loot is still on the bosses.')]),
+    );
+  }
+
+  const sample = new URLSearchParams(location.search).has('sample');
+  fetch(sample ? boot.sampleUrl : boot.url, { cache: 'no-cache' })
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<ReservesFile>;
+    })
+    .then(file => {
+      if (file.schemaVersion !== 1) throw new Error(`Unknown schema version ${file.schemaVersion}`);
+      render(file);
+    })
+    .catch(err => {
+      console.error('Reserves failed to load', err);
+      root.replaceChildren(h('p', { class: 'text-sm text-gray-400' }, "Couldn't load the reserves. Try again in a minute."));
+    });
+</script>
