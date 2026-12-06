@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T03:17:21.537Z",
+  "updatedAt": "2026-12-06T03:58:40.532Z",
   "maxLevel": 60,
   "members": [
     {
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 46,
+      "level": 47,
       "classId": 7,
       "rank": 4,
       "lastLogin": "2026-12-05T12:11:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-02T04:32:50.910Z"
+      "lastLevelUp": "2026-12-06T03:58:40.532Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -85,7 +85,7 @@
       "level": 55,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-05T23:05:26.000Z",
+      "lastLogin": "2026-12-06T03:37:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T05:14:36.000Z"
@@ -202,13 +202,13 @@
     {
       "name": "Oom Athurman",
       "slug": "oom-athurman",
-      "level": 56,
+      "level": 57,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-05T17:41:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-06T00:17:19.305Z"
+      "lastLevelUp": "2026-12-06T03:58:40.532Z"
     },
     {
       "name": "Clo Vis",
@@ -268,13 +268,13 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 53,
+      "level": 54,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-06T02:44:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T05:17:27.043Z"
+      "lastLevelUp": "2026-12-06T03:58:40.532Z"
     },
     {
       "name": "Tommy Masala",
@@ -301,13 +301,13 @@
     {
       "name": "Mobak Mohunt",
       "slug": "mobak-mohunt",
-      "level": 49,
+      "level": 50,
       "classId": 3,
       "rank": 2,
       "lastLogin": "2026-12-05T23:28:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-04T07:17:21.503Z"
+      "lastLevelUp": "2026-12-06T03:58:40.532Z"
     },
     {
       "name": "Blump Trickel",
@@ -345,13 +345,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 39,
+      "level": 40,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-06T02:18:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T00:17:19.305Z"
+      "lastLevelUp": "2026-12-06T03:58:40.532Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -537,6 +537,56 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-06T03:58:40.532Z",
+      "approx": true,
+      "after": "2026-12-06T03:17:21.537Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 46,
+      "to": 47
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T03:58:40.532Z",
+      "approx": true,
+      "after": "2026-12-06T03:17:21.537Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "from": 56,
+      "to": 57
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T03:58:40.532Z",
+      "approx": true,
+      "after": "2026-12-06T03:17:21.537Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T03:58:40.532Z",
+      "approx": true,
+      "after": "2026-12-06T03:17:21.537Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "from": 49,
+      "to": 50
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T03:58:40.532Z",
+      "approx": true,
+      "after": "2026-12-06T03:17:21.537Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 39,
+      "to": 40
+    },
     {
       "type": "level",
       "at": "2026-12-06T00:17:19.305Z",
@@ -2384,54 +2434,6 @@
       "classId": 1,
       "from": 56,
       "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T08:17:21.515Z",
-      "approx": true,
-      "after": "2026-11-27T07:17:18.909Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 41,
-      "to": 42
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T08:17:21.515Z",
-      "approx": true,
-      "after": "2026-11-27T07:17:18.909Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 40,
-      "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T08:17:21.515Z",
-      "approx": true,
-      "after": "2026-11-27T07:17:18.909Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 40,
-      "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T08:17:21.515Z",
-      "approx": true,
-      "after": "2026-11-27T07:17:18.909Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 35,
-      "to": 36
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T08:07:26.000Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 29,
-      "to": 31
     }
   ],
   "explored": [
@@ -3873,7 +3875,7 @@
     "2026-12-05": {
       "Za Kk": 46,
       "Chieph Beef": 60,
-      "Turb Low": 46,
+      "Turb Low": 47,
       "Malanyr Malafjar": 23,
       "Mako Blade": 37,
       "Zet Blade": 59,
@@ -3889,20 +3891,20 @@
       "Alder Stormhide": 49,
       "Zari Spiritwalker": 10,
       "Gar Jon": 50,
-      "Oom Athurman": 56,
+      "Oom Athurman": 57,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
       "Mully Midrange": 60,
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 53,
+      "Fillibuster Picklelord": 54,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 49,
+      "Mobak Mohunt": 50,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 37,
-      "Zen Fuzz": 39,
+      "Zen Fuzz": 40,
       "Damelia Shadowbourn": 24,
       "Ten Zion": 55,
       "Anz Zu": 13,
