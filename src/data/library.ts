@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const SEEDED = '2026-12-05';
+const RAID_OVERVIEW: Source = { label: 'Blizzard: Forever raid overview', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24303009' };
 
 export const tomes: Tome[] = [
   // ---- Leveling ----
@@ -103,6 +104,27 @@ export const tomes: Tome[] = [
   },
 
   // ---- Dungeons ----
+  {
+    id: 'dng-reset-respawns',
+    shelf: 'dungeons',
+    title: 'Put Rattlegore, Timmy, and Ramstein back on the reset route',
+    text: "Until Dec 1 they stayed dead after a dungeon reset, so a reset run came back to an empty room. They now respawn on reset, and so do Immol'thar and Tsu'zee in Dire Maul. Resets are still capped at 5 an hour, so pick the bosses whose loot you want.",
+    standing: 'confirmed',
+    sources: [HOTFIXES],
+    dated: '2026-12-01',
+    added: '2026-12-06',
+  },
+  {
+    id: 'dng-tribute-death',
+    shelf: 'dungeons',
+    title: 'Keep the Dire Maul Tribute buffs through a death',
+    text: 'The Tribute buffs survived dying, so a wipe or a careless pull after the run cost nothing.',
+    standing: 'confirmed',
+    sources: [HOTFIXES],
+    dated: '2026-12-03',
+    added: '2026-12-06',
+    burned: { on: '2026-12-03', why: 'Hotfix: Dire Maul Tribute buffs no longer persist through death.', source: HOTFIXES },
+  },
   {
     id: 'dng-blackmaw-purge',
     shelf: 'dungeons',
@@ -150,6 +172,16 @@ export const tomes: Tome[] = [
   },
 
   // ---- Barrow Deeps ----
+  {
+    id: 'bd-entrances',
+    shelf: 'barrow-deeps',
+    title: 'Gather for Barrow Deeps where the group already is',
+    text: 'It has several entrances, joined up through Mount Hyjal, Winterspring, and Blackmaw Hold. Nobody has to fly to the summit first.',
+    standing: 'confirmed',
+    sources: [RAID_OVERVIEW],
+    dated: '2026-10-20',
+    added: '2026-12-06',
+  },
   {
     id: 'bd-brooch',
     shelf: 'barrow-deeps',
