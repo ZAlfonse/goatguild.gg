@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T06:17:20.455Z",
+  "updatedAt": "2026-12-06T07:17:22.948Z",
   "maxLevel": 60,
   "members": [
     {
@@ -74,7 +74,7 @@
       "level": 59,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-05T06:58:20.000Z",
+      "lastLogin": "2026-12-06T06:43:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -537,6 +537,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-06T06:37:00.000Z",
+      "name": "Lia Valentine",
+      "classId": 3,
+      "achievement": "Master Hunter"
+    },
     {
       "type": "gear",
       "at": "2026-12-06T05:10:09.000Z",
@@ -2446,16 +2453,6 @@
       "classId": 7,
       "from": 31,
       "to": 32
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T20:17:24.463Z",
-      "approx": true,
-      "after": "2026-11-27T19:17:20.907Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 18,
-      "to": 19
     }
   ],
   "explored": [
