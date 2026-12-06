@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T04:17:27.025Z",
+  "updatedAt": "2026-12-06T05:17:20.655Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 46,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-05T03:56:45.000Z",
+      "lastLogin": "2026-12-06T05:09:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-04T03:17:25.890Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-05T21:14:30.000Z",
+      "lastLogin": "2026-12-06T04:39:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -304,7 +304,7 @@
       "level": 50,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-05T23:28:04.000Z",
+      "lastLogin": "2026-12-06T04:51:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T03:58:40.532Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-05T06:21:15.000Z",
+      "lastLogin": "2026-12-06T05:10:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -433,7 +433,7 @@
       "level": 48,
       "classId": 5,
       "rank": 2,
-      "lastLogin": "2026-12-05T22:53:39.000Z",
+      "lastLogin": "2026-12-06T04:48:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T04:31:20.000Z"
@@ -537,6 +537,48 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-06T05:10:09.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 15058,
+        "name": "Stormshroud Shoulders",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Stormshroud Armor",
+        "equipped": 3,
+        "total": 4
+      },
+      "bis": {
+        "have": 4,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-06T05:10:09.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 226830,
+        "name": "Darkmantle Bracers",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Darkmantle Armor",
+        "equipped": 1,
+        "total": 8
+      },
+      "bis": {
+        "have": 4,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-06T03:58:40.532Z",
@@ -2414,26 +2456,6 @@
       "classId": 5,
       "from": 18,
       "to": 19
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T20:17:24.463Z",
-      "approx": true,
-      "after": "2026-11-27T19:17:20.907Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 48,
-      "to": 49
-    },
-    {
-      "type": "level",
-      "at": "2026-11-27T08:17:21.515Z",
-      "approx": true,
-      "after": "2026-11-27T07:17:18.909Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "from": 56,
-      "to": 57
     }
   ],
   "explored": [
@@ -3873,6 +3895,57 @@
       "Harvey Birdshaman": 6
     },
     "2026-12-05": {
+      "Za Kk": 46,
+      "Chieph Beef": 60,
+      "Turb Low": 47,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 37,
+      "Zet Blade": 59,
+      "Lia Valentine": 59,
+      "Bloolust Jadebreaker": 55,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 54,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 49,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 50,
+      "Oom Athurman": 57,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 29,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 54,
+      "Tommy Masala": 10,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 50,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 37,
+      "Zen Fuzz": 40,
+      "Damelia Shadowbourn": 24,
+      "Ten Zion": 55,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 48,
+      "Lunch Mcbox": 31,
+      "Jeaph Redeemed": 13,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 11,
+      "Ketchup Tom": 38,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Harvey Birdshaman": 6
+    },
+    "2026-12-06": {
       "Za Kk": 46,
       "Chieph Beef": 60,
       "Turb Low": 47,
