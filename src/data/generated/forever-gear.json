@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T03:32:45.677Z",
+  "updatedAt": "2026-12-07T04:17:21.957Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-04T19:17:30.341Z",
@@ -1173,7 +1173,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-06T21:54:48.668Z",
+      "checkedAt": "2026-12-07T04:17:21.957Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -6393,7 +6393,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-06T05:17:20.655Z",
+      "checkedAt": "2026-12-07T04:17:21.957Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -6499,9 +6499,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11905,
-          "name": "Linken's Boomerang",
-          "quality": "UNCOMMON",
+          "id": 11815,
+          "name": "Hand of Justice",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -6527,8 +6527,8 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 279474,
-          "name": "Dustwallow Dirk",
+          "id": 280021,
+          "name": "Tooth of the Matriarch",
           "quality": "RARE",
           "inv": "WEAPON"
         },
@@ -6736,7 +6736,7 @@
         "title": "Assassination Rogue",
         "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
         "updated": "2026-12-01",
-        "have": 4,
+        "have": 5,
         "alt": 0,
         "total": 17,
         "slots": [
@@ -7031,11 +7031,11 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village (The…"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 11905,
-              "name": "Linken's Boomerang",
-              "quality": "UNCOMMON"
+              "id": 11815,
+              "name": "Hand of Justice",
+              "quality": "RARE"
             }
           },
           {
@@ -7111,8 +7111,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 279474,
-              "name": "Dustwallow Dirk",
+              "id": 280021,
+              "name": "Tooth of the Matriarch",
               "quality": "RARE"
             }
           },
@@ -7630,7 +7630,8 @@
                 "bis": true,
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)",
                 "icon": "inv_jewelry_talisman_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22321,
@@ -12170,6 +12171,16 @@
   },
   "log": [
     {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 11815,
+      "item": "Hand of Justice",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "bis": true,
+      "at": "2026-12-07T04:00:44.000Z"
+    },
+    {
       "name": "Clo Vis",
       "classId": 1,
       "id": 226867,
@@ -13174,8 +13185,8 @@
         2
       ],
       "Evil Zebra": [
-        4,
-        4
+        5,
+        5
       ],
       "Lia Valentine": [
         3,
