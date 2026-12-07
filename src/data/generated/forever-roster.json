@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T07:17:23.527Z",
+  "updatedAt": "2026-12-07T08:17:28.799Z",
   "maxLevel": 60,
   "members": [
     {
@@ -137,13 +137,13 @@
     {
       "name": "Krazykiller Forever",
       "slug": "krazykiller-forever",
-      "level": 56,
+      "level": 57,
       "classId": 1,
       "rank": 3,
       "lastLogin": "2026-12-07T04:49:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-07T00:17:21.766Z"
+      "lastLevelUp": "2026-12-07T08:17:28.799Z"
     },
     {
       "name": "De Bank",
@@ -538,15 +538,55 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 9,
+      "level": 10,
       "classId": 9,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-07T04:19:23.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-06",
+      "lastLevelUp": "2026-12-07T08:17:28.799Z"
+    },
+    {
+      "name": "Mully Mindbend",
+      "slug": "mully-mindbend",
+      "level": 5,
+      "classId": 5,
+      "rank": 3,
+      "lastLogin": null,
+      "firstSeen": "2026-12-07",
       "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-07T08:17:28.799Z",
+      "approx": true,
+      "after": "2026-12-07T07:17:23.527Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "from": 56,
+      "to": 57
+    },
+    {
+      "type": "level",
+      "at": "2026-12-07T08:17:28.799Z",
+      "approx": true,
+      "after": "2026-12-07T07:17:23.527Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 9,
+      "to": 10
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-07T08:17:28.799Z",
+      "approx": true,
+      "after": "2026-12-07T07:17:23.527Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "level": 5
+    },
     {
       "type": "gear",
       "at": "2026-12-07T06:34:52.000Z",
@@ -2543,36 +2583,6 @@
       "classId": 3,
       "from": 45,
       "to": 46
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T20:17:19.675Z",
-      "approx": true,
-      "after": "2026-11-29T19:17:17.917Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 45,
-      "to": 46
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T20:17:19.675Z",
-      "approx": true,
-      "after": "2026-11-29T19:17:17.917Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 28,
-      "to": 29
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T16:17:21.208Z",
-      "approx": true,
-      "after": "2026-11-29T15:17:18.326Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 44,
-      "to": 45
     }
   ],
   "explored": [
@@ -4162,7 +4172,7 @@
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
       "Thomans Zu": 24,
-      "Krazykiller Forever": 56,
+      "Krazykiller Forever": 57,
       "De Bank": 1,
       "Pryme Priest": 21,
       "Alder Stormhide": 49,
@@ -4199,7 +4209,8 @@
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Harvey Birdshaman": 6,
-      "Maya Hopf": 9
+      "Maya Hopf": 10,
+      "Mully Mindbend": 5
     }
   }
 }
