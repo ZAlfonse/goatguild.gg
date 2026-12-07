@@ -1,0 +1,156 @@
+---
+// A glance at loot reserves for the raid team page: each upcoming raid night with a strip of reserved item
+// icons. Not the place to read who has what; the whole card links to /raid-team/reserves for that.
+// Reserves are fetched live from RESERVES_URL; item icons from /data/items.json, only when something is
+// reserved. ?sample shows the made-up reserves, like the reserves page does.
+import { RESERVES_URL } from '../data/reserves';
+import { foreverRaids } from '../data/foreverRaids';
+import { QUALITY_HEX } from '../data/foreverGear';
+
+const SLOTS = 6; // item slots per raid night
+const NIGHTS = 3; // raid nights shown
+const boot = { url: RESERVES_URL, raids: Object.fromEntries(foreverRaids.map(r => [r.key, r.name])), quality: QUALITY_HEX, slots: SLOTS, nights: NIGHTS };
+const emptySlots = Array.from({ length: SLOTS });
+---
+
+<a href="/raid-team/reserves" class="panel block p-5 reveal group/board hover:bg-midnight-600/30 transition-colors" data-board>
+  <h2 class="section-title text-lg mb-4">Loot board</h2>
+
+  <div class="space-y-4 mb-4" data-board-nights>
+    <div>
+      <p class="text-sm text-gray-400 mb-2" data-board-note>Checking the board.</p>
+      <ul class="grid grid-cols-6 gap-1.5" aria-hidden="true">
+        {emptySlots.map(() => <li class="aspect-square border-2 border-dashed border-midnight-600"></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <p class="text-xs text-gray-500" data-board-summary></p>
+  <p class="mt-3 font-pixel text-[11px] uppercase tracking-wider text-goat-gold group-hover/board:underline underline-offset-4">
+    See the reserves
+  </p>
+</a>
+
+<script type="application/json" id="board-boot" set:html={JSON.stringify(boot).replace(/</g, '\\u003c')}></script>
+
+<script>
+  import type { ReservesFile, Lockout } from '../data/reserves';
+  import type { PublicItem } from '../data/publicData';
+
+  interface Boot { url: string; raids: Record<string, string>; quality: Record<string, string>; slots: number; nights: number }
+  const boot: Boot = JSON.parse(document.getElementById('board-boot')!.textContent!);
+  const board = document.querySelector<HTMLElement>('[data-board]');
+
+  const STATUS: Record<Lockout['status'], { label: string; cls: string }> = {
+    open: { label: 'Open', cls: 'bg-emerald-500/15 text-emerald-300' },
+    locked: { label: 'Locked', cls: 'bg-goat-gold/15 text-goat-gold' },
+    closed: { label: 'Closed', cls: 'bg-midnight-600 text-gray-400' },
+  };
+
+  function h(tag: string, props: Record<string, string> = {}, ...children: (Node | string | null)[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+    for (const c of children) if (c) el.append(c);
+    return el;
+  }
+  const dayFmt = (iso: string) =>
+    new Date(iso).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', timeZone: 'America/New_York' });
+  const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const emptySlot = () => h('li', { class: 'aspect-square border-2 border-dashed border-midnight-600' });
+
+  /** Reserved items, most wanted first; a hard reserve counts as one more. */
+  function ranked(l: Lockout) {
+    const byItem = new Map<number, { soft: number; hard: boolean }>();
+    for (const r of l.reserves) {
+      const e = byItem.get(r.itemId) ?? { soft: 0, hard: false };
+      if (r.type === 'hard') e.hard = true; else e.soft++;
+      byItem.set(r.itemId, e);
+    }
+    const want = (e: { soft: number; hard: boolean }) => e.soft + Number(e.hard);
+    return [...byItem.entries()].sort((a, b) => want(b[1]) - want(a[1]));
+  }
+
+  function slots(l: Lockout, items: Record<string, PublicItem>) {
+    const all = ranked(l);
+    const shown = all.length > boot.slots ? all.slice(0, boot.slots - 1) : all;
+    const cells: HTMLElement[] = shown.map(([id, e]) => {
+      const info = items[id];
+      const hex = boot.quality[info?.quality ?? ''] ?? boot.quality.COMMON;
+      const icon = `https://wow.zamimg.com/images/wow/icons/medium/${info?.icon || 'inv_misc_questionmark'}.jpg`;
+      const badge = e.hard
+        ? h('span', { class: 'absolute -bottom-1 -right-1 tag bg-goat-gold text-midnight-900 px-1' }, 'HR')
+        : e.soft > 1 ? h('span', { class: 'absolute -bottom-1 -right-1 tag bg-midnight-900 text-gray-200 px-1 tabular-nums' }, String(e.soft)) : null;
+      return h('li', { class: 'relative aspect-square border-2', style: `border-color: ${hex}` },
+        h('img', { src: icon, alt: '', loading: 'lazy', class: 'w-full h-full object-cover' }),
+        badge);
+    });
+    if (all.length > boot.slots) {
+      cells.push(h('li', { class: 'aspect-square border-2 border-midnight-600 flex items-center justify-center font-pixel text-[10px] text-gray-400' },
+        `+${all.length - shown.length}`));
+    }
+    while (cells.length < boot.slots) cells.push(emptySlot());
+    return h('ul', { class: 'grid grid-cols-6 gap-1.5', 'aria-hidden': 'true' }, ...cells);
+  }
+
+  function night(l: Lockout, items: Record<string, PublicItem>) {
+    const status = STATUS[l.status];
+    return h('div', {},
+      h('div', { class: 'flex items-baseline justify-between gap-2 mb-2' },
+        h('p', { class: 'text-sm min-w-0 truncate' },
+          h('span', { class: 'text-gray-200 font-medium' }, boot.raids[l.raid] ?? l.raid),
+          l.raidNight ? h('span', { class: 'text-gray-500' }, ` · ${dayFmt(l.raidNight)}`) : null),
+        h('span', { class: `tag shrink-0 ${status.cls}` }, status.label)),
+      slots(l, items));
+  }
+
+  async function load() {
+    if (!board) return;
+    const nights = board.querySelector<HTMLElement>('[data-board-nights]')!;
+    const note = board.querySelector<HTMLElement>('[data-board-note]')!;
+    const summary = board.querySelector<HTMLElement>('[data-board-summary]')!;
+
+    let file: ReservesFile;
+    try {
+      const sample = new URLSearchParams(location.search).has('sample');
+      const res = await fetch(sample ? '/data/reserves-sample.json' : boot.url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      file = await res.json();
+      if (file.schemaVersion !== 1) throw new Error(`Unknown schema version ${file.schemaVersion}`);
+    } catch (err) {
+      console.error('Loot board failed to load', err);
+      note.textContent = "The board didn't load. The reserves page might.";
+      return;
+    }
+
+    const lockouts = file.lockouts
+      .filter(l => l.status !== 'closed')
+      .sort((a, b) => (a.raidNight ?? '9').localeCompare(b.raidNight ?? '9'));
+    if (!lockouts.length) {
+      note.textContent = 'No reserves are open. The loot is still on the bosses.';
+      return;
+    }
+
+    let items: Record<string, PublicItem> = {};
+    if (lockouts.some(l => l.reserves.length)) {
+      try {
+        items = (await (await fetch('/data/items.json')).json()).items ?? {};
+      } catch {
+        // Icons are decoration; question marks will do.
+      }
+    }
+
+    const shown = lockouts.slice(0, boot.nights);
+    nights.replaceChildren(...shown.map(l => night(l, items)));
+
+    const reserves = lockouts.flatMap(l => l.reserves);
+    const itemCount = lockouts.reduce((n, l) => n + new Set(l.reserves.map(r => r.itemId)).size, 0);
+    const goats = new Set(reserves.map(r => r.character)).size;
+    const hidden = lockouts.length - shown.length;
+    summary.textContent = (reserves.length
+      ? `${plural(itemCount, 'item')} called for by ${plural(goats, 'goat')}.`
+      : 'Nothing reserved yet. Everything is still up for grabs.')
+      + (hidden ? ` ${plural(hidden, 'more raid night')} on the reserves page.` : '');
+  }
+
+  load();
+</script>
