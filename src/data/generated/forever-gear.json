@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T09:17:26.358Z",
+  "updatedAt": "2026-12-07T10:17:20.665Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-07T07:17:23.527Z",
@@ -8150,7 +8150,7 @@
       }
     },
     "Lia Valentine": {
-      "checkedAt": "2026-12-07T06:17:20.442Z",
+      "checkedAt": "2026-12-07T10:17:20.665Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/85/3986261-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/85/3986261-avatar.jpg",
       "talents": [
@@ -8218,11 +8218,11 @@
         },
         {
           "slot": "FEET",
-          "id": 17728,
-          "name": "Albino Crocscale Boots",
+          "id": 16711,
+          "name": "Shadowcraft Boots",
           "quality": "RARE",
           "inv": "FEET",
-          "enchant": "Stamina +3 and Armor +24"
+          "setId": 184
         },
         {
           "slot": "WRIST",
@@ -8263,9 +8263,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19991,
-          "name": "Devilsaur Eye",
-          "quality": "RARE",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -8299,6 +8299,76 @@
         }
       ],
       "sets": [
+        {
+          "id": 184,
+          "name": "Shadowcraft Armor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16713,
+              "name": "Shadowcraft Belt",
+              "equipped": false
+            },
+            {
+              "id": 16711,
+              "name": "Shadowcraft Boots",
+              "equipped": true
+            },
+            {
+              "id": 16710,
+              "name": "Shadowcraft Bracers",
+              "equipped": false
+            },
+            {
+              "id": 16721,
+              "name": "Shadowcraft Tunic",
+              "equipped": false
+            },
+            {
+              "id": 16708,
+              "name": "Shadowcraft Spaulders",
+              "equipped": false
+            },
+            {
+              "id": 16709,
+              "name": "Shadowcraft Pants",
+              "equipped": false
+            },
+            {
+              "id": 16712,
+              "name": "Shadowcraft Gloves",
+              "equipped": false
+            },
+            {
+              "id": 16707,
+              "name": "Shadowcraft Cap",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+30 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee attack to restore 20 Energy."
+            },
+            {
+              "count": 6,
+              "text": "Restores 15 health per 5 sec."
+            }
+          ]
+        },
         {
           "id": 186,
           "name": "Beaststalker Armor",
@@ -8779,8 +8849,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17728,
-              "name": "Albino Crocscale Boots",
+              "id": 16711,
+              "name": "Shadowcraft Boots",
               "quality": "RARE"
             }
           },
@@ -8883,9 +8953,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19991,
-              "name": "Devilsaur Eye",
-              "quality": "RARE"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -9897,13 +9967,13 @@
           "list": "hunter/marksmanship",
           "title": "Marksmanship Hunter",
           "have": 2,
-          "alt": 0,
+          "alt": 1,
           "total": 16
         }
       }
     },
     "Zet Blade": {
-      "checkedAt": "2026-12-07T06:17:20.442Z",
+      "checkedAt": "2026-12-07T10:17:20.665Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-avatar.jpg",
       "talents": [
@@ -10023,9 +10093,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -10575,9 +10645,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -11883,6 +11953,11 @@
       "icon": "inv_helmet_36",
       "quality": "EPIC"
     },
+    "12846": {
+      "ilvl": 1,
+      "icon": "inv_jewelry_talisman_07",
+      "quality": "COMMON"
+    },
     "12895": {
       "ilvl": 62,
       "icon": "inv_chest_plate09",
@@ -12795,6 +12870,16 @@
     }
   },
   "log": [
+    {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 16711,
+      "item": "Shadowcraft Boots",
+      "quality": "RARE",
+      "slot": "FEET",
+      "set": "Shadowcraft Armor",
+      "at": "2026-12-07T09:49:12.000Z"
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
