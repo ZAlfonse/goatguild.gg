@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-07T06:17:20.442Z",
+  "updatedAt": "2026-12-07T07:17:23.527Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-04T19:17:30.341Z",
+      "checkedAt": "2026-12-07T07:17:23.527Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -39,8 +39,8 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 18374,
-          "name": "Flamescarred Shoulders",
+          "id": 10783,
+          "name": "Atal'ai Spaulders of the Beast",
           "quality": "RARE",
           "inv": "SHOULDER"
         },
@@ -68,11 +68,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 270115,
-          "name": "Leggings of Freedom and Sorrow",
+          "id": 15065,
+          "name": "Warbear Woolies",
           "quality": "RARE",
-          "inv": "LEGS",
-          "enchant": "Stamina +4 and Armor +32"
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
@@ -236,7 +235,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-02",
         "have": 7,
-        "alt": 5,
+        "alt": 7,
         "total": 16,
         "slots": [
           {
@@ -294,10 +293,10 @@
                 "source": "Pyroguard Emberseer"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18374,
-              "name": "Flamescarred Shoulders",
+              "id": 10783,
+              "name": "Atal'ai Spaulders of the Beast",
               "quality": "RARE"
             }
           },
@@ -418,10 +417,10 @@
                 "source": "Warbear Woolies (Leatherworking BOE)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 270115,
-              "name": "Leggings of Freedom and Sorrow",
+              "id": 15065,
+              "name": "Warbear Woolies",
               "quality": "RARE"
             }
           },
@@ -672,7 +671,8 @@
                 "bis": false,
                 "source": "The Temple of Atal'Hakkar Balcony Bosses",
                 "icon": "inv_shoulder_18",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12927,
@@ -893,7 +893,8 @@
                 "bis": false,
                 "source": "Warbear Woolies (Leatherworking BOE)",
                 "icon": "inv_pants_wolf",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -1173,7 +1174,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-07T04:17:21.957Z",
+      "checkedAt": "2026-12-07T07:17:23.527Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -11747,6 +11748,11 @@
       "icon": "inv_boots_08",
       "quality": "UNCOMMON"
     },
+    "10783": {
+      "ilvl": 52,
+      "icon": "inv_shoulder_18",
+      "quality": "RARE"
+    },
     "10837": {
       "ilvl": 56,
       "icon": "inv_axe_07",
@@ -11990,6 +11996,11 @@
     "15063": {
       "ilvl": 58,
       "icon": "inv_gauntlets_26",
+      "quality": "RARE"
+    },
+    "15065": {
+      "ilvl": 57,
+      "icon": "inv_pants_wolf",
       "quality": "RARE"
     },
     "15411": {
@@ -12784,6 +12795,26 @@
     }
   },
   "log": [
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 10783,
+      "item": "Atal'ai Spaulders of the Beast",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "listed": true,
+      "at": "2026-12-07T06:34:52.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 15065,
+      "item": "Warbear Woolies",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-07T06:34:52.000Z"
+    },
     {
       "name": "Zet Blade",
       "classId": 1,
@@ -13866,7 +13897,7 @@
     },
     "2026-12-07": {
       "Chieph Beef": [
-        12,
+        14,
         7
       ],
       "Mully Midrange": [
