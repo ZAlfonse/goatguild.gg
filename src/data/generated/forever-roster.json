@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:17:21.047Z",
+  "updatedAt": "2026-12-07T02:17:18.718Z",
   "maxLevel": 60,
   "members": [
     {
@@ -63,7 +63,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-06T08:24:02.000Z",
+      "lastLogin": "2026-12-07T02:15:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T12:17:20.794Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-06T20:48:59.000Z",
+      "lastLogin": "2026-12-07T01:34:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -304,7 +304,7 @@
       "level": 50,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-06T17:55:33.000Z",
+      "lastLogin": "2026-12-07T02:12:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T03:58:40.532Z"
@@ -537,6 +537,38 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-07T02:15:48.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 226865,
+        "name": "Wristguards of Heroism",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Battlegear of Heroism",
+        "equipped": 1,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-07T02:15:48.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 16737,
+        "name": "Gauntlets of Valor",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Battlegear of Valor",
+        "equipped": 2,
+        "total": 8
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-07T00:17:21.766Z",
@@ -2464,26 +2496,6 @@
       "classId": 8,
       "from": 57,
       "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T00:17:19.411Z",
-      "approx": true,
-      "after": "2026-11-28T23:17:22.333Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 34,
-      "to": 35
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T00:17:19.411Z",
-      "approx": true,
-      "after": "2026-11-28T23:17:22.333Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 44,
-      "to": 45
     }
   ],
   "explored": [
