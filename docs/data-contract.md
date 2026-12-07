@@ -3,6 +3,9 @@
 The site and GoatBot (the Discord bot, a separate project) share data through public JSON files. Each
 side publishes files the other reads; neither writes to the other's storage.
 
+This file is kept identical in both repos. `src/...` paths below are in goatguild.gg; GoatBot's side is
+`src/core/siteContract.ts` and `src/features/reserves/` in the goatbot repo.
+
 Every file carries a `schemaVersion`. Adding a field is fine without a bump. Removing or renaming a field,
 or changing what one means, bumps the version, and readers should refuse a version they don't know.
 
@@ -77,8 +80,10 @@ item id and use the name it's given.
 
 The reserves page (`/raid-team/reserves`) fetches `RESERVES_URL` from `src/data/reserves.ts` in the
 browser on every visit. Today that's `/data/reserves.json`, built from the hand-kept `manualReserves`.
-When GoatBot is live, point `RESERVES_URL` at the bot's file. Its host needs CORS allowing
-`https://goatguild.gg` and a short cache time (a minute or less).
+When GoatBot is live, point `RESERVES_URL` at the bot's file: the `ReservesUrl` output of the GoatBot
+stack, `https://<distribution>.cloudfront.net/reserves.json`. GoatBot serves it from its own S3 bucket
+through CloudFront, with CORS allowing `https://goatguild.gg` and `Cache-Control: max-age=30`. It
+rewrites the whole file after every change; closed lockouts drop out of it.
 
 The TypeScript types in `src/data/reserves.ts` are the source of truth:
 
@@ -109,5 +114,10 @@ The TypeScript types in `src/data/reserves.ts` are the source of truth:
 
 `/data/reserves-sample.json` has made-up data in this shape. Open `/raid-team/reserves?sample` to see it
 rendered.
+
+### Loot addon exports
+
+`/reserves export` writes `reserves/exports/<lockout id>.csv` in the same bucket: soft reserves in
+softres.it's column layout (`Item,ItemId,From,Name,Class,Spec,Note,Plus,Date`). The site doesn't read it.
 
 Names, notes, and item names from the bot are user input. The page renders them as text, never HTML.
