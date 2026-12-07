@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:17:20.382Z",
+  "updatedAt": "2026-12-07T20:17:20.312Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-07T16:06:23.000Z",
+      "lastLogin": "2026-12-07T19:03:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-07T16:57:04.000Z",
+      "lastLogin": "2026-12-07T19:02:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -538,13 +538,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 10,
+      "level": 11,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-07T18:15:08.000Z",
+      "lastLogin": "2026-12-07T20:10:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-07T08:17:28.799Z"
+      "lastLevelUp": "2026-12-07T20:10:50.000Z"
     },
     {
       "name": "Mully Mindbend",
@@ -558,6 +558,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-07T20:10:50.000Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 10,
+      "to": 11
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-07T19:16:13.000Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "achievement": "Explore Durotar"
+    },
     {
       "type": "gear",
       "at": "2026-12-07T16:06:23.000Z",
@@ -2576,26 +2591,6 @@
       "classId": 11,
       "from": 45,
       "to": 46
-    },
-    {
-      "type": "level",
-      "at": "2026-11-30T00:17:21.108Z",
-      "approx": true,
-      "after": "2026-11-29T23:17:21.698Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "from": 51,
-      "to": 52
-    },
-    {
-      "type": "level",
-      "at": "2026-11-30T00:17:21.108Z",
-      "approx": true,
-      "after": "2026-11-29T23:17:21.698Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 47,
-      "to": 48
     }
   ],
   "explored": [
@@ -3398,6 +3393,11 @@
       "name": "Oom Athurman",
       "zone": "Felwood",
       "at": "2026-12-07T12:57:49.000Z"
+    },
+    {
+      "name": "Maya Hopf",
+      "zone": "Durotar",
+      "at": "2026-12-07T19:16:13.000Z"
     }
   ],
   "history": {
@@ -4227,7 +4227,7 @@
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Harvey Birdshaman": 6,
-      "Maya Hopf": 10,
+      "Maya Hopf": 11,
       "Mully Mindbend": 5
     }
   }
