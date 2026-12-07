@@ -6,6 +6,9 @@
 import { raidTeam } from '../data/raidTeam';
 import { goatHref } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
+import { RESERVES_URL } from '../data/reserves';
+import { foreverRaids } from '../data/foreverRaids';
+import { QUALITY_HEX } from '../data/foreverGear';
 
 const W = 320;
 const H = 170;
@@ -202,6 +205,23 @@ const torches = [
 // The camp behind the lines: a tent and a fire, at the far left of the hilltop
 const TENT = { x: 6, foot: CREST + 18 };
 
+// The loot board, planted on the hilltop behind the lines. Rows and slots are drawn empty here and filled in
+// the browser from GoatBot's live reserves file, so they change without a rebuild. ?sample uses made-up ones.
+const BOARD = { x: 24, y: 58, w: 76, h: 42 };
+const BOARD_ROWS = 3; // raid nights shown
+const BOARD_SLOTS = 6; // items per night
+const SLOT = 8; // slot size, a 1-unit frame around a 6-unit icon
+const boardRows = Array.from({ length: BOARD_ROWS }, (_, i) => ({
+  y: BOARD.y + 12 + i * 10,
+  slots: Array.from({ length: BOARD_SLOTS }, (_, j) => BOARD.x + 20 + j * (SLOT + 1)),
+}));
+const boardPlanks = Array.from({ length: 4 }, (_, i) => R(BOARD.x + 1, BOARD.y + 1 + (i + 1) * 10, BOARD.w - 2, 1)).join('');
+const boardBoot = {
+  url: RESERVES_URL,
+  raids: Object.fromEntries(foreverRaids.map(r => [r.key, r.name])),
+  quality: QUALITY_HEX,
+};
+
 const label = n === 0
   ? 'An empty hilltop above a castle at night.'
   : `${n} ${n === 1 ? 'goat' : 'goats'} drawn up on a hilltop at night, facing a castle in the valley: ${raidTeam.map(g => g.name).join(', ')}.`;
@@ -269,6 +289,34 @@ const label = n === 0
     <path d={R(TENT.x + 21, TENT.foot - 2, 1, 1)} fill="#FFE7A8" />
   </g>
 
+  <!-- the loot board -->
+  <a href="/raid-team/reserves" class="hill-board" data-board aria-label="Loot board: the reserves for the next raid nights">
+    <title data-board-title>Loot board. See the reserves.</title>
+    <path d={R(BOARD.x + 5, BOARD.y - 2, 2, 110 - BOARD.y + 2) + R(BOARD.x + BOARD.w - 7, BOARD.y - 2, 2, 110 - BOARD.y + 2)} fill="#5a3520" />
+    <path d={R(BOARD.x, BOARD.y, BOARD.w, BOARD.h)} fill="#2a1a12" />
+    <path d={R(BOARD.x + 1, BOARD.y + 1, BOARD.w - 2, BOARD.h - 2)} fill="#6b4226" />
+    <path d={R(BOARD.x + 1, BOARD.y + 1, BOARD.w - 2, 1)} fill="#9C5A3C" />
+    <path d={boardPlanks} fill="#55331d" />
+    <path d={R(BOARD.x + 2, BOARD.y + 2, 1, 1) + R(BOARD.x + BOARD.w - 3, BOARD.y + 2, 1, 1) + R(BOARD.x + 2, BOARD.y + BOARD.h - 3, 1, 1) + R(BOARD.x + BOARD.w - 3, BOARD.y + BOARD.h - 3, 1, 1)} fill="#b8a27a" />
+    <text x={BOARD.x + BOARD.w / 2} y={BOARD.y + 8} text-anchor="middle" class="hill-board-text" font-size="6" fill="#FFC20E">LOOT</text>
+    <text x={BOARD.x + BOARD.w / 2} y={BOARD.y + 26} text-anchor="middle" class="hill-board-text" font-size="4" fill="#e8d5b0" data-board-note>CHECKING</text>
+    <g data-board-rows>
+    {boardRows.map(row => (
+      <g data-board-row style="display: none">
+        <text x={BOARD.x + 4} y={row.y + 6} class="hill-board-text" font-size="4" data-board-day></text>
+        {row.slots.map(x => (
+          <g data-board-slot>
+            <rect x={x} y={row.y} width={SLOT} height={SLOT} fill="#3a2416" data-frame />
+            <image x={x + 1} y={row.y + 1} width={SLOT - 2} height={SLOT - 2} preserveAspectRatio="none" class="hill-board-icon" style="display: none" />
+            <rect x={x + SLOT / 2 - 1} y={row.y - 1} width="2" height="2" fill="#FFC20E" style="display: none" data-pin />
+            <text x={x + SLOT / 2} y={row.y + 6} text-anchor="middle" class="hill-board-text" font-size="4" fill="#e8d5b0" style="display: none" data-more></text>
+          </g>
+        ))}
+      </g>
+    ))}
+    </g>
+  </a>
+
   <!-- torches -->
   {torches.map((t, i) => (
     <g>
@@ -310,8 +358,150 @@ const label = n === 0
   )}
 </svg>
 
+<script type="application/json" id="board-boot" set:html={JSON.stringify(boardBoot).replace(/</g, '\\u003c')}></script>
+
+<script>
+  // Fills the loot board in the scene: each upcoming raid night with its most wanted items pinned up.
+  // A glance, not a ledger; the board links to the reserves page for who wants what.
+  import type { ReservesFile, Lockout } from '../data/reserves';
+  import type { PublicItem } from '../data/publicData';
+
+  interface Boot { url: string; raids: Record<string, string>; quality: Record<string, string> }
+  const boot: Boot = JSON.parse(document.getElementById('board-boot')!.textContent!);
+  const board = document.querySelector<SVGAElement>('[data-board]');
+  const SVG = 'http://www.w3.org/2000/svg';
+  const DAY_COLOR = { open: '#6ee7b7', locked: '#FFC20E', closed: '#9ca3af' } as const;
+
+  const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const dayFmt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+    new Date(iso).toLocaleString('en-US', { ...opts, timeZone: 'America/New_York' });
+  const show = (el: Element | null, on: boolean) => el && ((el as SVGElement).style.display = on ? '' : 'none');
+  const titled = (el: Element, text: string) => {
+    el.querySelector(':scope > title')?.remove();
+    const t = document.createElementNS(SVG, 'title');
+    t.textContent = text;
+    el.prepend(t);
+  };
+
+  /** Reserved items, most wanted first; a hard reserve counts as one more. */
+  function ranked(l: Lockout) {
+    const byItem = new Map<number, { name: string; soft: number; hard: boolean }>();
+    for (const r of l.reserves) {
+      const e = byItem.get(r.itemId) ?? { name: r.itemName, soft: 0, hard: false };
+      if (r.type === 'hard') e.hard = true; else e.soft++;
+      byItem.set(r.itemId, e);
+    }
+    const want = (e: { soft: number; hard: boolean }) => e.soft + Number(e.hard);
+    return [...byItem.entries()].sort((a, b) => want(b[1]) - want(a[1]));
+  }
+
+  function fillRow(row: Element, l: Lockout, items: Record<string, PublicItem>) {
+    const raid = boot.raids[l.raid] ?? l.raid;
+    const day = row.querySelector<SVGTextElement>('[data-board-day]')!;
+    day.textContent = l.raidNight ? dayFmt(l.raidNight, { weekday: 'short' }).toUpperCase() : 'TBD';
+    day.setAttribute('fill', DAY_COLOR[l.status]);
+    const when = l.raidNight ? `, ${dayFmt(l.raidNight, { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric' })}` : '';
+    titled(row, `${raid}${when}. Reserves ${l.status}.`);
+
+    const slots = [...row.querySelectorAll('[data-board-slot]')];
+    const all = ranked(l);
+    const overflow = all.length > slots.length;
+    const shown = overflow ? all.slice(0, slots.length - 1) : all;
+    slots.forEach((slot, i) => {
+      const frame = slot.querySelector('[data-frame]')!;
+      const img = slot.querySelector('image')!;
+      const pin = slot.querySelector('[data-pin]')!;
+      const more = slot.querySelector('[data-more]')!;
+      const entry = shown[i];
+      show(img, !!entry);
+      show(pin, !!entry?.[1].hard);
+      show(more, overflow && i === slots.length - 1);
+      slot.querySelector(':scope > title')?.remove();
+      if (entry) {
+        const [id, e] = entry;
+        const info = items[id];
+        frame.setAttribute('fill', boot.quality[info?.quality ?? ''] ?? boot.quality.COMMON);
+        img.setAttribute('href', `https://wow.zamimg.com/images/wow/icons/medium/${info?.icon || 'inv_misc_questionmark'}.jpg`);
+        const who = [e.hard ? 'hard reserved' : '', e.soft ? plural(e.soft, 'soft reserve') : ''].filter(Boolean).join(', ');
+        titled(slot, `${info?.name ?? e.name}: ${who}`);
+      } else {
+        frame.setAttribute('fill', '#3a2416');
+        if (overflow && i === slots.length - 1) {
+          more.textContent = `+${all.length - shown.length}`;
+          titled(slot, `${plural(all.length - shown.length, 'more item')} on the reserves page`);
+        }
+      }
+    });
+  }
+
+  async function load() {
+    if (!board) return;
+    const note = board.querySelector('[data-board-note]')!;
+    const rows = [...board.querySelectorAll('[data-board-row]')];
+    const say = (text: string, title: string) => {
+      note.textContent = text;
+      titled(board, title);
+    };
+
+    let file: ReservesFile;
+    try {
+      const sample = new URLSearchParams(location.search).has('sample');
+      const res = await fetch(sample ? '/data/reserves-sample.json' : boot.url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      file = await res.json();
+      if (file.schemaVersion !== 1) throw new Error(`Unknown schema version ${file.schemaVersion}`);
+    } catch (err) {
+      console.error('Loot board failed to load', err);
+      say('BLANK FOR NOW', "The loot board didn't load. The reserves page might.");
+      return;
+    }
+
+    const lockouts = file.lockouts
+      .filter(l => l.status !== 'closed')
+      .sort((a, b) => (a.raidNight ?? '9').localeCompare(b.raidNight ?? '9'));
+    if (!lockouts.length) {
+      say('NOTHING POSTED', 'No reserves are open. The loot is still on the bosses.');
+      return;
+    }
+
+    let items: Record<string, PublicItem> = {};
+    if (lockouts.some(l => l.reserves.length)) {
+      try {
+        items = (await (await fetch('/data/items.json')).json()).items ?? {};
+      } catch {
+        // Icons are decoration; question marks will do.
+      }
+    }
+
+    show(note, false);
+    // Fewer nights than rows: center the ones there are on the board
+    board.querySelector('[data-board-rows]')!.setAttribute('transform', `translate(0 ${(rows.length - Math.min(rows.length, lockouts.length)) * 5})`);
+    rows.forEach((row, i) => {
+      show(row, i < lockouts.length);
+      if (lockouts[i]) fillRow(row, lockouts[i], items);
+    });
+
+    const reserves = lockouts.flatMap(l => l.reserves);
+    const itemCount = lockouts.reduce((n, l) => n + new Set(l.reserves.map(r => r.itemId)).size, 0);
+    const goats = new Set(reserves.map(r => r.character)).size;
+    const hidden = lockouts.length - Math.min(rows.length, lockouts.length);
+    titled(board, (reserves.length
+      ? `Loot board: ${plural(itemCount, 'item')} called for by ${plural(goats, 'goat')}.`
+      : 'Loot board: nothing reserved yet.')
+      + (hidden ? ` ${plural(hidden, 'more raid night')} on the reserves page.` : ' See the reserves.'));
+  }
+
+  load();
+</script>
+
 <style>
   .hill-goat { cursor: pointer; }
+  .hill-board { cursor: pointer; }
+  .hill-board:hover, .hill-board:focus-visible { filter: brightness(1.15); }
+  .hill-board:focus { outline: none; }
+  .hill-board:focus-visible { outline: 1px solid #FFC20E; }
+  .hill-board-text { font-family: Silkscreen, monospace; -webkit-font-smoothing: none; }
+  .hill-board-icon { image-rendering: pixelated; }
   .hill-goat:hover use, .hill-goat:focus-visible use { filter: brightness(1.25); }
   .hill-goat:focus { outline: none; }
   .hill-goat:focus-visible use { outline: 1px solid #FFC20E; }

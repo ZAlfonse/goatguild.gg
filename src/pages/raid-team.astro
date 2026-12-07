@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import RaidHill from '../components/RaidHill.astro';
-import ReservesBoard from '../components/ReservesBoard.astro';
 import ClassSprite from '../components/ClassSprite.astro';
 import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
 import { raidTeam, raidTeamPickedByHand } from '../data/raidTeam';
@@ -42,8 +41,8 @@ const intro = n === 0
     </div>
     <p class="text-xs text-gray-500 mt-2 px-1">
       {raidTeamPickedByHand
-        ? 'First to 60 stands at the front. Each goat links to their page.'
-        : 'For now, reaching 60 is the whole tryout. First to 60 stands at the front. Each goat links to their page.'}
+        ? 'First to 60 stands at the front. Each goat links to their page, and the board behind them to the loot reserves.'
+        : 'For now, reaching 60 is the whole tryout. First to 60 stands at the front. Each goat links to their page, and the board behind them to the loot reserves.'}
     </p>
   </section>
 
@@ -84,7 +83,6 @@ const intro = n === 0
       </div>
 
       <div class="space-y-6">
-        <ReservesBoard />
         <div class="panel p-5 reveal">
           <h2 class="section-title text-lg mb-4">By class</h2>
           <ul class="space-y-2">
@@ -97,6 +95,9 @@ const intro = n === 0
             ))}
           </ul>
         </div>
+        <p class="text-sm text-gray-400 px-1">
+          Loot reserves are on the <a href="/raid-team/reserves" class="text-goat-gold hover:underline underline-offset-4">reserves page</a>.
+        </p>
         <p class="text-sm text-gray-400 px-1">
           Boss progress lives in the <a href="/#raids" class="text-goat-gold hover:underline underline-offset-4">raid section</a> on the homepage.
         </p>
