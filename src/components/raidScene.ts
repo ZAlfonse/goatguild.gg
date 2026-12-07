@@ -385,12 +385,21 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
   // Before the opening the herd waits on today's step, or at the gate on the day itself.
   let todayStep = 0;
   stepDays.forEach((d, i) => { if (d.localeCompare(today) <= 0) todayStep = i; });
+  const atGate = !open && todayStep === stepDays.length - 1 && today > stepDays.at(-1)!;
   const herd: HerdSpot | null = open
     ? null
-    : todayStep === stepDays.length - 1 && today > stepDays.at(-1)!
+    : atGate
       ? { x: GX - 8, floor: GATE_FLOOR }
       : { x: todayStep * STEP_W, floor: dayFloor(todayStep) };
 
+  // Goats still climbing wait further down the steps, one step back per level short of the cap.
+  const herdStep = atGate ? stepDays.length : todayStep;
+  const climberSpot = (levelsShort: number): HerdSpot | null => {
+    if (open || !herd) return null;
+    const i = Math.max(0, herdStep - levelsShort);
+    return { x: i * STEP_W, floor: dayFloor(i) };
+  };
+
   const panels = raids.map(r => raidPanel(r, GX + 30, open));
-  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, panels };
+  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, climberSpot, panels };
 }

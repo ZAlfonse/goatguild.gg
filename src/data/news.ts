@@ -29,7 +29,7 @@ export const news: NewsPost[] = [
     date: '2026-12-04',
     author: 'Billidan Stormrage',
     category: 'announcement',
-    summary: 'Blizzard announced on Dec 3 that Barrow Deeps, Hyjal Summit, and Onyxia\'s Lair unlock in WoW: Forever on Dec 9 at 3:00 pm PST, in every region at once. Seven goats are at 60 as of Dec 6. Barrow Deeps takes 10, so the herd is three short of filling it alone. Oom Athurman is next, at 57. The countdown, seats, and gear standings are just below.',
+    summary: 'Blizzard announced on Dec 3 that Barrow Deeps, Hyjal Summit, and Onyxia\'s Lair unlock in WoW: Forever on Dec 9 at 3:00 pm PST, in every region at once. Seven goats are at 60 as of Dec 7. Barrow Deeps takes 10, so the herd is three short of filling it alone. Oom Athurman is one level away, and Fillibuster Picklelord, Ten Zion, and Krazykiller Forever are at 57. The countdown, seats, gear standings, and who is on pace to make it are just below.',
     pinned: true,
     game: 'forever',
     url: 'https://us.forums.blizzard.com/en/wow/t/world-of-warcraft-forever-raids-go-live-december-9/2437911',

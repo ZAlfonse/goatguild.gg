@@ -2,6 +2,8 @@
 // "Raids open December 9": WoW: Forever's level 60 raids unlock on Dec 9 at 3:00 pm PST (blue post, Dec 3).
 // A stepped path of days from the announcement up to a pixel gate, the three raids, and who is at the door:
 // every goat at the cap with their BiS list progress (foreverGear.ts), then the closest goats still climbing.
+// Before the opening, "Racing the gate" projects each climber's pace to the unlock, and they stand on the
+// steps behind the herd, one step back per level short.
 // The day count is set at build time and refreshed in the browser, so it stays right between daily builds.
 // Past the gate, tabs switch between the three raids, each its own scene (raidScene.ts); once open, a killed
 // boss loses its eyes and gets a banner (foreverRaids.ts). The goats at the cap hop on the current step:
@@ -39,7 +41,19 @@ const atCap = (r?.summit ?? []).map(m => {
   const hex = CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6';
   return { ...m, hex, bis };
 });
-const below = (r?.members ?? []).filter(m => m.level < (r?.maxLevel ?? 60) && m.level >= (r?.maxLevel ?? 60) - 5).slice(0, 4);
+// Pace: levels gained over the last three daily snapshots, carried forward in a straight line. The last
+// levels take the longest, so it flatters everyone a little.
+const MAX = r?.maxLevel ?? 60;
+const PACE_DAYS = 3;
+const snapDays = Object.keys(r?.history ?? {}).sort();
+const paceFrom = snapDays.length > PACE_DAYS ? snapDays[snapDays.length - 1 - PACE_DAYS] : null;
+const below = (r?.members ?? []).filter(m => m.level < MAX && m.level >= MAX - 5).slice(0, 6).map(m => {
+  const before = paceFrom ? r!.history[paceFrom]?.[m.name] : undefined;
+  const gained = before != null ? m.level - before : null;
+  const pace = gained != null ? gained / PACE_DAYS : null;
+  const eta = pace && pace > 0 ? Date.parse(r!.updatedAt) + ((MAX - m.level) / pace) * 86400000 : null;
+  return { ...m, hex: CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6', gained, eta, onPace: eta != null && eta < Date.parse(OPENS) };
+});
 const nextLevel = below[0]?.level ?? null;
 const nextGroup = below.filter(m => m.level === nextLevel);
 const names = (xs: { name: string }[]) =>
@@ -54,6 +68,24 @@ const smallestName = foreverRaids.find(x => x.size === smallest)!.name;
 const seatLine = n === 0 ? '' : n >= smallest
   ? `Enough goats at 60 to fill ${smallestName} on their own.`
   : `${smallestName} takes ${smallest}. ${smallest - n} more at 60 and the herd fills it on its own.`;
+const onPace = below.filter(m => m.onPace);
+const paceLine = open || onPace.length === 0 ? '' : [
+  `At this week's pace, ${names(onPace)} ${onPace.length === 1 ? 'reaches' : 'reach'} 60 before the gate opens.`,
+  `That would make ${n + onPace.length}${n < smallest && n + onPace.length >= smallest ? `, enough for ${smallestName}` : ''}.`,
+].join(' ');
+// One block per level of the last five: gold if climbed in the pace window, class color if earlier, empty to go.
+const lastFive = (m: (typeof below)[number]) =>
+  Array.from({ length: 5 }, (_, i) => {
+    const lv = MAX - 4 + i;
+    if (lv > m.level) return null;
+    return m.gained != null && lv > m.level - m.gained ? '#FFC20E' : m.hex;
+  });
+const etaLabel = (m: (typeof below)[number]) => {
+  if (m.gained == null) return 'joined this week';
+  if (m.gained === 0) return `no levels in ${PACE_DAYS} days`;
+  const day = ptDay(m.eta!);
+  return m.onPace ? (day === today ? 'on pace for today' : `on pace for ${short(day)}`) : `pace says ${short(day)}`;
+};
 const cleared = foreverRaids.filter(x => x.bosses.length >= x.totalBosses).map(x => x.name);
 const headline = open ? [
   bossesDown === 0 ? 'The raids are open. No kills yet.' : `${bossesDown} of ${bossesTotal} bosses down.`,
@@ -61,7 +93,7 @@ const headline = open ? [
 ].filter(Boolean).join(' ') : [
   n === 0 ? 'Nobody is at 60 yet.' : `${n === 1 ? 'One goat is' : `${n} goats are`} at 60.`,
   nextGroup.length && nextLevel != null
-    ? `${names(nextGroup)} ${nextGroup.length === 1 ? 'is' : 'are'} ${r!.maxLevel - nextLevel} ${r!.maxLevel - nextLevel === 1 ? 'level' : 'levels'} short.`
+    ? `${names(nextGroup)} ${nextGroup.length === 1 ? 'is' : 'are'} ${MAX - nextLevel} ${MAX - nextLevel === 1 ? 'level' : 'levels'} short.`
     : '',
 ].filter(Boolean).join(' ');
 
@@ -113,7 +145,14 @@ const goatTransform = (at: { x: number; floor: number }, g: (typeof herd)[number
     ? `translate(${at.x + g.dx + SPRITE_PX_W} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${-HERD_K} ${HERD_K})`
     : `translate(${at.x + g.dx} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${HERD_K})`;
 const herdExtra = atCap.length - herd.length;
-const herdClasses = [...new Set(herd.map(g => g.cls))];
+// The rest of the climb waits on the steps behind, one step back per level short, facing the gate.
+const climbers = below.flatMap((m, k) => {
+  const at = scene.climberSpot(MAX - m.level);
+  if (!at) return [];
+  const sameStep = below.slice(0, k).filter(o => o.level === m.level).length;
+  return [{ name: m.name, level: m.level, cls: classKey(m.classId) ?? 'none', x: at.x + 1 + sameStep * 4, floor: at.floor - (sameStep % 2) }];
+}).sort((a, b) => a.floor - b.floor);
+const herdClasses = [...new Set([...herd.map(g => g.cls), ...climbers.map(g => g.cls)])];
 const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} more at 60` : name;
 ---
 
@@ -233,6 +272,20 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
             </g>
           ))}
 
+          <!-- Further down, the goats a few levels short -->
+          {climbers.length > 0 && (
+            <g data-climbers opacity="0.8">
+              {climbers.map(g => (
+                <g>
+                  <title>{`${g.name}, level ${g.level}`}</title>
+                  <g transform={`translate(${g.x} ${g.floor - SPRITE_H * HERD_K}) scale(${HERD_K})`}>
+                    <use href={`#raid-goat-${g.cls}`} />
+                  </g>
+                </g>
+              ))}
+            </g>
+          )}
+
           <!-- Before the opening the herd waits on today's step -->
           {scene.herd && herd.length > 0 && (
             <g data-herd>
@@ -320,6 +373,35 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
           Where to find them, from Blizzard
         </a>
       )}
+      {!open && below.length > 0 && (
+        <div class="mt-6">
+          <h3 class="font-pixel text-[11px] uppercase tracking-wider text-gray-500 mb-2">Racing the gate</h3>
+          <ul class="text-sm space-y-2.5 mb-3">
+            {below.map(m => (
+              <li>
+                <div class="flex items-baseline justify-between gap-3 mb-1">
+                  <GoatName name={m.name} classId={m.classId} class="font-medium" />
+                  <span class="text-xs tabular-nums shrink-0">
+                    <span class="text-gray-400">level {m.level}{m.gained ? `, +${m.gained} in ${PACE_DAYS} days` : ''}</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="flex gap-[2px]" aria-hidden="true">
+                    {lastFive(m).map(fill => (
+                      <span class="inline-block w-3 h-2" style={fill ? `background: ${fill}` : 'background: #1a2140; box-shadow: inset 0 0 0 1px #3a4470'}></span>
+                    ))}
+                  </span>
+                  <span class={`text-[11px] tabular-nums ${m.onPace ? 'text-goat-gold' : 'text-gray-500'}`}>{etaLabel(m)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {paceLine && <p class="text-xs text-gray-400 mb-1">{paceLine}</p>}
+          <p class="text-xs text-gray-500">
+            Pace is levels gained over the last {PACE_DAYS} daily snapshots, carried forward in a straight line. Gold blocks are those levels. The last levels are the longest, so the pace is generous.
+          </p>
+        </div>
+      )}
     </div>
 
     <!-- Who's at the door -->
@@ -355,19 +437,19 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
         </p>
       )}
 
-      {below.length > 0 && (
+      {below.length > 0 && (open ? (
         <>
           <h3 class="font-pixel text-[11px] uppercase tracking-wider text-gray-500 mb-2">Still on the climb</h3>
           <ul class="text-sm space-y-1">
             {below.map(m => (
               <li class="flex items-baseline justify-between gap-3">
                 <GoatName name={m.name} classId={m.classId} class="font-medium" />
-                <span class="text-xs text-gray-400 tabular-nums">level {m.level}, {r!.maxLevel - m.level} to go</span>
+                <span class="text-xs text-gray-400 tabular-nums">level {m.level}, {MAX - m.level} to go</span>
               </li>
             ))}
           </ul>
         </>
-      )}
+      ) : null)}
     </div>
   </div>
 </section>
