@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:28:30.975Z",
+  "updatedAt": "2026-12-07T16:17:23.102Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-07T07:17:23.527Z",
@@ -4994,7 +4994,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-07T14:17:27.057Z",
+      "checkedAt": "2026-12-07T16:17:23.102Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -5048,7 +5048,8 @@
           "id": 11924,
           "name": "Robes of the Royal Crown",
           "quality": "RARE",
-          "inv": "ROBE"
+          "inv": "ROBE",
+          "enchant": "Spell Power +6 and Armor +40"
         },
         {
           "slot": "WAIST",
@@ -5086,7 +5087,8 @@
           "name": "Magister's Gloves",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 181
+          "setId": 181,
+          "enchant": "Spell Power +6 and Armor +40"
         },
         {
           "slot": "FINGER_1",
@@ -5097,16 +5099,16 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 275043,
-          "name": "Bloodmaster's Ring",
+          "id": 272406,
+          "name": "Channeler's Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 13968,
+          "name": "Eye of the Beast",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -5129,7 +5131,7 @@
           "name": "Nanaya's Control Spire",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
-          "enchant": "Revelation, Balefrost"
+          "enchant": "Revelation"
         },
         {
           "slot": "RANGED",
@@ -5216,7 +5218,7 @@
         "title": "Frost Mage",
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-11-30",
-        "have": 2,
+        "have": 4,
         "alt": 6,
         "total": 16,
         "slots": [
@@ -5521,10 +5523,10 @@
                 "source": "Baron Rivendare - Stratholme"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 275043,
-              "name": "Bloodmaster's Ring",
+              "id": 272406,
+              "name": "Channeler's Ring",
               "quality": "RARE"
             }
           },
@@ -5547,11 +5549,11 @@
                 "source": "Mother Smolderweb - Blackrock Spire"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 13968,
+              "name": "Eye of the Beast",
+              "quality": "RARE"
             }
           },
           {
@@ -5573,10 +5575,10 @@
                 "source": "Mother Smolderweb - Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
@@ -6316,7 +6318,8 @@
                 "bis": true,
                 "source": "75 Tarnished Undermine Real",
                 "icon": "inv_jewelry_ring_24",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12545,
@@ -6386,7 +6389,8 @@
                 "bis": true,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_jewelry_talisman_08",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22268,
@@ -6690,7 +6694,7 @@
         "offSpec": {
           "list": "mage/arcane",
           "title": "Arcane Mage",
-          "have": 2,
+          "have": 4,
           "alt": 8,
           "total": 16
         }
@@ -12871,6 +12875,26 @@
   },
   "log": [
     {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 272406,
+      "item": "Channeler's Ring",
+      "quality": "RARE",
+      "slot": "FINGER_2",
+      "bis": true,
+      "at": "2026-12-07T16:06:23.000Z"
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 13968,
+      "item": "Eye of the Beast",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "bis": true,
+      "at": "2026-12-07T16:06:23.000Z"
+    },
+    {
       "name": "Lia Valentine",
       "classId": 3,
       "id": 16711,
@@ -13994,8 +14018,8 @@
         4
       ],
       "Torcula Sinus": [
-        8,
-        2
+        10,
+        4
       ],
       "Evil Zebra": [
         5,
