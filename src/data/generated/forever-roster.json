@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T20:17:20.312Z",
+  "updatedAt": "2026-12-07T21:17:19.979Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-07T19:03:40.000Z",
+      "lastLogin": "2026-12-07T20:43:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -205,7 +205,7 @@
       "level": 59,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-07T16:44:56.000Z",
+      "lastLogin": "2026-12-07T20:43:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-07T14:36:21.000Z",
+      "lastLogin": "2026-12-07T21:00:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -558,6 +558,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-07T20:38:00.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "achievement": "Master Druid"
+    },
     {
       "type": "level",
       "at": "2026-12-07T20:10:50.000Z",
@@ -2583,14 +2590,6 @@
       "classId": 11,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-11-30T03:43:04.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 45,
-      "to": 46
     }
   ],
   "explored": [
@@ -3398,6 +3397,11 @@
       "name": "Maya Hopf",
       "zone": "Durotar",
       "at": "2026-12-07T19:16:13.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "zone": "Un'Goro Crater",
+      "at": "2026-12-07T19:23:44.000Z"
     }
   ],
   "history": {

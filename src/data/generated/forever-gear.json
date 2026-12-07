@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T20:17:20.312Z",
+  "updatedAt": "2026-12-07T21:17:19.979Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-07T07:17:23.527Z",
@@ -4994,23 +4994,23 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-07T20:17:20.312Z",
+      "checkedAt": "2026-12-07T21:17:19.979Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 32,
-            "Fire": 16,
-            "Frost": 3
+            "Arcane": 17,
+            "Frost": 34
           }
         },
         {
           "active": false,
           "trees": {
-            "Arcane": 18,
-            "Frost": 33
+            "Arcane": 32,
+            "Fire": 16,
+            "Frost": 3
           }
         }
       ],
@@ -5092,15 +5092,15 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 22339,
-          "name": "Rune Band of Wizardry",
+          "id": 272406,
+          "name": "Channeler's Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 272406,
-          "name": "Channeler's Ring",
+          "id": 22339,
+          "name": "Rune Band of Wizardry",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -5214,12 +5214,12 @@
         }
       ],
       "bis": {
-        "list": "mage/arcane",
-        "title": "Arcane Mage",
-        "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
-        "updated": "2026-12-01",
+        "list": "mage/frost",
+        "title": "Frost Mage",
+        "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
+        "updated": "2026-11-30",
         "have": 4,
-        "alt": 8,
+        "alt": 6,
         "total": 16,
         "slots": [
           {
@@ -5259,15 +5259,15 @@
                 "source": "Balnazzar - Stratholme"
               },
               {
-                "name": "Courier's Clasp",
-                "source": "Thrall Needs to Know Shaw Needs To Know"
-              },
-              {
                 "name": "Arcane Crystal Pendant",
                 "source": "Sunken Temple Mage Quest"
+              },
+              {
+                "name": "Emberfury Talisman",
+                "source": "Pyroguard Emberseer - Blackrock Spire"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
               "id": 279833,
               "name": "Courier's Clasp",
@@ -5367,7 +5367,7 @@
                 "source": "The Love Potion - Blackrock Depths"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
               "id": 16683,
               "name": "Magister's Bindings",
@@ -5480,53 +5480,53 @@
           },
           {
             "label": "Ring",
-            "id": 22339,
-            "name": "Rune Band of Wizardry",
-            "source": "Lord Valthalak - Blackrock Spire",
-            "alternatives": [
-              {
-                "name": "Jereman's Bauble",
-                "source": "Return to Jereman Mount Hyjal Quest"
-              },
-              {
-                "name": "Blood of the Martyr",
-                "source": "Aurius' Reckoning - Stratholme"
-              },
-              {
-                "name": "Don Mauricio's Band of Domination",
-                "source": "Darkmaster Gandling - Scholomance"
-              }
-            ],
-            "status": "bis",
-            "current": {
-              "id": 22339,
-              "name": "Rune Band of Wizardry",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Ring",
             "id": 272406,
             "name": "Channeler's Ring",
             "source": "75 Tarnished Undermine Real",
             "alternatives": [
               {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
                 "name": "Jereman's Bauble",
                 "source": "Return to Jereman Mount Hyjal Quest"
               },
               {
-                "name": "Blood of the Martyr",
-                "source": "Aurius' Reckoning - Stratholme"
-              },
-              {
-                "name": "Don Mauricio's Band of Domination",
-                "source": "Darkmaster Gandling - Scholomance"
+                "name": "Seal of Rivendare",
+                "source": "Baron Rivendare - Stratholme"
               }
             ],
             "status": "bis",
             "current": {
               "id": 272406,
               "name": "Channeler's Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 22339,
+            "name": "Rune Band of Wizardry",
+            "source": "Lord Valthalak - Blackrock Spire",
+            "alternatives": [
+              {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
+                "name": "Jereman's Bauble",
+                "source": "Return to Jereman Mount Hyjal Quest"
+              },
+              {
+                "name": "Seal of Rivendare",
+                "source": "Baron Rivendare - Stratholme"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 22339,
+              "name": "Rune Band of Wizardry",
               "quality": "RARE"
             }
           },
@@ -5584,21 +5584,21 @@
           },
           {
             "label": "Main hand",
-            "id": 20220,
-            "name": "Ironbark Staff",
-            "source": "Arathi Basin Reputation Exalted",
+            "id": 944,
+            "name": "Elemental Mage Staff",
+            "source": "BOE World Drop",
             "alternatives": [
-              {
-                "name": "Headmaster's Charge",
-                "source": "Darkmaster Gandling - Scholomance"
-              },
-              {
-                "name": "Lord Valthalak's Staff of Command",
-                "source": "Lord Valthalak - Blackrock Spire"
-              },
               {
                 "name": "Sageclaw",
                 "source": "Arathi Basin Reputation Exalted"
+              },
+              {
+                "name": "Wit's Edge",
+                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension"
+              },
+              {
+                "name": "Witchblade",
+                "source": "Darkmaster Gandling - Scholomance"
               }
             ],
             "status": "alt",
@@ -5610,10 +5610,14 @@
           },
           {
             "label": "Ranged",
-            "id": 13938,
-            "name": "Bonecreeper Stylus",
-            "source": "Darkmaster Gandling - Scholomance",
+            "id": 19108,
+            "name": "Wand of Biting Cold",
+            "source": "Hero of the Stormpike or Hero of the Frostwolf",
             "alternatives": [
+              {
+                "name": "Bonecreeper Stylus",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
               {
                 "name": "Oblivion's Touch",
                 "source": "Death Knight Darkreaver - Scholomance"
@@ -5621,10 +5625,6 @@
               {
                 "name": "Brilliant Wand",
                 "source": "Enchanters Only"
-              },
-              {
-                "name": "Ritssyn's Wand of Bad Mojo",
-                "source": "Baron Rivendare - Stratholme"
               }
             ],
             "status": "alt",
@@ -5729,22 +5729,21 @@
                 "quality": "RARE"
               },
               {
-                "id": 279833,
-                "name": "Courier's Clasp",
-                "rank": "Great (Agaisnt Humanoids)",
-                "bis": false,
-                "source": "Thrall Needs to Know Shaw Needs To Know",
-                "icon": "inv_jewelry_necklace_15",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
                 "id": 20037,
                 "name": "Arcane Crystal Pendant",
                 "rank": "Good",
                 "bis": false,
                 "source": "Sunken Temple Mage Quest",
                 "icon": "inv_misc_gem_topaz_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 12929,
+                "name": "Emberfury Talisman",
+                "rank": "Good",
+                "bis": false,
+                "source": "Pyroguard Emberseer - Blackrock Spire",
+                "icon": "inv_jewelry_necklace_05",
                 "quality": "RARE"
               },
               {
@@ -5826,15 +5825,6 @@
                 "quality": "RARE"
               },
               {
-                "id": 19059,
-                "name": "Argent Shoulders",
-                "rank": "Good",
-                "bis": false,
-                "source": "Tailoring BoE Pattern: Argent Shoulders",
-                "icon": "inv_shoulder_13",
-                "quality": "RARE"
-              },
-              {
                 "id": 18720,
                 "name": "Shroud of the Nathrezim",
                 "rank": "Good",
@@ -5851,6 +5841,15 @@
                 "source": "Tailoring BoE",
                 "icon": "inv_shoulder_21",
                 "quality": "UNCOMMON"
+              },
+              {
+                "id": 11782,
+                "name": "Boreal Mantle",
+                "rank": "Option",
+                "bis": false,
+                "source": "Warder Stilgiss - Blackrock Depths",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
               },
               {
                 "id": 16689,
@@ -5963,6 +5962,15 @@
                 "icon": "inv_chest_cloth_16",
                 "quality": "RARE",
                 "worn": true
+              },
+              {
+                "id": 14340,
+                "name": "Freezing Lich Robes",
+                "rank": "Option",
+                "bis": false,
+                "source": "Ras Frostwhisper - Scholomance",
+                "icon": "inv_chest_cloth_46",
+                "quality": "RARE"
               }
             ]
           },
@@ -6014,16 +6022,6 @@
                 "source": "Tailoring BoE",
                 "icon": "inv_bracer_13",
                 "quality": "UNCOMMON"
-              },
-              {
-                "id": 16683,
-                "name": "Magister's Bindings",
-                "rank": "Option",
-                "bis": false,
-                "source": "Blackrock Spire BoE",
-                "icon": "inv_jewelry_ring_23",
-                "quality": "RARE",
-                "worn": true
               }
             ]
           },
@@ -6290,6 +6288,15 @@
                 "quality": "RARE"
               },
               {
+                "id": 18307,
+                "name": "Riptide Shoes",
+                "rank": "Option",
+                "bis": false,
+                "source": "Hydrospawn - Dire Maul",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
                 "id": 254129,
                 "name": "Ghostweave Boots",
                 "rank": "Option",
@@ -6334,29 +6341,20 @@
                 "worn": true
               },
               {
-                "id": 275738,
-                "name": "Jereman's Bauble",
-                "rank": "Great",
-                "bis": false,
-                "source": "Return to Jereman Mount Hyjal Quest",
-                "icon": "inv_jewelry_ring_16",
-                "quality": "RARE"
-              },
-              {
-                "id": 17045,
-                "name": "Blood of the Martyr",
-                "rank": "Great",
-                "bis": false,
-                "source": "Aurius' Reckoning - Stratholme",
-                "icon": "inv_jewelry_ring_25",
-                "quality": "RARE"
-              },
-              {
                 "id": 22433,
                 "name": "Don Mauricio's Band of Domination",
                 "rank": "Great",
                 "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 275738,
+                "name": "Jereman's Bauble",
+                "rank": "Great",
+                "bis": false,
+                "source": "Return to Jereman Mount Hyjal Quest",
                 "icon": "inv_jewelry_ring_16",
                 "quality": "RARE"
               },
@@ -6505,16 +6503,12 @@
             "slots": 1,
             "options": [
               {
-                "id": 20220,
-                "ids": [
-                  20220,
-                  20069
-                ],
-                "name": "Ironbark Staff",
+                "id": 944,
+                "name": "Elemental Mage Staff",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Arathi Basin Reputation Exalted",
-                "icon": "inv_wand_04",
+                "source": "BOE World Drop",
+                "icon": "inv_staff_07",
                 "quality": "EPIC"
               },
               {
@@ -6524,6 +6518,63 @@
                 "bis": true,
                 "source": "Blacksmithing BoE",
                 "icon": "inv_sword_51",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20070,
+                "ids": [
+                  20070,
+                  20214
+                ],
+                "name": "Sageclaw",
+                "rank": "Great",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_sword_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 276632,
+                "name": "Wit's Edge",
+                "rank": "Good",
+                "bis": false,
+                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension",
+                "icon": "inv_sword_11",
+                "quality": "RARE"
+              },
+              {
+                "id": 13964,
+                "name": "Witchblade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 271928,
+                "ids": [
+                  271928,
+                  272083
+                ],
+                "name": "Clever Expeditionary's Spellblade",
+                "rank": "Option",
+                "bis": false,
+                "source": "Darkspear Islands Reputation Revered",
+                "icon": "inv_weapon_shortblade_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 20220,
+                "ids": [
+                  20220,
+                  20069
+                ],
+                "name": "Ironbark Staff",
+                "rank": "Great",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_wand_04",
                 "quality": "EPIC"
               },
               {
@@ -6545,72 +6596,23 @@
                 "quality": "RARE"
               },
               {
-                "id": 20070,
-                "ids": [
-                  20070,
-                  20214
-                ],
-                "name": "Sageclaw",
-                "rank": "Good",
-                "bis": false,
-                "source": "Arathi Basin Reputation Exalted",
-                "icon": "inv_sword_13",
-                "quality": "EPIC"
-              },
-              {
-                "id": 280023,
-                "name": "Nanaya's Control Spire",
-                "rank": "Good",
-                "bis": false,
-                "source": "Nanaya - The Shaper's Terrace",
-                "icon": "inv_jewelry_talisman_17",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
                 "id": 18534,
                 "name": "Rod of the Ogre Magi",
-                "rank": "Good",
+                "rank": "Great",
                 "bis": false,
                 "source": "Dire Maul North Tribute Chest",
                 "icon": "inv_staff_32",
                 "quality": "RARE"
               },
               {
-                "id": 280082,
-                "name": "Staff of Sorrow",
-                "rank": "Good",
+                "id": 280023,
+                "name": "Nanaya's Control Spire",
+                "rank": "Great",
                 "bis": false,
-                "source": "Mopes - Blackmaw Hold",
-                "icon": "inv_staff_29",
-                "quality": "RARE"
-              },
-              {
-                "id": 18353,
-                "name": "Stoneflower Staff",
-                "rank": "Okay",
-                "bis": false,
-                "source": "Tendris Warpwood - Dire Maul",
-                "icon": "inv_staff_08",
-                "quality": "RARE"
-              },
-              {
-                "id": 276632,
-                "name": "Wit's Edge",
-                "rank": "Okay",
-                "bis": false,
-                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension",
-                "icon": "inv_sword_11",
-                "quality": "RARE"
-              },
-              {
-                "id": 13964,
-                "name": "Witchblade",
-                "rank": "Okay",
-                "bis": false,
-                "source": "Darkmaster Gandling - Scholomance",
-                "icon": "inv_weapon_shortblade_25",
-                "quality": "RARE"
+                "source": "Nanaya - The Shaper's Terrace",
+                "icon": "inv_jewelry_talisman_17",
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19101,
@@ -6619,32 +6621,10 @@
                   19102
                 ],
                 "name": "Whiteout Staff",
-                "rank": "Option",
+                "rank": "Good",
                 "bis": false,
                 "source": "Alterac Valley Reputation Revered",
                 "icon": "inv_staff_30",
-                "quality": "RARE"
-              },
-              {
-                "id": 271928,
-                "ids": [
-                  271928,
-                  272083
-                ],
-                "name": "Clever Expeditionary's Spellblade",
-                "rank": "Option",
-                "bis": false,
-                "source": "Darkspear Islands Reputation Revered",
-                "icon": "inv_weapon_shortblade_18",
-                "quality": "RARE"
-              },
-              {
-                "id": 287034,
-                "name": "Grove Subjugator's Blade",
-                "rank": "Option",
-                "bis": false,
-                "source": "Blackmaw Hold Random Drop BoE",
-                "icon": "inv_weapon_shortblade_25",
                 "quality": "RARE"
               }
             ]
@@ -6654,10 +6634,19 @@
             "slots": 1,
             "options": [
               {
-                "id": 13938,
-                "name": "Bonecreeper Stylus",
+                "id": 19108,
+                "name": "Wand of Biting Cold",
                 "rank": "BiS",
                 "bis": true,
+                "source": "Hero of the Stormpike or Hero of the Frostwolf",
+                "icon": "inv_wand_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 13938,
+                "name": "Bonecreeper Stylus",
+                "rank": "Great",
+                "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
                 "icon": "inv_misc_bone_taurenskull_01",
                 "quality": "RARE"
@@ -6703,10 +6692,10 @@
           }
         ],
         "offSpec": {
-          "list": "mage/frost",
-          "title": "Frost Mage",
+          "list": "mage/arcane",
+          "title": "Arcane Mage",
           "have": 4,
-          "alt": 6,
+          "alt": 8,
           "total": 16
         }
       }
@@ -14029,7 +14018,7 @@
         4
       ],
       "Torcula Sinus": [
-        12,
+        10,
         4
       ],
       "Evil Zebra": [
