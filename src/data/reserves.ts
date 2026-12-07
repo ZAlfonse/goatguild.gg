@@ -1,16 +1,16 @@
-// Raid loot reserves for WoW: Forever. Reserves are managed in Discord (GoatBot, once it exists);
-// the site only shows them. The page fetches RESERVES_URL in the browser so changes show up without a
-// rebuild. The shape below is the contract with the bot: see docs/data-contract.md.
+// Raid loot reserves for WoW: Forever. Reserves are managed in Discord with GoatBot; the site only shows
+// them. The page fetches RESERVES_URL, GoatBot's published file, in the browser so changes show up without
+// a rebuild. The shape below is the contract with the bot: see docs/data-contract.md.
 //
-// Until GoatBot is live, officers can keep reserves here by hand (copied from softres or wherever),
-// and /data/reserves.json is built from `manualReserves`. Character names must match the roster.
+// /data/reserves.json is still built from the hand-kept `manualReserves` as a fallback: point
+// RESERVES_URL back at it if the bot is ever down for long. Character names must match the roster.
 
 import type { ForeverRaid } from './foreverRaids';
 
 export const RESERVES_SCHEMA_VERSION = 1;
 
-/** Where the page reads reserves from. Point this at GoatBot's published file when it's live. */
-export const RESERVES_URL = '/data/reserves.json';
+/** Where the page reads reserves from: GoatBot's file (the goatbot stack's ReservesUrl output). */
+export const RESERVES_URL = 'https://d2vuiljg5wm938.cloudfront.net/reserves.json';
 
 export type RaidKey = ForeverRaid['key'];
 
@@ -41,7 +41,7 @@ export interface ReservesFile {
   lockouts: Lockout[];
 }
 
-// Hand-kept reserves, used until GoatBot publishes its own file. Add a lockout per raid night.
+// Hand-kept reserves, the fallback if GoatBot is down. Add a lockout per raid night.
 export const manualReserves: ReservesFile = {
   schemaVersion: RESERVES_SCHEMA_VERSION,
   updatedAt: '2026-12-06T00:00:00Z',

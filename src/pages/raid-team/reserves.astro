@@ -193,18 +193,30 @@ const boot = { url: RESERVES_URL, sampleUrl: '/data/reserves-sample.json', items
     );
   }
 
+  // Fetch again while the page is open so changes made in Discord show up without a reload. GoatBot's
+  // file is cached for 30 seconds, so checking more often gains nothing.
   const sample = new URLSearchParams(location.search).has('sample');
-  fetch(sample ? boot.sampleUrl : boot.url, { cache: 'no-cache' })
-    .then(res => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json() as Promise<ReservesFile>;
-    })
-    .then(file => {
-      if (file.schemaVersion !== 1) throw new Error(`Unknown schema version ${file.schemaVersion}`);
-      render(file);
-    })
-    .catch(err => {
-      console.error('Reserves failed to load', err);
-      root.replaceChildren(h('p', { class: 'text-sm text-gray-400' }, "Couldn't load the reserves. Try again in a minute."));
-    });
+  let loaded = false;
+  function load() {
+    fetch(sample ? boot.sampleUrl : boot.url, { cache: 'no-cache' })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<ReservesFile>;
+      })
+      .then(file => {
+        if (file.schemaVersion !== 1) throw new Error(`Unknown schema version ${file.schemaVersion}`);
+        render(file);
+        loaded = true;
+      })
+      .catch(err => {
+        console.error('Reserves failed to load', err);
+        // A failed refresh keeps what's on screen; only the first load shows the error.
+        if (!loaded) root.replaceChildren(h('p', { class: 'text-sm text-gray-400' }, "Couldn't load the reserves. Try again in a minute."));
+      });
+  }
+  load();
+  if (!sample) {
+    setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30_000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+  }
 </script>
