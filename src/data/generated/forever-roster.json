@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T23:17:22.918Z",
+  "updatedAt": "2026-12-07T00:17:21.766Z",
   "maxLevel": 60,
   "members": [
     {
@@ -137,13 +137,13 @@
     {
       "name": "Krazykiller Forever",
       "slug": "krazykiller-forever",
-      "level": 55,
+      "level": 56,
       "classId": 1,
       "rank": 3,
       "lastLogin": "2026-12-06T21:32:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T20:17:22.815Z"
+      "lastLevelUp": "2026-12-07T00:17:21.766Z"
     },
     {
       "name": "De Bank",
@@ -268,13 +268,13 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 56,
+      "level": 57,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-06T20:17:42.000Z",
+      "lastLogin": "2026-12-06T23:24:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T16:17:25.133Z"
+      "lastLevelUp": "2026-12-06T23:24:05.000Z"
     },
     {
       "name": "Tommy Masala",
@@ -315,7 +315,7 @@
       "level": 28,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-05T04:02:04.000Z",
+      "lastLogin": "2026-12-06T23:37:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-03T23:17:22.112Z"
@@ -334,13 +334,13 @@
     {
       "name": "Hilla Kelkin",
       "slug": "hilla-kelkin",
-      "level": 37,
+      "level": 38,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-12-06T23:12:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-02T09:17:18.216Z"
+      "lastLevelUp": "2026-12-07T00:17:21.766Z"
     },
     {
       "name": "Zen Fuzz",
@@ -356,13 +356,13 @@
     {
       "name": "Damelia Shadowbourn",
       "slug": "damelia-shadowbourn",
-      "level": 25,
+      "level": 26,
       "classId": 5,
       "rank": 5,
       "lastLogin": "2026-12-06T18:52:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T20:17:22.815Z"
+      "lastLevelUp": "2026-12-07T00:17:21.766Z"
     },
     {
       "name": "Ten Zion",
@@ -496,13 +496,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 38,
+      "level": 39,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-06T03:14:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-05T09:17:19.621Z"
+      "lastLevelUp": "2026-12-07T00:17:21.766Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -537,6 +537,54 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-07T00:17:21.766Z",
+      "approx": true,
+      "after": "2026-12-06T23:17:22.918Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "from": 55,
+      "to": 56
+    },
+    {
+      "type": "level",
+      "at": "2026-12-07T00:17:21.766Z",
+      "approx": true,
+      "after": "2026-12-06T23:17:22.918Z",
+      "name": "Hilla Kelkin",
+      "classId": 7,
+      "from": 37,
+      "to": 38
+    },
+    {
+      "type": "level",
+      "at": "2026-12-07T00:17:21.766Z",
+      "approx": true,
+      "after": "2026-12-06T23:17:22.918Z",
+      "name": "Damelia Shadowbourn",
+      "classId": 5,
+      "from": 25,
+      "to": 26
+    },
+    {
+      "type": "level",
+      "at": "2026-12-07T00:17:21.766Z",
+      "approx": true,
+      "after": "2026-12-06T23:17:22.918Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 38,
+      "to": 39
+    },
+    {
+      "type": "level",
+      "at": "2026-12-06T23:24:05.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 56,
+      "to": 57
+    },
     {
       "type": "level",
       "at": "2026-12-06T20:17:22.815Z",
@@ -2436,51 +2484,6 @@
       "classId": 11,
       "from": 44,
       "to": 45
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T23:46:55.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 36,
-      "to": 37
-    },
-    {
-      "type": "achievement",
-      "at": "2026-11-28T21:40:00.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Experienced Druid"
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T20:17:19.128Z",
-      "approx": true,
-      "after": "2026-11-28T19:17:15.999Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 43,
-      "to": 44
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T20:17:19.128Z",
-      "approx": true,
-      "after": "2026-11-28T19:17:15.999Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 22,
-      "to": 25
-    },
-    {
-      "type": "level",
-      "at": "2026-11-28T16:17:17.781Z",
-      "approx": true,
-      "after": "2026-11-28T15:17:20.815Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 43,
-      "to": 44
     }
   ],
   "explored": [
@@ -3998,7 +4001,7 @@
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
       "Thomans Zu": 24,
-      "Krazykiller Forever": 55,
+      "Krazykiller Forever": 56,
       "De Bank": 1,
       "Pryme Priest": 21,
       "Alder Stormhide": 49,
@@ -4010,15 +4013,15 @@
       "Mully Midrange": 60,
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 56,
+      "Fillibuster Picklelord": 57,
       "Tommy Masala": 10,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 50,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
-      "Hilla Kelkin": 37,
+      "Hilla Kelkin": 38,
       "Zen Fuzz": 41,
-      "Damelia Shadowbourn": 25,
+      "Damelia Shadowbourn": 26,
       "Ten Zion": 56,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
@@ -4031,7 +4034,7 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 11,
-      "Ketchup Tom": 38,
+      "Ketchup Tom": 39,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Harvey Birdshaman": 6
