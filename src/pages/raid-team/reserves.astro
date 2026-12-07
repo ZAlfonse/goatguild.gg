@@ -14,6 +14,20 @@ const goats = Object.fromEntries(
   (foreverRoster?.members ?? []).map(m => [m.name, { cls: classKey(m.classId), href: goatHref(m) }]),
 );
 const raids = Object.fromEntries(foreverRaids.map(r => [r.key, r.name]));
+const raiderSteps = [
+  { cmd: '/goat-iam', text: 'Link your Discord account to your character. Pick it from the guild roster. Reserves go on that character.' },
+  { cmd: '/goat-sr add', text: 'Reserve an item. Pick it from the list, or paste an item id or Wowhead link. If more than one raid night is open, choose one with the raid option.' },
+  { cmd: '/goat-sr remove', text: 'Drop one of yours while the raid is still open.', also: { cmd: '/goat-sr mine', text: 'lists what you have.' } },
+];
+const officerTools = [
+  { cmd: '/goat-reserves open', text: 'Start taking reserves for a raid night. The time is Eastern, like 2026-12-10 8pm.' },
+  { cmd: '/goat-reserves lock', text: 'Stop changes. unlock takes them again.' },
+  { cmd: '/goat-reserves close', text: 'The raid is done. Takes it off this page.' },
+  { cmd: '/goat-reserves hard', text: 'Give an item to one character outright, with an optional note shown here. unhard undoes it.' },
+  { cmd: '/goat-reserves drop', text: "Remove someone's soft reserve." },
+  { cmd: '/goat-reserves export', text: 'Soft reserves as CSV for the loot addon.' },
+  { cmd: '/goat-officer link', text: 'Link a Discord account to a character for someone, replacing any link.' },
+];
 const boot = { url: RESERVES_URL, sampleUrl: '/data/reserves-sample.json', items, goats, raids, quality: QUALITY_HEX };
 ---
 
@@ -26,12 +40,49 @@ const boot = { url: RESERVES_URL, sampleUrl: '/data/reserves-sample.json', items
     </p>
     <p class="text-sm text-gray-500 max-w-2xl mb-8" data-res-meta></p>
 
+    <!-- How to reserve. Mirrors GoatBot's /goat-sr help (~/code/goatbot, src/features/reserves/index.ts);
+         keep the command names in step with it. -->
+    <div class="panel panel-inset p-5 mb-10">
+      <h2 class="section-title text-lg mb-4">How to reserve</h2>
+      <ol class="grid gap-5 md:grid-cols-3 text-sm text-gray-300">
+        {raiderSteps.map((s, i) => (
+          <li>
+            <p class="font-pixel text-[11px] uppercase tracking-wider text-gray-500 mb-1">Step {i + 1}</p>
+            <p class="mb-1"><code class="cmd">{s.cmd}</code></p>
+            <p class="text-gray-400">{s.text}</p>
+            {s.also && <p class="text-gray-400 mt-1"><code class="cmd">{s.also.cmd}</code> {s.also.text}</p>}
+          </li>
+        ))}
+      </ol>
+      <p class="text-sm text-gray-400 mt-5 pt-4 border-t border-midnight-600/60 max-w-3xl">
+        Each raid night has its own limit, set when it opens. Several goats can reserve the same item; they roll
+        for it, and reserving doesn't improve the roll. A hard reserve means an officer has given the item to someone,
+        so nobody else can take it. Once a raid is locked, reserves are final. <code class="cmd">/goat-sr help</code> repeats
+        all of this in Discord.
+      </p>
+    </div>
+
     <div data-res-root aria-live="polite">
       <p class="text-sm text-gray-400" data-res-loading>Loading reserves.</p>
     </div>
     <noscript>
       <p class="text-sm text-gray-400">This page needs JavaScript to load reserves.</p>
     </noscript>
+
+    <details class="pixel-details panel panel-inset mb-12">
+      <summary>Officer tools</summary>
+      <div class="px-5 pb-5 pt-1">
+        <p class="text-sm text-gray-400 mb-4">Officers only. Discord hides these from everyone else.</p>
+        <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)] text-sm">
+          {officerTools.map(t => (
+            <>
+              <dt><code class="cmd">{t.cmd}</code></dt>
+              <dd class="text-gray-400">{t.text}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </details>
   </section>
 </Layout>
 
@@ -220,3 +271,9 @@ const boot = { url: RESERVES_URL, sampleUrl: '/data/reserves-sample.json', items
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
   }
 </script>
+
+<style>
+  .cmd {
+    @apply font-mono text-[13px] text-goat-gold bg-midnight-900/70 px-1.5 py-0.5 whitespace-nowrap;
+  }
+</style>
