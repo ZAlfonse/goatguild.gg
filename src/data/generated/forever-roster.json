@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T04:17:21.957Z",
+  "updatedAt": "2026-12-07T05:17:22.066Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-07T01:34:52.000Z",
+      "lastLogin": "2026-12-07T04:35:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -140,7 +140,7 @@
       "level": 56,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-07T00:50:48.000Z",
+      "lastLogin": "2026-12-07T04:49:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T00:17:21.766Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-07T02:28:31.000Z",
+      "lastLogin": "2026-12-07T05:13:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -271,7 +271,7 @@
       "level": 57,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-06T23:24:05.000Z",
+      "lastLogin": "2026-12-07T04:20:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T23:24:05.000Z"
@@ -359,7 +359,7 @@
       "level": 27,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-06T18:52:08.000Z",
+      "lastLogin": "2026-12-07T04:19:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -370,7 +370,7 @@
       "level": 57,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-07T02:21:42.000Z",
+      "lastLogin": "2026-12-07T04:55:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -499,7 +499,7 @@
       "level": 40,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-06T03:14:30.000Z",
+      "lastLogin": "2026-12-07T05:07:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -547,6 +547,28 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-07T04:38:16.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "achievement": "Explore Moonglade"
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-07T04:35:12.000Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "item": {
+        "id": 11924,
+        "name": "Robes of the Royal Crown",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 8,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-07T04:17:21.957Z",
@@ -2514,26 +2536,6 @@
       "classId": 7,
       "from": 34,
       "to": 35
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T08:17:17.509Z",
-      "approx": true,
-      "after": "2026-11-29T07:17:21.443Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "from": 57,
-      "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-11-29T08:17:17.509Z",
-      "approx": true,
-      "after": "2026-11-29T07:17:21.443Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "from": 58,
-      "to": 59
     }
   ],
   "explored": [
@@ -3313,6 +3315,11 @@
       "at": "2026-12-06T16:05:57.000Z"
     },
     {
+      "name": "Damelia Shadowbourn",
+      "zone": "Stonetalon Mountains",
+      "at": "2026-12-06T20:53:49.000Z"
+    },
+    {
       "name": "Ten Zien",
       "zone": "Tirisfal Glades",
       "at": "2026-12-06T23:40:00.000Z"
@@ -3321,6 +3328,11 @@
       "name": "Ten Zion",
       "zone": "Tirisfal Glades",
       "at": "2026-12-06T23:40:06.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Moonglade",
+      "at": "2026-12-07T04:38:16.000Z"
     }
   ],
   "history": {
@@ -4049,6 +4061,58 @@
       "Harvey Birdshaman": 6
     },
     "2026-12-06": {
+      "Za Kk": 47,
+      "Chieph Beef": 60,
+      "Turb Low": 49,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 38,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 56,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 56,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 49,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 50,
+      "Oom Athurman": 59,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 29,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 57,
+      "Tommy Masala": 10,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 51,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 38,
+      "Zen Fuzz": 42,
+      "Damelia Shadowbourn": 27,
+      "Ten Zion": 57,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 48,
+      "Lunch Mcbox": 31,
+      "Jeaph Redeemed": 13,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 11,
+      "Ketchup Tom": 40,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Harvey Birdshaman": 6,
+      "Maya Hopf": 9
+    },
+    "2026-12-07": {
       "Za Kk": 47,
       "Chieph Beef": 60,
       "Turb Low": 49,
