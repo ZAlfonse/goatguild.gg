@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T04:17:19.263Z",
+  "updatedAt": "2026-12-08T05:05:02.582Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 47,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-07T21:49:27.000Z",
+      "lastLogin": "2026-12-08T04:53:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T08:17:16.349Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-07T21:28:29.000Z",
+      "lastLogin": "2026-12-08T04:55:37.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-07T23:31:22.000Z",
+      "lastLogin": "2026-12-08T04:32:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-07T21:46:16.000Z",
+      "lastLogin": "2026-12-08T04:32:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-07T04:00:44.000Z",
+      "lastLogin": "2026-12-08T04:33:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -499,7 +499,7 @@
       "level": 41,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-07T23:24:50.000Z",
+      "lastLogin": "2026-12-08T04:43:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-08T04:17:19.263Z"
@@ -541,7 +541,7 @@
       "level": 14,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-08T01:06:43.000Z",
+      "lastLogin": "2026-12-08T04:39:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-08T04:17:19.263Z"
@@ -558,6 +558,41 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-08T04:55:37.000Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "item": {
+        "id": 16687,
+        "name": "Magister's Leggings",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Magister's Regalia",
+        "equipped": 4,
+        "total": 8
+      },
+      "bis": {
+        "have": 13,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-08T04:32:51.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 13282,
+        "name": "Ogreseer Tower Boots",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-08T04:17:19.263Z",
@@ -2636,20 +2671,6 @@
       "classId": 4,
       "from": 18,
       "to": 21
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-01T03:20:22.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Explore Shen'dralas"
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-01T03:18:41.000Z",
-      "name": "Tug Tumper",
-      "classId": 3,
-      "level": 40
     }
   ],
   "explored": [
@@ -4247,6 +4268,59 @@
       "Maya Hopf": 9
     },
     "2026-12-07": {
+      "Za Kk": 47,
+      "Chieph Beef": 60,
+      "Turb Low": 49,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 38,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 56,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 57,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 49,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 51,
+      "Oom Athurman": 60,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 29,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 58,
+      "Tommy Masala": 12,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 51,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 38,
+      "Zen Fuzz": 42,
+      "Damelia Shadowbourn": 27,
+      "Ten Zion": 59,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 49,
+      "Lunch Mcbox": 31,
+      "Jeaph Redeemed": 13,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 11,
+      "Ketchup Tom": 41,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Harvey Birdshaman": 6,
+      "Maya Hopf": 14,
+      "Mully Mindbend": 5
+    },
+    "2026-12-08": {
       "Za Kk": 47,
       "Chieph Beef": 60,
       "Turb Low": 49,
