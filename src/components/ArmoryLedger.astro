@@ -1,0 +1,148 @@
+---
+// "The armory": every notable piece the goats at the cap have put on (BiS, listed alternatives, set pieces,
+// epics), herd-wide, from the permanent gear `log`. A stack of pixel blocks per day (Eastern time), one
+// block per piece in the goat's class color, gold for ranked BiS. Beside it, the latest pieces.
+// Baseline entries (already worn when tracking began) have no real date, so they aren't counted.
+import GoatName from './GoatName.astro';
+import { gearLog, itemInfo, iconUrl, qualityHex, wowheadItem, SLOT_NAME, BIS_GOLD } from '../data/foreverGear';
+import { foreverRoster as r, classKey, etDay } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+
+const pieces = gearLog().filter(e => !e.baseline);
+const hexOf = (id: number | null) => CLASS_HEX[classKey(id) ?? ''] ?? '#c9ccd6';
+const short = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+// Every day from the first piece to the last sync, empty days included, oldest first
+const byDay = new Map<string, typeof pieces>();
+for (const e of pieces) {
+  const d = etDay(e.at);
+  byDay.set(d, [...(byDay.get(d) ?? []), e]);
+}
+const days: { day: string; list: typeof pieces }[] = [];
+if (pieces.length) {
+  const first = [...byDay.keys()].sort()[0];
+  const last = etDay(r?.updatedAt ?? pieces[0].at);
+  for (let t = Date.parse(first + 'T12:00:00Z'); t <= Date.parse(last + 'T12:00:00Z'); t += 86400000) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    // within a day, group each goat's pieces together, BiS at the bottom of their run
+    const list = [...(byDay.get(day) ?? [])].sort((a, b) => a.name.localeCompare(b.name) || Number(!!b.bis) - Number(!!a.bis));
+    days.push({ day, list });
+  }
+}
+const shown = days.slice(-10);
+
+// Headline, from the data
+const busiest = [...days].sort((a, b) => b.list.length - a.list.length || b.day.localeCompare(a.day))[0];
+const perGoat = new Map<string, number>();
+for (const e of busiest?.list ?? []) perGoat.set(e.name, (perGoat.get(e.name) ?? 0) + 1);
+const [topName, topCount] = [...perGoat.entries()].sort((a, b) => b[1] - a[1])[0] ?? ['', 0];
+const bisCount = pieces.filter(e => e.bis).length;
+const epicCount = pieces.filter(e => e.quality === 'EPIC' || e.quality === 'LEGENDARY').length;
+const headline = !pieces.length
+  ? 'Nothing new on anyone yet. The herd is wearing what it climbed in.'
+  : `${pieces.length} ${pieces.length === 1 ? 'piece' : 'pieces'} since ${short(days[0].day)}, ${bisCount} of them BiS and ${epicCount} epic.` +
+    (busiest && busiest.list.length > 1
+      ? ` The busiest day was ${short(busiest.day)}, with ${busiest.list.length}` +
+        (topCount * 2 >= busiest.list.length && topCount > 1 ? `, ${topCount} of them on ${topName}.` : '.')
+      : '');
+
+// ---- The stacks, in SVG units ----
+const BW = 14; // block width
+const BH = 5; // block height
+const GAP = 1;
+const COL = BW + 10;
+const maxStack = Math.max(4, ...shown.map(d => d.list.length));
+const TOP = 14; // room for the count above the tallest stack
+const H = TOP + maxStack * (BH + GAP) + 16;
+const W = Math.max(shown.length, 1) * COL + 4;
+const FLOOR = H - 16;
+
+const latest = pieces.slice(0, 8);
+const tagFor = (e: (typeof pieces)[number]) => (e.bis ? 'BiS' : e.listed ? 'Listed' : e.set ? 'Set' : 'Epic');
+---
+
+{r && (
+  <div class="panel p-5 md:p-6 mt-6" id="armory">
+    <div class="flex items-start gap-3 mb-1">
+      <svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0 mt-0.5">
+        <rect x="5" y="0" width="2" height="8" fill="#c9ccd6" />
+        <rect x="4" y="1" width="1" height="6" fill="#8a90a8" />
+        <rect x="2" y="8" width="8" height="1" fill="#FFC20E" />
+        <rect x="5" y="9" width="2" height="2" fill="#8a5a2b" />
+        <rect x="4" y="11" width="4" height="1" fill="#FFC20E" />
+      </svg>
+      <div>
+        <h3 class="section-title text-lg">The armory</h3>
+        <p class="text-sm text-gray-400 mt-1">{headline}</p>
+      </div>
+    </div>
+
+    {pieces.length > 0 && (
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 mt-5">
+        <figure>
+          <div class="overflow-x-auto">
+            <svg viewBox={`0 0 ${W} ${H}`} class="w-full h-auto" style={`max-width: ${W * 2.4}px`} shape-rendering="crispEdges" role="img"
+              aria-label={`Pieces put on per day: ${shown.map(d => `${short(d.day)} ${d.list.length}`).join(', ')}`}>
+              <rect x="0" y={FLOOR} width={W} height="2" fill="#2a3358" />
+              {shown.map((d, i) => {
+                const x = 4 + i * COL;
+                const isLast = i === shown.length - 1;
+                return (
+                  <g>
+                    {d.list.map((e, k) => {
+                      const y = FLOOR - (k + 1) * (BH + GAP);
+                      return (
+                        <g>
+                          <rect x={x} y={y} width={BW} height={BH} fill={e.bis ? BIS_GOLD : hexOf(e.classId)}>
+                            <title>{`${e.name}: ${e.item}${e.bis ? ' (BiS)' : ''}`}</title>
+                          </rect>
+                          {e.bis && <rect x={x} y={y} width={BW} height="1" fill="#FFE7A8" />}
+                          {e.bis && <rect x={x + BW - 2} y={y} width="2" height={BH} fill="#b8860b" />}
+                          {e.quality === 'EPIC' && <rect x={x} y={y} width={2} height={BH} fill="#a335ee" />}
+                        </g>
+                      );
+                    })}
+                    {d.list.length > 0 && (
+                      <text x={x + BW / 2} y={FLOOR - d.list.length * (BH + GAP) - 3} text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" fill="#c9ccd6">{d.list.length}</text>
+                    )}
+                    <text x={x + BW / 2} y={H - 5} text-anchor="middle" font-family="Silkscreen, monospace" font-size="5" fill={isLast ? '#FFC20E' : '#6b7390'}>{short(d.day).toUpperCase()}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          <figcaption class="text-[11px] text-gray-500 mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-1.5" style={`background:${BIS_GOLD}; box-shadow: inset 0 1px 0 #FFE7A8, inset -2px 0 0 #b8860b`}></span>BiS for their spec</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3 h-1.5 bg-gray-400"></span>Other pieces, in class color</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block w-0.5 h-1.5" style="background:#a335ee"></span>Epic</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <h4 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-2">Latest</h4>
+          <ul class="space-y-1.5">
+            {latest.map(e => {
+              const info = itemInfo(e.id);
+              return (
+                <li class="flex items-center gap-2.5 min-w-0">
+                  <a href={wowheadItem(e.id)} target="_blank" rel="noopener" class="shrink-0">
+                    <img src={iconUrl(info?.icon)} alt="" width="24" height="24" loading="lazy" class="w-6 h-6 border-2" style={`border-color: ${qualityHex(e.quality)}`} />
+                  </a>
+                  <span class="min-w-0 flex-1 text-sm leading-tight">
+                    <a href={wowheadItem(e.id)} target="_blank" rel="noopener" class="block truncate hover:underline" style={`color: ${qualityHex(e.quality)}`}>{e.item}</a>
+                    <span class="block truncate text-[11px] text-gray-500">
+                      <GoatName name={e.name} classId={e.classId} /> · {SLOT_NAME[e.slot] ?? e.slot} · <span class="tabular-nums">{short(etDay(e.at))}</span>
+                    </span>
+                  </span>
+                  <span class="tag shrink-0" style={e.bis ? `background:${BIS_GOLD};color:#0b1023` : 'background:#202846;color:#c9ccd6'}>{tagFor(e)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    )}
+    <p class="text-[11px] text-gray-500 mt-4">Counts BiS pieces, listed alternatives, set pieces, and epics put on at the cap. What a goat was already wearing when the count began isn't included.</p>
+  </div>
+)}

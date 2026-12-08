@@ -199,3 +199,6 @@ export function herdBis() {
 }
 
 export const foreverGear = file;
+
+/** Every notable piece the herd has put on, newest first (BiS, listed, set pieces, epics). */
+export const gearLog = (): GearLogEntry[] => file?.log ?? [];

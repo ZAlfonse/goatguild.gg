@@ -23,9 +23,25 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040';
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-7',
+    title: 'Hotfixes, December 7',
+    date: '2026-12-07',
+    url: HOTFIXES_DEC_7,
+    all: [
+      { kind: 'nerf', text: 'Bind-on-Pickup rewards from dungeon encounters, the Dire Maul Tribute chest included, can only go to players present for the kill.' },
+      { kind: 'fix', text: 'Potion of Demon Slaying and Potion of Beast Slaying now grant Ranged Attack Power against their targets.' },
+    ],
+    classes: {
+      hunter: [{ kind: 'fix', text: 'Some talents from early development were reachable by mistake. They are removed and the points refunded.' }],
+      priest: [{ kind: 'fix', text: 'Some talents from early development were reachable by mistake. They are removed and the points refunded.' }],
+      druid: [{ kind: 'fix', text: "Whitemane's Chapeau now reduces the cast time of Revive." }],
+    },
+  },
   {
     id: 'tuning-dec-4-7',
     title: 'Class tuning, December 4 and 7',
