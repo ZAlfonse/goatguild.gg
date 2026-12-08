@@ -14,6 +14,7 @@ import BisSummit from '../components/BisSummit.astro';
 import ModuleTabs from '../components/ModuleTabs.astro';
 import RaidGate from '../components/RaidGate.astro';
 import LastStretch from '../components/LastStretch.astro';
+import ArmoryLedger from '../components/ArmoryLedger.astro';
 
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
@@ -223,7 +224,10 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
           <SummitWatch />
           <LastStretch />
         </div>
-        <BisSummit slot="after-60" />
+        <div slot="after-60">
+          <BisSummit />
+          <ArmoryLedger />
+        </div>
       </ModuleTabs>
       <ForeverLeveling />
     </section>

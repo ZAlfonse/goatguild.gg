@@ -64,12 +64,28 @@ const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wo
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
+const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
+
 const SEEDED = '2026-12-05';
 const RAID_OVERVIEW: Source = { label: 'Blizzard: Forever raid overview', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24303009' };
 const RAIDS_LIVE: Source = { label: 'Blizzard: Forever raids go live December 9', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24320506' };
 
 export const tomes: Tome[] = [
   // ---- Leveling ----
+  {
+    id: 'lvl-taste-of-flame',
+    shelf: 'leveling',
+    title: 'Bring the party to the Frenzied Black Drake',
+    text: "Since Dec 7 the Black Dragonflight Molt for A Taste of Flame drops for every party member, not just one, so a single drake kill covers the group. Its rewards are on Wowhead's lists: Wyrmhide Spaulders for Retribution Paladins and Valconian Sash for all three Warlock specs.",
+    standing: 'confirmed',
+    sources: [
+      HOTFIXES_DEC_7,
+      { label: 'Wowhead: Retribution Paladin BiS', url: 'https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear' },
+      { label: 'Wowhead: Affliction Warlock BiS', url: 'https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear' },
+    ],
+    dated: '2026-12-07',
+    added: '2026-12-08',
+  },
   {
     id: 'lvl-no-carries',
     shelf: 'leveling',
@@ -105,6 +121,17 @@ export const tomes: Tome[] = [
   },
 
   // ---- Dungeons ----
+  {
+    id: 'dng-late-looter',
+    shelf: 'dungeons',
+    title: 'Swap in the goat who needs the drop after the boss dies',
+    text: 'Bind-on-Pickup boss loot, and the Dire Maul Tribute chest, could be looted by someone who joined the group after the kill. A group could clear with whoever was available and bring the right goat in for the loot.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_7],
+    dated: '2026-12-07',
+    added: '2026-12-08',
+    burned: { on: '2026-12-07', why: 'Hotfix: Bind-on-Pickup rewards only go to players present for the kill, Tribute chest included.', source: HOTFIXES_DEC_7 },
+  },
   {
     id: 'dng-reset-respawns',
     shelf: 'dungeons',
