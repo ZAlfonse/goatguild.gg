@@ -29,10 +29,15 @@ export const news: NewsPost[] = [
     date: '2026-12-04',
     author: 'Billidan Stormrage',
     category: 'announcement',
-    summary: 'Blizzard announced on Dec 3 that Barrow Deeps, Hyjal Summit, and Onyxia\'s Lair unlock in WoW: Forever on Dec 9 at 3:00 pm PST, in every region at once. Eight goats are at 60 as of Dec 8. Barrow Deeps takes 10, and the last two seats belong to Ten Zion and Fillibuster Picklelord, who both reached 59 overnight. One level each. The first lockout ends Tuesday, Dec 15, at 7:00 am PST. The countdown, seats, and gear standings are just below.',
+    summary: 'Blizzard announced on Dec 3 that Barrow Deeps, Hyjal Summit, and Onyxia\'s Lair unlock in WoW: Forever on Dec 9 at 3:00 pm PST, in every region at once. Ten Zion and Fillibuster Picklelord reached 60 on Dec 8, the day before, which makes ten goats at the cap. Barrow Deeps takes 10. The herd fills it on its own, with no seats to spare. Hyjal Summit takes 20, and Krazykiller Forever is next at 57. The first lockout ends Tuesday, Dec 15, at 7:00 am PST. The countdown, seats, and gear standings are just below.',
     pinned: true,
     game: 'forever',
     url: 'https://us.forums.blizzard.com/en/wow/t/world-of-warcraft-forever-raids-go-live-december-9/2437911',
+    stats: [
+      { value: '10', label: 'goats at 60' },
+      { value: '10 of 10', label: 'Barrow Deeps seats' },
+      { value: '3:00 pm', label: 'Dec 9, PST' },
+    ],
   },
   {
     id: 'forever-first-60s',
