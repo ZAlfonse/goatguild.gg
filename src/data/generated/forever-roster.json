@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T03:17:17.926Z",
+  "updatedAt": "2026-12-08T04:17:19.263Z",
   "maxLevel": 60,
   "members": [
     {
@@ -191,13 +191,13 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 50,
+      "level": 51,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-08T00:48:01.000Z",
+      "lastLogin": "2026-12-08T03:51:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-04T07:17:21.503Z"
+      "lastLevelUp": "2026-12-08T03:51:34.000Z"
     },
     {
       "name": "Oom Athurman",
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 10,
+      "level": 12,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-08T03:13:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-11-25T23:46:04.000Z"
+      "lastLevelUp": "2026-12-08T04:17:19.263Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -304,7 +304,7 @@
       "level": 51,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-07T02:12:08.000Z",
+      "lastLogin": "2026-12-08T03:39:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -367,13 +367,13 @@
     {
       "name": "Ten Zion",
       "slug": "ten-zion",
-      "level": 58,
+      "level": 59,
       "classId": 2,
       "rank": 4,
       "lastLogin": "2026-12-07T21:52:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-07T15:31:32.000Z"
+      "lastLevelUp": "2026-12-08T04:17:19.263Z"
     },
     {
       "name": "Anz Zu",
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 48,
+      "level": 49,
       "classId": 5,
       "rank": 2,
-      "lastLogin": "2026-12-07T00:33:56.000Z",
+      "lastLogin": "2026-12-08T03:49:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T04:31:20.000Z"
+      "lastLevelUp": "2026-12-08T03:49:56.000Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -496,13 +496,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 40,
+      "level": 41,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-07T23:24:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-07T04:17:21.957Z"
+      "lastLevelUp": "2026-12-08T04:17:19.263Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -538,13 +538,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 13,
+      "level": 14,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-08T01:06:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-08T00:17:23.715Z"
+      "lastLevelUp": "2026-12-08T04:17:19.263Z"
     },
     {
       "name": "Mully Mindbend",
@@ -558,6 +558,62 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-08T04:17:19.263Z",
+      "approx": true,
+      "after": "2026-12-08T03:17:17.926Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 10,
+      "to": 12
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T04:17:19.263Z",
+      "approx": true,
+      "after": "2026-12-08T03:17:17.926Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T04:17:19.263Z",
+      "approx": true,
+      "after": "2026-12-08T03:17:17.926Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 40,
+      "to": 41
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T04:17:19.263Z",
+      "approx": true,
+      "after": "2026-12-08T03:17:17.926Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 13,
+      "to": 14
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T03:51:34.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 50,
+      "to": 51
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T03:49:56.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 48,
+      "to": 49
+    },
     {
       "type": "achievement",
       "at": "2026-12-08T02:45:41.000Z",
@@ -2594,63 +2650,6 @@
       "name": "Tug Tumper",
       "classId": 3,
       "level": 40
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T00:17:18.999Z",
-      "approx": true,
-      "after": "2026-11-30T23:17:19.028Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 44,
-      "to": 45
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T00:17:18.999Z",
-      "approx": true,
-      "after": "2026-11-30T23:17:19.028Z",
-      "name": "Budman Budmane",
-      "classId": 11,
-      "from": 45,
-      "to": 46
-    },
-    {
-      "type": "level",
-      "at": "2026-11-30T23:34:51.000Z",
-      "name": "Mako Blade",
-      "classId": 4,
-      "from": 17,
-      "to": 18
-    },
-    {
-      "type": "level",
-      "at": "2026-11-30T20:17:19.401Z",
-      "approx": true,
-      "after": "2026-11-30T19:17:22.124Z",
-      "name": "Kerry Goldhand",
-      "classId": 2,
-      "from": 27,
-      "to": 28
-    },
-    {
-      "type": "level",
-      "at": "2026-11-30T20:17:19.401Z",
-      "approx": true,
-      "after": "2026-11-30T19:17:22.124Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 47,
-      "to": 48
-    },
-    {
-      "type": "joined",
-      "at": "2026-11-30T20:17:19.401Z",
-      "approx": true,
-      "after": "2026-11-30T19:17:22.124Z",
-      "name": "Harvey Birdshaman",
-      "classId": 7,
-      "level": 6
     }
   ],
   "explored": [
@@ -4265,7 +4264,7 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 49,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 50,
+      "Gar Jon": 51,
       "Oom Athurman": 60,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
@@ -4273,7 +4272,7 @@
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 58,
-      "Tommy Masala": 10,
+      "Tommy Masala": 12,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 51,
       "Blump Trickel": 28,
@@ -4281,23 +4280,23 @@
       "Hilla Kelkin": 38,
       "Zen Fuzz": 42,
       "Damelia Shadowbourn": 27,
-      "Ten Zion": 58,
+      "Ten Zion": 59,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 48,
+      "Dunka Dunka": 49,
       "Lunch Mcbox": 31,
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 11,
-      "Ketchup Tom": 40,
+      "Ketchup Tom": 41,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Harvey Birdshaman": 6,
-      "Maya Hopf": 13,
+      "Maya Hopf": 14,
       "Mully Mindbend": 5
     }
   }
