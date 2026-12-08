@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:17:25.014Z",
+  "updatedAt": "2026-12-08T10:17:19.821Z",
   "maxLevel": 60,
   "members": [
     {
@@ -63,7 +63,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-08T05:26:24.000Z",
+      "lastLogin": "2026-12-08T09:23:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T12:17:20.794Z"
@@ -74,7 +74,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-08T05:25:54.000Z",
+      "lastLogin": "2026-12-08T09:24:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T07:41:18.000Z"
@@ -558,6 +558,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-08T09:23:30.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 15806,
+        "name": "Mirah's Song",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-08T08:17:19.838Z",
@@ -2674,16 +2689,6 @@
       "classId": 3,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T04:17:21.192Z",
-      "approx": true,
-      "after": "2026-12-01T03:17:17.948Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 38,
-      "to": 40
     }
   ],
   "explored": [
