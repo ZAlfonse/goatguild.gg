@@ -46,14 +46,58 @@ const names = (xs: { name: string }[]) =>
   xs.length <= 2 ? xs.map(x => x.name).join(' and ') : `${xs.slice(0, -1).map(x => x.name).join(', ')}, and ${xs.at(-1)!.name}`;
 
 const n = atCap.length;
-// Seats: one square per player the raid takes, filled in arrival order by the goats at the cap.
-const seats = (size: number) => Array.from({ length: size }, (_, i) => atCap[i]?.hex ?? null);
-const seatLabel = (size: number) => n >= size ? `All ${size} seats can be goats` : `${n} of ${size} seats at 60`;
+// Seats: one square per player the raid takes, filled in arrival order by the goats at the cap. The next
+// empty seats are outlined in the class colors of the closest goats still climbing (within 5 levels).
+const hexOf = (classId: number | null | undefined) => CLASS_HEX[classKey(classId ?? null) ?? ''] ?? '#c9ccd6';
+type Seat = { hex: string; filled: boolean; title: string } | null;
+const seats = (size: number): Seat[] => Array.from({ length: size }, (_, i) => {
+  const g = atCap[i];
+  if (g) return { hex: g.hex, filled: true, title: g.name };
+  const c = below[i - n];
+  return c ? { hex: hexOf(c.classId), filled: false, title: `${c.name}, level ${c.level}` } : null;
+});
+const onTheWay = (size: number) => Math.max(0, Math.min(size - n, below.length));
+const seatLabel = (size: number) => n >= size
+  ? `All ${size} seats can be goats`
+  : `${n} of ${size} seats at 60${onTheWay(size) ? `, ${onTheWay(size)} on the way` : ''}`;
+const seatStyle = (s: Seat) => !s
+  ? 'background: #1a2140; box-shadow: inset 0 0 0 1px #3a4470'
+  : s.filled ? `background: ${s.hex}` : `background: #1a2140; box-shadow: inset 0 0 0 1px ${s.hex}`;
 const smallest = Math.min(...foreverRaids.map(x => x.size));
 const smallestName = foreverRaids.find(x => x.size === smallest)!.name;
+// Who would complete the smallest raid, if the closest climbers are enough to do it.
+const need = smallest - n;
+const closest = below.slice(0, need);
+const closestLine = need > 0 && closest.length === need
+  ? closest.every(m => m.level === closest[0].level)
+    ? `${names(closest)} ${need === 1 ? 'is' : 'are'} at ${closest[0].level}.`
+    : `${names(closest.map(m => ({ name: `${m.name} (${m.level})` })))} are closest.`
+  : '';
 const seatLine = n === 0 ? '' : n >= smallest
   ? `Enough goats at 60 to fill ${smallestName} on their own.`
-  : `${smallestName} takes ${smallest}. ${smallest - n} more at 60 and the herd fills it on its own.`;
+  : `${smallestName} takes ${smallest}. ${need === 1 ? 'One more' : `${need} more`} at 60 and the herd fills it on its own.${closestLine && ` ${closestLine}`}`;
+
+// Lockouts reset Tuesdays at 7:00 am Pacific (Blizzard, Dec 3). The first one is short: Wednesday afternoon
+// to Tuesday morning.
+const FIRST_RESET = '2026-12-15T15:00:00Z';
+const ptParts = (ms: number) => {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms));
+  return { wd: f.find(p => p.type === 'weekday')!.value, hour: Number(f.find(p => p.type === 'hour')!.value) };
+};
+const nextReset = (() => {
+  // Walk forward a day at a time (at noon UTC, early morning Pacific) to the next Tuesday not yet past 7 am.
+  const now = Date.now();
+  for (let k = 0; k < 8; k++) {
+    const t = now + k * 86400000;
+    const { wd, hour } = ptParts(t);
+    if (wd === 'Tue' && (k > 0 || hour < 7)) return ptDay(t);
+  }
+  return null;
+})();
+const firstWeek = (() => {
+  const h = Math.round((Date.parse(FIRST_RESET) - Date.parse(OPENS)) / 3600000);
+  return `${Math.floor(h / 24)} days and ${h % 24} hours`;
+})();
 const cleared = foreverRaids.filter(x => x.bosses.length >= x.totalBosses).map(x => x.name);
 const headline = open ? [
   bossesDown === 0 ? 'The raids are open. No kills yet.' : `${bossesDown} of ${bossesTotal} bosses down.`,
@@ -253,7 +297,10 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
         <>
           <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bosses down</p>
           <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1">{bossesDown}/{bossesTotal}</p>
-          <p class="text-sm text-gray-400 mb-5">Raids reset Tuesdays at 7:00 am PST.</p>
+          <p class="text-sm text-gray-400 mb-5">
+            Raids reset Tuesdays at 7:00 am Pacific.{nextReset && ` Next reset ${new Date(nextReset + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })}.`}
+            {Date.now() < Date.parse(FIRST_RESET) && ` The first lockout is ${firstWeek} long.`}
+          </p>
 
           <div role="tablist" aria-label="Raids" class="grid sm:grid-cols-3 gap-3 mb-4">
             {foreverRaids.map(raid => {
@@ -276,8 +323,8 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
                     {last ? `${last.name}, ${short(ptDay(Date.parse(last.firstKill)))}` : `${raid.size} players. No kills yet.`}
                   </span>
                   <span class="flex flex-wrap gap-[2px] mt-2 max-w-[80px]" aria-hidden="true">
-                  {seats(raid.size).map(hex => (
-                      <span class="inline-block w-1.5 h-1.5" style={hex ? `background: ${hex}` : 'background: #1a2140; box-shadow: inset 0 0 0 1px #3a4470'}></span>
+                  {seats(raid.size).map(s => (
+                      <span class="inline-block w-1.5 h-1.5" style={seatStyle(s)} title={s?.title}></span>
                   ))}
                   </span>
                   <span class="block text-[11px] text-gray-500 tabular-nums mt-1">{seatLabel(raid.size)}</span>
@@ -290,7 +337,10 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
         <>
           <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Unlocks in</p>
           <p class="font-semibold tabular-nums text-3xl md:text-4xl text-goat-gold mb-1" data-raid-count>{countLabel(Date.now())}</p>
-          <p class="text-sm text-gray-400 mb-5">Dec 9 at 3:00 pm PST, all regions at once.{seatLine && ` ${seatLine}`}</p>
+          <p class="text-sm text-gray-400 mb-3">Dec 9 at 3:00 pm PST, all regions at once.{seatLine && ` ${seatLine}`}</p>
+          <p class="text-xs text-gray-500 mb-5">
+            The first lockout ends Tue Dec 15 at 7:00 am PST, so week one is {firstWeek}.
+          </p>
 
           <div role="tablist" aria-label="Raids" class="grid sm:grid-cols-3 gap-3 mb-4">
             {foreverRaids.map(({ key, name, totalBosses, size }) => (
@@ -304,8 +354,8 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
                   {totalBosses === 1 ? 'One boss' : `${totalBosses} bosses`}, {size} players.
                 </span>
                 <span class="flex flex-wrap gap-[2px] mt-2 max-w-[80px]" aria-hidden="true">
-                  {seats(size).map(hex => (
-                    <span class="inline-block w-1.5 h-1.5" style={hex ? `background: ${hex}` : 'background: #1a2140; box-shadow: inset 0 0 0 1px #3a4470'}></span>
+                  {seats(size).map(s => (
+                    <span class="inline-block w-1.5 h-1.5" style={seatStyle(s)} title={s?.title}></span>
                   ))}
                 </span>
                 <span class="block text-[11px] text-gray-500 tabular-nums mt-1">{seatLabel(size)}</span>
