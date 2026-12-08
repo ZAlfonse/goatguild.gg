@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-08T07:17:28.440Z",
+  "updatedAt": "2026-12-08T08:17:19.838Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 47,
+      "level": 48,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-08T04:53:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-06T08:17:16.349Z"
+      "lastLevelUp": "2026-12-08T08:17:19.838Z"
     },
     {
       "name": "Chieph Beef",
@@ -268,13 +268,13 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 58,
+      "level": 59,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-08T02:36:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-07T23:35:07.000Z"
+      "lastLevelUp": "2026-12-08T08:17:19.838Z"
     },
     {
       "name": "Tommy Masala",
@@ -549,15 +549,45 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 5,
+      "level": 6,
       "classId": 5,
       "rank": 3,
       "lastLogin": null,
       "firstSeen": "2026-12-07",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-08T08:17:19.838Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-08T08:17:19.838Z",
+      "approx": true,
+      "after": "2026-12-08T07:17:28.440Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T08:17:19.838Z",
+      "approx": true,
+      "after": "2026-12-08T07:17:28.440Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T08:17:19.838Z",
+      "approx": true,
+      "after": "2026-12-08T07:17:28.440Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 5,
+      "to": 6
+    },
     {
       "type": "gear",
       "at": "2026-12-08T05:25:54.000Z",
@@ -2654,30 +2684,6 @@
       "classId": 5,
       "from": 38,
       "to": 40
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T04:16:30.000Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 22,
-      "to": 23
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T03:51:51.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "from": 52,
-      "to": 53
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T03:49:45.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 50,
-      "to": 51
     }
   ],
   "explored": [
@@ -4328,7 +4334,7 @@
       "Mully Mindbend": 5
     },
     "2026-12-08": {
-      "Za Kk": 47,
+      "Za Kk": 48,
       "Chieph Beef": 60,
       "Turb Low": 49,
       "Malanyr Malafjar": 23,
@@ -4352,7 +4358,7 @@
       "Mully Midrange": 60,
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 58,
+      "Fillibuster Picklelord": 59,
       "Tommy Masala": 12,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 51,
@@ -4378,7 +4384,7 @@
       "Mully Magix": 5,
       "Harvey Birdshaman": 6,
       "Maya Hopf": 14,
-      "Mully Mindbend": 5
+      "Mully Mindbend": 6
     }
   }
 }
