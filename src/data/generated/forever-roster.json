@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T19:17:22.240Z",
+  "updatedAt": "2026-12-08T20:17:23.646Z",
   "maxLevel": 60,
   "members": [
     {
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-08T18:51:46.000Z",
+      "lastLogin": "2026-12-08T19:26:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -268,24 +268,24 @@
     {
       "name": "Fillibuster Picklelord",
       "slug": "fillibuster-picklelord",
-      "level": 59,
+      "level": 60,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-08T13:13:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-08T08:17:19.838Z"
+      "lastLevelUp": "2026-12-08T20:17:23.646Z"
     },
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 12,
+      "level": 14,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-08T18:49:53.000Z",
+      "lastLogin": "2026-12-08T19:23:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-08T04:17:19.263Z"
+      "lastLevelUp": "2026-12-08T19:23:44.000Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -367,13 +367,13 @@
     {
       "name": "Ten Zion",
       "slug": "ten-zion",
-      "level": 59,
+      "level": 60,
       "classId": 2,
       "rank": 4,
       "lastLogin": "2026-12-08T13:03:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-08T04:17:19.263Z"
+      "lastLevelUp": "2026-12-08T20:17:23.646Z"
     },
     {
       "name": "Anz Zu",
@@ -485,13 +485,13 @@
     {
       "name": "Ten Zien",
       "slug": "ten-zien",
-      "level": 11,
+      "level": 15,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-08T18:43:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T16:17:21.167Z"
+      "lastLevelUp": "2026-12-08T20:17:23.646Z"
     },
     {
       "name": "Ketchup Tom",
@@ -526,6 +526,16 @@
       "lastLevelUp": null
     },
     {
+      "name": "Mully Mindbend",
+      "slug": "mully-mindbend",
+      "level": 7,
+      "classId": 5,
+      "rank": 3,
+      "lastLogin": null,
+      "firstSeen": "2026-12-07",
+      "lastLevelUp": "2026-12-08T20:17:23.646Z"
+    },
+    {
       "name": "Harvey Birdshaman",
       "slug": "harvey-birdshaman",
       "level": 6,
@@ -538,26 +548,74 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 14,
+      "level": 15,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-08T04:39:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-08T04:17:19.263Z"
-    },
-    {
-      "name": "Mully Mindbend",
-      "slug": "mully-mindbend",
-      "level": 6,
-      "classId": 5,
-      "rank": 3,
-      "lastLogin": null,
-      "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-08T08:17:19.838Z"
+      "lastLevelUp": "2026-12-08T20:17:23.646Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-08T20:17:23.646Z",
+      "approx": true,
+      "after": "2026-12-08T19:17:22.240Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T20:17:23.646Z",
+      "approx": true,
+      "after": "2026-12-08T19:17:22.240Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T20:17:23.646Z",
+      "approx": true,
+      "after": "2026-12-08T19:17:22.240Z",
+      "name": "Ten Zien",
+      "classId": 8,
+      "from": 11,
+      "to": 15
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T20:17:23.646Z",
+      "approx": true,
+      "after": "2026-12-08T19:17:22.240Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 6,
+      "to": 7
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T20:17:23.646Z",
+      "approx": true,
+      "after": "2026-12-08T19:17:22.240Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 14,
+      "to": 15
+    },
+    {
+      "type": "level",
+      "at": "2026-12-08T19:23:44.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 12,
+      "to": 14
+    },
     {
       "type": "gear",
       "at": "2026-12-08T17:59:24.000Z",
@@ -2641,61 +2699,6 @@
       "classId": 11,
       "from": 47,
       "to": 48
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-01T20:51:20.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "achievement": "Explore Tirisfal Glades"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T08:17:21.625Z",
-      "approx": true,
-      "after": "2026-12-01T07:17:21.684Z",
-      "name": "Kerry Goldhand",
-      "classId": 2,
-      "from": 28,
-      "to": 29
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T08:17:21.625Z",
-      "approx": true,
-      "after": "2026-12-01T07:17:21.684Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 48,
-      "to": 49
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T08:17:21.625Z",
-      "approx": true,
-      "after": "2026-12-01T07:17:21.684Z",
-      "name": "Budman Budmane",
-      "classId": 11,
-      "from": 46,
-      "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T08:17:21.625Z",
-      "approx": true,
-      "after": "2026-12-01T07:17:21.684Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 30,
-      "to": 31
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T08:12:24.000Z",
-      "name": "Mako Blade",
-      "classId": 4,
-      "from": 21,
-      "to": 23
     }
   ],
   "explored": [
@@ -4380,8 +4383,8 @@
       "Mully Midrange": 60,
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
-      "Fillibuster Picklelord": 59,
-      "Tommy Masala": 12,
+      "Fillibuster Picklelord": 60,
+      "Tommy Masala": 14,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 51,
       "Blump Trickel": 28,
@@ -4389,7 +4392,7 @@
       "Hilla Kelkin": 38,
       "Zen Fuzz": 42,
       "Damelia Shadowbourn": 27,
-      "Ten Zion": 59,
+      "Ten Zion": 60,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
@@ -4400,13 +4403,13 @@
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
-      "Ten Zien": 11,
+      "Ten Zien": 15,
       "Ketchup Tom": 41,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
+      "Mully Mindbend": 7,
       "Harvey Birdshaman": 6,
-      "Maya Hopf": 14,
-      "Mully Mindbend": 6
+      "Maya Hopf": 15
     }
   }
 }
