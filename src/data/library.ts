@@ -66,6 +66,7 @@ const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 
 
 const SEEDED = '2026-12-05';
 const RAID_OVERVIEW: Source = { label: 'Blizzard: Forever raid overview', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24303009' };
+const RAIDS_LIVE: Source = { label: 'Blizzard: Forever raids go live December 9', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24320506' };
 
 export const tomes: Tome[] = [
   // ---- Leveling ----
@@ -160,6 +161,16 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
+  {
+    id: 'raid-short-first-week',
+    shelf: 'raids',
+    title: 'Fit week one into five days, not seven',
+    text: "Raids open Wednesday, Dec 9, at 3:00 pm PST, and in North America every raid resets Tuesdays at 7:00 am PST. The first lockout is 5 days and 16 hours, and a Tuesday-evening raid lands on a fresh one. Kills you leave for Tuesday night count toward week two, not week one.",
+    standing: 'confirmed',
+    sources: [RAIDS_LIVE],
+    dated: '2026-12-03',
+    added: '2026-12-08',
+  },
   {
     id: 'raid-world-buffs',
     shelf: 'raids',
