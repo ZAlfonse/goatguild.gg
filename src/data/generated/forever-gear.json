@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:17:20.078Z",
+  "updatedAt": "2026-12-08T06:17:21.171Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T05:17:20.078Z",
@@ -1178,7 +1178,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-07T18:17:20.382Z",
+      "checkedAt": "2026-12-08T06:17:21.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -8173,7 +8173,7 @@
       }
     },
     "Lia Valentine": {
-      "checkedAt": "2026-12-07T10:17:20.665Z",
+      "checkedAt": "2026-12-08T06:17:21.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/85/3986261-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/85/3986261-avatar.jpg",
       "talents": [
@@ -8241,11 +8241,10 @@
         },
         {
           "slot": "FEET",
-          "id": 16711,
-          "name": "Shadowcraft Boots",
+          "id": 13967,
+          "name": "Windreaver Greaves",
           "quality": "RARE",
-          "inv": "FEET",
-          "setId": 184
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
@@ -8322,76 +8321,6 @@
         }
       ],
       "sets": [
-        {
-          "id": 184,
-          "name": "Shadowcraft Armor",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16713,
-              "name": "Shadowcraft Belt",
-              "equipped": false
-            },
-            {
-              "id": 16711,
-              "name": "Shadowcraft Boots",
-              "equipped": true
-            },
-            {
-              "id": 16710,
-              "name": "Shadowcraft Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16721,
-              "name": "Shadowcraft Tunic",
-              "equipped": false
-            },
-            {
-              "id": 16708,
-              "name": "Shadowcraft Spaulders",
-              "equipped": false
-            },
-            {
-              "id": 16709,
-              "name": "Shadowcraft Pants",
-              "equipped": false
-            },
-            {
-              "id": 16712,
-              "name": "Shadowcraft Gloves",
-              "equipped": false
-            },
-            {
-              "id": 16707,
-              "name": "Shadowcraft Cap",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "+30 Attack Power."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Chance on melee attack to restore 20 Energy."
-            },
-            {
-              "count": 6,
-              "text": "Restores 15 health per 5 sec."
-            }
-          ]
-        },
         {
           "id": 186,
           "name": "Beaststalker Armor",
@@ -8614,7 +8543,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
         "updated": "2026-12-01",
         "have": 2,
-        "alt": 0,
+        "alt": 1,
         "total": 16,
         "slots": [
           {
@@ -8870,10 +8799,10 @@
                 "source": "Kirtonos the Herald (Scholomance)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16711,
-              "name": "Shadowcraft Boots",
+              "id": 13967,
+              "name": "Windreaver Greaves",
               "quality": "RARE"
             }
           },
@@ -9633,7 +9562,8 @@
                 "bis": false,
                 "source": "Kirtonos the Herald (Scholomance)",
                 "icon": "inv_boots_plate_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280078,
@@ -9989,14 +9919,14 @@
         "offSpec": {
           "list": "hunter/marksmanship",
           "title": "Marksmanship Hunter",
-          "have": 2,
-          "alt": 1,
+          "have": 3,
+          "alt": 0,
           "total": 16
         }
       }
     },
     "Zet Blade": {
-      "checkedAt": "2026-12-07T23:17:20.944Z",
+      "checkedAt": "2026-12-08T06:17:21.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-avatar.jpg",
       "talents": [
@@ -14728,6 +14658,16 @@
   },
   "log": [
     {
+      "name": "Lia Valentine",
+      "classId": 3,
+      "id": 13967,
+      "item": "Windreaver Greaves",
+      "quality": "RARE",
+      "slot": "FEET",
+      "listed": true,
+      "at": "2026-12-08T05:25:54.000Z"
+    },
+    {
       "name": "Torcula Sinus",
       "classId": 8,
       "id": 16687,
@@ -16060,7 +16000,7 @@
         5
       ],
       "Lia Valentine": [
-        2,
+        3,
         2
       ],
       "Zet Blade": [
