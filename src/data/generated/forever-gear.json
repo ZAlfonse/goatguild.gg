@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:47:05.903Z",
+  "updatedAt": "2026-12-08T17:17:19.765Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T05:17:20.078Z",
@@ -1178,7 +1178,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-08T06:17:21.171Z",
+      "checkedAt": "2026-12-08T17:17:19.765Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1307,11 +1307,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 6622,
-          "name": "Sword of Zeal",
+          "id": 13246,
+          "name": "Argent Avenger",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "inv": "WEAPON"
         },
         {
           "slot": "OFF_HAND",
@@ -1515,7 +1514,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-02",
         "have": 4,
-        "alt": 9,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -1901,10 +1900,10 @@
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 6622,
-              "name": "Sword of Zeal",
+              "id": 13246,
+              "name": "Argent Avenger",
               "quality": "RARE"
             }
           },
@@ -3083,8 +3082,7 @@
                 "bis": false,
                 "source": "Drop",
                 "icon": "inv_sword_39",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 12940,
@@ -13493,6 +13491,11 @@
       "icon": "inv_pants_09",
       "quality": "RARE"
     },
+    "13246": {
+      "ilvl": 62,
+      "icon": "inv_sword_05",
+      "quality": "RARE"
+    },
     "13258": {
       "ilvl": 61,
       "icon": "inv_gauntlets_22",
@@ -15947,7 +15950,7 @@
         7
       ],
       "Mully Midrange": [
-        13,
+        12,
         4
       ],
       "Clo Vis": [
