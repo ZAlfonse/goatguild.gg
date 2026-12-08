@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T17:17:19.765Z",
+  "updatedAt": "2026-12-08T18:17:23.819Z",
   "maxLevel": 60,
   "members": [
     {
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-08T04:32:49.000Z",
+      "lastLogin": "2026-12-08T17:59:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-08T17:00:58.000Z",
+      "lastLogin": "2026-12-08T18:03:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-08T16:19:36.000Z",
+      "lastLogin": "2026-12-08T18:09:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -282,7 +282,7 @@
       "level": 12,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-08T03:13:57.000Z",
+      "lastLogin": "2026-12-08T17:24:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T04:17:19.263Z"
@@ -558,6 +558,33 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-08T17:59:24.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "item": {
+        "id": 226862,
+        "name": "Breastplate of Heroism",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Battlegear of Heroism",
+        "equipped": 6,
+        "total": 8
+      },
+      "bis": {
+        "have": 16,
+        "total": 17
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-08T17:18:00.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "achievement": "Lord Valthalak Laid to Rest"
+    },
     {
       "type": "gear",
       "at": "2026-12-08T09:23:30.000Z",
@@ -2669,26 +2696,6 @@
       "classId": 4,
       "from": 21,
       "to": 23
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T04:17:21.192Z",
-      "approx": true,
-      "after": "2026-12-01T03:17:17.948Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 42,
-      "to": 43
-    },
-    {
-      "type": "level",
-      "at": "2026-12-01T04:17:21.192Z",
-      "approx": true,
-      "after": "2026-12-01T03:17:17.948Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 46,
-      "to": 47
     }
   ],
   "explored": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T17:17:19.765Z",
+  "updatedAt": "2026-12-08T18:17:23.819Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T05:17:20.078Z",
@@ -1178,7 +1178,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-08T17:17:19.765Z",
+      "checkedAt": "2026-12-08T18:17:23.819Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -3277,7 +3277,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-08T05:05:02.582Z",
+      "checkedAt": "2026-12-08T18:17:23.819Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3292,9 +3292,8 @@
         {
           "active": false,
           "trees": {
-            "Arms": 3,
-            "Fury": 31,
-            "Protection": 17
+            "Arms": 17,
+            "Fury": 34
           }
         }
       ],
@@ -3331,11 +3330,12 @@
         },
         {
           "slot": "CHEST",
-          "id": 280073,
-          "name": "Burnished Pridescales",
-          "quality": "RARE",
+          "id": 226862,
+          "name": "Breastplate of Heroism",
+          "quality": "EPIC",
           "inv": "CHEST",
-          "enchant": "Stamina +4 and Armor +32"
+          "setId": 1778,
+          "enchant": "All Stats +4"
         },
         {
           "slot": "WAIST",
@@ -3347,11 +3347,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 226868,
-          "name": "Legguards of Heroism",
+          "id": 13498,
+          "name": "Handcrafted Mastersmith Leggings",
           "quality": "RARE",
           "inv": "LEGS",
-          "setId": 1778,
           "enchant": "Stamina +5 and Armor +40"
         },
         {
@@ -3422,7 +3421,7 @@
           "name": "Scaleguard Scimitar",
           "quality": "RARE",
           "inv": "WEAPON",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
@@ -3467,9 +3466,9 @@
               "equipped": true
             },
             {
-              "id": 226880,
-              "name": "Chest of Heroism",
-              "equipped": false
+              "id": 226862,
+              "name": "Breastplate of Heroism",
+              "equipped": true
             },
             {
               "id": 226870,
@@ -3482,9 +3481,9 @@
               "equipped": false
             },
             {
-              "id": 226868,
-              "name": "Legguards of Heroism",
-              "equipped": true
+              "id": 226876,
+              "name": "Legs of Heroism",
+              "equipped": false
             },
             {
               "id": 226867,
@@ -3531,8 +3530,8 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
-        "have": 4,
-        "alt": 12,
+        "have": 5,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -3660,9 +3659,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280073,
-              "name": "Burnished Pridescales",
-              "quality": "RARE"
+              "id": 226862,
+              "name": "Breastplate of Heroism",
+              "quality": "EPIC"
             }
           },
           {
@@ -3762,10 +3761,10 @@
                 "source": "Nanaya"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 226868,
-              "name": "Legguards of Heroism",
+              "id": 13498,
+              "name": "Handcrafted Mastersmith Leggings",
               "quality": "RARE"
             }
           },
@@ -4234,7 +4233,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_chest_plate03",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 11726,
@@ -4261,8 +4261,7 @@
                 "bis": false,
                 "source": "Unbound Spirit",
                 "icon": "inv_chest_plate07",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 15413,
@@ -4460,7 +4459,8 @@
                 "bis": true,
                 "source": "Goraluk Anvilcrack",
                 "icon": "inv_pants_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22672,
@@ -4478,8 +4478,7 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_pants_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 280024,
@@ -4990,7 +4989,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 3,
-          "alt": 3,
+          "alt": 4,
           "total": 17
         }
       }
@@ -14206,6 +14205,11 @@
       "icon": "inv_boots_08",
       "quality": "EPIC"
     },
+    "226862": {
+      "ilvl": 60,
+      "icon": "inv_chest_plate03",
+      "quality": "EPIC"
+    },
     "226865": {
       "ilvl": 65,
       "icon": "inv_bracer_18",
@@ -14613,6 +14617,17 @@
     }
   },
   "log": [
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 226862,
+      "item": "Breastplate of Heroism",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "set": "Battlegear of Heroism",
+      "listed": true,
+      "at": "2026-12-08T17:59:24.000Z"
+    },
     {
       "name": "Zet Blade",
       "classId": 1,
@@ -15955,7 +15970,7 @@
       ],
       "Clo Vis": [
         16,
-        4
+        5
       ],
       "Torcula Sinus": [
         11,
