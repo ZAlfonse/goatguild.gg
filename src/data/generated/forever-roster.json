@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:17:23.079Z",
+  "updatedAt": "2026-12-09T08:17:20.556Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 56,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-08T02:46:42.000Z",
+      "lastLogin": "2026-12-09T07:44:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-09T05:41:15.000Z",
+      "lastLogin": "2026-12-09T08:01:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -558,6 +558,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-09T07:47:00.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "achievement": "Artisan Blacksmith"
+    },
     {
       "type": "gear",
       "at": "2026-12-09T04:47:17.000Z",
@@ -2912,16 +2919,6 @@
       "classId": 4,
       "from": 55,
       "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-03T04:17:18.997Z",
-      "approx": true,
-      "after": "2026-12-03T03:17:18.014Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 36,
-      "to": 37
     }
   ],
   "explored": [
