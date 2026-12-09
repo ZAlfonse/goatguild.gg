@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T05:17:22.055Z",
+  "updatedAt": "2026-12-09T06:17:20.605Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-09T04:17:20.945Z",
@@ -3213,53 +3213,54 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-08T22:17:22.619Z",
+      "checkedAt": "2026-12-09T06:17:20.605Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arms": 17,
-            "Fury": 34
+            "Arms": 4,
+            "Fury": 15,
+            "Protection": 32
           }
         },
         {
           "active": false,
           "trees": {
-            "Arms": 4,
-            "Fury": 15,
-            "Protection": 32
+            "Arms": 17,
+            "Fury": 34
           }
         }
       ],
       "items": [
         {
           "slot": "HEAD",
-          "id": 12587,
-          "name": "Eye of Rend",
+          "id": 22411,
+          "name": "Helm of the Executioner",
           "quality": "RARE",
           "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 22150,
-          "name": "Beads of Ogre Might",
+          "id": 275736,
+          "name": "Horn of Ve'han",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "Defense +5"
         },
         {
           "slot": "SHOULDER",
-          "id": 226858,
-          "name": "Spaulders of Heroism",
+          "id": 226867,
+          "name": "Pauldrons of Heroism",
           "quality": "RARE",
           "inv": "SHOULDER",
           "setId": 1778
         },
         {
           "slot": "SHIRT",
-          "id": 5107,
-          "name": "Deckhand's Shirt",
+          "id": 14617,
+          "name": "Sawbones Shirt",
           "quality": "COMMON",
           "inv": "BODY"
         },
@@ -3274,46 +3275,50 @@
         },
         {
           "slot": "WAIST",
-          "id": 13142,
-          "name": "Brigam Girdle",
+          "id": 226866,
+          "name": "Waistguard of Heroism",
           "quality": "RARE",
-          "inv": "WAIST"
-        },
-        {
-          "slot": "LEGS",
-          "id": 226859,
-          "name": "Legplates of Heroism",
-          "quality": "RARE",
-          "inv": "LEGS",
+          "inv": "WAIST",
           "setId": 1778
         },
         {
+          "slot": "LEGS",
+          "id": 13498,
+          "name": "Handcrafted Mastersmith Leggings",
+          "quality": "RARE",
+          "inv": "LEGS",
+          "enchant": "Stamina +5 and Armor +40"
+        },
+        {
           "slot": "FEET",
-          "id": 226857,
-          "name": "Battleboots of Heroism",
+          "id": 226871,
+          "name": "Sabatons of Heroism",
           "quality": "EPIC",
           "inv": "FEET",
           "setId": 1778
         },
         {
           "slot": "WRIST",
-          "id": 12936,
-          "name": "Battleborn Armbraces",
+          "id": 226865,
+          "name": "Wristguards of Heroism",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1778,
+          "enchant": "Stamina +9"
         },
         {
           "slot": "HANDS",
-          "id": 226861,
-          "name": "Gauntlets of Heroism",
+          "id": 226870,
+          "name": "Handguards of Heroism",
           "quality": "EPIC",
           "inv": "HAND",
-          "setId": 1778
+          "setId": 1778,
+          "enchant": "Agility +10"
         },
         {
           "slot": "FINGER_1",
-          "id": 13098,
-          "name": "Painweaver Band",
+          "id": 17713,
+          "name": "Blackstone Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -3326,15 +3331,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 272437,
+          "name": "Adaptive Combat Assistant",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -3348,19 +3353,19 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 12940,
-          "name": "Dal'Rend's Sacred Charge",
+          "id": 280022,
+          "name": "Scaleguard Scimitar",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "setId": 41
+          "inv": "WEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
-          "id": 12939,
-          "name": "Dal'Rend's Tribal Guardian",
-          "quality": "RARE",
-          "inv": "WEAPONOFFHAND",
-          "setId": 41
+          "id": 1168,
+          "name": "Skullflame Shield",
+          "quality": "EPIC",
+          "inv": "SHIELD",
+          "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
@@ -3388,12 +3393,12 @@
         {
           "id": 1778,
           "name": "Battlegear of Heroism",
-          "equipped": 5,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
-              "id": 226857,
-              "name": "Battleboots of Heroism",
+              "id": 226871,
+              "name": "Sabatons of Heroism",
               "equipped": true
             },
             {
@@ -3402,8 +3407,8 @@
               "equipped": true
             },
             {
-              "id": 226861,
-              "name": "Gauntlets of Heroism",
+              "id": 226870,
+              "name": "Handguards of Heroism",
               "equipped": true
             },
             {
@@ -3412,24 +3417,24 @@
               "equipped": false
             },
             {
-              "id": 226859,
-              "name": "Legplates of Heroism",
-              "equipped": true
-            },
-            {
-              "id": 226858,
-              "name": "Spaulders of Heroism",
-              "equipped": true
-            },
-            {
-              "id": 226874,
-              "name": "Waist of Heroism",
+              "id": 226876,
+              "name": "Legs of Heroism",
               "equipped": false
             },
             {
-              "id": 226873,
-              "name": "Wrists of Heroism",
-              "equipped": false
+              "id": 226867,
+              "name": "Pauldrons of Heroism",
+              "equipped": true
+            },
+            {
+              "id": 226866,
+              "name": "Waistguard of Heroism",
+              "equipped": true
+            },
+            {
+              "id": 226865,
+              "name": "Wristguards of Heroism",
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -3454,39 +3459,15 @@
               "text": "+20 Strength."
             }
           ]
-        },
-        {
-          "id": 41,
-          "name": "Dal'Rend's Arms",
-          "equipped": 2,
-          "total": 2,
-          "pieces": [
-            {
-              "id": 12940,
-              "name": "Dal'Rend's Sacred Charge",
-              "equipped": true
-            },
-            {
-              "id": 12939,
-              "name": "Dal'Rend's Tribal Guardian",
-              "equipped": true
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+50 Attack Power."
-            }
-          ]
         }
       ],
       "bis": {
-        "list": "warrior/fury",
-        "title": "Fury Warrior",
-        "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/bis-gear",
-        "updated": "2026-11-23",
+        "list": "warrior/protection",
+        "title": "Protection Warrior",
+        "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
+        "updated": "2026-11-29",
         "have": 5,
-        "alt": 9,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -3496,93 +3477,97 @@
             "source": "Blacksmithing",
             "alternatives": [
               {
-                "name": "Eye of Rend",
-                "source": "Warchief Rend Blackhand"
+                "name": "Helm of the Executioner",
+                "source": "Baron Rivendare"
               },
               {
-                "name": "Fury Visor",
-                "source": "Voodoo Feathers"
+                "name": "Faceguard of Heroism",
+                "source": "Tier 0.5 Questline"
               },
               {
-                "name": "Ragefury Eyepatch",
-                "source": "Hurley Blackbreath"
+                "name": "Crown of Heroism",
+                "source": "Tier 0.5 Questline"
               }
             ],
             "status": "alt",
             "current": {
-              "id": 12587,
-              "name": "Eye of Rend",
+              "id": 22411,
+              "name": "Helm of the Executioner",
               "quality": "RARE"
             }
           },
           {
             "label": "Neck",
-            "id": 15411,
-            "name": "Mark of Fordring",
-            "source": "In Dreams",
+            "id": 19491,
+            "name": "Amulet of the Darkmoon",
+            "source": "1200 Tickets - Amulet of the Darkmoon",
             "alternatives": [
               {
                 "name": "Beads of Ogre Might",
                 "source": "Falrin's Vendetta"
               },
               {
-                "name": "Emberfury Talisman",
-                "source": "Pyroguard Emberseer"
+                "name": "Mark of Fordring",
+                "source": "In Dreams"
+              },
+              {
+                "name": "Horn of Ve'han",
+                "source": "Work Well Done"
               }
             ],
             "status": "alt",
             "current": {
-              "id": 22150,
-              "name": "Beads of Ogre Might",
+              "id": 275736,
+              "name": "Horn of Ve'han",
               "quality": "RARE"
             }
           },
           {
             "label": "Shoulders",
-            "id": 22241,
-            "name": "Dark Warder's Pauldrons",
-            "source": "Warder Stilgiss",
+            "id": 226867,
+            "name": "Pauldrons of Heroism",
+            "source": "Tier 0.5 Questline",
             "alternatives": [
               {
-                "name": "Truestrike Shoulders",
-                "source": "npc=9816]"
+                "name": "Spaulders of Containment",
+                "source": "Alcaz Prison"
               },
               {
-                "name": "Death's Clutch",
-                "source": "Ras Frostwhisper"
+                "name": "Ebonsteel Spaulders",
+                "source": "Princess Moira Bronzebeard"
               },
               {
                 "name": "Razorsteel Shoulders",
                 "source": "Voodoo Feathers"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 226858,
-              "name": "Spaulders of Heroism",
+              "id": 226867,
+              "name": "Pauldrons of Heroism",
               "quality": "RARE"
             }
           },
           {
             "label": "Back",
-            "id": 272414,
-            "name": "Howler's Furs",
-            "source": "Pix Xizzix",
+            "id": 272415,
+            "name": "Stalwart Cloak",
+            "source": "75x Tarnished Undermine Real",
             "alternatives": [
               {
-                "name": "Cape of the Black Baron",
-                "source": "Baron Rivendare"
+                "name": "Howler's Furs",
+                "source": "75x Tarnished Undermine Real"
               },
               {
-                "name": "Blackveil Cape",
-                "source": "High Interrogator Gerstahn"
+                "name": "Shifting Cloak",
+                "source": "Leatherworking"
               },
               {
-                "name": "Shroud of Domination",
-                "source": "Lord Valthalak"
+                "name": "Stoneskin Gargoyle Cape",
+                "source": "Stonespine"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
               "id": 272414,
               "name": "Howler's Furs",
@@ -3591,24 +3576,24 @@
           },
           {
             "label": "Chest",
-            "id": 252484,
-            "name": "Timbermaw Tunic",
-            "source": "Timbermaw Tunic",
+            "id": 12895,
+            "name": "Breastplate of the Chromatic Flight",
+            "source": "Breastplate of the Chromatic Flight",
             "alternatives": [
               {
-                "name": "Dawn Armor",
-                "source": "Dawn Armor"
+                "name": "Breastplate of Heroism",
+                "source": "Tier 0.5 Questline"
               },
               {
                 "name": "Savage Gladiator Chain",
                 "source": "Gorosh the Dervish"
               },
               {
-                "name": "Tombstone Breastplate",
-                "source": "Darkmaster Gandling"
+                "name": "Chestguard of Heroism",
+                "source": "Tier 0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
               "id": 226862,
               "name": "Breastplate of Heroism",
@@ -3617,45 +3602,53 @@
           },
           {
             "label": "Wrists",
-            "id": 12936,
-            "name": "Battleborn Armbraces",
-            "source": "Warchief Rend Blackhand",
+            "id": 226865,
+            "name": "Wristguards of Heroism",
+            "source": "Tier 0.5 Questline",
             "alternatives": [
+              {
+                "name": "Battleborn Armbraces",
+                "source": "Warchief Rend Blackhand"
+              },
+              {
+                "name": "Gargantuan Wristguards",
+                "source": "Titanosaur"
+              },
               {
                 "name": "Vambraces of the Sadist",
                 "source": "Timmy the Cruel"
-              },
-              {
-                "name": "Bracers of the Eclipse",
-                "source": "Prince Tortheldrin"
               }
             ],
             "status": "bis",
             "current": {
-              "id": 12936,
-              "name": "Battleborn Armbraces",
+              "id": 226865,
+              "name": "Wristguards of Heroism",
               "quality": "RARE"
             }
           },
           {
             "label": "Hands",
-            "id": 272095,
-            "name": "Raider Gauntlets",
-            "source": "Creeg Bothunk",
+            "id": 226870,
+            "name": "Handguards of Heroism",
+            "source": "Tier 0.5 Questline",
             "alternatives": [
               {
                 "name": "Gauntlets of Heroism",
-                "source": "0.5 Questline"
+                "source": "Tier 0.5 Questline"
               },
               {
-                "name": "Timbermaw Brawlers",
-                "source": "Timbermaw Brawlers"
+                "name": "Edgemaster's Handguards",
+                "source": "World BOE"
+              },
+              {
+                "name": "Reiver Claws",
+                "source": "Overlord Wyrmthalak"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 226861,
-              "name": "Gauntlets of Heroism",
+              "id": 226870,
+              "name": "Handguards of Heroism",
               "quality": "EPIC"
             }
           },
@@ -3663,80 +3656,126 @@
             "label": "Waist",
             "id": 272403,
             "name": "Valiant's Waistguard",
-            "source": "Pix Xizzix",
+            "source": "100x Tarnished Undermine Real",
             "alternatives": [
               {
-                "name": "Omokk's Girth Restrainer",
-                "source": "Warlord's Command or Maxwell's Mission"
+                "name": "Girdle of Extracted Answers",
+                "source": "The Questioner"
+              },
+              {
+                "name": "Brigam Girdle",
+                "source": "General Drakkisath"
+              },
+              {
+                "name": "Waistguard of Heroism",
+                "source": "Tier 0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13142,
-              "name": "Brigam Girdle",
+              "id": 226866,
+              "name": "Waistguard of Heroism",
               "quality": "RARE"
             }
           },
           {
             "label": "Legs",
-            "id": 15062,
-            "name": "Devilsaur Leggings",
-            "source": "Devilsaur Leggings",
+            "id": 13498,
+            "name": "Handcrafted Mastersmith Leggings",
+            "source": "Goraluk Anvilcrack",
             "alternatives": [
               {
-                "name": "Handcrafted Mastersmith Leggings",
-                "source": "Goraluk Anvilcrack"
+                "name": "Sentinel's Plate Legguards",
+                "source": "Exalted with Silverwing Sentinels"
               },
               {
-                "name": "Legplates of Heroism",
-                "source": "Warrior T0.5 Questline"
+                "name": "Legguards of Heroism",
+                "source": "Tier 0.5 Questline"
+              },
+              {
+                "name": "Legplates of Reinforced Crystal",
+                "source": "Nanaya"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 226859,
-              "name": "Legplates of Heroism",
+              "id": 13498,
+              "name": "Handcrafted Mastersmith Leggings",
               "quality": "RARE"
             }
           },
           {
             "label": "Feet",
-            "id": 226857,
-            "name": "Battleboots of Heroism",
-            "source": "Warrior T0.5 questline",
+            "id": 287033,
+            "name": "Furbolg Berserker's Boots",
+            "source": "Blackmaw Hold",
             "alternatives": [
               {
-                "name": "Battlechaser's Greaves",
-                "source": "Blackrock Depths"
+                "name": "Sabatons of Heroism",
+                "source": "Tier 0.5 Questline"
               },
               {
-                "name": "Windreaver Greaves",
-                "source": "Kirtonos the Herald"
+                "name": "Ribsteel Footguards",
+                "source": "Urok Doomhowl"
+              },
+              {
+                "name": "Sapphiron's Scale Boots",
+                "source": "World Drop"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
-              "id": 226857,
-              "name": "Battleboots of Heroism",
+              "id": 226871,
+              "name": "Sabatons of Heroism",
               "quality": "EPIC"
             }
           },
           {
             "label": "Ring",
-            "id": 272408,
-            "name": "Cutthroat's Signet",
-            "source": "Pix Xizzix",
+            "id": 19325,
+            "name": "Don Julio's Band",
+            "source": "Exalted with Stormpike Guard",
             "alternatives": [
               {
-                "name": "Painweaver Band",
-                "source": "General Drakkisath"
+                "name": "Cutthroat's Signet",
+                "source": "75 Tarnished Undermine Real"
               },
               {
                 "name": "Blackstone Ring",
                 "source": "Princess Theradras"
+              },
+              {
+                "name": "Magni's Will",
+                "source": "The Princess's Surprise"
               }
             ],
-            "status": "bis",
+            "status": "alt",
+            "current": {
+              "id": 17713,
+              "name": "Blackstone Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 12548,
+            "name": "Magni's Will",
+            "source": "The Princess's Surprise",
+            "alternatives": [
+              {
+                "name": "Cutthroat's Signet",
+                "source": "75 Tarnished Undermine Real"
+              },
+              {
+                "name": "Blackstone Ring",
+                "source": "Princess Theradras"
+              },
+              {
+                "name": "Magni's Will",
+                "source": "The Princess's Surprise"
+              }
+            ],
+            "status": "alt",
             "current": {
               "id": 272408,
               "name": "Cutthroat's Signet",
@@ -3744,47 +3783,51 @@
             }
           },
           {
-            "label": "Ring",
-            "id": 19325,
-            "name": "Don Julio's Band",
-            "source": "Grunnda Wolfheart or Gaelden Hammersmith",
+            "label": "Trinket",
+            "id": 272437,
+            "name": "Adaptive Combat Assistant",
+            "source": "125x Tarnished Undermine Real",
             "alternatives": [
               {
-                "name": "Painweaver Band",
-                "source": "General Drakkisath"
+                "name": "Royal Seal of Eldre'Thalas",
+                "source": "Codex of Defense"
               },
               {
-                "name": "Blackstone Ring",
-                "source": "Princess Theradras"
+                "name": "Heart of Wyrmthalak",
+                "source": "Overlord Wyrmthalak"
+              },
+              {
+                "name": "Darkmoon Card: Maelstrom",
+                "source": "Elementals Deck"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 13098,
-              "name": "Painweaver Band",
+              "id": 272437,
+              "name": "Adaptive Combat Assistant",
               "quality": "RARE"
             }
           },
           {
             "label": "Trinket",
-            "id": 13965,
-            "name": "Blackhand's Breadth",
-            "source": "For The Horde! or General Drakkisath's Demise",
+            "id": 18466,
+            "name": "Royal Seal of Eldre'Thalas",
+            "source": "Codex of Defense",
             "alternatives": [
               {
-                "name": "Seal of the Dawn",
-                "source": "The Active Agent"
+                "name": "Royal Seal of Eldre'Thalas",
+                "source": "Codex of Defense"
               },
               {
-                "name": "Adaptive Combat Assistant",
-                "source": "Pix Xizzix"
+                "name": "Heart of Wyrmthalak",
+                "source": "Overlord Wyrmthalak"
               },
               {
-                "name": "Hand of Justice",
-                "source": "Emperor Dagran Thaurissan"
+                "name": "Darkmoon Card: Maelstrom",
+                "source": "Elementals Deck"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
               "id": 13965,
               "name": "Blackhand's Breadth",
@@ -3792,96 +3835,74 @@
             }
           },
           {
-            "label": "Trinket",
-            "id": 22321,
-            "name": "Heart of Wyrmthalak",
-            "source": "Overlord Wyrmthalak",
-            "alternatives": [
-              {
-                "name": "Seal of the Dawn",
-                "source": "The Active Agent"
-              },
-              {
-                "name": "Adaptive Combat Assistant",
-                "source": "Pix Xizzix"
-              },
-              {
-                "name": "Hand of Justice",
-                "source": "Emperor Dagran Thaurissan"
-              }
-            ],
-            "status": "alt",
-            "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
-              "quality": "RARE"
-            }
-          },
-          {
             "label": "Main hand",
-            "id": 22384,
-            "name": "Persuader",
-            "source": "Persuader",
+            "id": 11684,
+            "name": "Ironfoe",
+            "source": "Emperor Dagran Thaurissan",
             "alternatives": [
               {
-                "name": "Dal'Rend's Sacred Charge",
+                "name": "Iceblade Hacker",
+                "source": "Ras Frostwhisper"
+              },
+              {
+                "name": "Persuader",
+                "source": "Blacksmithing"
+              },
+              {
+                "name": "Felstriker",
                 "source": "Warchief Rend Blackhand"
-              },
-              {
-                "name": "Stormstrike Hammer",
-                "source": "Alterac Valley Revered"
-              },
-              {
-                "name": "Sword of Zeal",
-                "source": "World Drop"
               }
             ],
             "status": "alt",
             "current": {
-              "id": 12940,
-              "name": "Dal'Rend's Sacred Charge",
+              "id": 280022,
+              "name": "Scaleguard Scimitar",
               "quality": "RARE"
             }
           },
           {
             "label": "Off hand",
-            "id": 22384,
-            "name": "Persuader",
-            "source": "Persuader",
+            "id": 19321,
+            "name": "The Immovable Object",
+            "source": "Exalted with Stormpike Guard",
             "alternatives": [
               {
-                "name": "Stormstrike Hammer",
-                "source": "Alterac Valley Revered"
+                "name": "Blackskull Shield",
+                "source": "World BOE"
               },
               {
-                "name": "Dal'Rend's Tribal Guardian",
-                "source": "Warchief Rend Blackhand"
+                "name": "Intricately Runed Shield",
+                "source": "Ras Frostwhisper"
               },
               {
-                "name": "Mirah's Song",
-                "source": "Kirtonos the Herald"
+                "name": "Avalanchion's Stony Hide",
+                "source": "Avalanchion"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12939,
-              "name": "Dal'Rend's Tribal Guardian",
-              "quality": "RARE"
+              "id": 1168,
+              "name": "Skullflame Shield",
+              "quality": "EPIC"
             }
           },
           {
             "label": "Ranged",
-            "id": 19107,
-            "name": "Bloodseeker",
-            "source": "Hero of the Stormpike",
+            "id": 18323,
+            "name": "Satyr's Bow",
+            "source": "Zevrim Thornhoof",
             "alternatives": [
-              {
-                "name": "Satyr's Bow",
-                "source": "Zevrim Thornhoof"
-              },
               {
                 "name": "Deep Jungle Rifle",
                 "source": "Thunderhoof"
+              },
+              {
+                "name": "Bloodseeker",
+                "source": "Hero of the Stormpike"
+              },
+              {
+                "name": "Blackcrow",
+                "source": "Shadow Hunter Vosh'gajin"
               }
             ],
             "status": "alt",
@@ -3907,31 +3928,49 @@
                 "quality": "EPIC"
               },
               {
-                "id": 12587,
-                "name": "Eye of Rend",
+                "id": 22411,
+                "name": "Helm of the Executioner",
                 "rank": "Great",
                 "bis": false,
-                "source": "Warchief Rend Blackhand",
-                "icon": "inv_helmet_46",
+                "source": "Baron Rivendare",
+                "icon": "inv_helmet_01",
                 "quality": "RARE",
                 "worn": true
               },
               {
-                "id": 20521,
-                "name": "Fury Visor",
+                "id": 226869,
+                "name": "Faceguard of Heroism",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_helmet_02",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226860,
+                "name": "Crown of Heroism",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_helmet_02",
+                "quality": "EPIC"
+              },
+              {
+                "id": 12620,
+                "name": "Enchanted Thorium Helm",
                 "rank": "Good",
                 "bis": false,
-                "source": "Voodoo Feathers",
-                "icon": "inv_helmet_01",
+                "source": "Blacksmithing",
+                "icon": "inv_helmet_02",
                 "quality": "RARE"
               },
               {
-                "id": 11735,
-                "name": "Ragefury Eyepatch",
-                "rank": "Good",
+                "id": 287019,
+                "name": "Defias Enforcer's Mask",
+                "rank": "Option",
                 "bis": false,
-                "source": "Hurley Blackbreath",
-                "icon": "inv_helmet_46",
+                "source": "Alcaz Prison",
+                "icon": "inv_misc_bandana_03",
                 "quality": "RARE"
               }
             ]
@@ -3940,15 +3979,6 @@
             "label": "Neck",
             "slots": 1,
             "options": [
-              {
-                "id": 15411,
-                "name": "Mark of Fordring",
-                "rank": "BiS",
-                "bis": true,
-                "source": "In Dreams",
-                "icon": "inv_jewelry_talisman_07",
-                "quality": "RARE"
-              },
               {
                 "id": 19491,
                 "name": "Amulet of the Darkmoon",
@@ -3961,20 +3991,47 @@
               {
                 "id": 22150,
                 "name": "Beads of Ogre Might",
-                "rank": "Good",
+                "rank": "Great",
                 "bis": false,
                 "source": "Falrin's Vendetta",
                 "icon": "inv_jewelry_amulet_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 15411,
+                "name": "Mark of Fordring",
+                "rank": "Great",
+                "bis": false,
+                "source": "In Dreams",
+                "icon": "inv_jewelry_talisman_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 275736,
+                "name": "Horn of Ve'han",
+                "rank": "Great",
+                "bis": false,
+                "source": "Work Well Done",
+                "icon": "inv_misc_horn_03",
                 "quality": "RARE",
                 "worn": true
               },
               {
-                "id": 12929,
-                "name": "Emberfury Talisman",
+                "id": 17044,
+                "name": "Will of the Martyr",
+                "rank": "Good",
+                "bis": false,
+                "source": "Aurius' Reckoning",
+                "icon": "inv_jewelry_talisman_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 13091,
+                "name": "Medallion of Grand Marshal Morris",
                 "rank": "Option",
                 "bis": false,
-                "source": "Pyroguard Emberseer",
-                "icon": "inv_jewelry_necklace_05",
+                "source": "World BOE",
+                "icon": "inv_jewelry_talisman_08",
                 "quality": "RARE"
               }
             ]
@@ -3984,39 +4041,58 @@
             "slots": 1,
             "options": [
               {
-                "id": 22241,
-                "name": "Dark Warder's Pauldrons",
+                "id": 226867,
+                "name": "Pauldrons of Heroism",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Warder Stilgiss",
-                "icon": "inv_shoulder_07",
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_shoulder_30",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 287022,
+                "name": "Spaulders of Containment",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "Alcaz Prison",
+                "icon": "inv_shoulder_22",
                 "quality": "RARE"
               },
               {
-                "id": 12927,
-                "name": "Truestrike Shoulders",
+                "id": 12557,
+                "name": "Ebonsteel Spaulders",
                 "rank": "Great",
                 "bis": false,
-                "source": "npc=9816]",
-                "icon": "inv_shoulder_10",
-                "quality": "RARE"
-              },
-              {
-                "id": 14503,
-                "name": "Death's Clutch",
-                "rank": "Good",
-                "bis": false,
-                "source": "Ras Frostwhisper",
+                "source": "Princess Moira Bronzebeard",
                 "icon": "inv_shoulder_25",
                 "quality": "RARE"
               },
               {
                 "id": 20517,
                 "name": "Razorsteel Shoulders",
-                "rank": "Option",
+                "rank": "Great",
                 "bis": false,
                 "source": "Voodoo Feathers",
                 "icon": "inv_shoulder_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 272637,
+                "name": "Premier Mortarplate Shoulders",
+                "rank": "Good",
+                "bis": false,
+                "source": "10x Arathi Basin Mark of Honor & 6350 Honor Points",
+                "icon": "inv_shoulder_11",
+                "quality": "RARE"
+              },
+              {
+                "id": 250577,
+                "name": "Sentinel's Pauldrons",
+                "rank": "Option",
+                "bis": false,
+                "source": "Blacksmithing",
+                "icon": "inv_shoulder_12",
                 "quality": "RARE"
               }
             ]
@@ -4026,40 +4102,49 @@
             "slots": 1,
             "options": [
               {
-                "id": 272414,
-                "name": "Howler's Furs",
+                "id": 272415,
+                "name": "Stalwart Cloak",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Pix Xizzix",
+                "source": "75x Tarnished Undermine Real",
+                "icon": "inv_misc_cape_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 272414,
+                "name": "Howler's Furs",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "75x Tarnished Undermine Real",
                 "icon": "inv_misc_cape_10",
                 "quality": "RARE",
                 "worn": true
               },
               {
-                "id": 13340,
-                "name": "Cape of the Black Baron",
+                "id": 18511,
+                "name": "Shifting Cloak",
                 "rank": "Great",
                 "bis": false,
-                "source": "Baron Rivendare",
+                "source": "Leatherworking",
                 "icon": "inv_misc_cape_20",
-                "quality": "RARE"
+                "quality": "EPIC"
               },
               {
-                "id": 11626,
-                "name": "Blackveil Cape",
+                "id": 13397,
+                "name": "Stoneskin Gargoyle Cape",
                 "rank": "Good",
                 "bis": false,
-                "source": "High Interrogator Gerstahn",
-                "icon": "inv_misc_cape_18",
+                "source": "Stonespine",
+                "icon": "inv_misc_cape_19",
                 "quality": "RARE"
               },
               {
-                "id": 22337,
-                "name": "Shroud of Domination",
+                "id": 276737,
+                "name": "Cloak of the Tidemistress",
                 "rank": "Option",
                 "bis": false,
-                "source": "Lord Valthalak",
-                "icon": "inv_misc_cape_19",
+                "source": "Tidemistress Ca'zass",
+                "icon": "inv_misc_cape_05",
                 "quality": "RARE"
               }
             ]
@@ -4069,39 +4154,58 @@
             "slots": 1,
             "options": [
               {
-                "id": 252484,
-                "name": "Timbermaw Tunic",
+                "id": 12895,
+                "name": "Breastplate of the Chromatic Flight",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Timbermaw Tunic",
-                "icon": "inv_chest_fur",
+                "source": "Breastplate of the Chromatic Flight",
+                "icon": "inv_chest_plate09",
                 "quality": "EPIC"
               },
               {
-                "id": 252483,
-                "name": "Dawn Armor",
-                "rank": "Great",
+                "id": 226862,
+                "name": "Breastplate of Heroism",
+                "rank": "Offensive BiS",
                 "bis": false,
-                "source": "Dawn Armor",
-                "icon": "inv_chest_leather_08",
-                "quality": "EPIC"
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_chest_plate03",
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 11726,
                 "name": "Savage Gladiator Chain",
-                "rank": "Good",
+                "rank": "Great",
                 "bis": false,
                 "source": "Gorosh the Dervish",
                 "icon": "inv_chest_chain_15",
                 "quality": "EPIC"
               },
               {
-                "id": 13944,
-                "name": "Tombstone Breastplate",
+                "id": 226872,
+                "name": "Chestguard of Heroism",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_chest_plate03",
+                "quality": "EPIC"
+              },
+              {
+                "id": 280073,
+                "name": "Burnished Pridescales",
+                "rank": "Good",
+                "bis": false,
+                "source": "Unbound Spirit",
+                "icon": "inv_chest_plate07",
+                "quality": "RARE"
+              },
+              {
+                "id": 15413,
+                "name": "Ornate Adamantium Breastplate",
                 "rank": "Option",
                 "bis": false,
-                "source": "Darkmaster Gandling",
-                "icon": "inv_chest_chain_17",
+                "source": "In Dreams",
+                "icon": "inv_chest_plate09",
                 "quality": "RARE"
               }
             ]
@@ -4111,23 +4215,32 @@
             "slots": 1,
             "options": [
               {
-                "id": 12936,
-                "name": "Battleborn Armbraces",
+                "id": 226865,
+                "name": "Wristguards of Heroism",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Warchief Rend Blackhand",
-                "icon": "inv_bracer_17",
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_bracer_18",
                 "quality": "RARE",
                 "worn": true
               },
               {
-                "id": 19578,
-                "name": "Berserker Bracers",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Illiyana Moonblaze/Kelm Hargunth",
-                "icon": "inv_bracer_06",
-                "quality": "EPIC"
+                "id": 12936,
+                "name": "Battleborn Armbraces",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "Warchief Rend Blackhand",
+                "icon": "inv_bracer_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 280010,
+                "name": "Gargantuan Wristguards",
+                "rank": "Great",
+                "bis": false,
+                "source": "Titanosaur",
+                "icon": "inv_bracer_14",
+                "quality": "RARE"
               },
               {
                 "id": 13400,
@@ -4139,12 +4252,12 @@
                 "quality": "RARE"
               },
               {
-                "id": 18375,
-                "name": "Bracers of the Eclipse",
+                "id": 280061,
+                "name": "Spike Crested Bracers",
                 "rank": "Option",
                 "bis": false,
-                "source": "Prince Tortheldrin",
-                "icon": "inv_bracer_07",
+                "source": "Bonesnout the Unbroken",
+                "icon": "inv_bracer_08",
                 "quality": "RARE"
               }
             ]
@@ -4154,41 +4267,68 @@
             "slots": 1,
             "options": [
               {
-                "id": 272095,
-                "name": "Raider Gauntlets",
+                "id": 226870,
+                "name": "Handguards of Heroism",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Creeg Bothunk",
-                "icon": "inv_gauntlets_29",
-                "quality": "EPIC"
-              },
-              {
-                "id": 15063,
-                "name": "Devilsaur Gauntlets",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Devilsaur Gauntlets",
-                "icon": "inv_gauntlets_26",
-                "quality": "RARE"
-              },
-              {
-                "id": 226861,
-                "name": "Gauntlets of Heroism",
-                "rank": "Good",
-                "bis": false,
-                "source": "0.5 Questline",
+                "source": "Tier 0.5 Questline",
                 "icon": "inv_gauntlets_26",
                 "quality": "EPIC",
                 "worn": true
               },
               {
-                "id": 19049,
-                "name": "Timbermaw Brawlers",
+                "id": 226861,
+                "name": "Gauntlets of Heroism",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_gauntlets_26",
+                "quality": "EPIC"
+              },
+              {
+                "id": 14551,
+                "name": "Edgemaster's Handguards",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "inv_gauntlets_30",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13162,
+                "name": "Reiver Claws",
+                "rank": "Great",
+                "bis": false,
+                "source": "Overlord Wyrmthalak",
+                "icon": "inv_gauntlets_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 280086,
+                "name": "Octofinger Gauntlets",
+                "rank": "Good",
+                "bis": false,
+                "source": "Tunnelweb Matriarch",
+                "icon": "inv_gauntlets_21",
+                "quality": "RARE"
+              },
+              {
+                "id": 12639,
+                "name": "Stronghold Gauntlets",
                 "rank": "Option",
                 "bis": false,
-                "source": "Timbermaw Brawlers",
-                "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "source": "Blacksmithing",
+                "icon": "inv_gauntlets_30",
+                "quality": "EPIC"
+              },
+              {
+                "id": 867,
+                "name": "Gloves of Holy Might",
+                "rank": "BiS VS Undead",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "inv_gauntlets_06",
+                "quality": "EPIC"
               }
             ]
           },
@@ -4201,30 +4341,45 @@
                 "name": "Valiant's Waistguard",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Pix Xizzix",
+                "source": "100x Tarnished Undermine Real",
                 "icon": "inv_belt_33",
                 "quality": "EPIC"
               },
               {
-                "id": 16482,
-                "ids": [
-                  16482,
-                  16547
-                ],
-                "name": "Marshal's Plate Girdle",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Rank 9 PvP",
-                "icon": "inv_belt_27",
-                "quality": "EPIC"
+                "id": 276742,
+                "name": "Girdle of Extracted Answers",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "The Questioner",
+                "icon": "inv_belt_12",
+                "quality": "RARE"
               },
               {
-                "id": 13959,
-                "name": "Omokk's Girth Restrainer",
+                "id": 13142,
+                "name": "Brigam Girdle",
+                "rank": "Great",
+                "bis": false,
+                "source": "General Drakkisath",
+                "icon": "inv_belt_33",
+                "quality": "RARE"
+              },
+              {
+                "id": 226866,
+                "name": "Waistguard of Heroism",
                 "rank": "Good",
                 "bis": false,
-                "source": "Warlord's Command or Maxwell's Mission",
-                "icon": "inv_belt_13",
+                "source": "Tier 0.5 Questline",
+                "icon": "inv_belt_34",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 13502,
+                "name": "Handcrafted Mastersmith Girdle",
+                "rank": "Option",
+                "bis": false,
+                "source": "Goraluk Anvilcrack",
+                "icon": "inv_belt_23",
                 "quality": "RARE"
               }
             ]
@@ -4234,45 +4389,50 @@
             "slots": 1,
             "options": [
               {
-                "id": 15062,
-                "name": "Devilsaur Leggings",
+                "id": 13498,
+                "name": "Handcrafted Mastersmith Leggings",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Devilsaur Leggings",
-                "icon": "inv_pants_wolf",
-                "quality": "RARE"
+                "source": "Goraluk Anvilcrack",
+                "icon": "inv_pants_04",
+                "quality": "RARE",
+                "worn": true
               },
               {
-                "id": 22651,
-                "ids": [
-                  22651,
-                  22672
-                ],
-                "name": "Outrider's Plate Legguards",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Warsong Gulch Exalted",
+                "id": 22672,
+                "name": "Sentinel's Plate Legguards",
+                "rank": "Great",
+                "bis": false,
+                "source": "Exalted with Silverwing Sentinels",
                 "icon": "inv_pants_plate_20",
                 "quality": "EPIC"
               },
               {
-                "id": 13498,
-                "name": "Handcrafted Mastersmith Leggings",
+                "id": 226868,
+                "name": "Legguards of Heroism",
                 "rank": "Good",
                 "bis": false,
-                "source": "Goraluk Anvilcrack",
+                "source": "Tier 0.5 Questline",
                 "icon": "inv_pants_04",
                 "quality": "RARE"
               },
               {
-                "id": 226859,
-                "name": "Legplates of Heroism",
+                "id": 280024,
+                "name": "Legplates of Reinforced Crystal",
+                "rank": "Good",
+                "bis": false,
+                "source": "Nanaya",
+                "icon": "inv_pants_plate_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 22328,
+                "name": "Legplates of Vigilance",
                 "rank": "Option",
                 "bis": false,
-                "source": "Warrior T0.5 Questline",
+                "source": "Sothos and Jarien's Heirlooms",
                 "icon": "inv_pants_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -4290,31 +4450,40 @@
                 "quality": "RARE"
               },
               {
-                "id": 226857,
-                "name": "Battleboots of Heroism",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Warrior T0.5 questline",
+                "id": 226871,
+                "name": "Sabatons of Heroism",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tier 0.5 Questline",
                 "icon": "inv_boots_plate_03",
                 "quality": "EPIC",
                 "worn": true
               },
               {
-                "id": 12555,
-                "name": "Battlechaser's Greaves",
+                "id": 13259,
+                "name": "Ribsteel Footguards",
                 "rank": "Good",
                 "bis": false,
-                "source": "Blackrock Depths",
-                "icon": "inv_boots_plate_06",
+                "source": "Urok Doomhowl",
+                "icon": "inv_boots_plate_08",
                 "quality": "RARE"
               },
               {
-                "id": 13967,
-                "name": "Windreaver Greaves",
+                "id": 13070,
+                "name": "Sapphiron's Scale Boots",
                 "rank": "Good",
                 "bis": false,
-                "source": "Kirtonos the Herald",
-                "icon": "inv_boots_plate_04",
+                "source": "World Drop",
+                "icon": "inv_boots_plate_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 18521,
+                "name": "Grimy Metal Boots",
+                "rank": "Option",
+                "bis": false,
+                "source": "King Gordok",
+                "icon": "inv_boots_plate_01",
                 "quality": "RARE"
               }
             ]
@@ -4324,41 +4493,77 @@
             "slots": 2,
             "options": [
               {
-                "id": 272408,
-                "name": "Cutthroat's Signet",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Pix Xizzix",
-                "icon": "inv_jewelry_ring_01",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
                 "id": 19325,
                 "name": "Don Julio's Band",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Grunnda Wolfheart or Gaelden Hammersmith",
+                "source": "Exalted with Stormpike Guard",
                 "icon": "inv_jewelry_ring_35",
                 "quality": "EPIC"
               },
               {
-                "id": 13098,
-                "name": "Painweaver Band",
-                "rank": "Good",
+                "id": 272408,
+                "name": "Cutthroat's Signet",
+                "rank": "Great",
                 "bis": false,
-                "source": "General Drakkisath",
-                "icon": "inv_jewelry_ring_18",
+                "source": "75 Tarnished Undermine Real",
+                "icon": "inv_jewelry_ring_01",
                 "quality": "RARE",
                 "worn": true
               },
               {
                 "id": 17713,
                 "name": "Blackstone Ring",
-                "rank": "Good",
+                "rank": "Great",
                 "bis": false,
                 "source": "Princess Theradras",
                 "icon": "inv_jewelry_ring_17",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 12548,
+                "name": "Magni's Will",
+                "rank": "Great",
+                "bis": false,
+                "source": "The Princess's Surprise",
+                "icon": "inv_jewelry_ring_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 13098,
+                "name": "Painweaver Band",
+                "rank": "Great",
+                "bis": false,
+                "source": "General Drakkisath",
+                "icon": "inv_jewelry_ring_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 2246,
+                "name": "Myrmidon's Signet",
+                "rank": "Good",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "inv_jewelry_ring_05",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13373,
+                "name": "Band of Flesh",
+                "rank": "Option",
+                "bis": false,
+                "source": "Ramstein the Gorger",
+                "icon": "inv_misc_bone_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 280015,
+                "name": "Venomvessel Ring",
+                "rank": "Option",
+                "bis": false,
+                "source": "Venomridge",
+                "icon": "inv_jewelry_ring_41",
                 "quality": "RARE"
               }
             ]
@@ -4368,60 +4573,105 @@
             "slots": 2,
             "options": [
               {
-                "id": 13965,
-                "name": "Blackhand's Breadth",
+                "id": 272437,
+                "name": "Adaptive Combat Assistant",
                 "rank": "BiS",
                 "bis": true,
-                "source": "For The Horde! or General Drakkisath's Demise",
-                "icon": "inv_misc_armorkit_09",
+                "source": "125x Tarnished Undermine Real",
+                "icon": "inv_engineering_90_lightningbox",
                 "quality": "RARE",
                 "worn": true
               },
               {
+                "id": 18466,
+                "name": "Royal Seal of Eldre'Thalas",
+                "rank": "Great",
+                "bis": false,
+                "source": "Codex of Defense",
+                "icon": "inv_jewelry_talisman_10",
+                "quality": "RARE"
+              },
+              {
                 "id": 22321,
                 "name": "Heart of Wyrmthalak",
-                "rank": "BiS",
-                "bis": true,
+                "rank": "Great",
+                "bis": false,
                 "source": "Overlord Wyrmthalak",
                 "icon": "inv_misc_gem_bloodstone_01",
                 "quality": "RARE"
               },
               {
-                "id": 13209,
-                "name": "Seal of the Dawn",
-                "rank": "Good",
+                "id": 19289,
+                "name": "Darkmoon Card: Maelstrom",
+                "rank": "Great",
                 "bis": false,
-                "source": "The Active Agent",
-                "icon": "inv_misc_armorkit_18",
-                "quality": "RARE",
-                "worn": true
+                "source": "Elementals Deck",
+                "icon": "inv_misc_ticket_tarot_maelstrom_01",
+                "quality": "EPIC"
               },
               {
-                "id": 272437,
-                "name": "Adaptive Combat Assistant",
-                "rank": "Option",
+                "id": 272440,
+                "name": "Defender's Grip Stabilizer",
+                "rank": "Good",
                 "bis": false,
-                "source": "Pix Xizzix",
-                "icon": "inv_engineering_90_lightningbox",
+                "source": "125x Tarnished Undermine Real",
+                "icon": "ui_profession_engineering",
+                "quality": "RARE"
+              },
+              {
+                "id": 280065,
+                "name": "Behemoth Bones",
+                "rank": "Good",
+                "bis": false,
+                "source": "Blackmaw Behemoth",
+                "icon": "inv_misc_bone_01",
                 "quality": "RARE"
               },
               {
                 "id": 11815,
                 "name": "Hand of Justice",
-                "rank": "Option",
+                "rank": "Good",
                 "bis": false,
                 "source": "Emperor Dagran Thaurissan",
                 "icon": "inv_jewelry_talisman_01",
                 "quality": "RARE"
               },
               {
-                "id": 260205,
-                "name": "Highborne Research Tablet",
+                "id": 13965,
+                "name": "Blackhand's Breadth",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath's Demise For The Horde!",
+                "icon": "inv_misc_armorkit_09",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 14557,
+                "name": "The Lion Horn of Stormwind",
+                "rank": "Good",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "inv_misc_horn_03",
+                "quality": "EPIC"
+              },
+              {
+                "id": 11810,
+                "name": "Force of Will",
                 "rank": "Option",
                 "bis": false,
-                "source": "Your Final Reward",
-                "icon": "inv_misc_stonetablet_10",
-                "quality": "UNCOMMON"
+                "source": "General Angerforge",
+                "icon": "inv_jewelry_amulet_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 20071,
+                "name": "Talisman of Arathor",
+                "rank": "Option",
+                "bis": false,
+                "source": "Friendly with The League of Arathor",
+                "icon": "inv_jewelry_talisman_05",
+                "quality": "RARE"
               }
             ]
           },
@@ -4429,15 +4679,6 @@
             "label": "Main hand",
             "slots": 1,
             "options": [
-              {
-                "id": 22384,
-                "name": "Persuader",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Persuader",
-                "icon": "inv_hammer_08",
-                "quality": "EPIC"
-              },
               {
                 "id": 11684,
                 "name": "Ironfoe",
@@ -4448,22 +4689,50 @@
                 "quality": "EPIC"
               },
               {
-                "id": 647,
-                "name": "Destiny",
-                "rank": "BiS",
-                "bis": true,
-                "source": "World Drop",
-                "icon": "inv_sword_19",
+                "id": 13952,
+                "name": "Iceblade Hacker",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ras Frostwhisper",
+                "icon": "inv_axe_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 22384,
+                "name": "Persuader",
+                "rank": "Great",
+                "bis": false,
+                "source": "Blacksmithing",
+                "icon": "inv_hammer_08",
                 "quality": "EPIC"
               },
               {
-                "id": 12592,
-                "name": "Blackblade of Shahram",
-                "rank": "BiS",
-                "bis": true,
-                "source": "General Drakkisath",
-                "icon": "inv_sword_29",
+                "id": 12590,
+                "name": "Felstriker",
+                "rank": "Great",
+                "bis": false,
+                "source": "Warchief Rend Blackhand",
+                "icon": "inv_weapon_shortblade_25",
                 "quality": "EPIC"
+              },
+              {
+                "id": 15806,
+                "name": "Mirah's Song",
+                "rank": "Great",
+                "bis": false,
+                "source": "Kirtonos the Herald",
+                "icon": "inv_sword_34",
+                "quality": "RARE"
+              },
+              {
+                "id": 280022,
+                "name": "Scaleguard Scimitar",
+                "rank": "Great",
+                "bis": false,
+                "source": "Direhorn Matriarch",
+                "icon": "inv_sword_33",
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12940,
@@ -4472,65 +4741,42 @@
                 "bis": false,
                 "source": "Warchief Rend Blackhand",
                 "icon": "inv_sword_43",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
-                "id": 19104,
-                "ids": [
-                  19104,
-                  19103
-                ],
-                "name": "Stormstrike Hammer",
-                "rank": "Good",
-                "bis": false,
-                "source": "Alterac Valley Revered",
-                "icon": "inv_hammer_21",
                 "quality": "RARE"
               },
               {
-                "id": 6622,
-                "name": "Sword of Zeal",
+                "id": 280012,
+                "name": "Talon of Tor'Rel",
                 "rank": "Good",
                 "bis": false,
-                "source": "World Drop",
-                "icon": "inv_sword_39",
+                "source": "Tor'Rel",
+                "icon": "inv_sword_35",
                 "quality": "RARE"
               },
               {
-                "id": 13361,
-                "name": "Skullforge Reaver",
+                "id": 2244,
+                "name": "Krol Blade",
                 "rank": "Good",
                 "bis": false,
-                "source": "Baron Rivendare",
-                "icon": "inv_sword_12",
-                "quality": "RARE"
-              },
-              {
-                "id": 19323,
-                "name": "The Unstoppable Force",
-                "rank": "Great",
-                "bis": false,
-                "source": "Exalted with Alterac Valley Reputation",
-                "icon": "inv_hammer_13",
+                "source": "World BOE",
+                "icon": "inv_sword_18",
                 "quality": "EPIC"
               },
               {
-                "id": 13505,
-                "name": "Runeblade of Baron Rivendare",
-                "rank": "Great",
-                "bis": false,
-                "source": "Baron Rivendare",
-                "icon": "inv_sword_17",
-                "quality": "EPIC"
-              },
-              {
-                "id": 18520,
-                "name": "Barbarous Blade",
+                "id": 17705,
+                "name": "Thrash Blade",
                 "rank": "Good",
                 "bis": false,
-                "source": "King Gordok",
-                "icon": "inv_sword_11",
+                "source": "Corruption of Earth and Seed",
+                "icon": "inv_sword_36",
+                "quality": "RARE"
+              },
+              {
+                "id": 280029,
+                "name": "Cinderedge Crescent",
+                "rank": "Option",
+                "bis": false,
+                "source": "Cinder",
+                "icon": "inv_axe_09",
                 "quality": "RARE"
               }
             ]
@@ -4540,53 +4786,66 @@
             "slots": 1,
             "options": [
               {
-                "id": 22384,
-                "name": "Persuader",
+                "id": 19321,
+                "name": "The Immovable Object",
                 "rank": "BiS",
                 "bis": true,
-                "source": "Persuader",
-                "icon": "inv_hammer_08",
+                "source": "Exalted with Stormpike Guard",
+                "icon": "spell_frost_chillingarmor",
                 "quality": "EPIC"
               },
               {
-                "id": 871,
-                "name": "Flurry Axe",
-                "rank": "BiS",
-                "bis": true,
-                "source": "World Drop",
-                "icon": "inv_axe_17",
-                "quality": "EPIC"
-              },
-              {
-                "id": 19104,
-                "ids": [
-                  19104,
-                  19103
-                ],
-                "name": "Stormstrike Hammer",
-                "rank": "Good",
+                "id": 1169,
+                "name": "Blackskull Shield",
+                "rank": "Offensive BiS",
                 "bis": false,
-                "source": "Alterac Valley Revered",
-                "icon": "inv_hammer_21",
+                "source": "World BOE",
+                "icon": "spell_shadow_grimward",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18696,
+                "name": "Intricately Runed Shield",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ras Frostwhisper",
+                "icon": "inv_shield_02",
                 "quality": "RARE"
               },
               {
-                "id": 12939,
-                "name": "Dal'Rend's Tribal Guardian",
-                "rank": "Good",
+                "id": 18673,
+                "name": "Avalanchion's Stony Hide",
+                "rank": "Great",
                 "bis": false,
-                "source": "Warchief Rend Blackhand",
-                "icon": "inv_sword_40",
-                "quality": "RARE",
-                "worn": true
+                "source": "Avalanchion",
+                "icon": "inv_shield_03",
+                "quality": "RARE"
               },
               {
-                "id": 15806,
-                "name": "Mirah's Song",
+                "id": 280063,
+                "name": "Bloodfur Bulwark",
+                "rank": "Great",
+                "bis": false,
+                "source": "Withermaw",
+                "icon": "inv_shield_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 18499,
+                "name": "Barrier Shield",
                 "rank": "Good",
                 "bis": false,
-                "source": "Kirtonos the Herald",
-                "icon": "inv_sword_34",
+                "source": "Mizzle the Crafty",
+                "icon": "inv_shield_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 12602,
+                "name": "Draconian Deflector",
+                "rank": "Option",
+                "bis": false,
+                "source": "General Drakkisath",
+                "icon": "inv_shield_20",
                 "quality": "RARE"
               }
             ]
@@ -4596,28 +4855,10 @@
             "slots": 1,
             "options": [
               {
-                "id": 19107,
-                "name": "Bloodseeker",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Hero of the Stormpike",
-                "icon": "inv_weapon_crossbow_07",
-                "quality": "RARE"
-              },
-              {
-                "id": 12651,
-                "name": "Blackcrow",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Shadow Hunter Vosh'gajin",
-                "icon": "inv_weapon_crossbow_04",
-                "quality": "RARE"
-              },
-              {
                 "id": 18323,
                 "name": "Satyr's Bow",
-                "rank": "Great",
-                "bis": false,
+                "rank": "BiS",
+                "bis": true,
                 "source": "Zevrim Thornhoof",
                 "icon": "inv_weapon_bow_03",
                 "quality": "RARE"
@@ -4631,15 +4872,60 @@
                 "icon": "inv_weapon_rifle_04",
                 "quality": "RARE",
                 "worn": true
+              },
+              {
+                "id": 19107,
+                "name": "Bloodseeker",
+                "rank": "Good",
+                "bis": false,
+                "source": "Hero of the Stormpike",
+                "icon": "inv_weapon_crossbow_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 12651,
+                "name": "Blackcrow",
+                "rank": "Good",
+                "bis": false,
+                "source": "Shadow Hunter Vosh'gajin",
+                "icon": "inv_weapon_crossbow_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 280083,
+                "name": "Truesight Rifle",
+                "rank": "Good",
+                "bis": false,
+                "source": "Sabella No-Eyes",
+                "icon": "inv_weapon_rifle_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 16996,
+                "name": "Gorewood Bow",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Scarlet Oracle, Demetria",
+                "icon": "inv_weapon_bow_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 2100,
+                "name": "Precisely Calibrated Boomstick",
+                "rank": "Option",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "inv_weapon_rifle_06",
+                "quality": "EPIC"
               }
             ]
           }
         ],
         "offSpec": {
-          "list": "warrior/protection",
-          "title": "Protection Warrior",
-          "have": 0,
-          "alt": 11,
+          "list": "warrior/fury",
+          "title": "Fury Warrior",
+          "have": 3,
+          "alt": 4,
           "total": 17
         }
       }
@@ -15525,7 +15811,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-09T02:17:21.199Z",
+      "checkedAt": "2026-12-09T06:17:20.605Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -15599,11 +15885,10 @@
         },
         {
           "slot": "FEET",
-          "id": 250565,
-          "name": "Justicar's Sabatons",
+          "id": 13527,
+          "name": "Lavawalker Greaves",
           "quality": "RARE",
-          "inv": "FEET",
-          "enchant": "Mithril Spurs"
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
@@ -15631,8 +15916,8 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 281288,
-          "name": "Shen'dorei Signet",
+          "id": 13217,
+          "name": "Band of the Penitent",
           "quality": "UNCOMMON",
           "inv": "FINGER"
         },
@@ -15664,7 +15949,14 @@
           "name": "Destiny",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
+        },
+        {
+          "slot": "RANGED",
+          "id": 23201,
+          "name": "Libram of Divinity",
+          "quality": "RARE",
+          "inv": "RELIC"
         },
         {
           "slot": "TABARD",
@@ -16043,8 +16335,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 250565,
-              "name": "Justicar's Sabatons",
+              "id": 13527,
+              "name": "Lavawalker Greaves",
               "quality": "RARE"
             }
           },
@@ -16095,8 +16387,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 281288,
-              "name": "Shen'dorei Signet",
+              "id": 13217,
+              "name": "Band of the Penitent",
               "quality": "UNCOMMON"
             }
           },
@@ -16190,7 +16482,11 @@
               }
             ],
             "status": "missing",
-            "current": null
+            "current": {
+              "id": 23201,
+              "name": "Libram of Divinity",
+              "quality": "RARE"
+            }
           }
         ],
         "guide": [
@@ -17932,6 +18228,11 @@
       "icon": "inv_misc_armorkit_18",
       "quality": "RARE"
     },
+    "13217": {
+      "ilvl": 61,
+      "icon": "inv_jewelry_ring_30",
+      "quality": "UNCOMMON"
+    },
     "13246": {
       "ilvl": 62,
       "icon": "inv_sword_05",
@@ -17975,6 +18276,11 @@
     "13498": {
       "ilvl": 60,
       "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
+    "13527": {
+      "ilvl": 62,
+      "icon": "inv_boots_plate_09",
       "quality": "RARE"
     },
     "13544": {
@@ -18046,6 +18352,11 @@
       "ilvl": 64,
       "icon": "inv_jewelry_necklace_08",
       "quality": "EPIC"
+    },
+    "14617": {
+      "ilvl": 1,
+      "icon": "inv_shirt_red_01",
+      "quality": "COMMON"
     },
     "15056": {
       "ilvl": 57,
@@ -18655,6 +18966,11 @@
     "23198": {
       "ilvl": 65,
       "icon": "inv_relics_idolofferocity",
+      "quality": "RARE"
+    },
+    "23201": {
+      "ilvl": 65,
+      "icon": "inv_relics_libramofhope",
       "quality": "RARE"
     },
     "23203": {
@@ -21175,7 +21491,7 @@
         4
       ],
       "Clo Vis": [
-        14,
+        16,
         5
       ],
       "Torcula Sinus": [
