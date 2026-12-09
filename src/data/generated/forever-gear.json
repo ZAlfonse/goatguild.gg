@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:40:08.139Z",
+  "updatedAt": "2026-12-09T03:17:17.945Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T23:17:19.660Z",
@@ -6431,7 +6431,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-08T05:05:02.582Z",
+      "checkedAt": "2026-12-09T03:17:17.945Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -6484,11 +6484,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 16713,
-          "name": "Shadowcraft Belt",
+          "id": 226832,
+          "name": "Darkmantle Belt",
           "quality": "RARE",
           "inv": "WAIST",
-          "setId": 184
+          "setId": 1676
         },
         {
           "slot": "LEGS",
@@ -6562,7 +6562,7 @@
           "name": "Shadowblade",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Deadly Poison IV (152 |4Charge:Charges;)"
+          "enchant": "Deadly Poison IV (115 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -6570,7 +6570,7 @@
           "name": "Tooth of the Matriarch",
           "quality": "RARE",
           "inv": "WEAPON",
-          "enchant": "Instant Poison VI (202 |4Charge:Charges;)"
+          "enchant": "Instant Poison VI (149 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -6591,7 +6591,7 @@
         {
           "id": 1676,
           "name": "Darkmantle Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -6625,9 +6625,9 @@
               "equipped": false
             },
             {
-              "id": 226846,
-              "name": "Darkmantle Waist",
-              "equipped": false
+              "id": 226832,
+              "name": "Darkmantle Belt",
+              "equipped": true
             },
             {
               "id": 226830,
@@ -6697,76 +6697,6 @@
             {
               "count": 4,
               "text": "+14 Attack Power."
-            }
-          ]
-        },
-        {
-          "id": 184,
-          "name": "Shadowcraft Armor",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16713,
-              "name": "Shadowcraft Belt",
-              "equipped": true
-            },
-            {
-              "id": 16711,
-              "name": "Shadowcraft Boots",
-              "equipped": false
-            },
-            {
-              "id": 16710,
-              "name": "Shadowcraft Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16721,
-              "name": "Shadowcraft Tunic",
-              "equipped": false
-            },
-            {
-              "id": 16708,
-              "name": "Shadowcraft Spaulders",
-              "equipped": false
-            },
-            {
-              "id": 16709,
-              "name": "Shadowcraft Pants",
-              "equipped": false
-            },
-            {
-              "id": 16712,
-              "name": "Shadowcraft Gloves",
-              "equipped": false
-            },
-            {
-              "id": 16707,
-              "name": "Shadowcraft Cap",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "+30 Attack Power."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Chance on melee attack to restore 20 Energy."
-            },
-            {
-              "count": 6,
-              "text": "Restores 15 health per 5 sec."
             }
           ]
         }
@@ -6967,8 +6897,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16713,
-              "name": "Shadowcraft Belt",
+              "id": 226832,
+              "name": "Darkmantle Belt",
               "quality": "RARE"
             }
           },
@@ -19121,6 +19051,11 @@
       "icon": "inv_boots_08",
       "quality": "EPIC"
     },
+    "226832": {
+      "ilvl": 65,
+      "icon": "inv_belt_03",
+      "quality": "RARE"
+    },
     "226857": {
       "ilvl": 60,
       "icon": "inv_boots_plate_03",
@@ -19623,6 +19558,16 @@
     }
   },
   "log": [
+    {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 226832,
+      "item": "Darkmantle Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Darkmantle Armor",
+      "at": "2026-12-09T02:40:39.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,

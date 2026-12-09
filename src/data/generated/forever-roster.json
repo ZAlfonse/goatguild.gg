@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:40:08.139Z",
+  "updatedAt": "2026-12-09T03:17:17.945Z",
   "maxLevel": 60,
   "members": [
     {
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-08T04:33:34.000Z",
+      "lastLogin": "2026-12-09T02:40:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -359,7 +359,7 @@
       "level": 27,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-08T16:39:29.000Z",
+      "lastLogin": "2026-12-09T03:08:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T04:17:21.957Z"
@@ -444,7 +444,7 @@
       "level": 31,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-06T14:23:39.000Z",
+      "lastLogin": "2026-12-09T02:55:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-29T16:17:21.208Z"
@@ -558,6 +558,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-09T02:40:39.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 226832,
+        "name": "Darkmantle Belt",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Darkmantle Armor",
+        "equipped": 2,
+        "total": 8
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-09T02:16:25.000Z",
@@ -2840,16 +2856,6 @@
       "classId": 7,
       "from": 36,
       "to": 37
-    },
-    {
-      "type": "level",
-      "at": "2026-12-02T09:17:18.216Z",
-      "approx": true,
-      "after": "2026-12-02T08:17:25.428Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 32,
-      "to": 33
     }
   ],
   "explored": [
