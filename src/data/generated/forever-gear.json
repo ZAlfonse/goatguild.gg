@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:17:20.375Z",
+  "updatedAt": "2026-12-09T02:17:21.199Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T23:17:19.660Z",
@@ -11420,7 +11420,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-08T05:05:02.582Z",
+      "checkedAt": "2026-12-09T02:17:21.199Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -11478,10 +11478,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 252459,
-          "name": "Prowler's Leather Belt",
+          "id": 16716,
+          "name": "Wildheart Belt",
           "quality": "RARE",
-          "inv": "WAIST"
+          "inv": "WAIST",
+          "setId": 185
         },
         {
           "slot": "LEGS",
@@ -11499,10 +11500,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 11962,
-          "name": "Manacle Cuffs",
+          "id": 226782,
+          "name": "Feralheart Bindings",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1667
         },
         {
           "slot": "HANDS",
@@ -11513,16 +11515,16 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 12545,
-          "name": "Eye of Orgrimmar",
-          "quality": "RARE",
+          "id": 12038,
+          "name": "Lagrave's Seal",
+          "quality": "UNCOMMON",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 12038,
-          "name": "Lagrave's Seal",
-          "quality": "UNCOMMON",
+          "id": 12545,
+          "name": "Eye of Orgrimmar",
+          "quality": "RARE",
           "inv": "FINGER"
         },
         {
@@ -11534,9 +11536,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -11568,13 +11570,162 @@
           "inv": "RELIC"
         }
       ],
-      "sets": [],
+      "sets": [
+        {
+          "id": 1667,
+          "name": "Feralheart Raiment",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226821,
+              "name": "Feralheart Boots",
+              "equipped": false
+            },
+            {
+              "id": 226822,
+              "name": "Feralheart Chest",
+              "equipped": false
+            },
+            {
+              "id": 226820,
+              "name": "Feralheart Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226819,
+              "name": "Feralheart Helm",
+              "equipped": false
+            },
+            {
+              "id": 226818,
+              "name": "Feralheart Legs",
+              "equipped": false
+            },
+            {
+              "id": 226817,
+              "name": "Feralheart Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226816,
+              "name": "Feralheart Waist",
+              "equipped": false
+            },
+            {
+              "id": 226782,
+              "name": "Feralheart Bindings",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "+40 Attack Power."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
+        {
+          "id": 185,
+          "name": "Wildheart Raiment",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16716,
+              "name": "Wildheart Belt",
+              "equipped": true
+            },
+            {
+              "id": 16715,
+              "name": "Wildheart Boots",
+              "equipped": false
+            },
+            {
+              "id": 16714,
+              "name": "Wildheart Bracers",
+              "equipped": false
+            },
+            {
+              "id": 16720,
+              "name": "Wildheart Cowl",
+              "equipped": false
+            },
+            {
+              "id": 16706,
+              "name": "Wildheart Vest",
+              "equipped": false
+            },
+            {
+              "id": 16718,
+              "name": "Wildheart Spaulders",
+              "equipped": false
+            },
+            {
+              "id": 16719,
+              "name": "Wildheart Kilt",
+              "equipped": false
+            },
+            {
+              "id": 16717,
+              "name": "Wildheart Gloves",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+            },
+            {
+              "count": 3,
+              "text": "+30 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
+        }
+      ],
       "bis": {
         "list": "druid/restoration",
         "title": "Restoration Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-01",
-        "have": 0,
+        "have": 1,
         "alt": 4,
         "total": 17,
         "slots": [
@@ -11727,10 +11878,10 @@
                 "source": "Verek (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 11962,
-              "name": "Manacle Cuffs",
+              "id": 226782,
+              "name": "Feralheart Bindings",
               "quality": "RARE"
             }
           },
@@ -11781,8 +11932,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 252459,
-              "name": "Prowler's Leather Belt",
+              "id": 16716,
+              "name": "Wildheart Belt",
               "quality": "RARE"
             }
           },
@@ -11859,9 +12010,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12545,
-              "name": "Eye of Orgrimmar",
-              "quality": "RARE"
+              "id": 12038,
+              "name": "Lagrave's Seal",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -11885,9 +12036,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12038,
-              "name": "Lagrave's Seal",
-              "quality": "UNCOMMON"
+              "id": 12545,
+              "name": "Eye of Orgrimmar",
+              "quality": "RARE"
             }
           },
           {
@@ -11937,9 +12088,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -12289,7 +12440,8 @@
                 "bis": true,
                 "source": "T0.5 Questline",
                 "icon": "inv_bracer_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13208,
@@ -12964,7 +13116,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-08T23:17:19.660Z",
+      "checkedAt": "2026-12-09T02:17:21.199Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13067,9 +13219,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -13471,9 +13623,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -15755,7 +15907,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-08T20:17:23.646Z",
+      "checkedAt": "2026-12-09T02:17:21.199Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -15763,7 +15915,7 @@
           "active": true,
           "trees": {
             "Holy": 12,
-            "Protection": 7,
+            "Protection": 8,
             "Retribution": 31
           }
         },
@@ -15778,10 +15930,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 16727,
+          "name": "Lightforge Helm",
+          "quality": "RARE",
+          "inv": "HEAD",
+          "setId": 188
         },
         {
           "slot": "NECK",
@@ -15836,18 +15989,20 @@
         },
         {
           "slot": "WRIST",
-          "id": 22205,
-          "name": "Black Steel Bindings",
+          "id": 16722,
+          "name": "Lightforge Bracers",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 188
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -15887,10 +16042,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "TABARD",
@@ -15937,7 +16093,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 1,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
@@ -15953,7 +16109,7 @@
             {
               "id": 16722,
               "name": "Lightforge Bracers",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16726,
@@ -15963,7 +16119,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -15978,7 +16134,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -16010,7 +16166,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-11-24",
-        "have": 1,
+        "have": 2,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -16035,9 +16191,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 16727,
+              "name": "Lightforge Helm",
+              "quality": "RARE"
             }
           },
           {
@@ -16165,8 +16321,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 22205,
-              "name": "Black Steel Bindings",
+              "id": 16722,
+              "name": "Lightforge Bracers",
               "quality": "RARE"
             }
           },
@@ -16191,8 +16347,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -16397,11 +16553,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -17567,7 +17723,8 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -18377,9 +18534,24 @@
       "icon": "inv_belt_03",
       "quality": "RARE"
     },
+    "16716": {
+      "ilvl": 58,
+      "icon": "inv_belt_15",
+      "quality": "RARE"
+    },
+    "16722": {
+      "ilvl": 57,
+      "icon": "inv_bracer_14",
+      "quality": "RARE"
+    },
     "16723": {
       "ilvl": 58,
       "icon": "inv_belt_11",
+      "quality": "RARE"
+    },
+    "16724": {
+      "ilvl": 59,
+      "icon": "inv_gauntlets_19",
       "quality": "RARE"
     },
     "16727": {
@@ -19444,6 +19616,67 @@
     }
   },
   "log": [
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 16716,
+      "item": "Wildheart Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Wildheart Raiment",
+      "at": "2026-12-09T02:16:25.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 226782,
+      "item": "Feralheart Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Feralheart Raiment",
+      "bis": true,
+      "at": "2026-12-09T02:16:25.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 16727,
+      "item": "Lightforge Helm",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "set": "Lightforge Armor",
+      "at": "2026-12-09T02:06:05.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 16722,
+      "item": "Lightforge Bracers",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Lightforge Armor",
+      "at": "2026-12-09T02:06:05.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 16724,
+      "item": "Lightforge Gauntlets",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Lightforge Armor",
+      "at": "2026-12-09T02:06:05.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 647,
+      "item": "Destiny",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "bis": true,
+      "at": "2026-12-09T02:06:05.000Z"
+    },
     {
       "name": "Zet Blade",
       "classId": 1,
@@ -21095,16 +21328,16 @@
         2
       ],
       "Oom Athurman": [
-        4,
-        0
+        5,
+        1
       ],
       "Fillibuster Picklelord": [
         8,
         3
       ],
       "Ten Zion": [
-        4,
-        1
+        5,
+        2
       ]
     }
   }
