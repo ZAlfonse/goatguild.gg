@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T08:17:20.556Z",
+  "updatedAt": "2026-12-09T09:17:26.927Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-09T04:17:20.945Z",
@@ -9737,7 +9737,7 @@
       }
     },
     "Zet Blade": {
-      "checkedAt": "2026-12-09T01:17:20.375Z",
+      "checkedAt": "2026-12-09T09:17:26.927Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-avatar.jpg",
       "talents": [
@@ -9813,11 +9813,10 @@
         },
         {
           "slot": "FEET",
-          "id": 12426,
-          "name": "Imperial Plate Boots",
-          "quality": "UNCOMMON",
-          "inv": "FEET",
-          "setId": 321
+          "id": 14537,
+          "name": "Corpselight Greaves",
+          "quality": "RARE",
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
@@ -9872,10 +9871,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 15806,
-          "name": "Mirah's Song",
+          "id": 17705,
+          "name": "Thrash Blade",
           "quality": "RARE",
-          "inv": "WEAPON"
+          "inv": "WEAPON",
+          "enchant": "Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -9974,7 +9974,7 @@
         {
           "id": 321,
           "name": "Imperial Plate",
-          "equipped": 2,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
@@ -9985,7 +9985,7 @@
             {
               "id": 12426,
               "name": "Imperial Plate Boots",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 12425,
@@ -10376,9 +10376,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12426,
-              "name": "Imperial Plate Boots",
-              "quality": "UNCOMMON"
+              "id": 14537,
+              "name": "Corpselight Greaves",
+              "quality": "RARE"
             }
           },
           {
@@ -10506,8 +10506,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 15806,
-              "name": "Mirah's Song",
+              "id": 17705,
+              "name": "Thrash Blade",
               "quality": "RARE"
             }
           },
@@ -11364,8 +11364,7 @@
                 "bis": false,
                 "source": "Kirtonos the Herald",
                 "icon": "inv_sword_34",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 280022,
@@ -11410,7 +11409,8 @@
                 "bis": false,
                 "source": "Corruption of Earth and Seed",
                 "icon": "inv_sword_36",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280029,
@@ -18331,6 +18331,11 @@
     "14503": {
       "ilvl": 62,
       "icon": "inv_shoulder_25",
+      "quality": "RARE"
+    },
+    "14537": {
+      "ilvl": 62,
+      "icon": "inv_boots_plate_09",
       "quality": "RARE"
     },
     "14552": {
