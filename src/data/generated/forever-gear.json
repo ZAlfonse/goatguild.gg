@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:17:20.499Z",
+  "updatedAt": "2026-12-09T18:17:21.182Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-09T04:17:20.945Z",
@@ -4931,7 +4931,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-09T16:17:23.087Z",
+      "checkedAt": "2026-12-09T18:17:21.182Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -15811,7 +15811,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-09T16:51:04.870Z",
+      "checkedAt": "2026-12-09T18:17:21.182Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -15834,11 +15834,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16727,
-          "name": "Lightforge Helm",
-          "quality": "RARE",
-          "inv": "HEAD",
-          "setId": 188
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -15945,11 +15944,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 647,
-          "name": "Destiny",
-          "quality": "EPIC",
-          "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -16003,7 +16001,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 4,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -16044,7 +16042,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -16076,7 +16074,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-11-24",
-        "have": 2,
+        "have": 1,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -16101,9 +16099,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16727,
-              "name": "Lightforge Helm",
-              "quality": "RARE"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -16463,11 +16461,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 647,
-              "name": "Destiny",
-              "quality": "EPIC"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -17637,8 +17635,7 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 9418,
@@ -21524,8 +21521,8 @@
         3
       ],
       "Ten Zion": [
-        5,
-        2
+        4,
+        1
       ]
     }
   }
