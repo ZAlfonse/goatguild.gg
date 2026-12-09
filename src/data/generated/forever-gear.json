@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T23:17:19.660Z",
+  "updatedAt": "2026-12-09T00:17:20.133Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T23:17:19.660Z",
@@ -9585,7 +9585,7 @@
       }
     },
     "Zet Blade": {
-      "checkedAt": "2026-12-08T10:17:19.821Z",
+      "checkedAt": "2026-12-09T00:17:20.133Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-avatar.jpg",
       "talents": [
@@ -9609,10 +9609,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 20521,
-          "name": "Fury Visor",
+          "id": 16727,
+          "name": "Lightforge Helm",
           "quality": "RARE",
-          "inv": "HEAD"
+          "inv": "HEAD",
+          "setId": 188
         },
         {
           "slot": "NECK",
@@ -9698,8 +9699,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13544,
-          "name": "Spectral Essence",
+          "id": 17774,
+          "name": "Mark of the Chosen",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -9722,8 +9723,7 @@
           "id": 15806,
           "name": "Mirah's Song",
           "quality": "RARE",
-          "inv": "WEAPON",
-          "enchant": "Sharpened +8"
+          "inv": "WEAPON"
         },
         {
           "slot": "OFF_HAND",
@@ -9888,6 +9888,76 @@
               "text": "Improves your chance to get a critical strike by 1.0%."
             }
           ]
+        },
+        {
+          "id": 188,
+          "name": "Lightforge Armor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16723,
+              "name": "Lightforge Belt",
+              "equipped": false
+            },
+            {
+              "id": 16725,
+              "name": "Lightforge Boots",
+              "equipped": false
+            },
+            {
+              "id": 16722,
+              "name": "Lightforge Bracers",
+              "equipped": false
+            },
+            {
+              "id": 16726,
+              "name": "Lightforge Breastplate",
+              "equipped": false
+            },
+            {
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
+              "equipped": false
+            },
+            {
+              "id": 16728,
+              "name": "Lightforge Legplates",
+              "equipped": false
+            },
+            {
+              "id": 16729,
+              "name": "Lightforge Spaulders",
+              "equipped": false
+            },
+            {
+              "id": 16727,
+              "name": "Lightforge Helm",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+            },
+            {
+              "count": 4,
+              "text": "When struck by a harmful spell, has a 7% chance of Silencing the caster for 3 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
         }
       ],
       "bis": {
@@ -9920,8 +9990,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 20521,
-              "name": "Fury Visor",
+              "id": 16727,
+              "name": "Lightforge Helm",
               "quality": "RARE"
             }
           },
@@ -10232,8 +10302,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13544,
-              "name": "Spectral Essence",
+              "id": 17774,
+              "name": "Mark of the Chosen",
               "quality": "UNCOMMON"
             }
           },
@@ -11344,7 +11414,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 0,
-          "alt": 3,
+          "alt": 2,
           "total": 17
         }
       }
@@ -18312,6 +18382,11 @@
       "icon": "inv_belt_11",
       "quality": "RARE"
     },
+    "16727": {
+      "ilvl": 62,
+      "icon": "inv_helmet_08",
+      "quality": "RARE"
+    },
     "16733": {
       "ilvl": 60,
       "icon": "inv_shoulder_30",
@@ -19369,6 +19444,16 @@
     }
   },
   "log": [
+    {
+      "name": "Zet Blade",
+      "classId": 1,
+      "id": 16727,
+      "item": "Lightforge Helm",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "set": "Lightforge Armor",
+      "at": "2026-12-08T23:28:35.000Z"
+    },
     {
       "name": "Clo Vis",
       "classId": 1,

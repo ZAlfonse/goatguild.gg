@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T23:17:19.660Z",
+  "updatedAt": "2026-12-09T00:17:20.133Z",
   "maxLevel": 60,
   "members": [
     {
@@ -63,7 +63,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-08T09:23:30.000Z",
+      "lastLogin": "2026-12-08T23:28:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T12:17:20.794Z"
@@ -485,13 +485,13 @@
     {
       "name": "Ten Zien",
       "slug": "ten-zien",
-      "level": 15,
+      "level": 16,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-08T22:47:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-08T20:17:23.646Z"
+      "lastLevelUp": "2026-12-09T00:17:20.133Z"
     },
     {
       "name": "Ketchup Tom",
@@ -528,12 +528,12 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 7,
+      "level": 8,
       "classId": 5,
       "rank": 3,
       "lastLogin": null,
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-08T20:17:23.646Z"
+      "lastLevelUp": "2026-12-09T00:17:20.133Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -558,6 +558,42 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-09T00:17:20.133Z",
+      "approx": true,
+      "after": "2026-12-08T23:17:19.660Z",
+      "name": "Ten Zien",
+      "classId": 8,
+      "from": 15,
+      "to": 16
+    },
+    {
+      "type": "level",
+      "at": "2026-12-09T00:17:20.133Z",
+      "approx": true,
+      "after": "2026-12-08T23:17:19.660Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 7,
+      "to": 8
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-08T23:28:35.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 16727,
+        "name": "Lightforge Helm",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Lightforge Armor",
+        "equipped": 1,
+        "total": 8
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-08T22:11:57.000Z",
@@ -2770,32 +2806,6 @@
       "classId": 7,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-12-02T04:32:50.910Z",
-      "approx": true,
-      "after": "2026-12-02T04:17:22.467Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 49,
-      "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-12-02T04:28:16.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 43,
-      "to": 44
-    },
-    {
-      "type": "level",
-      "at": "2026-12-02T04:25:43.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 49,
-      "to": 50
     }
   ],
   "explored": [
@@ -4500,11 +4510,11 @@
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
-      "Ten Zien": 15,
+      "Ten Zien": 16,
       "Ketchup Tom": 41,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 7,
+      "Mully Mindbend": 8,
       "Harvey Birdshaman": 6,
       "Maya Hopf": 15
     }
