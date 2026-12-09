@@ -23,10 +23,42 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
 const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040';
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-8',
+    title: 'Hotfixes, December 8',
+    date: '2026-12-08',
+    url: HOTFIXES_DEC_8,
+    all: [
+      { kind: 'buff', text: "Healthstones, Major and Minor Recombobulators, Night Dragon's Breath, Whipper Root Tuber, and several other healing consumables heal for 25% more." },
+      { kind: 'buff', text: "Absorbs on Mark of the Red Flight, Blazing Emblem, Gnomish Harm Prevention Belt, Talisman of Arathor, Defiler's Talisman, and Jang'thraze increased by 25%. Lesser Arcanum of Constitution grants 50% more health." },
+      { kind: 'nerf', text: "Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber, and the Defias Enforcer's Garb set bonus no longer trigger from non-damaging attacks, or twice from Execute." },
+      { kind: 'change', text: 'Undead: Touch of the Grave damage lowered to 4% of maximum health (was 5%), and its healing increased by 25%.' },
+    ],
+    classes: {
+      hunter: [
+        { kind: 'nerf', text: "Pets were gaining too much hit chance. They now gain hit chance from the Hunter's ranged hit chance." },
+        { kind: 'fix', text: "Summon Hawk's damage reduction was larger than intended." },
+        { kind: 'buff', text: 'Pet base health and health scaling increased by 25%.' },
+        { kind: 'nerf', text: 'Pet auto attack damage reduced by 20%.' },
+        { kind: 'buff', text: 'Mend Pet healing increased by 25%.' },
+      ],
+      warlock: [
+        { kind: 'buff', text: 'Pet base health and health scaling increased by 25%.' },
+        { kind: 'nerf', text: 'Pet auto attack damage reduced by 20%.' },
+        { kind: 'buff', text: 'Health Funnel healing increased by 25%.' },
+        { kind: 'fix', text: 'Characters missing Apprentice Riding after their level 40 mount quest get it by summoning the class mount.' },
+      ],
+      paladin: [
+        { kind: 'fix', text: 'Characters missing Apprentice Riding after their level 40 mount quest get it by summoning the class mount.' },
+        { kind: 'fix', text: "Revelation is no longer consumed by the first Holy Shock or Light's Vigil, so those can critically strike." },
+      ],
+    },
+  },
   {
     id: 'hotfix-dec-7',
     title: 'Hotfixes, December 7',

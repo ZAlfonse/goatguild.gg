@@ -1,0 +1,152 @@
+---
+// The raid log: once the WoW: Forever raids open (Dec 9, 3:00 pm PST), every boss the herd has killed, by
+// lockout, newest first, with the goats who have the kill in class colors. Beside it, a tally of bosses per
+// goat. Built from generated/forever-raids.json (foreverRaids.ts). Before the opening it renders nothing.
+// Lockouts reset Tuesdays at 7:00 am Pacific; the first runs from the opening to Dec 15 (Blizzard, Dec 3).
+import GoatName from './GoatName.astro';
+import { foreverRoster, classKey } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+import { RAID_HUE } from './raidScene';
+import { foreverRaids, bossesTotal, raidsUpdatedAt, RAIDS_OPEN } from '../data/foreverRaids';
+
+const open = Date.now() >= Date.parse(RAIDS_OPEN);
+
+const FIRST_RESET = Date.parse('2026-12-15T15:00:00Z');
+const WEEK = 7 * 86400000;
+// Lockout 1 is the short first week; each Tuesday 7:00 am PST after that starts the next.
+const lockoutOf = (ms: number) => (ms < FIRST_RESET ? 1 : 2 + Math.floor((ms - FIRST_RESET) / WEEK));
+const lockoutStart = (k: number) => (k === 1 ? Date.parse(RAIDS_OPEN) : FIRST_RESET + (k - 2) * WEEK);
+const lockoutEnd = (k: number) => FIRST_RESET + (k - 1) * WEEK;
+const pt = (ms: number, o: Intl.DateTimeFormatOptions) => new Date(ms).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', ...o });
+const dayLabel = (ms: number) => pt(ms, { month: 'short', day: 'numeric' });
+const timeLabel = (ms: number) => pt(ms, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+const classOf = (name: string) => foreverRoster?.members.find(m => m.name === name)?.classId ?? null;
+const hexOf = (name: string) => CLASS_HEX[classKey(classOf(name)) ?? ''] ?? '#c9ccd6';
+
+// Every kill, with its place in its raid (first-kill order, since the real order isn't known yet).
+const kills = foreverRaids.flatMap(raid =>
+  raid.bosses.slice(0, raid.totalBosses).map((b, i) => ({
+    raid,
+    boss: b,
+    n: i + 1,
+    at: Date.parse(b.firstKill),
+    goats: [...b.killers].sort((a, c) => a.last.localeCompare(c.last) || a.name.localeCompare(c.name)),
+  })),
+).sort((a, b) => b.at - a.at || a.boss.name.localeCompare(b.boss.name));
+
+const lockouts = [...new Set(kills.map(k => lockoutOf(k.at)))].sort((a, b) => b - a)
+  .map(k => ({ k, kills: kills.filter(x => lockoutOf(x.at) === k) }));
+const current = lockoutOf(Date.now());
+
+// Bosses per goat, across all three raids.
+const tallyMap = new Map<string, number>();
+for (const k of kills) for (const g of k.goats) tallyMap.set(g.name, (tallyMap.get(g.name) ?? 0) + 1);
+const tally = [...tallyMap].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+const top = tally.slice(0, 10);
+const most = top[0]?.n ?? 0;
+
+const headline = kills.length === 0
+  ? 'Nothing in the log yet. The bosses have the evening to themselves, for now.'
+  : [
+      `${kills.length} ${kills.length === 1 ? 'boss' : 'bosses'} down, ${tally.length} ${tally.length === 1 ? 'goat' : 'goats'} with a kill.`,
+      `The latest is ${kills[0].boss.name}, in ${kills[0].raid.name}.`,
+    ].join(' ');
+---
+
+{open && (
+  <div class="panel p-5 md:p-6 mt-6" id="raid-log">
+    <div class="flex items-start gap-3 mb-1">
+      <!-- A small open logbook with a gold bookmark -->
+      <svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0 mt-0.5">
+        <rect x="1" y="3" width="10" height="7" fill="#7a5230" />
+        <rect x="2" y="2" width="4" height="7" fill="#e8dcc0" />
+        <rect x="6" y="2" width="4" height="7" fill="#d8caa8" />
+        <rect x="3" y="4" width="2" height="1" fill="#7a6a50" />
+        <rect x="3" y="6" width="2" height="1" fill="#7a6a50" />
+        <rect x="7" y="4" width="2" height="1" fill="#7a6a50" />
+        <rect x="8" y="2" width="1" height="9" fill="#FFC20E" />
+      </svg>
+      <div class="min-w-0">
+        <h3 class="section-title text-lg">Raid log</h3>
+        <p class="text-sm text-gray-400 mt-1">{headline}</p>
+      </div>
+    </div>
+
+    {kills.length === 0 ? (
+      <p class="text-xs text-gray-500 mt-4">
+        Kills show up here after the next sync that finds them, with the date of the herd's first and everyone who has it.
+        Lockout 1 runs to {timeLabel(FIRST_RESET)} PST.
+      </p>
+    ) : (
+      <div class="grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-6 mt-5">
+        <div class="min-w-0 space-y-5">
+          {lockouts.map(({ k, kills: ks }) => (
+            <div>
+              <h4 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-2 flex flex-wrap items-baseline gap-x-2">
+                <span>Lockout {k}</span>
+                <span class="font-sans normal-case tracking-normal text-xs text-gray-500 tabular-nums">
+                  {dayLabel(lockoutStart(k))} to {dayLabel(lockoutEnd(k))}{k === current && ', this week'}
+                </span>
+              </h4>
+              <ol class="space-y-2">
+                {ks.map(x => (
+                  <li class="panel panel-inset px-3 py-2">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="min-w-0 flex items-baseline gap-2">
+                        <span class="inline-block w-2 h-2 shrink-0 self-center" style={`background: ${RAID_HUE[x.raid.key]}`} aria-hidden="true"></span>
+                        <span class="font-medium text-gray-100 truncate">{x.boss.name}</span>
+                        <span class="text-xs text-gray-500 shrink-0 hidden sm:inline">{x.raid.name}</span>
+                      </span>
+                      <span class="text-xs text-gray-400 tabular-nums shrink-0">
+                        {x.raid.totalBosses === 1 ? 'Cleared' : `${x.n} of ${x.raid.totalBosses}`}
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 mt-1.5">
+                      <span class="flex flex-wrap gap-[2px]" role="img" aria-label={`${x.goats.length} with the kill: ${x.goats.map(g => g.name).join(', ')}`}>
+                        {x.goats.map(g => (
+                          <span class="inline-block w-2 h-2" style={`background: ${hexOf(g.name)}`} title={g.name}></span>
+                        ))}
+                      </span>
+                      <span class="text-[11px] text-gray-500 tabular-nums shrink-0">
+                        {`First ${timeLabel(x.at)} · ${x.goats.length} ${x.goats.length === 1 ? 'goat' : 'goats'}`}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+
+        <div class="min-w-0">
+          <h4 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-2">Bosses per goat</h4>
+          <ul class="space-y-2">
+            {top.map(g => (
+              <li>
+                <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                  <GoatName name={g.name} classId={classOf(g.name)} class="font-medium truncate" />
+                  <span class="text-xs text-gray-400 tabular-nums shrink-0">{g.n} of {bossesTotal}</span>
+                </div>
+                <div class="pixel-track h-2 flex" aria-hidden="true">
+                  <div class="pixel-fill" style={`width: ${(g.n / bossesTotal) * 100}%; background: ${hexOf(g.name)}`}></div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {tally.length > top.length && (
+            <p class="text-xs text-gray-500 mt-2">And {tally.length - top.length} more with at least one.</p>
+          )}
+          {most > 0 && top.filter(g => g.n === most).length === tally.length && tally.length > 1 && (
+            <p class="text-xs text-gray-500 mt-2">Everyone with a kill has the same kills. Very orderly.</p>
+          )}
+        </div>
+      </div>
+    )}
+    {raidsUpdatedAt && (
+      <p class="text-[11px] text-gray-500 mt-4">
+        Raid order isn't known yet, so bosses are numbered in the order the herd first killed them. Last sync {timeLabel(Date.parse(raidsUpdatedAt))} PST.
+      </p>
+    )}
+  </div>
+)}

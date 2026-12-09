@@ -2,6 +2,9 @@
 // Hand-written posts live here. Boss kills and level-60 dings are added automatically
 // to generated/auto-news.json by the daily job, and merged in `allNews` below.
 import autoNews from './generated/auto-news.json';
+import { RAIDS_OPEN } from './foreverRaids';
+
+const raidsOpen = Date.now() >= Date.parse(RAIDS_OPEN);
 export interface NewsPost {
   id: string;
   title: string;
@@ -23,22 +26,40 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
-  {
-    id: 'forever-raids-dec-9',
-    title: 'Raids open December 9',
-    date: '2026-12-04',
-    author: 'Billidan Stormrage',
-    category: 'announcement',
-    summary: 'Blizzard announced on Dec 3 that Barrow Deeps, Hyjal Summit, and Onyxia\'s Lair unlock in WoW: Forever on Dec 9 at 3:00 pm PST, in every region at once. Ten Zion and Fillibuster Picklelord reached 60 on Dec 8, the day before, which makes ten goats at the cap. Barrow Deeps takes 10. The herd fills it on its own, with no seats to spare. Hyjal Summit takes 20, and Krazykiller Forever is next at 57. The first lockout ends Tuesday, Dec 15, at 7:00 am PST. The countdown, seats, and gear standings are just below.',
-    pinned: true,
-    game: 'forever',
-    url: 'https://us.forums.blizzard.com/en/wow/t/world-of-warcraft-forever-raids-go-live-december-9/2437911',
-    stats: [
-      { value: '10', label: 'goats at 60' },
-      { value: '10 of 10', label: 'Barrow Deeps seats' },
-      { value: '3:00 pm', label: 'Dec 9, PST' },
-    ],
-  },
+  // Raid day: the site rebuilds hourly, so this post switches tense at the opening and gives up its pin
+  // to the raid log and the automatic kill posts.
+  raidsOpen
+    ? {
+        id: 'forever-raids-dec-9',
+        title: 'The raids are open',
+        date: '2026-12-09',
+        author: 'Billidan Stormrage',
+        category: 'raid',
+        summary: "Barrow Deeps, Hyjal Summit, and Onyxia's Lair unlocked in WoW: Forever on Dec 9 at 3:00 pm PST. Ten goats were at the cap when the gate went up, exactly enough for Barrow Deeps. Krazykiller Forever was next, at 58. The first lockout ends Tuesday, Dec 15, at 7:00 am PST. Kills go in the raid log as the syncs find them.",
+        game: 'forever',
+        url: 'https://us.forums.blizzard.com/en/wow/t/world-of-warcraft-forever-raids-go-live-december-9/2437911',
+        stats: [
+          { value: '10', label: 'goats at 60 on opening day' },
+          { value: '3', label: 'raids' },
+          { value: 'Dec 15', label: 'first reset' },
+        ],
+      }
+    : {
+        id: 'forever-raids-dec-9',
+        title: 'Raids open today at 3:00 pm PST',
+        date: '2026-12-09',
+        author: 'Billidan Stormrage',
+        category: 'announcement',
+        summary: "Barrow Deeps, Hyjal Summit, and Onyxia's Lair unlock in WoW: Forever today at 3:00 pm PST, in every region at once. Ten goats are at the cap, exactly enough for Barrow Deeps. Hyjal Summit takes 20, and Krazykiller Forever is next at 58. The first lockout ends Tuesday, Dec 15, at 7:00 am PST, so week one is five days and sixteen hours. Once the gate is up, the raid section below turns into the raid log.",
+        pinned: true,
+        game: 'forever',
+        url: 'https://us.forums.blizzard.com/en/wow/t/world-of-warcraft-forever-raids-go-live-december-9/2437911',
+        stats: [
+          { value: '10', label: 'goats at 60' },
+          { value: '10 of 10', label: 'Barrow Deeps seats' },
+          { value: '3:00 pm', label: 'today, PST' },
+        ],
+      },
   {
     id: 'forever-first-60s',
     title: 'Seven goats at the summit',
@@ -106,6 +127,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'First WoW: Forever raid reset',
+    date: '2026-12-15',
+    time: '7:00 AM PST',
+    description: 'The short first lockout ends. Raids reset every Tuesday at this time from here on.',
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raids unlock',
     date: '2026-12-09',
