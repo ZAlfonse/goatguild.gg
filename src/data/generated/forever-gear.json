@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:17:21.199Z",
+  "updatedAt": "2026-12-09T02:40:08.139Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-08T23:17:19.660Z",
@@ -1178,7 +1178,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-08T18:17:23.819Z",
+      "checkedAt": "2026-12-09T02:40:08.139Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1307,15 +1307,16 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13246,
-          "name": "Argent Avenger",
+          "id": 6622,
+          "name": "Sword of Zeal",
           "quality": "RARE",
-          "inv": "WEAPON"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
-          "id": 280021,
-          "name": "Tooth of the Matriarch",
+          "id": 14024,
+          "name": "Frightalon",
           "quality": "RARE",
           "inv": "WEAPON"
         },
@@ -1514,7 +1515,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-02",
         "have": 4,
-        "alt": 8,
+        "alt": 9,
         "total": 16,
         "slots": [
           {
@@ -1900,10 +1901,10 @@
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13246,
-              "name": "Argent Avenger",
+              "id": 6622,
+              "name": "Sword of Zeal",
               "quality": "RARE"
             }
           },
@@ -3082,7 +3083,8 @@
                 "bis": false,
                 "source": "Drop",
                 "icon": "inv_sword_39",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12940,
@@ -18374,6 +18376,11 @@
       "icon": "inv_jewelry_talisman_08",
       "quality": "RARE"
     },
+    "14024": {
+      "ilvl": 61,
+      "icon": "inv_weapon_shortblade_16",
+      "quality": "RARE"
+    },
     "14152": {
       "ilvl": 62,
       "icon": "inv_chest_cloth_38",
@@ -21304,7 +21311,7 @@
         7
       ],
       "Mully Midrange": [
-        12,
+        13,
         4
       ],
       "Clo Vis": [
