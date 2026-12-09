@@ -7,6 +7,7 @@
 // boss loses its eyes and gets a banner (foreverRaids.ts). The goats at the cap hop on the current step:
 // today's step before the opening, then the step before the next boss standing in the raid on show.
 import GoatName from './GoatName.astro';
+import RaidLog from './RaidLog.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
@@ -420,6 +421,7 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
       )}
     </div>
   </div>
+  <RaidLog />
 </section>
 
 <script>

@@ -64,6 +64,7 @@ const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wo
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
+const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
 const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
 
 const SEEDED = '2026-12-05';
@@ -188,6 +189,27 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
+  {
+    id: 'raid-hunter-pet-hit',
+    shelf: 'raids',
+    title: 'Count ranged hit twice on a Hunter',
+    text: "Since Dec 8, a Hunter's pet takes its hit chance from the Hunter's ranged hit. Before, pets got far more than that on their own. Every point of ranged hit now keeps the pet's attacks landing as well as the Hunter's.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_8],
+    dated: '2026-12-08',
+    added: '2026-12-09',
+  },
+  {
+    id: 'raid-execute-double-proc',
+    shelf: 'raids',
+    title: 'Execute with Iceblade Hacker for two procs',
+    text: "Execute triggered Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber, and the Defias Enforcer's Garb set bonus twice per swing, and attacks that did no damage could trigger them too. A Warrior holding one got a double proc on every Execute.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_8],
+    dated: '2026-12-08',
+    added: '2026-12-09',
+    burned: { on: '2026-12-08', why: 'Hotfix: these effects no longer trigger from non-damaging attacks or twice from Execute.', source: HOTFIXES_DEC_8 },
+  },
   {
     id: 'raid-short-first-week',
     shelf: 'raids',
