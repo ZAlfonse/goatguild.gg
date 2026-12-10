@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:17:20.783Z",
+  "updatedAt": "2026-12-10T04:17:23.493Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-09T04:17:20.945Z",
@@ -1178,7 +1178,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-09T16:17:23.087Z",
+      "checkedAt": "2026-12-10T04:17:23.493Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1291,9 +1291,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 19289,
+          "name": "Darkmoon Card: Maelstrom",
+          "quality": "EPIC",
           "inv": "TRINKET"
         },
         {
@@ -1305,8 +1305,8 @@
         },
         {
           "slot": "BACK",
-          "id": 13340,
-          "name": "Cape of the Black Baron",
+          "id": 272414,
+          "name": "Howler's Furs",
           "quality": "RARE",
           "inv": "CLOAK",
           "enchant": "Agility +3"
@@ -1450,8 +1450,8 @@
         "title": "Survival Hunter",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-02",
-        "have": 4,
-        "alt": 7,
+        "have": 3,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -1551,10 +1551,10 @@
                 "source": "Zone Drop (Dire Maul)"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
-              "id": 13340,
-              "name": "Cape of the Black Baron",
+              "id": 272414,
+              "name": "Howler's Furs",
               "quality": "RARE"
             }
           },
@@ -1813,9 +1813,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 19289,
+              "name": "Darkmoon Card: Maelstrom",
+              "quality": "EPIC"
             }
           },
           {
@@ -2163,8 +2163,7 @@
                 "bis": true,
                 "source": "Baron Rivendare (Stratholme)",
                 "icon": "inv_misc_cape_20",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18511,
@@ -2218,7 +2217,8 @@
                 "bis": false,
                 "source": "Pix Xizzix (Stranglethorn Vale): 75 currency",
                 "icon": "inv_misc_cape_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11626,
@@ -2902,7 +2902,8 @@
                 "bis": false,
                 "source": "Darkmoon Elementals Deck",
                 "icon": "inv_misc_ticket_tarot_maelstrom_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -2929,8 +2930,7 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village (The Hinterlands) Primal Torntusk (The Hi…",
                 "icon": "inv_misc_rune_07",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               }
             ]
           },
@@ -19081,6 +19081,11 @@
       "icon": "inv_misc_herb_15",
       "quality": "RARE"
     },
+    "19289": {
+      "ilvl": 65,
+      "icon": "inv_misc_ticket_tarot_maelstrom_01",
+      "quality": "EPIC"
+    },
     "19312": {
       "ilvl": 60,
       "icon": "inv_misc_flower_04",
@@ -19968,6 +19973,16 @@
     }
   },
   "log": [
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 19289,
+      "item": "Darkmoon Card: Maelstrom",
+      "quality": "EPIC",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-10T03:17:30.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
@@ -21811,7 +21826,7 @@
       ],
       "Mully Midrange": [
         11,
-        4
+        3
       ],
       "Clo Vis": [
         16,
