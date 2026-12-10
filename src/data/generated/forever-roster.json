@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:17:20.670Z",
+  "updatedAt": "2026-12-10T18:17:22.352Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 57,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-09T07:44:55.000Z",
+      "lastLogin": "2026-12-10T18:02:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T02:17:21.213Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-10T02:49:05.000Z",
+      "lastLogin": "2026-12-10T17:35:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-10T15:21:31.000Z",
+      "lastLogin": "2026-12-10T17:59:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-10T15:51:13.000Z",
+      "lastLogin": "2026-12-10T17:57:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -559,6 +559,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-10T17:59:39.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 13285,
+        "name": "The Blackrock Slicer",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 11,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-10T16:17:55.829Z",
@@ -2921,14 +2937,6 @@
       "classId": 5,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-12-04T21:14:18.000Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 35,
-      "to": 36
     }
   ],
   "explored": [
