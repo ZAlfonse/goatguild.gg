@@ -1,7 +1,7 @@
 // The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase,
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
 // climbs the Hyjal ridge to Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
-// with glowing eyes; a kill puts the eyes out, plants a gold banner, and swaps in its own shape if we have one.
+// with glowing eyes; a kill puts the eyes out and plants a gold banner.
 
 import type { ForeverRaid } from '../data/foreverRaids';
 
@@ -108,11 +108,11 @@ const DRAGON = [
   '.........XXX.XX....XXX...XX.',
 ];
 
-// Named bosses. A boss's name is only known once a goat kills it, so these only ever appear as fallen
-// rock with a banner; whoever is still standing keeps one of the anonymous shapes above. Matched on a
-// word from the name, since guides spell some of them differently. Creature types are read off the
-// names and datamined spells, not confirmed art: fix a shape here when the real one turns out different.
-// At most 9 wide, so the banner still fits in the slot.
+// Named bosses. A fallen boss takes the shape for its name. A standing one takes the shape of the next
+// name on the datamined roster that nobody has killed yet, so out-of-order kills never leave a shape in
+// the wrong slot. Matched on a word from the name, since guides spell some of them differently.
+// Creature types are read off the names and datamined spells, not confirmed art: fix a shape here when
+// the real one turns out different. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
   [/chillhowl/, [ // wolf, sitting, snout up
     '..X......',
@@ -236,8 +236,15 @@ const NAMED: [RegExp, string[]][] = [
     '.XXX.XXX.',
   ]],
 ];
+const sameBoss = (a: string, b: string) => {
+  const x = a.toLowerCase();
+  const y = b.toLowerCase();
+  return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
+};
 const namedMask = (raid: ForeverRaid, i: number) => {
-  const name = raid.bosses[i]?.name.toLowerCase();
+  const killed = raid.bosses;
+  const standing = raid.roster.filter(n => !killed.some(k => sameBoss(k.name, n)));
+  const name = (i < killed.length ? killed[i].name : standing[i - killed.length])?.toLowerCase();
   return name ? NAMED.find(([re]) => re.test(name))?.[1] : undefined;
 };
 

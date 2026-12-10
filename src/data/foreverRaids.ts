@@ -20,12 +20,24 @@ export interface ForeverRaid {
   size: number;
   totalBosses: number;
   bosses: RaidBoss[]; // killed only, in first-kill order
+  // Expected boss names, from datamined achievement criteria (Dec 2026 guides). Not confirmed, and not
+  // the kill order. Only used to give standing bosses a shape in the scene; never shown as text.
+  roster: string[];
 }
 
 const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
-  { key: 'barrow-deeps', name: 'Barrow Deeps', size: 10, totalBosses: 8 },
-  { key: 'hyjal-summit', name: 'Hyjal Summit', size: 20, totalBosses: 13 },
-  { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1 },
+  {
+    key: 'barrow-deeps', name: 'Barrow Deeps', size: 10, totalBosses: 8,
+    roster: ['Chillhowl', 'Elder Tangleclaw', 'Khalith the Dreadspinner', 'Well of Sorrow', 'Amethrax',
+      "Del'lynar Songwood", 'Ravus and Darlissa', 'Sonya Darkhallow'],
+  },
+  {
+    key: 'hyjal-summit', name: 'Hyjal Summit', size: 20, totalBosses: 13,
+    roster: ['Bandalar', 'Ancient of Decay', 'Time-Lost Battalion', 'Sylvestris Dusksong', 'Old Gloomlurker',
+      'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
+      'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
+  },
+  { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'] },
 ];
 
 interface RaidsFile {
