@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T12:17:20.640Z",
+  "updatedAt": "2026-12-10T13:17:22.266Z",
   "maxLevel": 60,
   "members": [
     {
@@ -444,7 +444,7 @@
       "level": 32,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-09T16:23:59.000Z",
+      "lastLogin": "2026-12-10T12:41:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-09T15:57:34.000Z"
@@ -558,6 +558,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-10T12:34:00.000Z",
+      "name": "Lunch Mcbox",
+      "classId": 4,
+      "achievement": "Journeyman Leatherworker"
+    },
     {
       "type": "level",
       "at": "2026-12-10T06:17:20.386Z",
@@ -2919,16 +2926,6 @@
       "classId": 7,
       "from": 49,
       "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-12-04T07:17:21.503Z",
-      "approx": true,
-      "after": "2026-12-04T06:17:19.844Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 52,
-      "to": 53
     }
   ],
   "explored": [
