@@ -1,0 +1,89 @@
+---
+// Open raid nights, on the front page. Reads GoatBot's live reserves file in the browser, like the reserves
+// page and the loot board, and shows one card per raid night that is taking reserves: which raid, when, and
+// where to sign up. Nothing open, or the file didn't load: nothing shows. ?sample uses made-up data.
+import { RESERVES_URL } from '../data/reserves';
+import { foreverRaids } from '../data/foreverRaids';
+import { RAID_HUE } from './raidScene';
+import { guild } from '../data/guild';
+
+const boot = {
+  url: RESERVES_URL,
+  sampleUrl: '/data/reserves-sample.json',
+  raids: Object.fromEntries(foreverRaids.map(r => [r.key, { name: r.name, size: r.size, hue: RAID_HUE[r.key] }])),
+  discord: guild.discordLink,
+};
+---
+
+<section data-open-res hidden aria-label="Raid nights taking reserves">
+  <div class="grid gap-3" data-open-res-list></div>
+</section>
+<script type="application/json" id="open-res-boot" set:html={JSON.stringify(boot)} />
+
+<script>
+  import type { ReservesFile, Lockout } from '../data/reserves';
+
+  interface Boot {
+    url: string;
+    sampleUrl: string;
+    raids: Record<string, { name: string; size: number; hue: string }>;
+    discord: string;
+  }
+  const boot: Boot = JSON.parse(document.getElementById('open-res-boot')!.textContent!);
+  const section = document.querySelector<HTMLElement>('[data-open-res]')!;
+  const list = document.querySelector<HTMLElement>('[data-open-res-list]')!;
+
+  // Text always goes in as text, never HTML.
+  type Child = Node | string | null | false | undefined;
+  function h(tag: string, props: Record<string, string> = {}, ...children: Child[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+    for (const c of children) if (c) el.append(c);
+    return el;
+  }
+
+  // Eastern, like the reserves page and GoatBot.
+  const when = (iso: string) =>
+    new Date(iso).toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' });
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const STALE_MS = 6 * 3600e3; // an open night this far past its start was forgotten, not raided
+
+  function card(l: Lockout) {
+    const raid = boot.raids[l.raid] ?? { name: l.raid, size: 0, hue: '#FFC20E' };
+    const goats = new Set(l.reserves.map(r => r.character)).size;
+    const tally = l.reserves.length
+      ? `${plural(l.reserves.length, 'reserve')} from ${plural(goats, 'goat')} so far.`
+      : 'No reserves yet.';
+    return h('article', { class: 'panel panel-gold p-5 flex flex-col md:flex-row md:items-center gap-4', style: `border-left: 4px solid ${raid.hue}` },
+      h('div', { class: 'flex-1 min-w-0' },
+        h('p', { class: 'eyebrow mb-1' }, 'Taking reserves'),
+        h('h2', { class: 'font-display text-xl md:text-2xl font-medium text-gray-100 leading-snug' },
+          raid.name, h('span', { class: 'text-gray-400' }, l.raidNight ? `, ${when(l.raidNight)}` : ', date not set')),
+        h('p', { class: 'text-sm text-gray-400 mt-1' },
+          `Reserves are open, ${l.softLimit} per goat. ${tally} Sign up and reserve in Discord.`),
+      ),
+      h('div', { class: 'flex flex-wrap gap-2 shrink-0' },
+        h('a', { href: boot.discord, target: '_blank', rel: 'noopener noreferrer', class: 'btn btn-gold btn-sm' }, 'Sign up in Discord'),
+        h('a', { href: '/raid-team/reserves', class: 'btn btn-sm' }, 'See the reserves'),
+      ),
+    );
+  }
+
+  async function load() {
+    const sample = new URLSearchParams(location.search).has('sample');
+    try {
+      const res = await fetch(sample ? boot.sampleUrl : boot.url, { cache: 'no-cache' });
+      if (!res.ok) return;
+      const file: ReservesFile = await res.json();
+      const now = Date.now();
+      const open = file.lockouts
+        .filter(l => l.status === 'open' && (!l.raidNight || Date.parse(l.raidNight) > now - STALE_MS))
+        .sort((a, b) => (a.raidNight ?? '9').localeCompare(b.raidNight ?? '9'));
+      list.replaceChildren(...open.map(card));
+      section.hidden = open.length === 0;
+    } catch {
+      // The reserves page has its own error message; the front page just leaves the card out.
+    }
+  }
+  load();
+</script>

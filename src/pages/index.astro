@@ -13,6 +13,7 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 import BisSummit from '../components/BisSummit.astro';
 import ModuleTabs from '../components/ModuleTabs.astro';
 import RaidGate from '../components/RaidGate.astro';
+import OpenReserves from '../components/OpenReserves.astro';
 import LastStretch from '../components/LastStretch.astro';
 import ArmoryLedger from '../components/ArmoryLedger.astro';
 
@@ -206,6 +207,9 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
   )}
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 space-y-16">
+
+    <!-- Raid nights taking reserves, from GoatBot; hidden when none are open -->
+    <OpenReserves />
 
     <!-- WoW: Forever raids open Dec 9 -->
     <RaidGate />
