@@ -64,6 +64,7 @@ const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wo
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
+const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040' };
 const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
 const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
 
@@ -73,6 +74,17 @@ const RAIDS_LIVE: Source = { label: 'Blizzard: Forever raids go live December 9'
 
 export const tomes: Tome[] = [
   // ---- Leveling ----
+  {
+    id: 'lvl-starting-zone-blessing',
+    shelf: 'leveling',
+    title: "Level an alt in the Barrens under Warchief's Blessing",
+    text: "When a head went up, Warchief's Blessing and Might of Stormwind also landed on everyone in Durotar, The Barrens, Elwynn Forest, Westfall, and Redridge Mountains. A low alt questing there could carry a 60's world buff through its first zones.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_9],
+    dated: '2026-12-09',
+    added: '2026-12-10',
+    burned: { on: '2026-12-09', why: 'Hotfix: these buffs now apply in the six capitals instead. Blizzard said low characters were coming out permanently overpowered.', source: HOTFIXES_DEC_9 },
+  },
   {
     id: 'lvl-taste-of-flame',
     shelf: 'leveling',
@@ -232,6 +244,16 @@ export const tomes: Tome[] = [
   },
 
   // ---- Barrow Deeps ----
+  {
+    id: 'bd-tangleclaw-totems',
+    shelf: 'barrow-deeps',
+    title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",
+    text: "Each totem gets worse the longer it stands: the fire totem's raid-wide Flame Nova grows 20% per cast for up to a minute, and the earth totem adds an Earthen Rumbler every 5 seconds after the first four. Breaking the wind totem resets his stacking attack speed, and his Chain Lightning jumps to up to five players, so nobody stands together.",
+    standing: 'datamined',
+    sources: [{ label: 'Umbral Market: Elder Tangleclaw (client build 1.60.1)', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/elder-tangleclaw' }],
+    dated: '2026-12-09',
+    added: '2026-12-10',
+  },
   {
     id: 'bd-entrances',
     shelf: 'barrow-deeps',
