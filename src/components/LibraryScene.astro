@@ -6,6 +6,7 @@
 import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey, pastureGoats } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
+import { RAIDS_OPEN, lockoutOf, lockoutEnd, lockoutNights, todayPT } from '../data/foreverRaids';
 
 const VW = 320;
 const VH = 180;
@@ -229,7 +230,20 @@ onTable.px('#24402f', 136, 119, 12, 3);
 onTable.px('#d8d2bf', 152, 126, 9, 3);
 onTable.px('#d8d2bf', 162, 126, 9, 3);
 onTable.px('#5a3524', 161, 126, 1, 3);
-onTable.px('#e9e2c8', 180, 117, 3, 11);
+
+// ---- Raid weeks: one candle on the table for each raid night in the current lockout. Nights already
+// spent are stubs; tonight's and the rest still burn. A reset brings a fresh row. Before the raids open,
+// a single candle. Rebuilt hourly, so a candle goes out at midnight Pacific.
+const raidsOpen = Date.now() >= Date.parse(RAIDS_OPEN);
+const lockout = lockoutOf(Date.now());
+const today = todayPT();
+const candles = raidsOpen
+  ? lockoutNights(lockout).map((night, i) => ({ x: 172 + i * 3, lit: night >= today, night }))
+  : [];
+const litCount = candles.filter(c => c.lit).length;
+const resetLabel = new Date(lockoutEnd(lockout)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
+const nightLabel = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+if (!raidsOpen) onTable.px('#e9e2c8', 180, 117, 3, 11);
 
 // ---- Visitors: up to six goats from the pasture, drawn again every hour ----
 const pasture = pastureGoats();
@@ -343,9 +357,37 @@ const goatTransform = (g: (typeof goats)[number]) =>
     {onTable.paths().map(p => <path d={p.d} fill={p.fill} />)}
     <rect x="153" y="127" width="7" height="1" fill="#8a8473" />
     <rect x="163" y="127" width="6" height="1" fill="#8a8473" />
-    <g class="lib-glow"><rect x="174" y="106" width="15" height="16" fill="#FFC20E" opacity="0.06" /></g>
-    <rect x="181" y="113" width="1" height="4" fill="#FFC20E" class="lib-candle" />
-    <rect x="181" y="116" width="1" height="1" fill="#FFE7A8" />
+    {candles.length === 0 ? (
+      <>
+        <g class="lib-glow"><rect x="174" y="106" width="15" height="16" fill="#FFC20E" opacity="0.06" /></g>
+        <rect x="181" y="113" width="1" height="4" fill="#FFC20E" class="lib-candle" />
+        <rect x="181" y="116" width="1" height="1" fill="#FFE7A8" />
+      </>
+    ) : (
+      <g>
+        <title>{`${litCount} of ${candles.length} candles left before the reset on ${resetLabel}`}</title>
+        {litCount > 0 && (
+          <g class="lib-glow"><rect x={candles.find(c => c.lit)!.x - 3} y="108" width={(litCount - 1) * 3 + 8} height="14" fill="#FFC20E" opacity={0.03 + 0.008 * litCount} /></g>
+        )}
+        <rect x="171" y="127" width={candles.length * 3} height="1" fill="#3a2216" />
+        {candles.map((c, i) => c.lit ? (
+          <g>
+            <title>{nightLabel(c.night)}</title>
+            <rect x={c.x} y="119" width="2" height="8" fill="#e9e2c8" />
+            <rect x={c.x + 1} y="119" width="1" height="8" fill="#c9c1a6" />
+            <rect x={c.x} y="118" width="1" height="1" fill="#3a2216" />
+            <rect x={c.x} y="115" width="1" height="3" fill="#FFC20E" class="lib-candle" style={`animation-delay: -${(i * 0.37).toFixed(2)}s`} />
+            <rect x={c.x} y="117" width="1" height="1" fill="#FFE7A8" />
+          </g>
+        ) : (
+          <g>
+            <title>{`${nightLabel(c.night)}, spent`}</title>
+            <rect x={c.x} y="125" width="2" height="2" fill="#a59d86" />
+            <rect x={c.x} y="124" width="1" height="1" fill="#2a1a12" />
+          </g>
+        ))}
+      </g>
+    )}
 
     <!-- the closer visitors -->
     {[...midGoats, ...frontGoats].map(g => (
@@ -373,6 +415,15 @@ const goatTransform = (g: (typeof goats)[number]) =>
       </p>
     ) : (
       <p class="text-gray-400">Nobody has logged in today. Someone left a candle burning.</p>
+    )}
+    {candles.length > 0 && (
+      <p class="text-gray-500 mt-1">
+        {litCount === 0
+          ? `The candles on the table are out. They get replaced on ${resetLabel}.`
+          : litCount === candles.length
+            ? `${litCount} candles on the table, all still burning. One goes out each night until ${resetLabel}.`
+            : `${litCount} of ${candles.length} candles on the table still burning. The rest went out on raid nights already spent. New ones on ${resetLabel}.`}
+      </p>
     )}
   </div>
 </div>

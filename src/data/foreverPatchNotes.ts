@@ -23,11 +23,29 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_9 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040';
 const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
 const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040';
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-9',
+    title: 'Hotfixes, December 9',
+    date: '2026-12-09',
+    url: HOTFIXES_DEC_9,
+    all: [
+      { kind: 'change', text: "Warchief's Blessing, Might of Stormwind, and Rallying Cry of the Dragonslayer now apply in all capital cities. Warchief's Blessing and Might of Stormwind no longer apply in Durotar, The Barrens, Elwynn Forest, Westfall, or Redridge Mountains." },
+      { kind: 'fix', text: 'Enchanting: Lesser Deflection (bracer) and Deflection (necklace) grant +5 Defense, as intended (was +2).' },
+      { kind: 'fix', text: 'Stratholme: Premium Grimm Tobacco consistently spawns Ezra Grimm, and Grand Crusader Dathrohan always transforms at 40% health.' },
+      { kind: 'fix', text: 'Darkmoon Faire Decks are now operational.' },
+    ],
+    classes: {
+      paladin: [
+        { kind: 'fix', text: 'Paladins who fail to loot or lose The Bloody Missive can buy it from Bartender Lillian at the Theramore Inn.' },
+      ],
+    },
+  },
   {
     id: 'hotfix-dec-8',
     title: 'Hotfixes, December 8',

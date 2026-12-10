@@ -64,6 +64,7 @@ const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wo
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
+const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040' };
 const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
 const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
 
@@ -190,6 +191,16 @@ export const tomes: Tome[] = [
 
   // ---- All raids ----
   {
+    id: 'raid-deflection',
+    shelf: 'raids',
+    title: 'Put Lesser Deflection on tank bracers and Deflection on the neck',
+    text: 'Since Dec 9 both enchants give +5 Defense. Until the fix they gave +2, which is why most tanks skipped them. Together that is 10 Defense for two enchants, on slots that rarely carry any.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_9],
+    dated: '2026-12-09',
+    added: '2026-12-10',
+  },
+  {
     id: 'raid-hunter-pet-hit',
     shelf: 'raids',
     title: 'Count ranged hit twice on a Hunter',
@@ -246,11 +257,12 @@ export const tomes: Tome[] = [
     id: 'bd-brooch',
     shelf: 'barrow-deeps',
     title: 'Plan for five bosses in week one',
-    text: 'The first five bosses each drop a fragment of the Brooch of the Wardens, which is reforged with Watchers reputation. The last three wait behind a sealed door that only the brooch opens. Its tooltip names Vord\'anaar Prison.',
+    text: "The first five bosses each drop a fragment of the Brooch of the Wardens, which is reforged with Watchers reputation, and the last three wait behind a sealed door only the brooch opens. One fan kill tracker lists the five in front of the door as Chillhowl, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow, and Amethrax. Chillhowl is the live name of the boss once datamined as Deepscar Matriarch; Blizzard hasn't given an order.",
     standing: 'reported',
-    sources: [OUTPUTLAG_BD, WFR_BD],
-    dated: '2026-12-01',
+    sources: [OUTPUTLAG_BD, WFR_BD, { label: 'WoW Forever Progress: Chillhowl kills', url: 'https://wowforeverprogress.com/en/raids/barrow-deeps/chillhowl' }],
+    dated: '2026-12-09',
     added: SEEDED,
+    checked: '2026-12-10',
   },
 
   // ---- Hyjal Summit ----
