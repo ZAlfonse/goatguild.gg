@@ -11,7 +11,7 @@ const boot = {
   url: RESERVES_URL,
   sampleUrl: '/data/reserves-sample.json',
   raids: Object.fromEntries(foreverRaids.map(r => [r.key, { name: r.name, size: r.size, hue: RAID_HUE[r.key] }])),
-  discord: guild.discordLink,
+  discord: guild.signupChannel,
 };
 ---
 

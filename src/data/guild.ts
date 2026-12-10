@@ -13,6 +13,7 @@ export const guild = {
   recruitmentNote: 'Open to all classes. Hooves optional.',
   discordLink: 'https://discord.gg/goatguild', // Update with your Discord
   raidSignupForm: 'https://discord.com/channels/1058475877941395506/1277720437396213852/1483660860252491799',
+  signupChannel: 'https://discord.com/channels/1058475877941395506/1277720437396213852', // #polls-and-signups
   nextRaidDate: '', // YYYY-MM-DD of the next retail raid; leave empty while retail is paused
 };
 
