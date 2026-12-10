@@ -1,7 +1,7 @@
 // The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase,
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
 // climbs the Hyjal ridge to Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
-// with glowing eyes; a kill puts the eyes out and plants a gold banner.
+// with glowing eyes; a kill puts the eyes out, plants a gold banner, and swaps in its own shape if we have one.
 
 import type { ForeverRaid } from '../data/foreverRaids';
 
@@ -107,6 +107,139 @@ const DRAGON = [
   '..........XX.XX.....XX..XXXX',
   '.........XXX.XX....XXX...XX.',
 ];
+
+// Named bosses. A boss's name is only known once a goat kills it, so these only ever appear as fallen
+// rock with a banner; whoever is still standing keeps one of the anonymous shapes above. Matched on a
+// word from the name, since guides spell some of them differently. Creature types are read off the
+// names and datamined spells, not confirmed art: fix a shape here when the real one turns out different.
+// At most 9 wide, so the banner still fits in the slot.
+const NAMED: [RegExp, string[]][] = [
+  [/chillhowl/, [ // wolf, sitting, snout up
+    '..X......',
+    '.XX......',
+    '.XEX.....',
+    '.XXX.....',
+    '.XXXX....',
+    '.XXXXX...',
+    'XXXXXXX..',
+    '.XXXXXXXX',
+    '.X.X.XX..',
+  ]],
+  [/tangleclaw|ancient of decay/, [ // treant
+    'X.X...X.X',
+    '.XX.X.XX.',
+    '..XXXXX..',
+    '...XXX...',
+    '..XEXEX..',
+    '..XXXXX..',
+    '.XXXXXXX.',
+    'X.XXXXX.X',
+    '..XX.XX..',
+    '.XX...XX.',
+  ]],
+  [/dreadspinner|khalith/, [ // spider
+    '...XXX...',
+    '..XXXXX..',
+    'X.XXXXX.X',
+    '.XXXXXXX.',
+    'X.XEXEX.X',
+    '.X.XXX.X.',
+    'X..X.X..X',
+    'X.......X',
+  ]],
+  [/well of sorrow/, [ // something rising out of a well
+    '...XXX...',
+    '..XEXEX..',
+    '...XXX...',
+    '....X....',
+    'XXXXXXXXX',
+    '.X.....X.',
+    '.XXXXXXX.',
+    '.XXXXXXX.',
+  ]],
+  [/amethrax/, [ // crystal giant
+    '.X.....X.',
+    'XX.XXX.XX',
+    'XXXXXXXXX',
+    '.XXEXEXX.',
+    '..XXXXX..',
+    '.XXXXXXX.',
+    'X.XXXXX.X',
+    '..XX.XX..',
+    '..XX.XX..',
+    '.XXX.XXX.',
+  ]],
+  [/ravus|darlissa|council/, [ // more than one of them
+    '.XXX.XXX.',
+    '.EXE.EXE.',
+    '.XXX.XXX.',
+    '..X...X..',
+    '.XXX.XXX.',
+    'XXXXXXXXX',
+    '.XXX.XXX.',
+    '.XXX.XXX.',
+    '.X.X.X.X.',
+  ]],
+  [/battalion/, [ // a rank of spears
+    '..X..X..X',
+    'XEXXEXXEX',
+    'XXXXXXXXX',
+    'XXXXXXXXX',
+    'X.XX.XX.X',
+    'X.XX.XX.X',
+  ]],
+  [/sylvestris|anara/, [ // night elf, ears up
+    'X.XXX.X',
+    '.XXXXX.',
+    '.XEXEX.',
+    '..XXX..',
+    '.XXXXX.',
+    'XXXXXXX',
+    '.XXXXX.',
+    '.XXXXX.',
+    'XXXXXXX',
+  ]],
+  [/kathris|haunted/, [ // ghost
+    '..XXX..',
+    '.XXXXX.',
+    '.XEXEX.',
+    '.XXXXX.',
+    'XXXXXXX',
+    'XXXXXXX',
+    '.XXXXX.',
+    'XX.X.XX',
+    'X..X..X',
+  ]],
+  [/minder/, [ // frozen in a block of ice
+    'XXXXXXXXX',
+    'X...X...X',
+    'X..XXX..X',
+    'X..EXE..X',
+    'X..XXX..X',
+    'X.XXXXX.X',
+    'X..XXX..X',
+    'X..X.X..X',
+    'XXXXXXXXX',
+  ]],
+  [/wild king/, [ // antlers
+    'X.X...X.X',
+    '.XX...XX.',
+    '..X...X..',
+    '..XXXXX..',
+    '..XEXEX..',
+    '...XXX...',
+    '.XXXXXXX.',
+    'XXXXXXXXX',
+    'X.XXXXX.X',
+    'X.XXXXX.X',
+    '..XX.XX..',
+    '.XXX.XXX.',
+  ]],
+];
+const namedMask = (raid: ForeverRaid, i: number) => {
+  const name = raid.bosses[i]?.name.toLowerCase();
+  return name ? NAMED.find(([re]) => re.test(name))?.[1] : undefined;
+};
 
 function sprite(mask: string[], left: number, floor: number, dead: boolean, eye: string, sil: string, k = 1) {
   const body: Px[] = [];
@@ -253,7 +386,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       slotX.push(sx);
       floors.push(f);
       scenery.push(...ground(sx, SLOT, f, VH));
-      const mask = SPRITES[i % SPRITES.length];
+      const mask = namedMask(raid, i) ?? SPRITES[i % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
     }
     scenery.push(...ground(x0 + W - 4, 4, f, VH));
@@ -271,7 +404,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       floors.push(f);
       scenery.push(...ground(sx, SLOT, f, VH, C.snow));
       if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
-      const mask = SPRITES[(i + 1) % SPRITES.length];
+      const mask = namedMask(raid, i) ?? SPRITES[(i + 1) % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
       // Snow settled on their heads
       const b = bosses.at(-1)!;
