@@ -46,8 +46,28 @@ const tally = [...tallyMap].map(([name, n]) => ({ name, n })).sort((a, b) => b.n
 const top = tally.slice(0, 10);
 const most = top[0]?.n ?? 0;
 
+// The current lockout as a row of Pacific days: gone, today, still to come. The reset morning isn't a day of
+// its own; it closes the row.
+const now = Date.now();
+const dayKey = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+const lockDays: { key: string; label: string; state: 'past' | 'today' | 'ahead' }[] = [];
+{
+  const endKey = dayKey(lockoutEnd(current));
+  const todayKey = dayKey(now);
+  for (let ms = lockoutStart(current); dayKey(ms) < endKey; ms += 86400000) {
+    const key = dayKey(ms);
+    if (lockDays.some(d => d.key === key)) continue;
+    lockDays.push({ key, label: pt(ms, { weekday: 'short' }), state: key < todayKey ? 'past' : key === todayKey ? 'today' : 'ahead' });
+  }
+}
+const dayOf = lockDays.findIndex(d => d.state === 'today') + 1;
+const hoursLeft = Math.max(0, Math.round((lockoutEnd(current) - now) / 3600000));
+const leftLabel = hoursLeft >= 48 ? `${Math.floor(hoursLeft / 24)} days left` : `${hoursLeft} ${hoursLeft === 1 ? 'hour' : 'hours'} left`;
+
 const headline = kills.length === 0
-  ? 'Nothing in the log yet. The bosses have the evening to themselves, for now.'
+  ? (now - Date.parse(RAIDS_OPEN) < 12 * 3600000 || dayOf === 0
+      ? 'Nothing in the log yet. The bosses have the evening to themselves, for now.'
+      : `Nothing in the log yet. Day ${dayOf} of lockout ${current}, and the bosses are still waiting.`)
   : [
       `${kills.length} ${kills.length === 1 ? 'boss' : 'bosses'} down, ${tally.length} ${tally.length === 1 ? 'goat' : 'goats'} with a kill.`,
       `The latest is ${kills[0].boss.name}, in ${kills[0].raid.name}.`,
@@ -73,10 +93,24 @@ const headline = kills.length === 0
       </div>
     </div>
 
+    <div class="mt-4" aria-label={`Lockout ${current}: ${leftLabel}, resets ${timeLabel(lockoutEnd(current))} PST`}>
+      <div class="flex items-baseline justify-between gap-3 mb-1.5">
+        <span class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon">Lockout {current}</span>
+        <span class="text-xs text-gray-400 tabular-nums">{leftLabel}, resets {timeLabel(lockoutEnd(current))} PST</span>
+      </div>
+      <ol class="grid gap-[3px]" style={`grid-template-columns: repeat(${lockDays.length}, minmax(0, 1fr))`} aria-hidden="true">
+        {lockDays.map(d => (
+          <li>
+            <div class={`h-2 ${d.state === 'past' ? 'bg-goat-gold-dark' : d.state === 'today' ? 'bg-goat-gold' : 'bg-midnight-600'}`}></div>
+            <div class={`font-pixel text-[9px] uppercase mt-1 text-center ${d.state === 'today' ? 'text-goat-gold' : 'text-gray-500'}`}>{d.label}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
     {kills.length === 0 ? (
       <p class="text-xs text-gray-500 mt-4">
         Kills show up here after the next sync that finds them, with the date of the herd's first and everyone who has it.
-        Lockout 1 runs to {timeLabel(FIRST_RESET)} PST.
       </p>
     ) : (
       <div class="grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-6 mt-5">
