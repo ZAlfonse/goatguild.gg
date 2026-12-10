@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T01:17:23.458Z",
+  "updatedAt": "2026-12-10T02:17:21.213Z",
   "maxLevel": 60,
   "members": [
     {
@@ -82,13 +82,13 @@
     {
       "name": "Bloolust Jadebreaker",
       "slug": "bloolust-jadebreaker",
-      "level": 56,
+      "level": 57,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-09T07:44:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-07T04:17:21.957Z"
+      "lastLevelUp": "2026-12-10T02:17:21.213Z"
     },
     {
       "name": "Bone Danger",
@@ -249,7 +249,7 @@
       "level": 29,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-09T19:37:42.000Z",
+      "lastLogin": "2026-12-10T02:09:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-01T08:17:21.625Z"
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 16,
+      "level": 18,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-09T19:34:49.000Z",
+      "lastLogin": "2026-12-10T01:59:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-09T15:57:04.000Z"
+      "lastLevelUp": "2026-12-10T01:59:25.000Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -348,7 +348,7 @@
       "level": 42,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-09T03:33:14.000Z",
+      "lastLogin": "2026-12-10T01:52:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T03:34:41.000Z"
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 50,
+      "level": 51,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-09T18:30:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-09T20:17:25.086Z"
+      "lastLevelUp": "2026-12-10T02:17:21.213Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -496,13 +496,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 42,
+      "level": 43,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-10T00:16:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-09T04:17:20.945Z"
+      "lastLevelUp": "2026-12-10T02:17:21.213Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -558,6 +558,44 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-10T02:17:21.213Z",
+      "approx": true,
+      "after": "2026-12-10T01:17:23.458Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "from": 56,
+      "to": 57
+    },
+    {
+      "type": "level",
+      "at": "2026-12-10T02:17:21.213Z",
+      "approx": true,
+      "after": "2026-12-10T01:17:23.458Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 50,
+      "to": 51
+    },
+    {
+      "type": "level",
+      "at": "2026-12-10T02:17:21.213Z",
+      "approx": true,
+      "after": "2026-12-10T01:17:23.458Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 42,
+      "to": 43
+    },
+    {
+      "type": "level",
+      "at": "2026-12-10T01:59:25.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 16,
+      "to": 18
+    },
     {
       "type": "level",
       "at": "2026-12-09T20:17:25.086Z",
@@ -2878,43 +2916,6 @@
       "classId": 9,
       "from": 27,
       "to": 28
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-03T14:50:00.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "achievement": "Novice Spelunker"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-03T08:17:24.085Z",
-      "approx": true,
-      "after": "2026-12-03T07:17:20.062Z",
-      "name": "Mako Blade",
-      "classId": 4,
-      "from": 32,
-      "to": 33
-    },
-    {
-      "type": "level",
-      "at": "2026-12-03T08:17:24.085Z",
-      "approx": true,
-      "after": "2026-12-03T07:17:20.062Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 48,
-      "to": 49
-    },
-    {
-      "type": "level",
-      "at": "2026-12-03T04:17:18.997Z",
-      "approx": true,
-      "after": "2026-12-03T03:17:18.014Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 44,
-      "to": 45
     }
   ],
   "explored": [
@@ -4655,7 +4656,7 @@
       "Mako Blade": 39,
       "Zet Blade": 60,
       "Lia Valentine": 60,
-      "Bloolust Jadebreaker": 56,
+      "Bloolust Jadebreaker": 57,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
@@ -4673,7 +4674,7 @@
       "Kerry Goldhand": 29,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 16,
+      "Tommy Masala": 18,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 52,
       "Blump Trickel": 28,
@@ -4687,13 +4688,13 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 50,
+      "Dunka Dunka": 51,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 13,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 16,
-      "Ketchup Tom": 42,
+      "Ketchup Tom": 43,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Mully Mindbend": 8,
