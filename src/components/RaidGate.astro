@@ -12,7 +12,7 @@ import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
-import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS } from '../data/foreverRaids';
+import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
 const ANNOUNCED = '2026-12-03';
@@ -123,9 +123,21 @@ const bossLabel = (b: Boss) => {
     const k = boss.killers.length;
     return `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}. ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
   }
-  const which = raid.totalBosses === 1 ? raid.name : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}`;
-  return open ? `${which}. Still standing.` : `${which}. Behind the gate until Dec 9.`;
+  const which = raid.totalBosses === 1 ? raid.name : b.name ? `${b.name}, ${raid.name}` : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}. Not named yet`;
+  return open ? `${which}. ${b.frontier ? 'Next up.' : 'Still standing.'}` : `${which}. Behind the gate until Dec 9.`;
 };
+// Under the scene: who is in each numbered slot of the raid on show.
+const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
+  const raid = foreverRaids.find(r => r.key === b.raid)!;
+  const kill = raid.bosses[b.index];
+  return {
+    n: b.index + 1,
+    name: b.name,
+    dead: b.dead,
+    frontier: b.frontier,
+    note: kill ? short(ptDay(Date.parse(kill.firstKill))) : b.frontier ? 'next' : '',
+  };
+});
 // The raid on show first: once open, the first one not cleared.
 const selected = (open && foreverRaids.find(x => x.bosses.length < x.totalBosses)?.key) || foreverRaids[0].key;
 const panelVW = Object.fromEntries(scene.panels.map(p => [p.key, p.VW]));
@@ -248,9 +260,20 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
                 <g data-frontier={b.frontier ? '' : undefined}>
                   <title>{bossLabel(b)}</title>
                   <rect x={b.hit.x} y={b.hit.y} width={b.hit.w} height={b.hit.h} fill="transparent" />
+                  {b.aura.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class="raid-aura" />)}
+                  {b.props.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
                   {b.body.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
-                  {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class="raid-eye" style={`animation-delay: ${b.delay}s`} />)}
+                  {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class={b.frontier ? 'raid-loom' : 'raid-eye'} style={`animation-delay: ${b.delay}s`} />)}
+                  {b.anim.map(a => (
+                    <g class={`raid-${a.kind}`} style={`animation-delay: ${a.delay}s${a.fall ? `; --fall: ${a.fall}px` : ''}`}>
+                      {a.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                    </g>
+                  ))}
                   {b.banner.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                  {b.label && (
+                    <text x={b.label.x} y={b.label.y} text-anchor="middle" font-family="Silkscreen" font-size="4"
+                      fill={b.dead ? '#B5850A' : b.frontier ? '#9aa3c7' : '#3a4470'}>{b.index + 1}</text>
+                  )}
                 </g>
               ))}
               {p.fires.map(fi => (
@@ -294,6 +317,27 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
         </svg>
       </div>
 
+      {open && foreverRaids.filter(raid => raid.totalBosses > 1).map(raid => (
+        <div data-raid-roster={raid.key} hidden={raid.key !== selected} class="mb-5">
+          <ol class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs mb-2">
+              {rosterRows(raid.key).map(row => (
+                <li class="flex items-baseline gap-1.5 min-w-0">
+                  <span class={`tabular-nums w-4 shrink-0 text-right ${row.dead ? 'text-goat-gold-dark' : 'text-gray-500'}`}>{row.n}</span>
+                  <span class="inline-block w-1.5 h-1.5 shrink-0 self-center" aria-hidden="true"
+                    style={`background: ${row.dead ? '#FFC20E' : row.name ? RAID_HUE[raid.key] : '#2d3559'}`}></span>
+                  <span class={`truncate ${row.dead ? 'text-gray-500 line-through decoration-goat-gold-dark' : row.name ? (row.frontier ? 'text-gray-100' : 'text-gray-300') : 'text-gray-600'}`}>
+                    {row.name ?? 'Not named yet'}
+                  </span>
+                  {row.note && <span class="text-[11px] text-gray-500 shrink-0">{row.note}</span>}
+                </li>
+              ))}
+          </ol>
+          <p class="text-[11px] text-gray-500">
+              {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>.
+              Kills come first, in the order the herd got them. The rest follow the order of the post, which may not be the way in.
+            </p>
+        </div>
+      ))}
       {open ? (
         <>
           <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bosses down</p>
@@ -452,6 +496,7 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
           svg.setAttribute('width', String(vw * 3));
         } else p.setAttribute('display', 'none');
       });
+      root.querySelectorAll<HTMLElement>('[data-raid-roster]').forEach(el => (el.hidden = el.dataset.raidRoster !== key));
     };
     tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.raidTab!)));
     focus();
@@ -513,11 +558,44 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
     78% { transform: translateY(-3px); }
     86% { transform: translateY(-1px); }
   }
+  /* The next boss standing: eyes that don't blink, slowly brightening. */
+  .raid-loom { animation: raid-loom 3.2s ease-in-out infinite alternate; }
+  @keyframes raid-loom {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+  /* Barrow Deeps encounters: Arrax on its thread, totem tips and geodes, tears into the well, a small blizzard. */
+  .raid-bob { animation: raid-bob 4s steps(1, end) infinite; }
+  @keyframes raid-bob {
+    0%, 100% { transform: translateY(0); }
+    25%, 75% { transform: translateY(1px); }
+    50% { transform: translateY(2px); }
+  }
+  .raid-pulse { animation: raid-pulse 2.6s steps(2, end) infinite alternate; }
+  @keyframes raid-pulse {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+  .raid-drip { opacity: 0; animation: raid-drip 4.8s ease-in infinite; }
+  @keyframes raid-drip {
+    0% { opacity: 1; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(0); }
+    60% { opacity: 1; transform: translateY(var(--fall)); }
+    61%, 100% { opacity: 0; transform: translateY(var(--fall)); }
+  }
+  .raid-flurry { opacity: 0; animation: raid-flurry 3.6s linear infinite; }
+  @keyframes raid-flurry {
+    0% { opacity: 0; transform: translate(0, 0); }
+    15% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(-3px, 18px); }
+  }
   /* The raid on show */
   [data-raid-tab][aria-selected='true'] { box-shadow: inset 0 0 0 2px #FFC20E; }
   [data-raid-tab]:focus-visible { outline: 2px solid #FFC20E; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    .raid-eye, .raid-snow, .raid-fire, .raid-goat { animation: none; }
+    .raid-eye, .raid-snow, .raid-fire, .raid-goat, .raid-loom, .raid-bob, .raid-pulse { animation: none; }
+    .raid-drip { animation: none; opacity: 1; }
+    .raid-flurry { animation: none; opacity: 0.6; }
     .raid-ember { animation: none; opacity: 0; }
   }
 </style>

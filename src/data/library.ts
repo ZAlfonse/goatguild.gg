@@ -64,6 +64,7 @@ const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wo
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
+const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
 const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040' };
 const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
 const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
@@ -248,11 +249,12 @@ export const tomes: Tome[] = [
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",
-    text: "Each totem gets worse the longer it stands: the fire totem's raid-wide Flame Nova grows 20% per cast for up to a minute, and the earth totem adds an Earthen Rumbler every 5 seconds after the first four. Breaking the wind totem resets his stacking attack speed, and his Chain Lightning jumps to up to five players, so nobody stands together.",
+    text: "Each totem gets worse the longer it stands: the fire totem's raid-wide Flame Nova grows 20% per cast for up to a minute, and the earth totem adds an Earthen Rumbler every 5 seconds after the first four. Breaking the wind totem resets his stacking attack speed, and his Chain Lightning jumps to up to five players, so nobody stands together. Since Dec 10 all four totems have 20% less health, so the swap costs less than it did on opening night.",
     standing: 'datamined',
-    sources: [{ label: 'Umbral Market: Elder Tangleclaw (client build 1.60.1)', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/elder-tangleclaw' }],
-    dated: '2026-12-09',
+    sources: [{ label: 'Umbral Market: Elder Tangleclaw (client build 1.60.1)', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/elder-tangleclaw' }, RAID_ADJ_DEC_10],
+    dated: '2026-12-10',
     added: '2026-12-10',
+    checked: '2026-12-11',
   },
   {
     id: 'bd-entrances',
@@ -290,11 +292,12 @@ export const tomes: Tome[] = [
     id: 'hs-anara',
     shelf: 'hyjal-summit',
     title: 'Spread out for Anara Chillwind',
-    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies.',
+    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you.',
     standing: 'datamined',
-    sources: [WFR_HS],
-    dated: '2026-11-30',
+    sources: [WFR_HS, RAID_ADJ_DEC_10],
+    dated: '2026-12-10',
     added: SEEDED,
+    checked: '2026-12-11',
   },
   {
     id: 'hs-windows',

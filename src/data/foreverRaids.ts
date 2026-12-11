@@ -1,5 +1,6 @@
-// WoW: Forever raids. Sizes and boss counts are from Blizzard's Dec 3 article; boss names are only
-// known once a goat kills one (generated/forever-raids.json, written by scripts/update-site-data.mjs).
+// WoW: Forever raids. Sizes and boss counts are from Blizzard's Dec 3 article. Boss names come from
+// Blizzard's Dec 10 raid adjustments (`named`) and from kills (generated/forever-raids.json, written by
+// scripts/update-site-data.mjs).
 
 export const RAIDS_OPEN = '2026-12-09T23:00:00Z'; // Dec 9, 3:00 pm PST
 
@@ -21,23 +22,35 @@ export interface ForeverRaid {
   totalBosses: number;
   bosses: RaidBoss[]; // killed only, in first-kill order
   // Expected boss names, from datamined achievement criteria (Dec 2026 guides). Not confirmed, and not
-  // the kill order. Only used to give standing bosses a shape in the scene; never shown as text.
+  // the kill order. Kept for reference only; the scene draws from `named`.
   roster: string[];
+  // Bosses Blizzard has named, in the order its post lists them (which may not be the order they're met).
+  // These get their own shape and a label in the scene; everything else stays a placeholder.
+  named: string[];
 }
+
+// Blizzard's raid adjustments, Dec 10: the first post to name the bosses.
+export const NAMED_SOURCE = {
+  label: 'Blizzard: raid adjustments, Dec 10',
+  url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356',
+};
 
 const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
   {
     key: 'barrow-deeps', name: 'Barrow Deeps', size: 10, totalBosses: 8,
     roster: ['Chillhowl', 'Elder Tangleclaw', 'Khalith the Dreadspinner', 'Well of Sorrow', 'Amethrax',
       "Del'lynar Songwood", 'Ravus and Darlissa', 'Sonya Darkhallow'],
+    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow'],
   },
   {
     key: 'hyjal-summit', name: 'Hyjal Summit', size: 20, totalBosses: 13,
     roster: ['Bandalar', 'Ancient of Decay', 'Time-Lost Battalion', 'Sylvestris Dusksong', 'Old Gloomlurker',
       'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
       'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
+    named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Elder Minderel', 'Ancient of Decay', 'Gharalis',
+      'Anara Chillwind', 'The Wild King'],
   },
-  { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'] },
+  { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'] },
 ];
 
 interface RaidsFile {

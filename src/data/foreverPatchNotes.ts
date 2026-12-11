@@ -23,12 +23,31 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
 const HOTFIXES_DEC_9 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040';
 const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
 const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040';
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-10',
+    title: 'Hotfixes, December 10',
+    date: '2026-12-10',
+    url: HOTFIXES_DEC_10,
+    all: [
+      { kind: 'nerf', text: 'Barrow Deeps and Hyjal Summit: all enemy melee damage reduced by 25%, with lower health and damage on most of the early and middle bosses. Onyxia is unchanged.' },
+      { kind: 'fix', text: 'The Draconic Infused Emblem is now unique-equipped.' },
+      { kind: 'buff', text: 'Warsong Gulch: capturing the flag awards 180 honor (was 80).' },
+      { kind: 'change', text: 'Blackrock Spire: Rend Blackhand, Pyroguard Emberseer, and Lord Valthalak are now elite, and the Chromatic Elite Guards respawn with General Drakkisath.' },
+    ],
+    classes: {
+      hunter: [
+        { kind: 'fix', text: 'Explosive Trap hits its targets consistently and triggers Entrapment.' },
+        { kind: 'fix', text: 'Several Hunters can each have an Explosive Trap or Frost Trap on the same target.' },
+      ],
+    },
+  },
   {
     id: 'hotfix-dec-9',
     title: 'Hotfixes, December 9',
