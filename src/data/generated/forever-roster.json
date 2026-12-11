@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T07:17:20.083Z",
+  "updatedAt": "2026-12-11T08:17:21.715Z",
   "maxLevel": 60,
   "members": [
     {
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 52,
+      "level": 53,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-11T03:43:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-10T06:17:20.386Z"
+      "lastLevelUp": "2026-12-11T08:17:21.715Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -528,13 +528,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 12,
+      "level": 14,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-11T07:05:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-11T04:17:21.030Z"
+      "lastLevelUp": "2026-12-11T08:17:21.715Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -556,9 +556,48 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-10T06:17:20.386Z"
+    },
+    {
+      "name": "Zen Undead",
+      "slug": "zen-undead",
+      "level": 5,
+      "classId": 5,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-11",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-11T08:17:21.715Z",
+      "approx": true,
+      "after": "2026-12-11T07:17:20.083Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 52,
+      "to": 53
+    },
+    {
+      "type": "level",
+      "at": "2026-12-11T08:17:21.715Z",
+      "approx": true,
+      "after": "2026-12-11T07:17:20.083Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 12,
+      "to": 14
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-11T08:17:21.715Z",
+      "approx": true,
+      "after": "2026-12-11T07:17:20.083Z",
+      "name": "Zen Undead",
+      "classId": 5,
+      "level": 5
+    },
     {
       "type": "gear",
       "at": "2026-12-11T06:21:59.000Z",
@@ -3025,36 +3064,6 @@
       "classId": 9,
       "from": 53,
       "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T03:58:40.532Z",
-      "approx": true,
-      "after": "2026-12-06T03:17:21.537Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 49,
-      "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T03:58:40.532Z",
-      "approx": true,
-      "after": "2026-12-06T03:17:21.537Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 39,
-      "to": 40
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T00:17:19.305Z",
-      "approx": true,
-      "after": "2026-12-05T23:17:22.243Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [
@@ -5128,7 +5137,7 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 52,
+      "Dunka Dunka": 53,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 14,
       "Yeti Wintermane": 12,
@@ -5137,9 +5146,10 @@
       "Ketchup Tom": 44,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 12,
+      "Mully Mindbend": 14,
       "Harvey Birdshaman": 6,
-      "Maya Hopf": 16
+      "Maya Hopf": 16,
+      "Zen Undead": 5
     }
   }
 }
