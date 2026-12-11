@@ -37,6 +37,12 @@ const SIL: Record<ForeverRaid['key'], string> = {
   'hyjal-summit': '#090b17',
   'onyxias-lair': '#080306', // black against the glow of her cave
 };
+// Around the next boss standing: a shade lighter than what's behind it.
+const AURA: Record<ForeverRaid['key'], string> = {
+  'barrow-deeps': '#1a2347',
+  'hyjal-summit': '#1d2547',
+  'onyxias-lair': '#1c0906',
+};
 export const RAID_HUE: Record<ForeverRaid['key'], string> = {
   'barrow-deeps': '#5E8C6A',
   'hyjal-summit': '#6F9BC4',
@@ -109,10 +115,11 @@ const DRAGON = [
 ];
 
 // Named bosses. A fallen boss takes the shape for its name. A standing one takes the shape of the next
-// name on the datamined roster that nobody has killed yet, so out-of-order kills never leave a shape in
-// the wrong slot. Matched on a word from the name, since guides spell some of them differently.
-// Creature types are read off the names and datamined spells, not confirmed art: fix a shape here when
-// the real one turns out different. At most 9 wide, so the banner still fits in the slot.
+// name Blizzard has given (`named` in foreverRaids.ts) that nobody has killed yet, so out-of-order kills
+// never leave a shape in the wrong slot. Bosses nobody has named stay placeholders. Matched on a word from
+// the name, since guides spell some of them differently. Creature types are read off the names and the
+// abilities in Blizzard's Dec 10 post, not confirmed art: fix a shape here when the real one turns out
+// different. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
   [/chillhowl/, [ // wolf, sitting, snout up
     '..X......',
@@ -241,12 +248,59 @@ const sameBoss = (a: string, b: string) => {
   const y = b.toLowerCase();
   return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
 };
-const namedMask = (raid: ForeverRaid, i: number) => {
+// Who stands in slot i: kills first, in first-kill order, then the named bosses still standing.
+const slotName = (raid: ForeverRaid, i: number): string | null => {
   const killed = raid.bosses;
-  const standing = raid.roster.filter(n => !killed.some(k => sameBoss(k.name, n)));
-  const name = (i < killed.length ? killed[i].name : standing[i - killed.length])?.toLowerCase();
-  return name ? NAMED.find(([re]) => re.test(name))?.[1] : undefined;
+  const standing = raid.named.filter(n => !killed.some(k => sameBoss(k.name, n)));
+  return (i < killed.length ? killed[i].name : standing[i - killed.length]) ?? null;
 };
+const maskFor = (name: string | null) => {
+  const n = name?.toLowerCase();
+  return n ? NAMED.find(([re]) => re.test(n))?.[1] : undefined;
+};
+
+// Barrow Deeps, from the Dec 10 post: what each named boss brings into its slot while it's standing.
+// Broodweaver Arrax hangs over Khalith, Elder Tangleclaw keeps his four totems, the Well of Sorrow
+// drips Corrupted Tears, Amethrax sits among geodes, and Chillhowl brings stalagmites and a blizzard.
+const TOTEM = { earth: '#9C5A3C', fire: '#FF7A1A', wind: '#d8e2f0', water: '#6F9BC4' };
+const ARRAX = ['X.X.X', '.EXE.', 'XXXXX', 'X.X.X'];
+type Anim = { px: Px[]; kind: 'drip' | 'pulse' | 'bob' | 'flurry'; delay: number; fall?: number };
+function encounter(name: string, sx: number, floor: number, ceiling: number, eye: string) {
+  const props: Px[] = [];
+  const anim: Anim[] = [];
+  const n = name.toLowerCase();
+  if (/chillhowl/.test(n)) {
+    props.push({ x: sx + 10, y: floor - 6, w: 1, h: 2, f: C.tread }, { x: sx + 9, y: floor - 4, w: 3, h: 4, f: C.tread });
+    props.push({ x: sx + 10, y: ceiling, w: 1, h: 3, f: C.hill });
+    [[1, 0], [4, 0.9], [7, 1.8], [10, 2.6], [2, 3.3], [6, 4.1]].forEach(([dx, d], k) =>
+      anim.push({ px: [{ x: sx + dx, y: ceiling + 2 + (k % 3) * 3, w: 1, h: 1, f: C.snow }], kind: 'flurry', delay: d }));
+  } else if (/khalith|dreadspinner/.test(n)) {
+    const top = floor - 17;
+    props.push({ x: sx + 4, y: ceiling, w: 1, h: top - ceiling, f: C.tread });
+    const px: Px[] = [];
+    ARRAX.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c !== '.') px.push({ x: sx + 2 + x, y: top + y, w: 1, h: 1, f: c === 'E' ? eye : SIL['barrow-deeps'] });
+    }));
+    anim.push({ px, kind: 'bob', delay: 0 });
+  } else if (/tangleclaw/.test(n)) {
+    // Two between his roots, two beside him; the tip of each is its element.
+    for (const [dx, h, f] of [[0, 2, TOTEM.earth], [4, 2, TOTEM.fire], [9, 3, TOTEM.wind], [11, 3, TOTEM.water]] as const) {
+      props.push({ x: sx + dx, y: floor - h, w: 1, h, f: C.treadHi });
+      anim.push({ px: [{ x: sx + dx, y: floor - h - 1, w: 1, h: 1, f }], kind: 'pulse', delay: dx * 0.4 });
+    }
+  } else if (/well of sorrow/.test(n)) {
+    for (const [dx, d] of [[2, 0], [6, 1.6], [4, 3.1]]) {
+      const y = ceiling + 1;
+      anim.push({ px: [{ x: sx + dx, y, w: 1, h: 1, f: '#4f7aa0' }], kind: 'drip', delay: d, fall: floor - 5 - y });
+    }
+  } else if (/amethrax/.test(n)) {
+    for (const [dx, d] of [[9, 0], [11, 1.2]]) {
+      props.push({ x: sx + dx - (dx === 9 ? 0 : 1), y: floor - 2, w: dx === 9 ? 2 : 1, h: 2, f: '#2b2a52' });
+      anim.push({ px: [{ x: sx + dx, y: floor - 3, w: 1, h: 1, f: eye }], kind: 'pulse', delay: d });
+    }
+  }
+  return { props, anim };
+}
 
 function sprite(mask: string[], left: number, floor: number, dead: boolean, eye: string, sil: string, k = 1) {
   const body: Px[] = [];
@@ -309,6 +363,11 @@ export interface DayStep {
 export interface BossSpot {
   raid: ForeverRaid['key'];
   index: number;
+  name: string | null; // a kill's name, or one Blizzard has given; null while it's a placeholder
+  aura: Px[]; // the next boss standing looms a little
+  props: Px[]; // bits of its encounter, standing only
+  anim: Anim[];
+  label: { x: number; y: number } | null; // where its slot number goes
   dead: boolean;
   frontier: boolean;
   hit: Px;
@@ -355,9 +414,23 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     const dead = i < raid.bosses.length;
     const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
     eyeDelay += 1.7;
+    const looms = open && i === frontier && raid.key !== 'onyxias-lair';
+    // A one-pixel glow that follows the outline of the next boss standing (every run of the shape,
+    // grown a pixel each way, drawn behind it).
+    const aura: Px[] = looms
+      ? [...sp.body, ...sp.eyes].flatMap(r => [
+          { x: r.x - k, y: r.y, w: r.w + 2 * k, h: r.h, f: AURA[raid.key] },
+          { x: r.x, y: r.y - k, w: r.w, h: r.h + 2 * k, f: AURA[raid.key] },
+        ]).filter(r => r.y + r.h <= floor)
+      : [];
     bosses.push({
       raid: raid.key,
       index: i,
+      name: slotName(raid, i),
+      aura,
+      props: [],
+      anim: [],
+      label: raid.totalBosses > 1 ? { x: left + Math.floor(sp.width / 2), y: floor + 8 } : null,
       dead,
       frontier: open && i === frontier,
       hit: { x: left - 1, y: Math.min(sp.top, floor - 11) - 1, w: sp.width + 6, h: floor - Math.min(sp.top, floor - 11) + 1, f: 'transparent' },
@@ -393,8 +466,15 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       slotX.push(sx);
       floors.push(f);
       scenery.push(...ground(sx, SLOT, f, VH));
-      const mask = namedMask(raid, i) ?? SPRITES[i % SPRITES.length];
+      const mask = maskFor(slotName(raid, i)) ?? SPRITES[i % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
+      const b = bosses.at(-1)!;
+      if (b.name && !b.dead) {
+        // The bottom of the stalactites over the middle of the slot
+        const k = sx - x0 + 4;
+        const ceiling = 8 + Math.floor((k / W) * 6);
+        Object.assign(b, encounter(b.name, sx, f, ceiling, EYE[raid.key]));
+      }
     }
     scenery.push(...ground(x0 + W - 4, 4, f, VH));
     herd = herdBefore(doorway, { x: slotX[n - 1], floor: f });
@@ -411,7 +491,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       floors.push(f);
       scenery.push(...ground(sx, SLOT, f, VH, C.snow));
       if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
-      const mask = namedMask(raid, i) ?? SPRITES[(i + 1) % SPRITES.length];
+      const mask = maskFor(slotName(raid, i)) ?? SPRITES[(i + 1) % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
       // Snow settled on their heads
       const b = bosses.at(-1)!;
