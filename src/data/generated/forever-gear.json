@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T00:17:20.170Z",
+  "updatedAt": "2026-12-11T01:17:20.741Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-10T21:17:20.314Z",
@@ -1403,23 +1403,23 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-10T23:17:22.286Z",
+      "checkedAt": "2026-12-11T01:17:20.741Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Marksmanship": 20,
-            "Survival": 31
+            "Beast Mastery": 16,
+            "Marksmanship": 10,
+            "Survival": 25
           }
         },
         {
           "active": false,
           "trees": {
-            "Beast Mastery": 16,
-            "Marksmanship": 10,
-            "Survival": 25
+            "Marksmanship": 20,
+            "Survival": 31
           }
         }
       ],
@@ -1500,11 +1500,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 287010,
-          "name": "Outrider's Gloves",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Stamina +3 and Armor +24"
+          "setId": 143,
+          "enchant": "Agility +7"
         },
         {
           "slot": "FINGER_1",
@@ -1544,11 +1545,18 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13285,
-          "name": "The Blackrock Slicer",
+          "id": 6622,
+          "name": "Sword of Zeal",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Agility +25"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Crusader"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 14024,
+          "name": "Frightalon",
+          "quality": "RARE",
+          "inv": "WEAPON"
         },
         {
           "slot": "RANGED",
@@ -1647,7 +1655,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 2,
           "pieces": [
             {
@@ -1658,7 +1666,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -1675,7 +1683,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-09",
         "have": 5,
-        "alt": 5,
+        "alt": 6,
         "total": 16,
         "slots": [
           {
@@ -1853,10 +1861,10 @@
                 "source": "Illyanna Ravenoak (Dire Maul)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 287010,
-              "name": "Outrider's Gloves",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -2044,9 +2052,9 @@
           },
           {
             "label": "Main hand",
-            "id": 13285,
-            "name": "The Blackrock Slicer",
-            "source": "Spirestone Battle Lord (Blackrock Spire)",
+            "id": 1728,
+            "name": "Teebu's Blazing Longsword",
+            "source": "Unknown",
             "alternatives": [
               {
                 "name": "Sword of Zeal",
@@ -2061,10 +2069,10 @@
                 "source": "Drop"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
-              "id": 13285,
-              "name": "The Blackrock Slicer",
+              "id": 6622,
+              "name": "Sword of Zeal",
               "quality": "RARE"
             }
           },
@@ -2650,7 +2658,8 @@
                 "bis": true,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13963,
@@ -3171,16 +3180,6 @@
             "slots": 1,
             "options": [
               {
-                "id": 13285,
-                "name": "The Blackrock Slicer",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Spirestone Battle Lord (Blackrock Spire)",
-                "icon": "inv_weapon_halberd_11",
-                "quality": "RARE",
-                "worn": true
-              },
-              {
                 "id": 1728,
                 "name": "Teebu's Blazing Longsword",
                 "rank": "BiS",
@@ -3199,13 +3198,23 @@
                 "quality": "RARE"
               },
               {
+                "id": 13285,
+                "name": "The Blackrock Slicer",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Spirestone Battle Lord (Blackrock Spire)",
+                "icon": "inv_weapon_halberd_11",
+                "quality": "RARE"
+              },
+              {
                 "id": 6622,
                 "name": "Sword of Zeal",
                 "rank": "Great",
                 "bis": false,
                 "source": "Drop",
                 "icon": "inv_sword_39",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12940,
@@ -10057,7 +10066,7 @@
       }
     },
     "Zet Blade": {
-      "checkedAt": "2026-12-10T22:17:18.921Z",
+      "checkedAt": "2026-12-11T01:17:20.741Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/207/3986127-avatar.jpg",
       "talents": [
@@ -10109,11 +10118,11 @@
         },
         {
           "slot": "CHEST",
-          "id": 12422,
-          "name": "Imperial Plate Chest",
-          "quality": "UNCOMMON",
+          "id": 14624,
+          "name": "Deathbone Chestplate",
+          "quality": "RARE",
           "inv": "CHEST",
-          "setId": 321
+          "setId": 124
         },
         {
           "slot": "WAIST",
@@ -10169,8 +10178,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
+          "id": 17774,
+          "name": "Mark of the Chosen",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -10290,72 +10299,53 @@
           ]
         },
         {
-          "id": 321,
-          "name": "Imperial Plate",
+          "id": 124,
+          "name": "Deathbone Guardian",
           "equipped": 1,
-          "total": 8,
+          "total": 5,
           "pieces": [
             {
-              "id": 12424,
-              "name": "Imperial Plate Belt",
-              "equipped": false
-            },
-            {
-              "id": 12426,
-              "name": "Imperial Plate Boots",
-              "equipped": false
-            },
-            {
-              "id": 12425,
-              "name": "Imperial Plate Bracers",
-              "equipped": false
-            },
-            {
-              "id": 12422,
-              "name": "Imperial Plate Chest",
+              "id": 14624,
+              "name": "Deathbone Chestplate",
               "equipped": true
             },
             {
-              "id": 12427,
-              "name": "Imperial Plate Helm",
+              "id": 14622,
+              "name": "Deathbone Gauntlets",
               "equipped": false
             },
             {
-              "id": 12429,
-              "name": "Imperial Plate Leggings",
+              "id": 14620,
+              "name": "Deathbone Girdle",
               "equipped": false
             },
             {
-              "id": 12428,
-              "name": "Imperial Plate Shoulders",
+              "id": 14623,
+              "name": "Deathbone Legguards",
               "equipped": false
             },
             {
-              "id": 250589,
-              "name": "Imperial Plate Gauntlets",
+              "id": 14621,
+              "name": "Deathbone Sabatons",
               "equipped": false
             }
           ],
           "bonuses": [
             {
               "count": 2,
-              "text": "Increased Defense +7."
+              "text": "Increased Defense +3."
             },
             {
               "count": 3,
-              "text": "Improves your chance to hit by 1.0%."
+              "text": "Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec."
             },
             {
               "count": 4,
-              "text": "Imperial discipline prevents your movement speed from being reduced below 80%."
+              "text": "+5 All Resistances."
             },
             {
               "count": 5,
-              "text": "+20 Strength."
-            },
-            {
-              "count": 6,
-              "text": "Improves your chance to get a critical strike by 1.0%."
+              "text": "Reduces the chance for your attacks to be dodged or parried by 2%."
             }
           ]
         },
@@ -10564,9 +10554,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12422,
-              "name": "Imperial Plate Chest",
-              "quality": "UNCOMMON"
+              "id": 14624,
+              "name": "Deathbone Chestplate",
+              "quality": "RARE"
             }
           },
           {
@@ -10772,8 +10762,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
+              "id": 17774,
+              "name": "Mark of the Chosen",
               "quality": "UNCOMMON"
             }
           },
@@ -16131,7 +16121,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-11T00:15:17.892Z",
+      "checkedAt": "2026-12-11T01:17:20.741Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16219,12 +16209,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 16724,
-          "name": "Lightforge Gauntlets",
+          "id": 13071,
+          "name": "Plated Fist of Hakoo",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 188,
-          "enchant": "Holy Damage +20"
+          "enchant": "Fishing +2"
         },
         {
           "slot": "FINGER_1",
@@ -16264,11 +16253,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 647,
-          "name": "Destiny",
-          "quality": "EPIC",
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
           "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "enchant": "Fishing Lure +100"
         },
         {
           "slot": "RANGED",
@@ -16322,7 +16311,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -16348,7 +16337,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16728,
@@ -16395,7 +16384,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-11-24",
-        "have": 2,
+        "have": 1,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -16576,8 +16565,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16724,
-              "name": "Lightforge Gauntlets",
+              "id": 13071,
+              "name": "Plated Fist of Hakoo",
               "quality": "RARE"
             }
           },
@@ -16782,11 +16771,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 647,
-              "name": "Destiny",
-              "quality": "EPIC"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -17956,8 +17945,7 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 9418,
@@ -18696,6 +18684,11 @@
       "ilvl": 1,
       "icon": "inv_shirt_red_01",
       "quality": "COMMON"
+    },
+    "14624": {
+      "ilvl": 61,
+      "icon": "inv_chest_chain_15",
+      "quality": "RARE"
     },
     "15056": {
       "ilvl": 57,
@@ -20024,6 +20017,16 @@
     }
   },
   "log": [
+    {
+      "name": "Zet Blade",
+      "classId": 1,
+      "id": 14624,
+      "item": "Deathbone Chestplate",
+      "quality": "RARE",
+      "slot": "CHEST",
+      "set": "Deathbone Guardian",
+      "at": "2026-12-11T00:59:46.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
@@ -22034,7 +22037,7 @@
         7
       ],
       "Mully Midrange": [
-        10,
+        11,
         5
       ],
       "Clo Vis": [
@@ -22066,8 +22069,8 @@
         3
       ],
       "Ten Zion": [
-        5,
-        2
+        4,
+        1
       ]
     }
   }

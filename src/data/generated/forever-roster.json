@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T00:17:20.170Z",
+  "updatedAt": "2026-12-11T01:17:20.741Z",
   "maxLevel": 60,
   "members": [
     {
@@ -63,7 +63,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-10T21:50:32.000Z",
+      "lastLogin": "2026-12-11T00:59:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T12:17:20.794Z"
@@ -172,7 +172,7 @@
       "level": 50,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-10T16:24:20.000Z",
+      "lastLogin": "2026-12-11T01:06:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-11T00:15:17.892Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-10T22:21:01.000Z",
+      "lastLogin": "2026-12-11T00:46:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-10T23:48:49.000Z",
+      "lastLogin": "2026-12-11T00:23:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -559,6 +559,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-11T00:59:46.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 14624,
+        "name": "Deathbone Chestplate",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Deathbone Guardian",
+        "equipped": 1,
+        "total": 5
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-11T00:15:17.892Z",
@@ -2991,14 +3007,6 @@
       "classId": 2,
       "from": 53,
       "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T05:14:36.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "from": 54,
-      "to": 55
     }
   ],
   "explored": [
