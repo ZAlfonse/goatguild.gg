@@ -1,9 +1,11 @@
 // The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase,
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
 // climbs the Hyjal ridge to Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
-// with glowing eyes; a kill puts the eyes out and plants a gold banner.
+// with glowing eyes; a kill puts the eyes out and plants a gold banner. Bosses stand in slot order
+// (bossSlots): the ones Blizzard has named first, in its order. Named Barrow Deeps bosses get touches
+// from their encounters in Blizzard's Dec 10 post, and the next one standing casts a shadow on the wall.
 
-import type { ForeverRaid } from '../data/foreverRaids';
+import { bossSlots, type BossSlot, type ForeverRaid } from '../data/foreverRaids';
 
 export type Px = { x: number; y: number; w: number; h: number; f: string };
 
@@ -108,9 +110,9 @@ const DRAGON = [
   '.........XXX.XX....XXX...XX.',
 ];
 
-// Named bosses. A fallen boss takes the shape for its name. A standing one takes the shape of the next
-// name on the datamined roster that nobody has killed yet, so out-of-order kills never leave a shape in
-// the wrong slot. Matched on a word from the name, since guides spell some of them differently.
+// Named bosses. A boss in a named slot (Blizzard's post, or a kill) takes the shape for its name. In a
+// raid Blizzard hasn't named, a standing one takes the shape of the next name on the datamined roster
+// that nobody has killed yet, so out-of-order kills never leave a shape in the wrong slot. Matched on a word from the name, since guides spell some of them differently.
 // Creature types are read off the names and datamined spells, not confirmed art: fix a shape here when
 // the real one turns out different. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
@@ -241,12 +243,90 @@ const sameBoss = (a: string, b: string) => {
   const y = b.toLowerCase();
   return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
 };
-const namedMask = (raid: ForeverRaid, i: number) => {
-  const killed = raid.bosses;
-  const standing = raid.roster.filter(n => !killed.some(k => sameBoss(k.name, n)));
-  const name = (i < killed.length ? killed[i].name : standing[i - killed.length])?.toLowerCase();
-  return name ? NAMED.find(([re]) => re.test(name))?.[1] : undefined;
+const namedMask = (raid: ForeverRaid, slots: BossSlot[], i: number) => {
+  let name = slots[i]?.name;
+  // A raid Blizzard hasn't named yet borrows shapes from the datamined roster, never its names.
+  if (!name && raid.named.length === 0) {
+    const killed = raid.bosses;
+    const standing = raid.roster.filter(n => !killed.some(k => sameBoss(k.name, n)));
+    name = standing[i - killed.length];
+  }
+  const key = name?.toLowerCase();
+  return key ? NAMED.find(([re]) => re.test(key))?.[1] : undefined;
 };
+
+// ---- Barrow Deeps: touches from the encounters (Blizzard, Dec 10) ----
+// Each named boss can take extra floor to its left (`width`) and draws its own props. Props are part of
+// the boss: they go dark with it. Particles (Chillhowl's Blizzard, the Well's Corrupted Tears) stop.
+const TOTEM_TIPS = ['#9C5A3C', '#FF7A1A', '#d8e2f0', '#4A90D9']; // Earth, Fire, Wind, Water
+const GEODE = '#262b55';
+interface Touch {
+  width: number;
+  props: (sx: number, floor: number, ceil: number) => { body: Px[]; lights: Px[] };
+  particles?: { fill: string; count: number; dx: number; w: number; dur: number; above: number };
+}
+const stalagmite = (x: number, floor: number, h: number): Px[] => [
+  { x: x + 1, y: floor - h, w: 1, h: h - 2, f: C.tread },
+  { x, y: floor - 2, w: 3, h: 2, f: C.tread },
+];
+const TOUCHES: [RegExp, Touch][] = [
+  [/chillhowl/, { // Stalagmite Upheaval, and a Blizzard in the cave
+    width: 5,
+    props: (sx, floor) => ({ body: [...stalagmite(sx, floor, 5), ...stalagmite(sx + 3, floor, 3)], lights: [] }),
+    particles: { fill: '#BFE3FF', count: 10, dx: 0, w: 17, dur: 3.2, above: 0 },
+  }],
+  [/khalith|dreadspinner/, { // Broodweaver Arrax, hanging over the fight
+    width: 0,
+    props: (sx, floor, ceil) => {
+      const y = floor - 19;
+      return {
+        body: [
+          { x: sx + 9, y: ceil, w: 1, h: y - ceil, f: C.tread },
+          { x: sx + 8, y, w: 3, h: 2, f: SIL['barrow-deeps'] },
+          { x: sx + 7, y: y + 1, w: 1, h: 2, f: SIL['barrow-deeps'] },
+          { x: sx + 11, y: y + 1, w: 1, h: 2, f: SIL['barrow-deeps'] },
+        ],
+        lights: [{ x: sx + 8, y: y + 2, w: 1, h: 1, f: '' }, { x: sx + 10, y: y + 2, w: 1, h: 1, f: '' }],
+      };
+    },
+  }],
+  [/amethrax/, { // Geode Pulse: crystals in the floor, each with a glint
+    width: 5,
+    props: (sx, floor) => ({
+      body: [
+        { x: sx + 1, y: floor - 4, w: 1, h: 4, f: GEODE }, { x: sx, y: floor - 2, w: 3, h: 2, f: GEODE },
+        { x: sx + 3, y: floor - 2, w: 1, h: 2, f: GEODE },
+      ],
+      lights: [{ x: sx + 1, y: floor - 4, w: 1, h: 1, f: '' }, { x: sx + 3, y: floor - 2, w: 1, h: 1, f: '' }],
+    }),
+  }],
+  [/tangleclaw/, { // Earth, Fire, Wind, and Water totems
+    width: 8,
+    props: (sx, floor) => ({
+      body: TOTEM_TIPS.map((_, k) => ({ x: sx + 1 + k * 2, y: floor - 4 - (k % 2), w: 1, h: 4 + (k % 2), f: SIL['barrow-deeps'] })),
+      lights: TOTEM_TIPS.map((f, k) => ({ x: sx + 1 + k * 2, y: floor - 5 - (k % 2), w: 1, h: 1, f })),
+    }),
+  }],
+  [/well of sorrow/, { // Corrupted Tears, falling into it
+    width: 0,
+    props: () => ({ body: [], lights: [] }),
+    particles: { fill: '#5E8C6A', count: 6, dx: 2, w: 5, dur: 4.5, above: 4 },
+  }],
+];
+
+// The far end of the Deeps: the cell that held Illidan for 10,000 years (Blizzard's raid overview).
+// One bar is gone.
+const PRISON_W = 18;
+function prison(x: number, floor: number): Px[] {
+  const top = floor - 15;
+  const px: Px[] = [{ x: x + 2, y: top, w: 14, h: 2, f: C.tread }];
+  for (const bx of [2, 5, 8, 14]) px.push({ x: x + bx, y: top + 2, w: 1, h: 13, f: C.tread });
+  px.push({ x: x + 11, y: top + 2, w: 1, h: 3, f: C.tread }, { x: x + 11, y: floor - 2, w: 1, h: 2, f: C.tread });
+  // A chain from the beam, and the open shackle at the end of it
+  for (let k = 0; k < 6; k += 2) px.push({ x: x + 6, y: top + 2 + k, w: 1, h: 1, f: C.treadHi });
+  px.push({ x: x + 6, y: top + 8, w: 2, h: 1, f: C.treadHi }, { x: x + 7, y: top + 9, w: 1, h: 1, f: C.treadHi });
+  return px;
+}
 
 function sprite(mask: string[], left: number, floor: number, dead: boolean, eye: string, sil: string, k = 1) {
   const body: Px[] = [];
@@ -297,7 +377,8 @@ const rand = (seed: number) => {
   };
 };
 
-export interface Particle { x: number; y: number; dur: number; delay: number; drift: number }
+// `end`: where it stops falling (the floor, or the rim of a well); the bottom of the scene by default.
+export interface Particle { x: number; y: number; dur: number; delay: number; drift: number; fill?: string; end?: number }
 
 export interface DayStep {
   d: string;
@@ -309,6 +390,7 @@ export interface DayStep {
 export interface BossSpot {
   raid: ForeverRaid['key'];
   index: number;
+  name: string | null; // null: not named yet
   dead: boolean;
   frontier: boolean;
   hit: Px;
@@ -316,6 +398,7 @@ export interface BossSpot {
   eyes: Px[];
   delay: number; // seconds, so the eyes don't all blink together
   banner: Px[];
+  shadow: Px[]; // the next boss standing, cast large on the wall behind
 }
 // Where the goats at the cap stand: x of the herd's left edge and the floor under their hooves.
 export type HerdSpot = { x: number; floor: number };
@@ -330,6 +413,7 @@ export interface RaidPanel {
   fires: { px: Px[]; delay: number }[];
   embers: Particle[];
   herd: HerdSpot | null;
+  landmarks: { title: string; px: Px[] }[];
 }
 
 const VH = 64;
@@ -345,19 +429,22 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const snow: Particle[] = [];
   const fires: { px: Px[]; delay: number }[] = [];
   const embers: Particle[] = [];
+  const landmarks: { title: string; px: Px[] }[] = [];
   let snowClip: Px | null = null;
   let eyeDelay = 0;
-  const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
+  const slots = bossSlots(raid);
+  const frontier = slots.findIndex(s => !s.kill); // -1: cleared
   const floors: number[] = []; // floor under each boss slot
   const slotX: number[] = [];
 
   const addBoss = (i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
-    const dead = i < raid.bosses.length;
+    const dead = !!slots[i]?.kill;
     const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
     eyeDelay += 1.7;
     bosses.push({
       raid: raid.key,
       index: i,
+      name: slots[i]?.name ?? null,
       dead,
       frontier: open && i === frontier,
       hit: { x: left - 1, y: Math.min(sp.top, floor - 11) - 1, w: sp.width + 6, h: floor - Math.min(sp.top, floor - 11) + 1, f: 'transparent' },
@@ -365,6 +452,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       eyes: sp.eyes,
       delay: Math.round((eyeDelay % 7) * 10) / 10,
       banner: dead ? banner(bx, floor) : [],
+      shadow: [],
     });
   };
   // The herd waits one slot short of the next boss standing; at the start, on the landing.
@@ -376,9 +464,16 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const doorway: HerdSpot = { x: x0 - 22, floor: GATE_FLOOR }; // inside the gate's arch
 
   if (raid.key === 'barrow-deeps') {
-    // A cavern, sloping down, under a ceiling of stalactites that drops the deeper it goes
+    // A cavern, sloping down, under a ceiling of stalactites that drops the deeper it goes, to the old
+    // prison at the far end
     const n = raid.totalBosses;
-    const W = 6 + n * SLOT + 4;
+    const touch = (i: number) => {
+      const name = slots[i]?.name?.toLowerCase();
+      return name ? TOUCHES.find(([re]) => re.test(name))?.[1] : undefined;
+    };
+    const widths = slots.map((_, i) => SLOT + (touch(i)?.width ?? 0));
+    const W = 6 + widths.reduce((a, b) => a + b, 0) + PRISON_W + 2;
+    const ceilAt = (k: number) => 8 + Math.floor((k / W) * 6) + 3; // a little under the stalactite base
     back.push({ x: x0, y: 0, w: W, h: VH, f: C.cave });
     for (let k = 0; k < W; k += 2) {
       const base = 8 + Math.floor((k / W) * 6);
@@ -386,17 +481,44 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       scenery.push({ x: x0 + k, y: 0, w: 2, h: base + (drip > 2 ? drip - 1 : 0), f: C.hill });
     }
     scenery.push(...ground(x0, 6, GATE_FLOOR, VH));
+    const r = rand(31);
     let f = GATE_FLOOR;
+    let sx = x0 + 6;
     for (let i = 0; i < n; i++) {
-      const sx = x0 + 6 + i * SLOT;
+      const t = touch(i);
+      const extra = t?.width ?? 0;
       f = GATE_FLOOR + Math.round(1.5 * (i + 1));
       slotX.push(sx);
       floors.push(f);
-      scenery.push(...ground(sx, SLOT, f, VH));
-      const mask = namedMask(raid, i) ?? SPRITES[i % SPRITES.length];
-      addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
+      scenery.push(...ground(sx, widths[i], f, VH));
+      const mask = namedMask(raid, slots, i) ?? SPRITES[i % SPRITES.length];
+      const left = sx + extra + Math.floor((SLOT - mask[0].length) / 2) - 1;
+      addBoss(i, mask, left, f, sx + extra + SLOT - 3);
+      const b = bosses.at(-1)!;
+      if (t) {
+        const { body, lights } = t.props(sx, f, ceilAt(sx - x0));
+        b.body.unshift(...body.map(p => (b.dead ? { ...p, f: C.silDead } : p)));
+        if (b.dead) b.body.push(...lights.map(p => ({ ...p, f: C.silDead })));
+        else b.eyes.push(...lights.map(p => ({ ...p, f: p.f || EYE[raid.key] })));
+        if (t.particles && !b.dead) {
+          const q = t.particles;
+          for (let k = 0; k < q.count; k++) {
+            const end = f - q.above;
+            snow.push({ x: sx + q.dx + Math.floor(r() * q.w), y: Math.floor(r() * end), end, dur: q.dur + Math.round(r() * 20) / 10, delay: -Math.round(r() * 60) / 10, drift: Math.round(r() * 2) - 1, fill: q.fill });
+          }
+        }
+      }
+      // The next boss standing looms: the same shape at twice the size, faint on the wall behind
+      if (open && i === frontier) {
+        const big = sprite(mask, left + Math.floor(mask[0].length / 2) - mask[0].length, f, false, '', '#0d1121', 2);
+        b.shadow = [...big.body, ...big.eyes.map(p => ({ ...p, f: '#0d1121' }))];
+      }
+      sx += widths[i];
     }
-    scenery.push(...ground(x0 + W - 4, 4, f, VH));
+    const px = sx;
+    scenery.push(...ground(px, PRISON_W + 2, f, VH));
+    landmarks.push({ title: "The old prison. Its last tenant left some time ago.", px: prison(px, f) });
+    if (snow.length) snowClip = { x: x0, y: 0, w: W, h: VH, f: 'none' };
     herd = herdBefore(doorway, { x: slotX[n - 1], floor: f });
     VW = x0 + W;
   } else if (raid.key === 'hyjal-summit') {
@@ -411,7 +533,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       floors.push(f);
       scenery.push(...ground(sx, SLOT, f, VH, C.snow));
       if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
-      const mask = namedMask(raid, i) ?? SPRITES[(i + 1) % SPRITES.length];
+      const mask = namedMask(raid, slots, i) ?? SPRITES[(i + 1) % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
       // Snow settled on their heads
       const b = bosses.at(-1)!;
@@ -487,7 +609,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     VW = end;
   }
 
-  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null, landmarks };
 }
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {
