@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T02:17:21.038Z",
+  "updatedAt": "2026-12-11T03:17:22.557Z",
   "maxLevel": 60,
   "members": [
     {
@@ -52,7 +52,7 @@
       "level": 39,
       "classId": 4,
       "rank": 3,
-      "lastLogin": "2026-12-09T02:13:04.000Z",
+      "lastLogin": "2026-12-11T03:10:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-09T04:17:20.945Z"
@@ -63,7 +63,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-11T00:59:46.000Z",
+      "lastLogin": "2026-12-11T02:35:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T12:17:20.794Z"
@@ -140,7 +140,7 @@
       "level": 58,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-10T03:55:43.000Z",
+      "lastLogin": "2026-12-11T02:43:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-09T04:17:20.945Z"
@@ -304,7 +304,7 @@
       "level": 53,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-10T14:35:41.000Z",
+      "lastLogin": "2026-12-11T03:00:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T16:17:55.829Z"
@@ -348,7 +348,7 @@
       "level": 42,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-11T02:10:54.000Z",
+      "lastLogin": "2026-12-11T02:53:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-07T03:34:41.000Z"
@@ -559,6 +559,53 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-11T02:35:00.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 13944,
+        "name": "Tombstone Breastplate",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 7,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-11T02:35:00.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 226864,
+        "name": "Belt of Heroism",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Battlegear of Heroism",
+        "equipped": 2,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-11T02:35:00.000Z",
+      "name": "Zet Blade",
+      "classId": 1,
+      "item": {
+        "id": 226863,
+        "name": "Bracers of Heroism",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Battlegear of Heroism",
+        "equipped": 2,
+        "total": 8
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-11T00:59:46.000Z",
@@ -2977,36 +3024,6 @@
       "classId": 11,
       "from": 54,
       "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T05:17:27.043Z",
-      "approx": true,
-      "after": "2026-12-05T04:24:52.184Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 52,
-      "to": 53
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T05:17:27.043Z",
-      "approx": true,
-      "after": "2026-12-05T04:24:52.184Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "from": 58,
-      "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T05:17:27.043Z",
-      "approx": true,
-      "after": "2026-12-05T04:24:52.184Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 53,
-      "to": 54
     }
   ],
   "explored": [
