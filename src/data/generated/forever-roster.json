@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T23:17:22.286Z",
+  "updatedAt": "2026-12-11T00:15:17.892Z",
   "maxLevel": 60,
   "members": [
     {
@@ -82,13 +82,13 @@
     {
       "name": "Bloolust Jadebreaker",
       "slug": "bloolust-jadebreaker",
-      "level": 57,
+      "level": 58,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-10T21:53:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-10T02:17:21.213Z"
+      "lastLevelUp": "2026-12-11T00:15:17.892Z"
     },
     {
       "name": "Bone Danger",
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 49,
+      "level": 50,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-10T16:24:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-05T01:17:24.680Z"
+      "lastLevelUp": "2026-12-11T00:15:17.892Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-10T19:50:52.000Z",
+      "lastLogin": "2026-12-10T23:48:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -559,6 +559,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-11T00:15:17.892Z",
+      "approx": true,
+      "after": "2026-12-10T23:17:22.286Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "from": 57,
+      "to": 58
+    },
+    {
+      "type": "level",
+      "at": "2026-12-11T00:15:17.892Z",
+      "approx": true,
+      "after": "2026-12-10T23:17:22.286Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 49,
+      "to": 50
+    },
     {
       "type": "gear",
       "at": "2026-12-10T22:24:59.000Z",
@@ -2979,22 +2999,6 @@
       "classId": 7,
       "from": 54,
       "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T04:43:54.000Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 37,
-      "to": 38
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T04:31:20.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 47,
-      "to": 48
     }
   ],
   "explored": [
@@ -4968,7 +4972,7 @@
       "Mako Blade": 39,
       "Zet Blade": 60,
       "Lia Valentine": 60,
-      "Bloolust Jadebreaker": 57,
+      "Bloolust Jadebreaker": 58,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
@@ -4976,7 +4980,7 @@
       "Krazykiller Forever": 58,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 49,
+      "Alder Stormhide": 50,
       "Zari Spiritwalker": 10,
       "Gar Jon": 53,
       "Oom Athurman": 60,

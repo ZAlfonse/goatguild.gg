@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T23:17:22.286Z",
+  "updatedAt": "2026-12-11T00:15:17.892Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-10T21:17:20.314Z",
@@ -16131,7 +16131,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-10T20:17:21.240Z",
+      "checkedAt": "2026-12-11T00:15:17.892Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16264,10 +16264,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -16394,7 +16395,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-11-24",
-        "have": 1,
+        "have": 2,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -16781,11 +16782,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -17955,7 +17956,8 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -22064,8 +22066,8 @@
         3
       ],
       "Ten Zion": [
-        4,
-        1
+        5,
+        2
       ]
     }
   }
