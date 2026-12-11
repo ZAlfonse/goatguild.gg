@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:17:19.978Z",
+  "updatedAt": "2026-12-11T06:17:21.394Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-10T21:17:20.314Z",
@@ -1403,7 +1403,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-11T02:17:21.038Z",
+      "checkedAt": "2026-12-11T06:17:21.394Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -16596,7 +16596,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-11T01:17:20.741Z",
+      "checkedAt": "2026-12-11T06:17:21.394Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16619,10 +16619,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 16727,
+          "name": "Lightforge Helm",
+          "quality": "RARE",
+          "inv": "HEAD",
+          "setId": 188
         },
         {
           "slot": "NECK",
@@ -16684,11 +16685,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -16713,9 +16715,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 13209,
+          "name": "Seal of the Dawn",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -16728,11 +16730,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -16786,7 +16788,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 2,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
@@ -16812,7 +16814,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -16827,7 +16829,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -16859,8 +16861,8 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-11-24",
-        "have": 1,
-        "alt": 3,
+        "have": 2,
+        "alt": 2,
         "total": 16,
         "slots": [
           {
@@ -16884,9 +16886,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 16727,
+              "name": "Lightforge Helm",
+              "quality": "RARE"
             }
           },
           {
@@ -17040,8 +17042,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -17220,11 +17222,11 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "RARE"
             }
           },
           {
@@ -17246,11 +17248,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -18395,8 +18397,7 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_rune_07",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 270225,
@@ -18420,7 +18421,8 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -22712,7 +22714,7 @@
       ],
       "Ten Zion": [
         4,
-        1
+        2
       ]
     }
   }
