@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T19:17:22.677Z",
+  "updatedAt": "2026-12-11T20:17:20.878Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 58,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-11T08:26:01.000Z",
+      "lastLogin": "2026-12-11T19:25:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-11T00:15:17.892Z"
@@ -566,9 +566,28 @@
       "lastLogin": null,
       "firstSeen": "2026-12-11",
       "lastLevelUp": null
+    },
+    {
+      "name": "Chieph Damage",
+      "slug": "chieph-damage",
+      "level": 9,
+      "classId": 8,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-11",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "joined",
+      "at": "2026-12-11T20:17:20.878Z",
+      "approx": true,
+      "after": "2026-12-11T19:17:22.677Z",
+      "name": "Chieph Damage",
+      "classId": 8,
+      "level": 9
+    },
     {
       "type": "level",
       "at": "2026-12-11T08:17:21.715Z",
@@ -3054,16 +3073,6 @@
       "classId": 11,
       "from": 56,
       "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T03:58:40.532Z",
-      "approx": true,
-      "after": "2026-12-06T03:17:21.537Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 53,
-      "to": 54
     }
   ],
   "explored": [
@@ -5149,7 +5158,8 @@
       "Mully Mindbend": 14,
       "Harvey Birdshaman": 6,
       "Maya Hopf": 16,
-      "Zen Undead": 5
+      "Zen Undead": 5,
+      "Chieph Damage": 9
     }
   }
 }
