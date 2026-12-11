@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T21:17:25.716Z",
+  "updatedAt": "2026-12-11T22:17:21.040Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-11T21:15:35.000Z",
+      "lastLogin": "2026-12-11T21:20:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -63,7 +63,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-11T09:54:41.000Z",
+      "lastLogin": "2026-12-11T22:06:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-06T12:17:20.794Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-11T16:09:09.000Z",
+      "lastLogin": "2026-12-11T21:45:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-11T05:31:03.000Z",
+      "lastLogin": "2026-12-11T21:47:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -579,6 +579,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-11T21:47:50.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 18734,
+        "name": "Pale Moon Cloak",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
     {
       "type": "joined",
       "at": "2026-12-11T20:17:20.878Z",
@@ -3063,16 +3078,6 @@
       "classId": 7,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T03:58:40.532Z",
-      "approx": true,
-      "after": "2026-12-06T03:17:21.537Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 56,
-      "to": 57
     }
   ],
   "explored": [
