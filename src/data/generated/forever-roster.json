@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T06:17:21.394Z",
+  "updatedAt": "2026-12-11T07:17:20.083Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-10T21:03:06.000Z",
+      "lastLogin": "2026-12-11T06:54:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-10T20:56:34.000Z",
+      "lastLogin": "2026-12-11T06:17:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-10T04:35:30.000Z",
+      "lastLogin": "2026-12-11T06:21:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -531,7 +531,7 @@
       "level": 12,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-11T04:31:27.000Z",
+      "lastLogin": "2026-12-11T07:05:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-11T04:17:21.030Z"
@@ -559,6 +559,52 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-11T06:21:59.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 15411,
+        "name": "Mark of Fordring",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 8,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-11T06:21:59.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 13368,
+        "name": "Bonescraper",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 8,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-11T06:17:40.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "item": {
+        "id": 12602,
+        "name": "Draconian Deflector",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 17,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-11T05:07:36.000Z",
@@ -3009,32 +3055,6 @@
       "classId": 11,
       "from": 55,
       "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T00:17:19.305Z",
-      "approx": true,
-      "after": "2026-12-05T23:17:22.243Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 38,
-      "to": 39
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T23:43:33.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 53,
-      "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-05T23:26:22.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 54,
-      "to": 55
     }
   ],
   "explored": [
