@@ -23,6 +23,8 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_11 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24';
+const WARRIOR_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2';
 const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
 const HOTFIXES_DEC_9 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040';
 const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
@@ -30,6 +32,39 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    // Announced Dec 12 for the Dec 15 maintenance. Not live until then.
+    id: 'warrior-dec-15',
+    title: 'Warrior tuning, due December 15',
+    date: '2026-12-12',
+    url: WARRIOR_DEC_15,
+    classes: {
+      warrior: [
+        { kind: 'buff', spec: 'Arms', text: 'Spearing Strike generates 15 Rage instead of costing 15, and its bonus damage also applies to targets with a physical damage absorb such as Ice Barrier, Mana Shield, or Power Word: Shield.' },
+        { kind: 'buff', spec: 'Arms', text: 'Mortal Strike deals 150% weapon damage (was 100%).' },
+        { kind: 'buff', spec: 'Fury', text: 'Enrage lasts 12 seconds: a 30% chance when hit to deal 2-10% more physical damage, or a 100% chance when critically hit to deal 5-25% more. The weaker one only replaces the crit version in its last 3 seconds.' },
+        { kind: 'change', spec: 'Protection', text: 'Iron Will is now 3 points for 5/10/15% shorter Fear and Stun (was 5 points for 3-15%).' },
+      ],
+    },
+  },
+  {
+    id: 'hotfix-dec-11',
+    title: 'Hotfixes, December 11',
+    date: '2026-12-11',
+    url: HOTFIXES_DEC_11,
+    all: [
+      { kind: 'nerf', text: "Hyjal Summit, Anara Chillwind: Singularity and Starfall deal less damage and can be resisted, and the first Starfall comes later. Lunar Mark has a longer cooldown and hits 5 targets (was 6). Lunar Venting deals less damage; Lunar Fire's cooldown is shorter." },
+      { kind: 'change', text: 'Two enemies outside the Barrow Deeps portal in Winterspring were removed.' },
+      { kind: 'buff', text: 'Alchemy: most 30-minute stat elixirs last an hour, Winterfall Firewater and Distilled Firewater last 30 minutes (was 20), and many flasks, elixirs, and potions need fewer materials.' },
+      { kind: 'nerf', text: 'Enchanting: disenchanting crafted raid items no longer yields Malleable Essence of Nature.' },
+      { kind: 'buff', text: 'Damaged Undermine Supply Crate: larger yields weighted toward raiding herbs, a better chance at a rare bonus, and Dark Rune and Death Lotus added.' },
+    ],
+    classes: {
+      mage: [{ kind: 'buff', text: 'Lower ranks of Ice Barrier, Mana Shield, Fire Ward, and Frost Ward absorb more.' }],
+      priest: [{ kind: 'buff', text: 'Power Word: Shield ranks 1 to 9 absorb more, most at the lowest ranks.' }],
+      warlock: [{ kind: 'buff', text: 'Drain Life ranks 1 to 5 drain more.' }],
+    },
+  },
   {
     id: 'hotfix-dec-10',
     title: 'Hotfixes, December 10',
