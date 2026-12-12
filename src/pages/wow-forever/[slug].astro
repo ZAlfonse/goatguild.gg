@@ -1,6 +1,6 @@
 ---
 // One page per goat on the WoW: Forever roster: level, the climb day by day, zones explored,
-// their own activity, where they sit in the herd, and gear once they reach the cap. Everything comes
+// their own activity, where they sit in the herd, and gear from level 50. Everything comes
 // from the roster sync.
 import Layout from '../../layouts/Layout.astro';
 import ParallaxSky from '../../components/ParallaxSky.astro';
@@ -44,9 +44,10 @@ const ordinal = (n: number) => {
 // Each goat gets its own sky: the seed comes from the name
 const seed = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 9973;
 const atCap = m.level >= maxLevel;
-const gear = atCap ? gearFor(name) : null;
-// Talents come with the gear sync, so only goats at the cap have a known spec
-const spec = activeSpec(gearFor(name)?.talents);
+// The sync reads gear from 50 up; below the cap it shows here and nowhere else
+const gear = gearFor(name);
+// Talents come with the gear sync, so only goats at 50+ have a known spec
+const spec = activeSpec(gear?.talents);
 
 // Summit arrival: goats that arrived in the same sync share a place
 let place = 0;

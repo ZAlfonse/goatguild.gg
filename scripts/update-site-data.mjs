@@ -4,7 +4,7 @@
 //   1. Raider.io guild progression -> raider.json, plus a news post for every new boss kill
 //   2. Blizzard blue-post tracker   -> blue-posts.json (filtered, deduped)
 //   3. WoW: Forever roster levels   -> forever-roster.json, plus a news post when someone hits max level
-//      and gear for goats at the cap -> forever-gear.json (item levels and icons from Wowhead)
+//      and gear for goats at 50+ -> forever-gear.json (item levels and icons from Wowhead)
 //   4. Pre-raid BiS lists per spec    -> forever-bis.json (weekly, from Wowhead's BiS guides)
 //      (only runs when BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET are set)
 //
@@ -35,6 +35,9 @@ const FOREVER = {
   guild: process.env.FOREVER_GUILD_SLUG || 'goat-guild',
   namespace: process.env.FOREVER_NAMESPACE || 'profile-forever-us',
   maxLevel: Number(process.env.FOREVER_MAX_LEVEL || 60),
+  // Gear and pre-raid BiS are read from this level up. Only goats at maxLevel count for the herd-wide
+  // gear views and the raid team; the rest just get it on their own page.
+  gearMinLevel: Number(process.env.FOREVER_GEAR_MIN_LEVEL || 50),
 };
 
 // ---------- helpers ----------
@@ -270,7 +273,7 @@ async function updateBluePosts() {
 // ---------- 3. WoW: Forever roster (optional) ----------
 
 async function updateForever(newPosts) {
-  const { clientId, clientSecret, guild, namespace, maxLevel } = FOREVER;
+  const { clientId, clientSecret, guild, namespace, maxLevel, gearMinLevel } = FOREVER;
   if (!clientId || !clientSecret) {
     console.log('  skipped (set BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET to enable)');
     return;
@@ -405,7 +408,7 @@ async function updateForever(newPosts) {
   if (isBaseline) console.log('  no previous roster, recording baseline (no activity or ding posts this run)');
 
   try {
-    await updateGear({ api, members, fresh, newPosts, now, day, maxLevel });
+    await updateGear({ api, members, fresh, newPosts, now, day, maxLevel, gearMinLevel });
   } catch (e) {
     // Gear is extra: a failure here shouldn't lose the roster update.
     console.warn(`  gear sync failed: ${e.message}`);
@@ -556,28 +559,30 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
   console.log(`  raids: ${downAll} boss(es) down, ${firsts.length} new this sync`);
 }
 
-// ---------- 3b. WoW: Forever gear (goats at the level cap) ----------
+// ---------- 3b. WoW: Forever gear (goats at 50 and up) ----------
 //
-// forever-gear.json holds, per goat at the cap: what they have equipped, their set progress, and a
+// forever-gear.json holds, per goat at gearMinLevel or above: what they have equipped, their set progress, and a
 // character render. Blizzard's equipment API has no item level or icon, so those come from Wowhead's
 // tooltip API and are cached in `items` (item data doesn't change within a patch).
 // `log` is permanent: every epic, legendary or set piece a goat has equipped since tracking began,
 // once per item per goat, so swapping between two gear sets doesn't log the same pieces again.
+// Goats below the cap are logged too, so their history is there when they arrive, but they don't
+// show in the activity feed or news until they're at the cap. The site filters the rest.
 
 const QUALITY_RANK = { POOR: 0, COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 4, LEGENDARY: 5, ARTIFACT: 6 };
 const WOWHEAD_QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'ARTIFACT'];
 const notable = (item) => (QUALITY_RANK[item.quality] ?? 0) >= QUALITY_RANK.EPIC || item.setId != null;
 
-async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel }) {
+async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel, gearMinLevel }) {
   const prev = await readJson('forever-gear.json', null);
   const goats = { ...(prev?.goats ?? {}) };
   const items = { ...(prev?.items ?? {}) };
   const log = [...(prev?.log ?? [])];
   const logged = new Set(log.map((e) => `${e.name}|${e.id}`));
 
-  // Goats at the cap with no gear on file yet, or who logged in since their gear was last read.
-  const atCap = members.filter((m) => (m.level ?? 0) >= maxLevel);
-  const toFetch = atCap.filter((m) => !goats[m.name]?.talents || (m.lastLogin && m.lastLogin > goats[m.name].checkedAt));
+  // Goats at 50+ with no gear on file yet, or who logged in since their gear was last read.
+  const geared = members.filter((m) => (m.level ?? 0) >= Math.min(gearMinLevel, maxLevel));
+  const toFetch = geared.filter((m) => !goats[m.name]?.talents || (m.lastLogin && m.lastLogin > goats[m.name].checkedAt));
   const bisLists = (await readJson('forever-bis.json', null))?.lists ?? {};
 
   let failures = 0;
@@ -659,7 +664,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
           ...(isNew ? t : { at: now, baseline: true }),
         };
         log.push(entry);
-        if (!isNew) continue;
+        if (!isNew || (m.level ?? 0) < maxLevel) continue;
         fresh.push({
           type: 'gear',
           ...t,
@@ -684,7 +689,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
 
       // A full armor set finished since the last read (and not already finished before it). Small
       // crafted pairs like Devilsaur still show in the activity row, just not as news.
-      if (before) {
+      if (before && (m.level ?? 0) >= maxLevel) {
         for (const s of gear.sets) {
           const was = before.sets?.find((x) => x.id === s.id);
           if (s.total < 5 || s.equipped < s.total || (was && was.equipped >= was.total)) continue;
@@ -704,12 +709,12 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
     }
   });
 
-  // Goats who left the guild or dropped below the cap (it happens on a re-roll) fall off.
-  const capNames = new Set(atCap.map((m) => m.name));
-  for (const name of Object.keys(goats)) if (!capNames.has(name)) delete goats[name];
+  // Goats who left the guild or dropped below 50 (it happens on a re-roll) fall off.
+  const gearedNames = new Set(geared.map((m) => m.name));
+  for (const name of Object.keys(goats)) if (!gearedNames.has(name)) delete goats[name];
 
   // Lists refresh weekly, so goats who weren't read this time get their BiS progress recomputed too.
-  const byName = new Map(atCap.map((m) => [m.name, m]));
+  const byName = new Map(geared.map((m) => [m.name, m]));
   for (const [name, g] of Object.entries(goats)) g.bis = bisFor(g, byName.get(name), bisLists);
 
   // Slots on the list per goat per day (last 120 days), for the journey chart: [listed, of which BiS]
@@ -737,11 +742,11 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel })
     updatedAt: now,
     goats,
     items,
-    log: log.filter((e) => capNames.has(e.name)).sort((a, b) => b.at.localeCompare(a.at) || a.name.localeCompare(b.name)),
+    log: log.filter((e) => gearedNames.has(e.name)).sort((a, b) => b.at.localeCompare(a.at) || a.name.localeCompare(b.name)),
     bisHistory,
   });
   const newGear = fresh.filter((e) => e.type === 'gear').length;
-  console.log(`  gear: read ${toFetch.length - failures} of ${toFetch.length} goat(s) at the cap, ${newGear} new notable item(s), ${missing.length - wowheadFailures} item(s) looked up on Wowhead`);
+  console.log(`  gear: read ${toFetch.length - failures} of ${toFetch.length} goat(s) at ${gearMinLevel}+, ${newGear} new notable item(s), ${missing.length - wowheadFailures} item(s) looked up on Wowhead`);
   if (failures) console.warn(`  ${failures} equipment read(s) failed`);
   if (wowheadFailures) console.warn(`  ${wowheadFailures} Wowhead lookup(s) failed`);
 }

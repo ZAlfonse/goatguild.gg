@@ -1,6 +1,10 @@
-// WoW: Forever gear for goats at the level cap, written by scripts/update-site-data.mjs from the
+// WoW: Forever gear for goats at level 50 and up, written by scripts/update-site-data.mjs from the
 // Blizzard equipment API, with item levels and icons from Wowhead. Missing until the first sync with
-// someone at the cap, in which case `foreverGear` is null.
+// someone that high, in which case `foreverGear` is null.
+// Goats below the cap only get gear on their own page (gearFor). Herd-wide views (herdBis, gearLog)
+// and everything built on them, like the raid team, count only goats at the cap.
+
+import { foreverRoster } from './foreverRoster';
 
 export interface GearItem {
   slot: string; // HEAD, NECK, ..., MAIN_HAND, OFF_HAND, RANGED, TABARD
@@ -101,6 +105,11 @@ interface GearFile {
 const files = import.meta.glob<GearFile>('./generated/forever-gear.json', { eager: true, import: 'default' });
 const file = Object.values(files)[0] ?? null;
 
+const capNames = new Set(
+  (foreverRoster?.members ?? []).filter(m => m.level >= foreverRoster!.maxLevel).map(m => m.name),
+);
+const atCap = (name: string) => capNames.has(name);
+
 /** In-game item quality colors. */
 export const QUALITY_HEX: Record<string, string> = {
   POOR: '#9d9d9d',
@@ -193,7 +202,7 @@ export const bisCellStyle = (status: BisSlot['status'], hex: string) =>
 /** Everyone at the cap with a BiS list, furthest along first. */
 export function herdBis() {
   return Object.entries(file?.goats ?? {})
-    .filter(([, g]) => g.bis)
+    .filter(([name, g]) => g.bis && atCap(name))
     .map(([name, g]) => ({ name, bis: g.bis! }))
     .sort((a, b) => onList(b.bis) - onList(a.bis) || b.bis.have - a.bis.have || a.name.localeCompare(b.name));
 }
@@ -201,4 +210,4 @@ export function herdBis() {
 export const foreverGear = file;
 
 /** Every notable piece the herd has put on, newest first (BiS, listed, set pieces, epics). */
-export const gearLog = (): GearLogEntry[] => file?.log ?? [];
+export const gearLog = (): GearLogEntry[] => (file?.log ?? []).filter(e => atCap(e.name));
