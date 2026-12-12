@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:17:22.175Z",
+  "updatedAt": "2026-12-12T12:17:16.739Z",
   "maxLevel": 60,
   "members": [
     {
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 51,
+      "level": 52,
       "classId": 7,
       "rank": 4,
       "lastLogin": "2026-12-10T21:45:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-10T06:17:20.386Z"
+      "lastLevelUp": "2026-12-12T12:17:16.739Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -82,13 +82,13 @@
     {
       "name": "Bloolust Jadebreaker",
       "slug": "bloolust-jadebreaker",
-      "level": 59,
+      "level": 60,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-12T10:51:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-12T03:37:57.000Z"
+      "lastLevelUp": "2026-12-12T12:17:16.739Z"
     },
     {
       "name": "Bone Danger",
@@ -444,7 +444,7 @@
       "level": 32,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-10T12:41:57.000Z",
+      "lastLogin": "2026-12-12T12:03:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-09T15:57:34.000Z"
@@ -580,6 +580,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-12T12:17:16.739Z",
+      "approx": true,
+      "after": "2026-12-12T11:17:22.175Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 51,
+      "to": 52
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T12:17:16.739Z",
+      "approx": true,
+      "after": "2026-12-12T11:17:22.175Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "from": 59,
+      "to": 60
+    },
     {
       "type": "achievement",
       "at": "2026-12-12T10:20:00.000Z",
@@ -3017,24 +3037,6 @@
       "classId": 5,
       "from": 24,
       "to": 25
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T20:17:22.815Z",
-      "approx": true,
-      "after": "2026-12-06T19:17:22.260Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 55,
-      "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T20:06:56.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 57,
-      "to": 58
     }
   ],
   "explored": [
@@ -5171,12 +5173,12 @@
     "2026-12-12": {
       "Za Kk": 51,
       "Chieph Beef": 60,
-      "Turb Low": 51,
+      "Turb Low": 52,
       "Malanyr Malafjar": 23,
       "Mako Blade": 39,
       "Zet Blade": 60,
       "Lia Valentine": 60,
-      "Bloolust Jadebreaker": 59,
+      "Bloolust Jadebreaker": 60,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
