@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T17:17:20.788Z",
+  "updatedAt": "2026-12-12T18:17:27.367Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T06:17:25.923Z",
@@ -18015,7 +18015,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-12T01:17:19.507Z",
+      "checkedAt": "2026-12-12T18:17:27.367Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -19720,23 +19720,23 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-12T14:17:21.149Z",
+      "checkedAt": "2026-12-12T18:17:27.367Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Enhancement": 36,
-            "Restoration": 8
+            "Elemental Combat": 5,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         },
         {
           "active": false,
           "trees": {
-            "Elemental Combat": 5,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Enhancement": 36,
+            "Restoration": 8
           }
         }
       ],
@@ -19750,8 +19750,8 @@
         },
         {
           "slot": "NECK",
-          "id": 274385,
-          "name": "Abomination Chain",
+          "id": 19159,
+          "name": "Woven Ivy Necklace",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -19771,9 +19771,9 @@
         },
         {
           "slot": "CHEST",
-          "id": 276739,
-          "name": "Cutthroat Chestguard",
-          "quality": "RARE",
+          "id": 9650,
+          "name": "Honorguard Chestpiece",
+          "quality": "UNCOMMON",
           "inv": "CHEST"
         },
         {
@@ -19830,9 +19830,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 276743,
-          "name": "Fingerbreaker Stamp",
-          "quality": "RARE",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -19844,24 +19844,17 @@
         },
         {
           "slot": "BACK",
-          "id": 276737,
-          "name": "Cloak of the Tidemistress",
+          "id": 6340,
+          "name": "Fenrus' Hide",
           "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 15237,
-          "name": "Corpse Harvester of the Champion",
-          "quality": "UNCOMMON",
-          "inv": "WEAPON"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 279831,
-          "name": "Fatebound Buckler",
+          "id": 17766,
+          "name": "Princess Theradras' Scepter",
           "quality": "RARE",
-          "inv": "SHIELD"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -19985,8 +19978,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274385,
-              "name": "Abomination Chain",
+              "id": 19159,
+              "name": "Woven Ivy Necklace",
               "quality": "RARE"
             }
           },
@@ -20037,8 +20030,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276737,
-              "name": "Cloak of the Tidemistress",
+              "id": 6340,
+              "name": "Fenrus' Hide",
               "quality": "RARE"
             }
           },
@@ -20063,9 +20056,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276739,
-              "name": "Cutthroat Chestguard",
-              "quality": "RARE"
+              "id": 9650,
+              "name": "Honorguard Chestpiece",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -20267,9 +20260,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276743,
-              "name": "Fingerbreaker Stamp",
-              "quality": "RARE"
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -20319,9 +20312,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 15237,
-              "name": "Corpse Harvester of the Champion",
-              "quality": "UNCOMMON"
+              "id": 17766,
+              "name": "Princess Theradras' Scepter",
+              "quality": "RARE"
             }
           },
           {
@@ -25340,7 +25333,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-12T06:17:25.923Z",
+      "checkedAt": "2026-12-12T18:17:27.367Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -25391,8 +25384,8 @@
         },
         {
           "slot": "WAIST",
-          "id": 17778,
-          "name": "Sagebrush Girdle",
+          "id": 15428,
+          "name": "Peerless Belt of the Monkey",
           "quality": "UNCOMMON",
           "inv": "WAIST"
         },
@@ -25831,8 +25824,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17778,
-              "name": "Sagebrush Girdle",
+              "id": 15428,
+              "name": "Peerless Belt of the Monkey",
               "quality": "UNCOMMON"
             }
           },
@@ -29874,6 +29867,11 @@
       "icon": "inv_boots_05",
       "quality": "UNCOMMON"
     },
+    "9650": {
+      "ilvl": 55,
+      "icon": "inv_chest_plate16",
+      "quality": "UNCOMMON"
+    },
     "9900": {
       "ilvl": 40,
       "icon": "inv_gauntlets_12",
@@ -30628,6 +30626,11 @@
       "ilvl": 63,
       "icon": "inv_jewelry_talisman_07",
       "quality": "RARE"
+    },
+    "15428": {
+      "ilvl": 56,
+      "icon": "inv_belt_12",
+      "quality": "UNCOMMON"
     },
     "15786": {
       "ilvl": 59,
