@@ -776,6 +776,8 @@ const BIS_SPECS = {
 const bisUrl = (cls, spec) =>
   spec.startsWith('feral-') ? `${BIS_SOURCE}/${cls}/feral/bis-gear-${spec.slice(6)}` : `${BIS_SOURCE}/${cls}/${spec}/bis-gear`;
 const titleCase = (s) => s.split('-').map((w) => (w === 'dps' ? 'DPS' : w[0].toUpperCase() + w.slice(1))).join(' ');
+// Classic talent trees whose names differ from the guide's spec slug
+const TREE_LIST = { 'elemental-combat': 'elemental', 'shadow-magic': 'shadow' };
 const CLASS_SLUG = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
 // Talents say Feral Combat but not bear or cat. Goats whose role we know use that list; any other
 // feral druid is scored against both and gets whichever they're further along.
@@ -1045,7 +1047,8 @@ function bisFor(gear, member, lists) {
   const listFor = (trees) => {
     const [tree] = Object.entries(trees).sort((a, b) => b[1] - a[1])[0] ?? [];
     if (!tree) return [];
-    const slug = tree.toLowerCase().replace(/ /g, '-');
+    const raw = tree.toLowerCase().replace(/ /g, '-');
+    const slug = TREE_LIST[raw] ?? raw;
     const keys = slug === 'feral-combat' ? ['feral-tank', 'feral-dps'] : [slug];
     return keys.map((k) => `${cls}/${k}`).filter((k) => lists[k]);
   };
