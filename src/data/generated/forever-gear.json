@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T00:22:41.133Z",
+  "updatedAt": "2026-12-12T00:25:55.575Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-11T22:17:21.040Z",
@@ -22291,7 +22291,1367 @@
         }
       ],
       "sets": [],
-      "bis": null
+      "bis": {
+        "list": "shaman/elemental",
+        "title": "Elemental Shaman",
+        "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
+        "updated": "2026-12-05",
+        "have": 1,
+        "alt": 1,
+        "total": 16,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 227002,
+            "name": "Coif of The Five Thunders",
+            "source": "Tier 0.5 Quest Chain",
+            "alternatives": [
+              {
+                "name": "Spellweaver's Turban",
+                "source": "General Drakkisath Blackrock Spire"
+              },
+              {
+                "name": "Blue Dragonscale Helm",
+                "source": "Leatherworking Pattern: Blue Dragonscale Helm"
+              },
+              {
+                "name": "Mask of the Unforgiven",
+                "source": "The Unforgiven Stratholme"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 11124,
+              "name": "Helm of Exile",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 22403,
+            "name": "Nacreous Shell Necklace",
+            "source": "Cannon Master Willey Stratholme",
+            "alternatives": [
+              {
+                "name": "Orb of the Darkmoon",
+                "source": "Darkmoon Faire 1200 Tickets - Orb of the Darkmoon"
+              },
+              {
+                "name": "Star of Mystaria",
+                "source": "Balnazzar Stratholme"
+              },
+              {
+                "name": "Chains of the Lich",
+                "source": "Balzaphon Stratholme"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276740,
+              "name": "Sentimental Locket",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 227003,
+            "name": "Pauldrons of The Five Thunders",
+            "source": "Tier 0.5 Quest Chain",
+            "alternatives": [
+              {
+                "name": "Mantle of the Timbermaw",
+                "source": "Tailoring Pattern: Mantle of the Timbermaw"
+              },
+              {
+                "name": "Argent Shoulders",
+                "source": "Tailoring Pattern: Argent Shoulders"
+              },
+              {
+                "name": "Ironfeather Shoulders",
+                "source": "Leatherworking Pattern: Ironfeather Shoulders"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 279904,
+              "name": "Crystalline Pauldrons",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 272411,
+            "name": "Arcanoweave Cloak",
+            "source": "Pix Xizzix 75 Tarnished Undermine Real",
+            "alternatives": [
+              {
+                "name": "Archivist Cape",
+                "source": "Archivist Galford Stratholme"
+              },
+              {
+                "name": "Master's Cloak",
+                "source": "World Drop"
+              },
+              {
+                "name": "Hide of the Wild",
+                "source": "Leatherworking Pattern: Hide of the Wild"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 12110,
+              "name": "Raincaster Drape",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 280057,
+            "name": "Robes of Dark Summons",
+            "source": "Impaan the Imprisoner Blackmaw Hold",
+            "alternatives": [
+              {
+                "name": "Ironfeather Breastplate",
+                "source": "Leatherworking Pattern: Ironfeather Breastplate"
+              },
+              {
+                "name": "Alanna's Embrace",
+                "source": "Ras Frostwhisper Scholomance"
+              },
+              {
+                "name": "Vest of The Five Thunders",
+                "source": "Tier 0.5 Quest Chain"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 280013,
+              "name": "Frostfang Mail Vest",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 227001,
+            "name": "Bindings of The Five Thunders",
+            "source": "Tier 0.5 Quest Chain",
+            "alternatives": [
+              {
+                "name": "Masterwork Bracers",
+                "source": "World Drop"
+              },
+              {
+                "name": "Darkwater Bracers",
+                "source": "Atal'alarion The Temple of Atal'Hakkar"
+              },
+              {
+                "name": "Tearfall Bracers",
+                "source": "The Unforgiven Stratholme"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 13211,
+              "name": "Slashclaw Bracers",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 227006,
+            "name": "Gauntlets of The Five Thunders",
+            "source": "Tier 0.5 Quest Chain",
+            "alternatives": [
+              {
+                "name": "Skyfury Gauntlets",
+                "source": "The Darkreaver Menace The Darkreaver Menace"
+              },
+              {
+                "name": "Storm Gauntlets",
+                "source": "Leatherworking Pattern: Storm Gauntlets"
+              },
+              {
+                "name": "Slaghide Gauntlets",
+                "source": "Urok Doomhowl Blackrock Spire"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 20369,
+              "name": "Azurite Fists",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 227008,
+            "name": "Cord of The Five Thunders",
+            "source": "Tier 0.5 Quest Chain",
+            "alternatives": [
+              {
+                "name": "Belt of the Archmage",
+                "source": "Tailoring Pattern: Belt of the Archmage"
+              },
+              {
+                "name": "Sash of the Windreaver",
+                "source": "The Windreaver Silithus"
+              },
+              {
+                "name": "Ban'thok Sash",
+                "source": "Ok'thor the Breaker Blackrock Depths"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 281262,
+              "name": "Crystal-flecked Waistguard",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 252486,
+            "name": "Ironfeather Leggings",
+            "source": "Leatherworking Pattern: Ironfeather Leggings",
+            "alternatives": [
+              {
+                "name": "Pristine Scorpid Leggings",
+                "source": "Leatherworking Pattern: Pristine Scorpid Leggings"
+              },
+              {
+                "name": "Kilt of The Five Thunders",
+                "source": "Tier 0.5 Quest Chain"
+              },
+              {
+                "name": "General's Mail Leggings",
+                "source": "PVP Vendors"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 252486,
+              "name": "Ironfeather Leggings",
+              "quality": "EPIC"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 227007,
+            "name": "Slippers of The Five Thunders",
+            "source": "Tier 0.5 Quest Chain",
+            "alternatives": [
+              {
+                "name": "Greaves of Withering Despair",
+                "source": "High Interrogator Gerstahn Blackrock Depths"
+              },
+              {
+                "name": "Masterwork Boots",
+                "source": "World Drop"
+              },
+              {
+                "name": "Waterspout Boots",
+                "source": "Hydrospawn Dire Maul"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 22240,
+              "name": "Greaves of Withering Despair",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272406,
+            "name": "Channeler's Ring",
+            "source": "Pix Xizzix 75 Tarnished Undermine Real",
+            "alternatives": [
+              {
+                "name": "Elemental Focus Band",
+                "source": "Prince Skaldrenox Silithus"
+              },
+              {
+                "name": "Songstone of Ironforge",
+                "source": "The Princess's Surprise The Princess Saved?"
+              },
+              {
+                "name": "Don Julio's Band",
+                "source": "Alterac Valley Vendors Exalted"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276734,
+              "name": "Wrex's Pinky Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 22339,
+            "name": "Rune Band of Wizardry",
+            "source": "Lord Valthalak Blackrock Spire",
+            "alternatives": [
+              {
+                "name": "Elemental Focus Band",
+                "source": "Prince Skaldrenox Silithus"
+              },
+              {
+                "name": "Songstone of Ironforge",
+                "source": "The Princess's Surprise The Princess Saved?"
+              },
+              {
+                "name": "Don Julio's Band",
+                "source": "Alterac Valley Vendors Exalted"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 11934,
+              "name": "Emperor's Seal of the Physician",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 272438,
+            "name": "Weakness Analyzer",
+            "source": "Pix Xizzix 125 Tarnished Undermine Real",
+            "alternatives": [
+              {
+                "name": "Briarwood Reed",
+                "source": "Jed Runewatcher Blackrock Spire"
+              },
+              {
+                "name": "Eye of the Beast",
+                "source": "General Drakkisath's Demise For The Horde!"
+              },
+              {
+                "name": "Smolderweb's Eye",
+                "source": "Mother Smolderweb Blackrock Spire"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 20503,
+              "name": "Enamored Water Spirit",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 18471,
+            "name": "Royal Seal of Eldre'Thalas",
+            "source": "Frost Shock and You",
+            "alternatives": [
+              {
+                "name": "Briarwood Reed",
+                "source": "Jed Runewatcher Blackrock Spire"
+              },
+              {
+                "name": "Eye of the Beast",
+                "source": "General Drakkisath's Demise For The Horde!"
+              },
+              {
+                "name": "Smolderweb's Eye",
+                "source": "Mother Smolderweb Blackrock Spire"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
+            }
+          },
+          {
+            "label": "Main hand",
+            "id": 272850,
+            "name": "Premier Grand Marshal's Stave",
+            "source": "PVP Vendors",
+            "alternatives": [
+              {
+                "name": "Hand of Edward the Odd",
+                "source": "World Drop"
+              },
+              {
+                "name": "Witchblade",
+                "source": "Darkmaster Gandling Scholomance"
+              },
+              {
+                "name": "Mastersmith's Hammer",
+                "source": "Goraluk Anvilcrack Blackrock Spire"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 15278,
+              "name": "Solstice Staff of Magic",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 23199,
+            "name": "Totem of the Storm",
+            "source": "World Drop",
+            "alternatives": [
+              {
+                "name": "Totem of Thunder",
+                "source": "Enchanting Formula: Totem of Thunder"
+              },
+              {
+                "name": "Burning Totem",
+                "source": "Pix Xizzix 50 Tarnished Undermine Real"
+              },
+              {
+                "name": "Polished Driftwood Icon",
+                "source": "Enchanting Formula: Polished Driftwood Icon"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 22395,
+              "name": "Totem of Rage",
+              "quality": "RARE"
+            }
+          }
+        ],
+        "guide": [
+          {
+            "label": "Head",
+            "slots": 1,
+            "options": [
+              {
+                "id": 227002,
+                "name": "Coif of The Five Thunders",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_helmet_04",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22267,
+                "name": "Spellweaver's Turban",
+                "rank": "Great",
+                "bis": false,
+                "source": "General Drakkisath Blackrock Spire",
+                "icon": "inv_helmet_62",
+                "quality": "RARE"
+              },
+              {
+                "id": 252604,
+                "name": "Blue Dragonscale Helm",
+                "rank": "Great",
+                "bis": false,
+                "source": "Leatherworking Pattern: Blue Dragonscale Helm",
+                "icon": "inv_helmet_09",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13404,
+                "name": "Mask of the Unforgiven",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Unforgiven Stratholme",
+                "icon": "inv_misc_bandana_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 15684,
+                "name": "Triumphant Skullcap",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_helmet_12",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18727,
+                "name": "Crimson Felt Hat",
+                "rank": "Good",
+                "bis": false,
+                "source": "Magistrate Barthilas Stratholme",
+                "icon": "inv_helmet_51",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Neck",
+            "slots": 1,
+            "options": [
+              {
+                "id": 22403,
+                "name": "Nacreous Shell Necklace",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Cannon Master Willey Stratholme",
+                "icon": "inv_jewelry_necklace_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 19426,
+                "name": "Orb of the Darkmoon",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmoon Faire 1200 Tickets - Orb of the Darkmoon",
+                "icon": "inv_jewelry_necklace_16",
+                "quality": "EPIC"
+              },
+              {
+                "id": 12103,
+                "name": "Star of Mystaria",
+                "rank": "Great",
+                "bis": false,
+                "source": "Balnazzar Stratholme",
+                "icon": "inv_jewelry_talisman_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 23125,
+                "name": "Chains of the Lich",
+                "rank": "Great",
+                "bis": false,
+                "source": "Balzaphon Stratholme",
+                "icon": "inv_belt_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 18289,
+                "name": "Barbed Thorn Necklace",
+                "rank": "Good",
+                "bis": false,
+                "source": "Trash Drop Dire Maul",
+                "icon": "inv_jewelry_necklace_09",
+                "quality": "RARE"
+              },
+              {
+                "id": 275736,
+                "name": "Horn of Ve'han",
+                "rank": "Good",
+                "bis": false,
+                "source": "Work Well Done",
+                "icon": "inv_misc_horn_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 22149,
+                "name": "Beads of Ogre Mojo",
+                "rank": "Good",
+                "bis": false,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_jewelry_amulet_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Shoulders",
+            "slots": 1,
+            "options": [
+              {
+                "id": 227003,
+                "name": "Pauldrons of The Five Thunders",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_shoulder_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 19050,
+                "name": "Mantle of the Timbermaw",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tailoring Pattern: Mantle of the Timbermaw",
+                "icon": "inv_shoulder_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 19059,
+                "name": "Argent Shoulders",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tailoring Pattern: Argent Shoulders",
+                "icon": "inv_shoulder_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 15067,
+                "name": "Ironfeather Shoulders",
+                "rank": "Great",
+                "bis": false,
+                "source": "Leatherworking Pattern: Ironfeather Shoulders",
+                "icon": "inv_shoulder_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 10274,
+                "name": "Masterwork Pauldrons",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_shoulder_23",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18681,
+                "name": "Burial Shawl",
+                "rank": "Good",
+                "bis": false,
+                "source": "Multiple Bosses Scholomance",
+                "icon": "inv_shoulder_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Back",
+            "slots": 1,
+            "options": [
+              {
+                "id": 272411,
+                "name": "Arcanoweave Cloak",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix 75 Tarnished Undermine Real",
+                "icon": "inv_misc_cape_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 13386,
+                "name": "Archivist Cape",
+                "rank": "Great",
+                "bis": false,
+                "source": "Archivist Galford Stratholme",
+                "icon": "inv_misc_cape_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 10249,
+                "name": "Master's Cloak",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_misc_cape_20",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18510,
+                "name": "Hide of the Wild",
+                "rank": "Good",
+                "bis": false,
+                "source": "Leatherworking Pattern: Hide of the Wild",
+                "icon": "inv_misc_cape_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 279270,
+                "name": "Cloak of Earth and Sky",
+                "rank": "Good",
+                "bis": false,
+                "source": "Tailoring Pattern: Cloak of Earth and Sky",
+                "icon": "inv_misc_cape_13",
+                "quality": "EPIC"
+              }
+            ]
+          },
+          {
+            "label": "Chest",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280057,
+                "name": "Robes of Dark Summons",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Impaan the Imprisoner Blackmaw Hold",
+                "icon": "inv_chest_cloth_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 15066,
+                "name": "Ironfeather Breastplate",
+                "rank": "Great",
+                "bis": false,
+                "source": "Leatherworking Pattern: Ironfeather Breastplate",
+                "icon": "inv_chest_leather_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 13314,
+                "name": "Alanna's Embrace",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ras Frostwhisper Scholomance",
+                "icon": "inv_chest_cloth_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 227004,
+                "name": "Vest of The Five Thunders",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_chest_chain_11",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10266,
+                "name": "Masterwork Breastplate",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_chest_plate16",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 16666,
+                "name": "Vest of Elements",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath Blackrock Spire",
+                "icon": "inv_chest_chain_11",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Wrists",
+            "slots": 1,
+            "options": [
+              {
+                "id": 227001,
+                "name": "Bindings of The Five Thunders",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_bracer_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 19595,
+                "name": "Dryad's Wrist Bindings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Warsong Gulch Vendors Exalted",
+                "icon": "inv_bracer_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10265,
+                "name": "Masterwork Bracers",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_bracer_03",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 10800,
+                "name": "Darkwater Bracers",
+                "rank": "Great",
+                "bis": false,
+                "source": "Atal'alarion The Temple of Atal'Hakkar",
+                "icon": "inv_bracer_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 13409,
+                "name": "Tearfall Bracers",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Unforgiven Stratholme",
+                "icon": "inv_bracer_13",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Hands",
+            "slots": 1,
+            "options": [
+              {
+                "id": 227006,
+                "name": "Gauntlets of The Five Thunders",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_gauntlets_11",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20133,
+                "name": "Skyfury Gauntlets",
+                "rank": "Great",
+                "bis": false,
+                "source": "The Darkreaver Menace The Darkreaver Menace",
+                "icon": "inv_gauntlets_30",
+                "quality": "EPIC"
+              },
+              {
+                "id": 12632,
+                "name": "Storm Gauntlets",
+                "rank": "Great",
+                "bis": false,
+                "source": "Leatherworking Pattern: Storm Gauntlets",
+                "icon": "inv_gauntlets_30",
+                "quality": "RARE"
+              },
+              {
+                "id": 13258,
+                "name": "Slaghide Gauntlets",
+                "rank": "Good",
+                "bis": false,
+                "source": "Urok Doomhowl Blackrock Spire",
+                "icon": "inv_gauntlets_22",
+                "quality": "RARE"
+              },
+              {
+                "id": 13253,
+                "name": "Hands of Power",
+                "rank": "Good",
+                "bis": false,
+                "source": "Quartermaster Zigris Blackrock Spire",
+                "icon": "inv_gauntlets_14",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Waist",
+            "slots": 1,
+            "options": [
+              {
+                "id": 227008,
+                "name": "Cord of The Five Thunders",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_belt_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 18405,
+                "name": "Belt of the Archmage",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tailoring Pattern: Belt of the Archmage",
+                "icon": "inv_belt_31",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18676,
+                "name": "Sash of the Windreaver",
+                "rank": "Great",
+                "bis": false,
+                "source": "The Windreaver Silithus",
+                "icon": "inv_belt_31",
+                "quality": "RARE"
+              },
+              {
+                "id": 11662,
+                "name": "Ban'thok Sash",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ok'thor the Breaker Blackrock Depths",
+                "icon": "inv_belt_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 18721,
+                "name": "Barrage Girdle",
+                "rank": "Good",
+                "bis": false,
+                "source": "Cannon Master Willey Stratholme",
+                "icon": "inv_belt_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 10269,
+                "name": "Masterwork Girdle",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_belt_11",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Legs",
+            "slots": 1,
+            "options": [
+              {
+                "id": 252486,
+                "name": "Ironfeather Leggings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Leatherworking Pattern: Ironfeather Leggings",
+                "icon": "inv_pants_leather_26",
+                "quality": "EPIC",
+                "worn": true
+              },
+              {
+                "id": 252606,
+                "name": "Pristine Scorpid Leggings",
+                "rank": "Great",
+                "bis": false,
+                "source": "Leatherworking Pattern: Pristine Scorpid Leggings",
+                "icon": "inv_pants_mail_36",
+                "quality": "EPIC"
+              },
+              {
+                "id": 227005,
+                "name": "Kilt of The Five Thunders",
+                "rank": "Good",
+                "bis": false,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_pants_03",
+                "quality": "RARE"
+              },
+              {
+                "id": 16579,
+                "name": "General's Mail Leggings",
+                "rank": "Great",
+                "bis": false,
+                "source": "PVP Vendors",
+                "icon": "inv_pants_mail_15",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10273,
+                "name": "Masterwork Legplates",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_pants_06",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 13170,
+                "name": "Skyshroud Leggings",
+                "rank": "Good",
+                "bis": false,
+                "source": "Highlord Omokk Blackrock Spire",
+                "icon": "inv_pants_13",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Feet",
+            "slots": 1,
+            "options": [
+              {
+                "id": 227007,
+                "name": "Slippers of The Five Thunders",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest Chain",
+                "icon": "inv_boots_wolf",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22240,
+                "name": "Greaves of Withering Despair",
+                "rank": "Great",
+                "bis": false,
+                "source": "High Interrogator Gerstahn Blackrock Depths",
+                "icon": "inv_boots_chain_04",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 10270,
+                "name": "Masterwork Boots",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_boots_plate_03",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18322,
+                "name": "Waterspout Boots",
+                "rank": "Great",
+                "bis": false,
+                "source": "Hydrospawn Dire Maul",
+                "icon": "inv_boots_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 22231,
+                "name": "Kayser's Boots of Precision",
+                "rank": "Good",
+                "bis": false,
+                "source": "War Master Voone Blackrock Spire",
+                "icon": "inv_boots_cloth_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 11822,
+                "name": "Omnicast Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Golem Lord Argelmach Blackrock Depths",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Ring",
+            "slots": 2,
+            "options": [
+              {
+                "id": 272406,
+                "name": "Channeler's Ring",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix 75 Tarnished Undermine Real",
+                "icon": "inv_jewelry_ring_24",
+                "quality": "RARE"
+              },
+              {
+                "id": 22339,
+                "name": "Rune Band of Wizardry",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Lord Valthalak Blackrock Spire",
+                "icon": "inv_jewelry_ring_35",
+                "quality": "RARE"
+              },
+              {
+                "id": 20682,
+                "name": "Elemental Focus Band",
+                "rank": "Great",
+                "bis": false,
+                "source": "Prince Skaldrenox Silithus",
+                "icon": "inv_jewelry_ring_23",
+                "quality": "EPIC"
+              },
+              {
+                "id": 12543,
+                "ids": [
+                  12543,
+                  12545
+                ],
+                "name": "Songstone of Ironforge",
+                "rank": "Great",
+                "bis": false,
+                "source": "The Princess's Surprise The Princess Saved?",
+                "icon": "inv_jewelry_ring_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 19325,
+                "name": "Don Julio's Band",
+                "rank": "Good",
+                "bis": false,
+                "source": "Alterac Valley Vendors Exalted",
+                "icon": "inv_jewelry_ring_35",
+                "quality": "EPIC"
+              },
+              {
+                "id": 862,
+                "name": "Runed Ring",
+                "rank": "Good",
+                "bis": false,
+                "source": "Multiple Enemies Zul'Farrak",
+                "icon": "inv_belt_34",
+                "quality": "RARE"
+              },
+              {
+                "id": 13001,
+                "name": "Maiden's Circle",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_jewelry_ring_12",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Trinket",
+            "slots": 2,
+            "options": [
+              {
+                "id": 272438,
+                "name": "Weakness Analyzer",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix 125 Tarnished Undermine Real",
+                "icon": "inv_misc_blizzcon09_graphicscard",
+                "quality": "RARE"
+              },
+              {
+                "id": 18471,
+                "name": "Royal Seal of Eldre'Thalas",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Frost Shock and You",
+                "icon": "inv_jewelry_talisman_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 12930,
+                "name": "Briarwood Reed",
+                "rank": "Great",
+                "bis": false,
+                "source": "Jed Runewatcher Blackrock Spire",
+                "icon": "inv_misc_root_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 13968,
+                "name": "Eye of the Beast",
+                "rank": "Great",
+                "bis": false,
+                "source": "General Drakkisath's Demise For The Horde!",
+                "icon": "inv_jewelry_talisman_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 13213,
+                "name": "Smolderweb's Eye",
+                "rank": "Great",
+                "bis": false,
+                "source": "Mother Smolderweb Blackrock Spire",
+                "icon": "inv_misc_gem_pearl_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 249469,
+                "name": "Frozen Heart of the Mountain",
+                "rank": "Great",
+                "bis": false,
+                "source": "Enchanting Frozen Heart of the Mountain",
+                "icon": "inv_misc_gem_sapphire_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 270225,
+                "name": "Jewel of the Guard Captain",
+                "rank": "Good",
+                "bis": false,
+                "source": "Job Opening: Guard Captain of Revantusk Village",
+                "icon": "inv_qiraj_jewelglyphed",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 22268,
+                "name": "Draconic Infused Emblem",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath Blackrock Spire",
+                "icon": "inv_jewelry_talisman_09",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Main hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 272850,
+                "ids": [
+                  272850,
+                  272603
+                ],
+                "name": "Premier Grand Marshal's Stave",
+                "rank": "BiS",
+                "bis": true,
+                "source": "PVP Vendors",
+                "icon": "inv_staff_14",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20220,
+                "name": "Ironbark Staff",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Arathi Basin Vendors Exalted",
+                "icon": "inv_wand_04",
+                "quality": "EPIC"
+              },
+              {
+                "id": 272856,
+                "ids": [
+                  272856,
+                  272683
+                ],
+                "name": "Premier Grand Marshal's Mageblade",
+                "rank": "BiS",
+                "bis": true,
+                "source": "PVP Vendors",
+                "icon": "inv_weapon_shortblade_26",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20070,
+                "ids": [
+                  20070,
+                  20214
+                ],
+                "name": "Sageclaw",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Arathi Basin Vendors Exalted",
+                "icon": "inv_sword_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 2243,
+                "name": "Hand of Edward the Odd",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop",
+                "icon": "inv_mace_14",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13964,
+                "name": "Witchblade",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmaster Gandling Scholomance",
+                "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 18048,
+                "name": "Mastersmith's Hammer",
+                "rank": "Great",
+                "bis": false,
+                "source": "Goraluk Anvilcrack Blackrock Spire",
+                "icon": "inv_hammer_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 287034,
+                "name": "Grove Subjugator's Blade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Multiple Enemies Azshara, Blackmaw Hold",
+                "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 271928,
+                "ids": [
+                  271928,
+                  272083
+                ],
+                "name": "Clever Expeditionary's Spellblade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkspear Islands Vendors Revered",
+                "icon": "inv_weapon_shortblade_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 13937,
+                "name": "Headmaster's Charge",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmaster Gandling Scholomance",
+                "icon": "inv_jewelry_talisman_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22335,
+                "name": "Lord Valthalak's Staff of Command",
+                "rank": "Great",
+                "bis": false,
+                "source": "Lord Valthalak Blackrock Spire",
+                "icon": "inv_staff_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 280082,
+                "name": "Staff of Sorrow",
+                "rank": "Great",
+                "bis": false,
+                "source": "Mopes Blackmaw Hold",
+                "icon": "inv_staff_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 280023,
+                "name": "Nanaya's Control Spire",
+                "rank": "Good",
+                "bis": false,
+                "source": "Nanaya The Shaper's Terrace",
+                "icon": "inv_jewelry_talisman_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 20556,
+                "name": "Wildstaff",
+                "rank": "Good",
+                "bis": false,
+                "source": "Da Voodoo",
+                "icon": "inv_staff_goldfeathered_01",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Ranged",
+            "slots": 1,
+            "options": [
+              {
+                "id": 23199,
+                "name": "Totem of the Storm",
+                "rank": "BiS",
+                "bis": true,
+                "source": "World Drop",
+                "icon": "inv_relics_totemofrage",
+                "quality": "RARE"
+              },
+              {
+                "id": 228176,
+                "name": "Totem of Thunder",
+                "rank": "Good",
+                "bis": false,
+                "source": "Enchanting Formula: Totem of Thunder",
+                "icon": "inv_relics_totemofrebirth",
+                "quality": "RARE"
+              },
+              {
+                "id": 272433,
+                "name": "Burning Totem",
+                "rank": "Good",
+                "bis": false,
+                "source": "Pix Xizzix 50 Tarnished Undermine Real",
+                "icon": "spell_fire_totemofwrath",
+                "quality": "RARE"
+              },
+              {
+                "id": 249398,
+                "name": "Polished Driftwood Icon",
+                "rank": "Good",
+                "bis": false,
+                "source": "Enchanting Formula: Polished Driftwood Icon",
+                "icon": "spell_shaman_totemrecall",
+                "quality": "RARE"
+              }
+            ]
+          }
+        ],
+        "offSpec": {
+          "list": "shaman/restoration",
+          "title": "Restoration Shaman",
+          "have": 0,
+          "alt": 0,
+          "total": 15
+        }
+      }
     },
     "Krazykiller Forever": {
       "checkedAt": "2026-12-12T00:22:41.133Z",
@@ -27049,7 +28409,1350 @@
         }
       ],
       "sets": [],
-      "bis": null
+      "bis": {
+        "list": "priest/shadow",
+        "title": "Shadow Priest",
+        "url": "https://www.wowhead.com/forever/guide/classes/priest/shadow/bis-gear",
+        "updated": "2026-12-08",
+        "have": 0,
+        "alt": 1,
+        "total": 17,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 22267,
+            "name": "Spellweaver's Turban",
+            "source": "General Drakkisath (Upper Black Rock Spire)",
+            "alternatives": [
+              {
+                "name": "Master's Hat",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Green Lens",
+                "source": "Green Lens (Engineering)"
+              },
+              {
+                "name": "Crimson Felt Hat",
+                "source": "Magistrate Barthilas (Stratholme)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 13102,
+              "name": "Cassandra's Grace",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 22403,
+            "name": "Nacreous Shell Necklace",
+            "source": "Cannon Master Willey (Stratholme)",
+            "alternatives": [
+              {
+                "name": "Orb of the Darkmoon",
+                "source": "1200 Tickets - Orb of the Darkmoon"
+              },
+              {
+                "name": "Chains of the Lich",
+                "source": "Balzaphon (Stratholme)"
+              },
+              {
+                "name": "Dark Advisor's Pendant",
+                "source": "Vectus (Scholomance)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 279833,
+              "name": "Courier's Clasp",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 226955,
+            "name": "Virtuous Epaulets",
+            "source": "Tier 0.5 Quest",
+            "alternatives": [
+              {
+                "name": "Master's Mantle",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Felcloth Shoulders",
+                "source": "Felcloth Shoulders (Tailoring)"
+              },
+              {
+                "name": "Shroud of the Nathrezim",
+                "source": "Grand Crusader Dathrohan Balnazzar (Stratholme)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 17732,
+              "name": "Rotgrip Mantle",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 272411,
+            "name": "Arcanoweave Cloak",
+            "source": "Pix Xizzix (Undermine Trader)",
+            "alternatives": [
+              {
+                "name": "Archivist Cape",
+                "source": "Archivist Galford (Stratholme)"
+              },
+              {
+                "name": "Master's Cloak",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Hide of the Wild",
+                "source": "Hide of the Wild (Leatherworking)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 10802,
+              "name": "Wingveil Cloak",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 14136,
+            "name": "Robe of Winter Night",
+            "source": "Robe of Winter Night (Tailoring)",
+            "alternatives": [
+              {
+                "name": "Master's Vest",
+                "source": "World Drop (Bind on Equip)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276745,
+              "name": "Beastbond Robe",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 13409,
+            "name": "Tearfall Bracers",
+            "source": "The Unforgiven (Stratholme)",
+            "alternatives": [
+              {
+                "name": "Dryad's Wrist Bindings",
+                "source": "Silverwing Sentinels - Exalted Warsong Outriders - Exalted"
+              },
+              {
+                "name": "Master's Bracers",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Netherpearl Cuffs",
+                "source": "Netherpearl Cuffs (Tailoring)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 279860,
+              "name": "Convert's Bindings",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 14146,
+            "name": "Gloves of Spell Mastery",
+            "source": "Gloves of Spell Mastery (Tailoring)",
+            "alternatives": [
+              {
+                "name": "Felcloth Gloves",
+                "source": "Felcloth Gloves (Tailoring)"
+              },
+              {
+                "name": "Master's Gloves",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Hands of Power",
+                "source": "Quartermaster Zigris (Lower Blackrock Spire)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 10808,
+              "name": "Gloves of the Atal'ai Prophet",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 18405,
+            "name": "Belt of the Archmage",
+            "source": "Belt of the Archmage (Tailoring)",
+            "alternatives": [
+              {
+                "name": "Master's Belt",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Highlander's Cloth Girdle",
+                "source": "The League of Arathor - Honored The Defilers - Honored"
+              },
+              {
+                "name": "Ban'thok Sash",
+                "source": "Ok'thor the Breaker (Blackrock Depths)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 279473,
+              "name": "Makeshift Belt",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 10252,
+            "name": "Master's Leggings",
+            "source": "World Drop (Bind on Equip)",
+            "alternatives": [
+              {
+                "name": "Leggings of Torment",
+                "source": "Lord Valthalak (Upper Blackrock Spire)"
+              },
+              {
+                "name": "Skyshroud Leggings",
+                "source": "Highlord Omokk (Lower Blackrock Spire)"
+              },
+              {
+                "name": "Virtuous Leggings",
+                "source": "Tier 0.5 Quest"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 9407,
+              "name": "Stoneweaver Leggings",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 10247,
+            "name": "Master's Boots",
+            "source": "World Drop (Bind on Equip)",
+            "alternatives": [
+              {
+                "name": "Virtuous Slippers",
+                "source": "Tier 0.5 Quest"
+              },
+              {
+                "name": "Omnicast Boots",
+                "source": "Golem Lord Argelmach (Blackrock Depths)"
+              },
+              {
+                "name": "Venomspew Footpads",
+                "source": "Venomspew Footpads (Tailoring)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 287007,
+              "name": "Stretched Footpads",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 21563,
+            "name": "Don Rodrigo's Band",
+            "source": "Stormpike Guard - Exalted Frostwolf Clan - Exalted (PvP Reputation)",
+            "alternatives": [
+              {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling (Scholomance)"
+              },
+              {
+                "name": "Emperor's Seal",
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
+              },
+              {
+                "name": "Channeler's Ring",
+                "source": "Pix Xizzix (Undermine Trader)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 286428,
+              "name": "Band of Bossman",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 12543,
+            "name": "Songstone of Ironforge",
+            "source": "The Princess's Surprise The Princess Saved?",
+            "alternatives": [
+              {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling (Scholomance)"
+              },
+              {
+                "name": "Emperor's Seal",
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
+              },
+              {
+                "name": "Channeler's Ring",
+                "source": "Pix Xizzix (Undermine Trader)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 275043,
+              "name": "Bloodmaster's Ring",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 272438,
+            "name": "Weakness Analyzer",
+            "source": "Pix Xizzix (Undermine Trader)",
+            "alternatives": [
+              {
+                "name": "Briarwood Reed",
+                "source": "Jed Runewatcher (Blackrock Spire)"
+              },
+              {
+                "name": "Jewel of the Guard Captain",
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
+              },
+              {
+                "name": "Frozen Heart of the Mountain",
+                "source": "Frozen Heart of the Mountain (Enchanting)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 19990,
+              "name": "Blessed Prayer Beads",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 13968,
+            "name": "Eye of the Beast",
+            "source": "For The Horde! General Drakkisath's Demise",
+            "alternatives": [
+              {
+                "name": "Briarwood Reed",
+                "source": "Jed Runewatcher (Blackrock Spire)"
+              },
+              {
+                "name": "Jewel of the Guard Captain",
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
+              },
+              {
+                "name": "Frozen Heart of the Mountain",
+                "source": "Frozen Heart of the Mountain (Enchanting)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 274152,
+              "name": "Roogug's Severed Head",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Main hand",
+            "id": 20070,
+            "name": "Sageclaw",
+            "source": "The League of Arathor - Exalted The Defilers - Exalted (PvP Reputation)",
+            "alternatives": [
+              {
+                "name": "Blade of the New Moon",
+                "source": "Immol'thar (Dire Maul)"
+              },
+              {
+                "name": "Scepter of the Unholy",
+                "source": "Baron Rivendare (Stratholme)"
+              },
+              {
+                "name": "Witchblade",
+                "source": "Darkmaster Gandling (Scholomance)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 274998,
+              "name": "Shadowlight Athame",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Off hand",
+            "id": 13353,
+            "name": "Book of the Dead",
+            "source": "Grand Crusader Dathrohan (Stratholme)",
+            "alternatives": [
+              {
+                "name": "Tome of Shadow Force",
+                "source": "Stormpike Guard - Exalted Frostwolf Clan - Exalted (PvP Reputation)"
+              },
+              {
+                "name": "Obsidian Bauble",
+                "source": "Pusillin (Dire Maul)"
+              },
+              {
+                "name": "Master's Rod",
+                "source": "World Drop (Bind on Equip)"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 287016,
+              "name": "Shadow-Seer Orb",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 13396,
+            "name": "Skul's Ghastly Touch",
+            "source": "Skul (Stratholme)",
+            "alternatives": [
+              {
+                "name": "Lunar Wand",
+                "source": "World Drop (Bind on Equip)"
+              },
+              {
+                "name": "Bonecreeper Stylus",
+                "source": "Darkmaster Gandling (Scholomance)"
+              },
+              {
+                "name": "Felflick's Fire Flicker",
+                "source": "A Revenge Now Bitter"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 20082,
+              "name": "Woestave",
+              "quality": "RARE"
+            }
+          }
+        ],
+        "guide": [
+          {
+            "label": "Head",
+            "slots": 1,
+            "options": [
+              {
+                "id": 22267,
+                "name": "Spellweaver's Turban",
+                "rank": "BiS",
+                "bis": true,
+                "source": "General Drakkisath (Upper Black Rock Spire)",
+                "icon": "inv_helmet_62",
+                "quality": "RARE"
+              },
+              {
+                "id": 226957,
+                "name": "Virtuous Cowl",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest",
+                "icon": "inv_crown_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10250,
+                "name": "Master's Hat",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_helmet_51",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 10504,
+                "name": "Green Lens",
+                "rank": "Good",
+                "bis": false,
+                "source": "Green Lens (Engineering)",
+                "icon": "inv_helmet_44",
+                "quality": "RARE"
+              },
+              {
+                "id": 18727,
+                "name": "Crimson Felt Hat",
+                "rank": "Option",
+                "bis": false,
+                "source": "Magistrate Barthilas (Stratholme)",
+                "icon": "inv_helmet_51",
+                "quality": "RARE"
+              },
+              {
+                "id": 276877,
+                "name": "Brewmancer Nightcap",
+                "rank": "Option",
+                "bis": false,
+                "source": "Plugger Spazzring (Blackrock Depths)",
+                "icon": "inv_helmet_50",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Neck",
+            "slots": 1,
+            "options": [
+              {
+                "id": 22403,
+                "name": "Nacreous Shell Necklace",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Cannon Master Willey (Stratholme)",
+                "icon": "inv_jewelry_necklace_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 19426,
+                "name": "Orb of the Darkmoon",
+                "rank": "Great",
+                "bis": false,
+                "source": "1200 Tickets - Orb of the Darkmoon",
+                "icon": "inv_jewelry_necklace_16",
+                "quality": "EPIC"
+              },
+              {
+                "id": 23125,
+                "name": "Chains of the Lich",
+                "rank": "Good",
+                "bis": false,
+                "source": "Balzaphon (Stratholme)",
+                "icon": "inv_belt_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 18691,
+                "name": "Dark Advisor's Pendant",
+                "rank": "Good",
+                "bis": false,
+                "source": "Vectus (Scholomance)",
+                "icon": "inv_jewelry_necklace_06",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Shoulders",
+            "slots": 1,
+            "options": [
+              {
+                "id": 226955,
+                "name": "Virtuous Epaulets",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tier 0.5 Quest",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 19050,
+                "name": "Mantle of the Timbermaw",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Mantle of the Timbermaw (Tailoring)",
+                "icon": "inv_shoulder_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 10253,
+                "name": "Master's Mantle",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_shoulder_09",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 14112,
+                "name": "Felcloth Shoulders",
+                "rank": "Option",
+                "bis": false,
+                "source": "Felcloth Shoulders (Tailoring)",
+                "icon": "inv_shoulder_23",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18720,
+                "name": "Shroud of the Nathrezim",
+                "rank": "Option",
+                "bis": false,
+                "source": "Grand Crusader Dathrohan Balnazzar (Stratholme)",
+                "icon": "inv_shoulder_23",
+                "quality": "RARE"
+              },
+              {
+                "id": 18681,
+                "name": "Burial Shawl",
+                "rank": "Option",
+                "bis": false,
+                "source": "Zone Drop (Scholomance)",
+                "icon": "inv_shoulder_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Back",
+            "slots": 1,
+            "options": [
+              {
+                "id": 272411,
+                "name": "Arcanoweave Cloak",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix (Undermine Trader)",
+                "icon": "inv_misc_cape_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 13386,
+                "name": "Archivist Cape",
+                "rank": "Great",
+                "bis": false,
+                "source": "Archivist Galford (Stratholme)",
+                "icon": "inv_misc_cape_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 10249,
+                "name": "Master's Cloak",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_misc_cape_20",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 18510,
+                "name": "Hide of the Wild",
+                "rank": "Good",
+                "bis": false,
+                "source": "Hide of the Wild (Leatherworking)",
+                "icon": "inv_misc_cape_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18496,
+                "name": "Heliotrope Cloak",
+                "rank": "Good",
+                "bis": false,
+                "source": "Guard Slip'kik Guard Mol'dar (Dire Maul)",
+                "icon": "inv_misc_cape_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 11623,
+                "name": "Spritecaster Cape",
+                "rank": "Good",
+                "bis": false,
+                "source": "Houndmaster Grebmar (Blackrock Depths)",
+                "icon": "inv_misc_cape_20",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Chest",
+            "slots": 1,
+            "options": [
+              {
+                "id": 14136,
+                "name": "Robe of Winter Night",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Robe of Winter Night (Tailoring)",
+                "icon": "inv_chest_cloth_49",
+                "quality": "RARE"
+              },
+              {
+                "id": 280057,
+                "name": "Robes of Dark Summons",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Impaan the Imprisoner (Blackmaw Hold)",
+                "icon": "inv_chest_cloth_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 13314,
+                "name": "Alanna's Embrace",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Ras Frostwhisper (Scholomance)",
+                "icon": "inv_chest_cloth_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10246,
+                "name": "Master's Vest",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_shirt_04",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Wrists",
+            "slots": 1,
+            "options": [
+              {
+                "id": 13409,
+                "name": "Tearfall Bracers",
+                "rank": "BiS",
+                "bis": true,
+                "source": "The Unforgiven (Stratholme)",
+                "icon": "inv_bracer_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 19596,
+                "name": "Dryad's Wrist Bindings",
+                "rank": "Great",
+                "bis": false,
+                "source": "Silverwing Sentinels - Exalted Warsong Outriders - Exalted",
+                "icon": "inv_bracer_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10248,
+                "name": "Master's Bracers",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_bracer_07",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 254067,
+                "name": "Netherpearl Cuffs",
+                "rank": "Good",
+                "bis": false,
+                "source": "Netherpearl Cuffs (Tailoring)",
+                "icon": "inv_bracer_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 18497,
+                "name": "Sublime Wristguards",
+                "rank": "Good",
+                "bis": false,
+                "source": "Guard Slip'kik (Dire Maul)",
+                "icon": "inv_bracer_13",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Hands",
+            "slots": 1,
+            "options": [
+              {
+                "id": 14146,
+                "name": "Gloves of Spell Mastery",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Gloves of Spell Mastery (Tailoring)",
+                "icon": "inv_gauntlets_06",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18407,
+                "name": "Felcloth Gloves",
+                "rank": "Great",
+                "bis": false,
+                "source": "Felcloth Gloves (Tailoring)",
+                "icon": "inv_gauntlets_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 10251,
+                "name": "Master's Gloves",
+                "rank": "Good",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_gauntlets_27",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 13253,
+                "name": "Hands of Power",
+                "rank": "Option",
+                "bis": false,
+                "source": "Quartermaster Zigris (Lower Blackrock Spire)",
+                "icon": "inv_gauntlets_14",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Waist",
+            "slots": 1,
+            "options": [
+              {
+                "id": 18405,
+                "name": "Belt of the Archmage",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Belt of the Archmage (Tailoring)",
+                "icon": "inv_belt_31",
+                "quality": "EPIC"
+              },
+              {
+                "id": 10255,
+                "name": "Master's Belt",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_belt_04",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 20047,
+                "ids": [
+                  20047,
+                  20163
+                ],
+                "name": "Highlander's Cloth Girdle",
+                "rank": "Great",
+                "bis": false,
+                "source": "The League of Arathor - Honored The Defilers - Honored",
+                "icon": "inv_belt_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 11662,
+                "name": "Ban'thok Sash",
+                "rank": "Good",
+                "bis": false,
+                "source": "Ok'thor the Breaker (Blackrock Depths)",
+                "icon": "inv_belt_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 272393,
+                "name": "Magician's Cord",
+                "rank": "Good",
+                "bis": false,
+                "source": "Pix Xizzix (Undermine Trader)",
+                "icon": "inv_belt_43a",
+                "quality": "EPIC"
+              },
+              {
+                "id": 254087,
+                "name": "Black Waistcord",
+                "rank": "Option",
+                "bis": false,
+                "source": "Black Waistcord (Tailoring)",
+                "icon": "inv_belt_04",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Legs",
+            "slots": 1,
+            "options": [
+              {
+                "id": 10252,
+                "name": "Master's Leggings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_pants_09",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 22342,
+                "name": "Leggings of Torment",
+                "rank": "Great",
+                "bis": false,
+                "source": "Lord Valthalak (Upper Blackrock Spire)",
+                "icon": "inv_pants_09",
+                "quality": "RARE"
+              },
+              {
+                "id": 13170,
+                "name": "Skyshroud Leggings",
+                "rank": "Good",
+                "bis": false,
+                "source": "Highlord Omokk (Lower Blackrock Spire)",
+                "icon": "inv_pants_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 226956,
+                "name": "Virtuous Leggings",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tier 0.5 Quest",
+                "icon": "inv_pants_08",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Feet",
+            "slots": 1,
+            "options": [
+              {
+                "id": 10247,
+                "name": "Master's Boots",
+                "rank": "BiS",
+                "bis": true,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_boots_05",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 226959,
+                "name": "Virtuous Slippers",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tier 0.5 Quest",
+                "icon": "inv_boots_05",
+                "quality": "EPIC"
+              },
+              {
+                "id": 11822,
+                "name": "Omnicast Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Golem Lord Argelmach (Blackrock Depths)",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 275606,
+                "name": "Venomspew Footpads",
+                "rank": "Option",
+                "bis": false,
+                "source": "Venomspew Footpads (Tailoring)",
+                "icon": "inv_boots_cloth_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 254113,
+                "name": "Black Sandals",
+                "rank": "Option",
+                "bis": false,
+                "source": "Black Sandals (Tailoring)",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 18102,
+                "name": "Dragonrider Boots",
+                "rank": "Option",
+                "bis": false,
+                "source": "Warchief Rend Blackhand (Upper Blackrock Spire)",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Ring",
+            "slots": 2,
+            "options": [
+              {
+                "id": 21563,
+                "name": "Don Rodrigo's Band",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Stormpike Guard - Exalted Frostwolf Clan - Exalted (PvP Reputation)",
+                "icon": "inv_jewelry_ring_34",
+                "quality": "EPIC"
+              },
+              {
+                "id": 12543,
+                "ids": [
+                  12543,
+                  12545
+                ],
+                "name": "Songstone of Ironforge",
+                "rank": "BiS",
+                "bis": true,
+                "source": "The Princess's Surprise The Princess Saved?",
+                "icon": "inv_jewelry_ring_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 22339,
+                "name": "Rune Band of Wizardry",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Lord Valthalak (Upper Blackrock Spire)",
+                "icon": "inv_jewelry_ring_35",
+                "quality": "RARE"
+              },
+              {
+                "id": 22433,
+                "name": "Don Mauricio's Band of Domination",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmaster Gandling (Scholomance)",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 11934,
+                "name": "Emperor's Seal",
+                "rank": "Good",
+                "bis": false,
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)",
+                "icon": "inv_jewelry_ring_24",
+                "quality": "RARE"
+              },
+              {
+                "id": 272406,
+                "name": "Channeler's Ring",
+                "rank": "Good",
+                "bis": false,
+                "source": "Pix Xizzix (Undermine Trader)",
+                "icon": "inv_jewelry_ring_24",
+                "quality": "RARE"
+              },
+              {
+                "id": 13001,
+                "name": "Maiden's Circle",
+                "rank": "Option",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_jewelry_ring_12",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Trinket",
+            "slots": 2,
+            "options": [
+              {
+                "id": 272438,
+                "name": "Weakness Analyzer",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Pix Xizzix (Undermine Trader)",
+                "icon": "inv_misc_blizzcon09_graphicscard",
+                "quality": "RARE"
+              },
+              {
+                "id": 13968,
+                "name": "Eye of the Beast",
+                "rank": "BiS",
+                "bis": true,
+                "source": "For The Horde! General Drakkisath's Demise",
+                "icon": "inv_jewelry_talisman_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 12930,
+                "name": "Briarwood Reed",
+                "rank": "Great",
+                "bis": false,
+                "source": "Jed Runewatcher (Blackrock Spire)",
+                "icon": "inv_misc_root_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 270225,
+                "ids": [
+                  270225,
+                  270276
+                ],
+                "name": "Jewel of the Guard Captain",
+                "rank": "Great",
+                "bis": false,
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak",
+                "icon": "inv_qiraj_jewelglyphed",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 249469,
+                "name": "Frozen Heart of the Mountain",
+                "rank": "Option",
+                "bis": false,
+                "source": "Frozen Heart of the Mountain (Enchanting)",
+                "icon": "inv_misc_gem_sapphire_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 19812,
+                "name": "Rune of the Dawn",
+                "rank": "Situational",
+                "bis": false,
+                "source": "The Active Agent",
+                "icon": "inv_misc_rune_06",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Main hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 20070,
+                "ids": [
+                  20070,
+                  20214
+                ],
+                "name": "Sageclaw",
+                "rank": "BiS",
+                "bis": true,
+                "source": "The League of Arathor - Exalted The Defilers - Exalted (PvP Reputation)",
+                "icon": "inv_sword_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13937,
+                "name": "Headmaster's Charge",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Darkmaster Gandling (Scholomance)",
+                "icon": "inv_jewelry_talisman_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20069,
+                "name": "Ironbark Staff",
+                "rank": "BiS",
+                "bis": true,
+                "source": "The League of Arathor - Exalted The Defilers - Exalted (PvP Reputation)",
+                "icon": "inv_wand_04",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18372,
+                "name": "Blade of the New Moon",
+                "rank": "Great",
+                "bis": false,
+                "source": "Immol'thar (Dire Maul)",
+                "icon": "inv_weapon_shortblade_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 13349,
+                "name": "Scepter of the Unholy",
+                "rank": "Great",
+                "bis": false,
+                "source": "Baron Rivendare (Stratholme)",
+                "icon": "inv_mace_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 13964,
+                "name": "Witchblade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling (Scholomance)",
+                "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 18048,
+                "name": "Mastersmith's Hammer",
+                "rank": "Good",
+                "bis": false,
+                "source": "Goraluk Anvilcrack (Upper Blackrock Spire)",
+                "icon": "inv_hammer_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 280023,
+                "name": "Nanaya's Control Spire",
+                "rank": "Great",
+                "bis": false,
+                "source": "Nanaya (The Shaper's Terrace)",
+                "icon": "inv_jewelry_talisman_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 18534,
+                "name": "Rod of the Ogre Magi",
+                "rank": "Great",
+                "bis": false,
+                "source": "Mizzle the Crafty (Dire Maul)",
+                "icon": "inv_staff_32",
+                "quality": "RARE"
+              },
+              {
+                "id": 22335,
+                "name": "Lord Valthalak's Staff of Command",
+                "rank": "Great",
+                "bis": false,
+                "source": "Lord Valthalak (Upper Blackrock Spire)",
+                "icon": "inv_staff_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 18353,
+                "name": "Stoneflower Staff",
+                "rank": "Good",
+                "bis": false,
+                "source": "Tendris Warpwood (Dire Maul)",
+                "icon": "inv_staff_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 19102,
+                "name": "Crackling Staff",
+                "rank": "Good",
+                "bis": false,
+                "source": "Stormpike Guard - Revered (PvP Reputation, Alliance Only)",
+                "icon": "inv_staff_20",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Off hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 13353,
+                "name": "Book of the Dead",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Grand Crusader Dathrohan (Stratholme)",
+                "icon": "inv_misc_book_06",
+                "quality": "EPIC"
+              },
+              {
+                "id": 19309,
+                "name": "Tome of Shadow Force",
+                "rank": "Great",
+                "bis": false,
+                "source": "Stormpike Guard - Exalted Frostwolf Clan - Exalted (PvP Reputation)",
+                "icon": "inv_misc_book_06",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18316,
+                "name": "Obsidian Bauble",
+                "rank": "Great",
+                "bis": false,
+                "source": "Pusillin (Dire Maul)",
+                "icon": "inv_misc_orb_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 15942,
+                "name": "Master's Rod",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_staff_07",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 22253,
+                "name": "Tome of the Lost",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath (Upper Blackrock Spire)",
+                "icon": "inv_misc_book_06",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Ranged",
+            "slots": 1,
+            "options": [
+              {
+                "id": 13396,
+                "name": "Skul's Ghastly Touch",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Skul (Stratholme)",
+                "icon": "inv_misc_bone_elfskull_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 15283,
+                "name": "Lunar Wand",
+                "rank": "Great",
+                "bis": false,
+                "source": "World Drop (Bind on Equip)",
+                "icon": "inv_staff_06",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 13938,
+                "name": "Bonecreeper Stylus",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling (Scholomance)",
+                "icon": "inv_misc_bone_taurenskull_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 275837,
+                "name": "Felflick's Fire Flicker",
+                "rank": "Option",
+                "bis": false,
+                "source": "A Revenge Now Bitter",
+                "icon": "inv_wand_11",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 20082,
+                "name": "Woestave",
+                "rank": "Option",
+                "bis": false,
+                "source": "Blood of Morphaz",
+                "icon": "inv_wand_09",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 22408,
+                "name": "Ritssyn's Wand of Bad Mojo",
+                "rank": "Option",
+                "bis": false,
+                "source": "Baron Rivendare (Stratholme)",
+                "icon": "inv_wand_07",
+                "quality": "RARE"
+              }
+            ]
+          }
+        ],
+        "offSpec": {
+          "list": "priest/holy",
+          "title": "Holy Priest",
+          "have": 0,
+          "alt": 0,
+          "total": 17
+        }
+      }
     }
   },
   "items": {
@@ -27246,6 +29949,11 @@
     "10247": {
       "ilvl": 63,
       "icon": "inv_boots_05",
+      "quality": "UNCOMMON"
+    },
+    "10252": {
+      "ilvl": 64,
+      "icon": "inv_pants_09",
       "quality": "UNCOMMON"
     },
     "10260": {
@@ -27708,6 +30416,11 @@
       "icon": "inv_misc_cape_20",
       "quality": "RARE"
     },
+    "13353": {
+      "ilvl": 63,
+      "icon": "inv_misc_book_06",
+      "quality": "EPIC"
+    },
     "13360": {
       "ilvl": 63,
       "icon": "inv_weapon_shortblade_15",
@@ -27731,6 +30444,11 @@
     "13404": {
       "ilvl": 57,
       "icon": "inv_misc_bandana_01",
+      "quality": "RARE"
+    },
+    "13409": {
+      "ilvl": 57,
+      "icon": "inv_bracer_13",
       "quality": "RARE"
     },
     "13498": {
@@ -27787,6 +30505,16 @@
       "ilvl": 61,
       "icon": "inv_weapon_shortblade_16",
       "quality": "RARE"
+    },
+    "14136": {
+      "ilvl": 57,
+      "icon": "inv_chest_cloth_49",
+      "quality": "RARE"
+    },
+    "14146": {
+      "ilvl": 62,
+      "icon": "inv_gauntlets_06",
+      "quality": "EPIC"
     },
     "14152": {
       "ilvl": 62,
@@ -28208,6 +30936,11 @@
       "icon": "inv_jewelry_talisman_10",
       "quality": "RARE"
     },
+    "18471": {
+      "ilvl": 62,
+      "icon": "inv_jewelry_talisman_10",
+      "quality": "RARE"
+    },
     "18495": {
       "ilvl": 63,
       "icon": "inv_misc_cape_21",
@@ -28393,6 +31126,11 @@
       "icon": "inv_wand_04",
       "quality": "EPIC"
     },
+    "20070": {
+      "ilvl": 60,
+      "icon": "inv_sword_13",
+      "quality": "EPIC"
+    },
     "20072": {
       "ilvl": 63,
       "icon": "inv_jewelry_talisman_05",
@@ -28462,6 +31200,11 @@
       "ilvl": 58,
       "icon": "inv_gauntlets_21",
       "quality": "UNCOMMON"
+    },
+    "21563": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_ring_34",
+      "quality": "EPIC"
     },
     "22011": {
       "ilvl": 65,
@@ -28606,6 +31349,11 @@
     "23198": {
       "ilvl": 65,
       "icon": "inv_relics_idolofferocity",
+      "quality": "RARE"
+    },
+    "23199": {
+      "ilvl": 65,
+      "icon": "inv_relics_totemofrage",
       "quality": "RARE"
     },
     "23201": {
@@ -28888,6 +31636,11 @@
       "icon": "inv_shoulder_23",
       "quality": "RARE"
     },
+    "226955": {
+      "ilvl": 65,
+      "icon": "inv_shoulder_02",
+      "quality": "RARE"
+    },
     "226969": {
       "ilvl": 65,
       "icon": "inv_shoulder_10",
@@ -28913,6 +31666,16 @@
       "icon": "inv_gauntlets_19",
       "quality": "EPIC"
     },
+    "227001": {
+      "ilvl": 65,
+      "icon": "inv_bracer_02",
+      "quality": "RARE"
+    },
+    "227002": {
+      "ilvl": 60,
+      "icon": "inv_helmet_04",
+      "quality": "EPIC"
+    },
     "227003": {
       "ilvl": 65,
       "icon": "inv_shoulder_29",
@@ -28922,6 +31685,16 @@
       "ilvl": 55,
       "icon": "inv_gauntlets_11",
       "quality": "EPIC"
+    },
+    "227007": {
+      "ilvl": 60,
+      "icon": "inv_boots_wolf",
+      "quality": "EPIC"
+    },
+    "227008": {
+      "ilvl": 65,
+      "icon": "inv_belt_16",
+      "quality": "RARE"
     },
     "227017": {
       "ilvl": 65,
@@ -29203,6 +31976,11 @@
       "icon": "ui_profession_engineering",
       "quality": "RARE"
     },
+    "272850": {
+      "ilvl": 65,
+      "icon": "inv_staff_14",
+      "quality": "EPIC"
+    },
     "273041": {
       "ilvl": 33,
       "icon": "inv_belt_15",
@@ -29441,6 +32219,11 @@
     "280031": {
       "ilvl": 63,
       "icon": "inv_wand_04",
+      "quality": "RARE"
+    },
+    "280057": {
+      "ilvl": 59,
+      "icon": "inv_chest_cloth_25",
       "quality": "RARE"
     },
     "280059": {
@@ -31881,6 +34664,10 @@
         0,
         0
       ],
+      "Bloolust Jadebreaker": [
+        2,
+        1
+      ],
       "Krazykiller Forever": [
         4,
         0
@@ -31891,6 +34678,10 @@
       ],
       "Gar Jon": [
         0,
+        0
+      ],
+      "Dunka Dunka": [
+        1,
         0
       ]
     }
