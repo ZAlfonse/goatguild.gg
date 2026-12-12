@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T16:17:19.896Z",
+  "updatedAt": "2026-12-12T17:17:20.788Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T06:17:25.923Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-12T08:14:26.344Z",
+      "checkedAt": "2026-12-12T17:17:20.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -4968,7 +4968,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-12T14:17:21.149Z",
+      "checkedAt": "2026-12-12T17:17:20.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -5050,11 +5050,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 16683,
-          "name": "Magister's Bindings",
+          "id": 226929,
+          "name": "Sorcerer's Bindings",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 181
+          "setId": 1671
         },
         {
           "slot": "HANDS",
@@ -5125,9 +5125,79 @@
       ],
       "sets": [
         {
+          "id": 1671,
+          "name": "Sorcerer's Regalia",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226943,
+              "name": "Sorcerer's Boots",
+              "equipped": false
+            },
+            {
+              "id": 226944,
+              "name": "Sorcerer's Chest",
+              "equipped": false
+            },
+            {
+              "id": 226942,
+              "name": "Sorcerer's Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226941,
+              "name": "Sorcerer's Helm",
+              "equipped": false
+            },
+            {
+              "id": 226940,
+              "name": "Sorcerer's Legs",
+              "equipped": false
+            },
+            {
+              "id": 226939,
+              "name": "Sorcerer's Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226938,
+              "name": "Sorcerer's Waist",
+              "equipped": false
+            },
+            {
+              "id": 226929,
+              "name": "Sorcerer's Bindings",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
+        {
           "id": 181,
           "name": "Magister's Regalia",
-          "equipped": 4,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -5138,7 +5208,7 @@
             {
               "id": 16683,
               "name": "Magister's Bindings",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16686,
@@ -5200,8 +5270,8 @@
         "title": "Arcane Mage",
         "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
         "updated": "2026-12-05",
-        "have": 4,
-        "alt": 9,
+        "have": 5,
+        "alt": 8,
         "total": 17,
         "slots": [
           {
@@ -5349,10 +5419,10 @@
                 "source": "The Love Potion - Blackrock Depths"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 16683,
-              "name": "Magister's Bindings",
+              "id": 226929,
+              "name": "Sorcerer's Bindings",
               "quality": "RARE"
             }
           },
@@ -5985,7 +6055,8 @@
                 "bis": true,
                 "source": "An Earnest Proposition & An Earnest Proposition - T0.5 Quest Chain",
                 "icon": "inv_jewelry_ring_23",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19595,
@@ -6030,8 +6101,7 @@
                 "bis": false,
                 "source": "Blackrock Spire BoE",
                 "icon": "inv_jewelry_ring_23",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -6765,8 +6835,8 @@
         "offSpec": {
           "list": "mage/frost",
           "title": "Frost Mage",
-          "have": 4,
-          "alt": 8,
+          "have": 5,
+          "alt": 7,
           "total": 17
         }
       }
@@ -32362,6 +32432,17 @@
   },
   "log": [
     {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 226929,
+      "item": "Sorcerer's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Sorcerer's Regalia",
+      "bis": true,
+      "at": "2026-12-12T16:20:30.000Z"
+    },
+    {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
       "id": 22403,
@@ -34870,7 +34951,7 @@
       ],
       "Torcula Sinus": [
         13,
-        4
+        5
       ],
       "Evil Zebra": [
         8,
