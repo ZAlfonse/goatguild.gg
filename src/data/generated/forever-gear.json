@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T18:17:27.367Z",
+  "updatedAt": "2026-12-12T19:17:20.023Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T06:17:25.923Z",
@@ -13113,7 +13113,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-12T08:14:26.344Z",
+      "checkedAt": "2026-12-12T19:17:20.023Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13166,10 +13166,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 18740,
-          "name": "Thuzadin Sash",
+          "id": 226905,
+          "name": "Deathmist Belt",
           "quality": "RARE",
-          "inv": "WAIST"
+          "inv": "WAIST",
+          "setId": 1681
         },
         {
           "slot": "LEGS",
@@ -13196,10 +13197,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 18407,
-          "name": "Felcloth Gloves",
-          "quality": "RARE",
+          "id": 226911,
+          "name": "Deathmist Wraps",
+          "quality": "EPIC",
           "inv": "HAND",
+          "setId": 1681,
           "enchant": "Spell Power +6 and Armor +40"
         },
         {
@@ -13257,7 +13259,7 @@
         {
           "id": 1681,
           "name": "Deathmist Raiment",
-          "equipped": 1,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -13271,9 +13273,9 @@
               "equipped": false
             },
             {
-              "id": 226926,
-              "name": "Deathmist Gloves",
-              "equipped": false
+              "id": 226911,
+              "name": "Deathmist Wraps",
+              "equipped": true
             },
             {
               "id": 226925,
@@ -13291,9 +13293,9 @@
               "equipped": false
             },
             {
-              "id": 226922,
-              "name": "Deathmist Waist",
-              "equipped": false
+              "id": 226905,
+              "name": "Deathmist Belt",
+              "equipped": true
             },
             {
               "id": 226907,
@@ -13400,7 +13402,7 @@
         "title": "Affliction Warlock",
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-01",
-        "have": 2,
+        "have": 1,
         "alt": 7,
         "total": 16,
         "slots": [
@@ -13579,11 +13581,11 @@
                 "source": "Just Compensation Just Compensation"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 18407,
-              "name": "Felcloth Gloves",
-              "quality": "RARE"
+              "id": 226911,
+              "name": "Deathmist Wraps",
+              "quality": "EPIC"
             }
           },
           {
@@ -13607,8 +13609,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 18740,
-              "name": "Thuzadin Sash",
+              "id": 226905,
+              "name": "Deathmist Belt",
               "quality": "RARE"
             }
           },
@@ -14774,8 +14776,7 @@
                 "bis": true,
                 "source": "Pattern: Felcloth Gloves Tailoring 280",
                 "icon": "inv_gauntlets_19",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14146,
@@ -16048,7 +16049,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-12T13:17:21.290Z",
+      "checkedAt": "2026-12-12T19:17:20.023Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -31652,10 +31653,20 @@
       "icon": "inv_belt_28",
       "quality": "RARE"
     },
+    "226905": {
+      "ilvl": 65,
+      "icon": "inv_belt_12",
+      "quality": "RARE"
+    },
     "226907": {
       "ilvl": 65,
       "icon": "inv_bracer_13",
       "quality": "RARE"
+    },
+    "226911": {
+      "ilvl": 55,
+      "icon": "inv_gauntlets_32",
+      "quality": "EPIC"
     },
     "226929": {
       "ilvl": 65,
@@ -32434,6 +32445,26 @@
     }
   },
   "log": [
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 226905,
+      "item": "Deathmist Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Deathmist Raiment",
+      "at": "2026-12-12T18:19:52.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 226911,
+      "item": "Deathmist Wraps",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Deathmist Raiment",
+      "at": "2026-12-12T18:19:52.000Z"
+    },
     {
       "name": "Torcula Sinus",
       "classId": 8,
@@ -34973,8 +35004,8 @@
         1
       ],
       "Fillibuster Picklelord": [
-        9,
-        2
+        8,
+        1
       ],
       "Ten Zion": [
         5,
