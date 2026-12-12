@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T07:17:18.363Z",
+  "updatedAt": "2026-12-12T08:14:26.344Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T06:17:25.923Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-12T04:17:20.989Z",
+      "checkedAt": "2026-12-12T08:14:26.344Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1279,12 +1279,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 15063,
-          "name": "Devilsaur Gauntlets",
+          "id": 287010,
+          "name": "Outrider's Gloves",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 143,
-          "enchant": "Agility +7"
+          "enchant": "Stamina +3 and Armor +24"
         },
         {
           "slot": "FINGER_1",
@@ -1434,7 +1433,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 2,
+          "equipped": 1,
           "total": 2,
           "pieces": [
             {
@@ -1445,7 +1444,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -1461,7 +1460,7 @@
         "title": "Survival Hunter",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-09",
-        "have": 5,
+        "have": 4,
         "alt": 6,
         "total": 16,
         "slots": [
@@ -1640,10 +1639,10 @@
                 "source": "Illyanna Ravenoak (Dire Maul)"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 15063,
-              "name": "Devilsaur Gauntlets",
+              "id": 287010,
+              "name": "Outrider's Gloves",
               "quality": "RARE"
             }
           },
@@ -2437,8 +2436,7 @@
                 "bis": true,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13963,
@@ -13045,7 +13043,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-12T00:17:19.632Z",
+      "checkedAt": "2026-12-12T08:14:26.344Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -34814,8 +34812,8 @@
         10
       ],
       "Mully Midrange": [
-        11,
-        5
+        10,
+        4
       ],
       "Clo Vis": [
         17,
