@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T19:17:20.023Z",
+  "updatedAt": "2026-12-12T20:17:21.198Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-12T06:02:34.000Z",
+      "lastLogin": "2026-12-12T19:19:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-11T06:17:40.000Z",
+      "lastLogin": "2026-12-12T19:36:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-12T08:22:56.000Z",
+      "lastLogin": "2026-12-12T19:25:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -485,13 +485,13 @@
     {
       "name": "Ten Zien",
       "slug": "ten-zien",
-      "level": 18,
+      "level": 20,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-12T17:32:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-12T16:17:19.896Z"
+      "lastLevelUp": "2026-12-12T20:17:21.198Z"
     },
     {
       "name": "Ketchup Tom",
@@ -577,9 +577,38 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-11",
       "lastLevelUp": "2026-12-12T00:17:19.632Z"
+    },
+    {
+      "name": "Vateau Dubois",
+      "slug": "vateau-dubois",
+      "level": 3,
+      "classId": 2,
+      "rank": 2,
+      "lastLogin": null,
+      "firstSeen": "2026-12-12",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-12T20:17:21.198Z",
+      "approx": true,
+      "after": "2026-12-12T19:17:20.023Z",
+      "name": "Ten Zien",
+      "classId": 8,
+      "from": 18,
+      "to": 20
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-12T20:17:21.198Z",
+      "approx": true,
+      "after": "2026-12-12T19:17:20.023Z",
+      "name": "Vateau Dubois",
+      "classId": 2,
+      "level": 3
+    },
     {
       "type": "gear",
       "at": "2026-12-12T18:19:52.000Z",
@@ -3042,26 +3071,6 @@
       "classId": 1,
       "from": 55,
       "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T00:17:21.766Z",
-      "approx": true,
-      "after": "2026-12-06T23:17:22.918Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 37,
-      "to": 38
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T00:17:21.766Z",
-      "approx": true,
-      "after": "2026-12-06T23:17:22.918Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 25,
-      "to": 26
     }
   ],
   "explored": [
@@ -5240,7 +5249,7 @@
       "Jeaph Redeemed": 15,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
-      "Ten Zien": 18,
+      "Ten Zien": 20,
       "Ketchup Tom": 44,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
@@ -5248,7 +5257,8 @@
       "Harvey Birdshaman": 6,
       "Maya Hopf": 16,
       "Zen Undead": 5,
-      "Chieph Damage": 10
+      "Chieph Damage": 10,
+      "Vateau Dubois": 3
     }
   }
 }
