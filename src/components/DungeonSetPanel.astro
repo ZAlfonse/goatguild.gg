@@ -1,0 +1,110 @@
+---
+// The ".5 quest" on a goat's page: how far through the Tier 0.5 chain they are, worked out from the
+// gear they wear, with the next stage's steps and their class's summoned bosses. See data/dungeonSet2.ts.
+import { DS2_SOURCE, type Ds2Progress, type PieceState } from '../data/dungeonSet2';
+import { qualityHex, wowheadItem, SLOT_NAME } from '../data/foreverGear';
+
+interface Props {
+  ds2: Ds2Progress;
+  hex: string; // class color
+  level: number;
+}
+
+const { ds2, hex, level } = Astro.props;
+const next = ds2.stages.find(s => s.n === ds2.done + 1) ?? null;
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+const summary =
+  ds2.done === 4
+    ? `All four stages done. ${ds2.t0} is now ${ds2.t05}.`
+    : ds2.done > 0
+      ? `Stage ${ds2.done} of 4 done. ${next!.pieces} next.`
+      : level < 58
+        ? `Opens at level 58, with the Tier 0 bracers. ${58 - level} to go.`
+        : ds2.t0Worn > 0
+          ? `Not started, with ${ds2.t0Worn} of 8 Tier 0 pieces on.`
+          : 'Not started. It begins with the Tier 0 bracers.';
+
+const TAG: Record<PieceState, { text: string; cls: string }> = {
+  t05: { text: 'Upgraded', cls: 'text-emerald-400' },
+  t0: { text: 'Tier 0, ready to hand in', cls: 'text-gray-300' },
+  other: { text: 'Not the Tier 0 piece', cls: 'text-gray-500' },
+  empty: { text: 'Empty', cls: 'text-gray-500' },
+};
+// A finished stage with something else on that slot: the upgrade was made and then replaced
+const tagFor = (state: PieceState, stageDone: boolean) =>
+  stageDone && state !== 't05' ? { text: 'Upgraded, since swapped out', cls: 'text-gray-500' } : TAG[state];
+---
+
+<div class="panel p-5 reveal">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+    <h2 class="section-title text-xl">The .5 quest</h2>
+    <span class="text-sm text-gray-400">{ds2.t0} to {ds2.t05}</span>
+  </div>
+  <p class="text-gray-200 mb-4">{summary}</p>
+
+  <!-- One segment per stage -->
+  <div class="flex gap-1" role="img" aria-label={`${ds2.done} of 4 stages done`}>
+    {ds2.stages.map(s => (
+      <span class="flex-1 h-4" title={`Stage ${s.n}: ${lower(s.pieces)}${ds2.done >= s.n ? ', done' : ''}`} style={ds2.done >= s.n ? `background: ${hex}` : 'background: #202846'}></span>
+    ))}
+  </div>
+
+  <div class="mt-5 space-y-3">
+    {ds2.stages.map(s => {
+      const stageDone = ds2.done >= s.n;
+      return (
+        <details class="panel-inset px-4 py-3 group" open={s.n === ds2.done + 1}>
+          <summary class="flex flex-wrap items-baseline justify-between gap-2 cursor-pointer list-none">
+            <span>
+              <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mr-2">Stage {s.n}</span>
+              <span class={stageDone ? 'text-gray-400' : 'text-gray-100 font-medium'}>{s.pieces}</span>
+            </span>
+            <span class="text-xs text-gray-500">
+              {stageDone ? <span style={`color: ${hex}`}>Done</span> : s.n === ds2.done + 1 ? 'Next' : 'Later'}
+              {` · ${s.gold}`}
+              {s.needs && ` · ${s.needs}`}
+            </span>
+          </summary>
+
+          <ul class="mt-3 space-y-1">
+            {s.slots.map(slot => {
+              const { state, item } = ds2.slots[slot];
+              const tag = tagFor(state, stageDone);
+              return (
+                <li class="flex flex-wrap items-baseline gap-x-2 text-sm">
+                  <span class="w-16 shrink-0 text-gray-500">{SLOT_NAME[slot]}</span>
+                  {item
+                    ? <a href={wowheadItem(item.id)} target="_blank" rel="noopener" class="hover:underline" style={`color: ${qualityHex(item.quality)}`}>{item.name}</a>
+                    : <span class="text-gray-600">Nothing</span>}
+                  <span class={`text-xs ${tag.cls}`}>{tag.text}</span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <ol class="mt-3 space-y-1.5 text-sm text-gray-300 list-decimal list-inside marker:text-gray-600">
+            {s.steps.map(step => <li>{step}</li>)}
+          </ol>
+        </details>
+      );
+    })}
+  </div>
+
+  <div class="mt-5">
+    <h3 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-2">Stage 4, for this class</h3>
+    <dl class="grid sm:grid-cols-2 gap-3">
+      {ds2.amulet.map((a, i) => (
+        <div class="panel-inset px-3 py-2">
+          <dt class="text-xs text-gray-500">{i === 0 ? 'Left' : 'Right'} half of the amulet</dt>
+          <dd class="mt-0.5 text-gray-100">{a.boss}</dd>
+          <dd class="text-xs text-gray-400">{a.where}. Summoned with the {a.component}, from {a.componentWhere}.</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <p class="text-xs text-gray-500 mt-5">
+    Worked out from equipped gear: each stage takes its Tier 0 pieces and gives back the upgrades, so one upgraded piece on means that stage and the ones before it are done. Pieces in the bags don't count. Steps from <a href={DS2_SOURCE} target="_blank" rel="noopener" class="underline hover:text-gray-300">Method's Forever guide</a>.
+  </p>
+</div>

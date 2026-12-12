@@ -11,6 +11,8 @@ import ActivityFeed from '../../components/ActivityFeed.astro';
 import GearPanel from '../../components/GearPanel.astro';
 import BisPanel from '../../components/BisPanel.astro';
 import PatchNotesPanel from '../../components/PatchNotesPanel.astro';
+import DungeonSetPanel from '../../components/DungeonSetPanel.astro';
+import { ds2Progress } from '../../data/dungeonSet2';
 import { activeSpec } from '../../data/foreverPatchNotes';
 import { gearFor } from '../../data/foreverGear';
 import {
@@ -48,6 +50,8 @@ const atCap = m.level >= maxLevel;
 const gear = gearFor(name);
 // Talents come with the gear sync, so only goats at 50+ have a known spec
 const spec = activeSpec(gear?.talents);
+// The .5 quest, read from the same gear
+const ds2 = gear ? ds2Progress(cls, m.faction, gear) : null;
 
 // Summit arrival: goats that arrived in the same sync share a place
 let place = 0;
@@ -174,6 +178,7 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
 
           {gear?.bis && <BisPanel gear={gear} hex={hex} />}
           {gear && <GearPanel name={name} gear={gear} hex={hex} />}
+          {ds2 && <DungeonSetPanel ds2={ds2} hex={hex} level={m.level} />}
 
           <PatchNotesPanel cls={cls} className={cap(cls)} spec={spec} />
 
