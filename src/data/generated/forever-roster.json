@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T10:17:20.230Z",
+  "updatedAt": "2026-12-12T11:17:22.175Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 59,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-12T03:37:57.000Z",
+      "lastLogin": "2026-12-12T10:51:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T03:37:57.000Z"
@@ -580,6 +580,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-12T10:20:00.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "achievement": "Master Shaman"
+    },
     {
       "type": "level",
       "at": "2026-12-12T08:14:26.344Z",
@@ -3028,16 +3035,6 @@
       "classId": 11,
       "from": 57,
       "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T16:17:25.133Z",
-      "approx": true,
-      "after": "2026-12-06T15:17:22.105Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [

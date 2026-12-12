@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T10:17:20.230Z",
+  "updatedAt": "2026-12-12T11:17:22.175Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T06:17:25.923Z",
@@ -22149,7 +22149,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-12T04:17:20.989Z",
+      "checkedAt": "2026-12-12T11:17:22.175Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -22157,7 +22157,7 @@
           "active": true,
           "trees": {
             "Elemental Combat": 31,
-            "Enhancement": 3,
+            "Enhancement": 4,
             "Restoration": 16
           }
         },
@@ -22179,8 +22179,8 @@
         },
         {
           "slot": "NECK",
-          "id": 276740,
-          "name": "Sentimental Locket",
+          "id": 22403,
+          "name": "Nacreous Shell Necklace",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -22242,8 +22242,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 276734,
-          "name": "Wrex's Pinky Ring",
+          "id": 17045,
+          "name": "Blood of the Martyr",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -22277,15 +22277,15 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 15278,
-          "name": "Solstice Staff of Magic",
-          "quality": "UNCOMMON",
+          "id": 20556,
+          "name": "Wildstaff",
+          "quality": "RARE",
           "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
-          "id": 22395,
-          "name": "Totem of Rage",
+          "id": 23199,
+          "name": "Totem of the Storm",
           "quality": "RARE",
           "inv": "RELIC"
         }
@@ -22296,8 +22296,8 @@
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-05",
-        "have": 2,
-        "alt": 1,
+        "have": 4,
+        "alt": 2,
         "total": 16,
         "slots": [
           {
@@ -22345,10 +22345,10 @@
                 "source": "Balzaphon Stratholme"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 276740,
-              "name": "Sentimental Locket",
+              "id": 22403,
+              "name": "Nacreous Shell Necklace",
               "quality": "RARE"
             }
           },
@@ -22581,8 +22581,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276734,
-              "name": "Wrex's Pinky Ring",
+              "id": 17045,
+              "name": "Blood of the Martyr",
               "quality": "RARE"
             }
           },
@@ -22683,11 +22683,11 @@
                 "source": "Goraluk Anvilcrack Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 15278,
-              "name": "Solstice Staff of Magic",
-              "quality": "UNCOMMON"
+              "id": 20556,
+              "name": "Wildstaff",
+              "quality": "RARE"
             }
           },
           {
@@ -22709,10 +22709,10 @@
                 "source": "Enchanting Formula: Polished Driftwood Icon"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 22395,
-              "name": "Totem of Rage",
+              "id": 23199,
+              "name": "Totem of the Storm",
               "quality": "RARE"
             }
           }
@@ -22789,7 +22789,8 @@
                 "bis": true,
                 "source": "Cannon Master Willey Stratholme",
                 "icon": "inv_jewelry_necklace_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19426,
@@ -23598,7 +23599,8 @@
                 "bis": false,
                 "source": "Da Voodoo",
                 "icon": "inv_staff_goldfeathered_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -23613,7 +23615,8 @@
                 "bis": true,
                 "source": "World Drop",
                 "icon": "inv_relics_totemofrage",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 228176,
@@ -31140,6 +31143,11 @@
       "icon": "inv_sword_48",
       "quality": "RARE"
     },
+    "20556": {
+      "ilvl": 52,
+      "icon": "inv_staff_goldfeathered_01",
+      "quality": "RARE"
+    },
     "21278": {
       "ilvl": 62,
       "icon": "inv_gauntlets_05",
@@ -32342,6 +32350,36 @@
     }
   },
   "log": [
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 22403,
+      "item": "Nacreous Shell Necklace",
+      "quality": "RARE",
+      "slot": "NECK",
+      "bis": true,
+      "at": "2026-12-12T10:51:40.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 20556,
+      "item": "Wildstaff",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-12T10:51:40.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 23199,
+      "item": "Totem of the Storm",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "bis": true,
+      "at": "2026-12-12T10:51:40.000Z"
+    },
     {
       "name": "Dunka Dunka",
       "classId": 5,
@@ -34860,8 +34898,8 @@
         0
       ],
       "Bloolust Jadebreaker": [
-        3,
-        2
+        6,
+        4
       ],
       "Krazykiller Forever": [
         4,
