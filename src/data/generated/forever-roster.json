@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T03:17:20.493Z",
+  "updatedAt": "2026-12-12T04:17:20.989Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-11T21:20:52.000Z",
+      "lastLogin": "2026-12-12T03:38:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -82,13 +82,13 @@
     {
       "name": "Bloolust Jadebreaker",
       "slug": "bloolust-jadebreaker",
-      "level": 58,
+      "level": 59,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-11T19:25:10.000Z",
+      "lastLogin": "2026-12-12T03:37:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-11T00:15:17.892Z"
+      "lastLevelUp": "2026-12-12T03:37:57.000Z"
     },
     {
       "name": "Bone Danger",
@@ -191,13 +191,13 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 55,
+      "level": 56,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-11T03:42:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-12T00:17:19.632Z"
+      "lastLevelUp": "2026-12-12T04:17:20.989Z"
     },
     {
       "name": "Oom Athurman",
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-11T23:13:05.000Z",
+      "lastLogin": "2026-12-12T03:18:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-11T21:45:16.000Z",
+      "lastLogin": "2026-12-12T03:44:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -345,24 +345,24 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 43,
+      "level": 44,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-11T23:10:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-11T03:44:49.000Z"
+      "lastLevelUp": "2026-12-12T04:17:20.989Z"
     },
     {
       "name": "Damelia Shadowbourn",
       "slug": "damelia-shadowbourn",
-      "level": 29,
+      "level": 30,
       "classId": 5,
       "rank": 5,
       "lastLogin": "2026-12-10T06:11:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-10T06:11:26.000Z"
+      "lastLevelUp": "2026-12-12T04:17:20.989Z"
     },
     {
       "name": "Ten Zion",
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 54,
+      "level": 55,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-11T03:43:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-12T00:17:19.632Z"
+      "lastLevelUp": "2026-12-12T04:17:20.989Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -580,6 +580,54 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-12T04:17:20.989Z",
+      "approx": true,
+      "after": "2026-12-12T03:17:20.493Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 55,
+      "to": 56
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T04:17:20.989Z",
+      "approx": true,
+      "after": "2026-12-12T03:17:20.493Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 43,
+      "to": 44
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T04:17:20.989Z",
+      "approx": true,
+      "after": "2026-12-12T03:17:20.493Z",
+      "name": "Damelia Shadowbourn",
+      "classId": 5,
+      "from": 29,
+      "to": 30
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T04:17:20.989Z",
+      "approx": true,
+      "after": "2026-12-12T03:17:20.493Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 54,
+      "to": 55
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T03:37:57.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "from": 58,
+      "to": 59
+    },
     {
       "type": "level",
       "at": "2026-12-12T00:17:19.632Z",
@@ -2990,76 +3038,6 @@
       "classId": 7,
       "from": 47,
       "to": 48
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T08:17:16.349Z",
-      "approx": true,
-      "after": "2026-12-06T07:17:22.948Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 40,
-      "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T07:41:18.000Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-06T07:19:02.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 226884,
-        "name": "Beastmaster's Mantle",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Beastmaster Armor",
-        "equipped": 3,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-06T07:19:02.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 226881,
-        "name": "Beastmaster's Treads",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Beastmaster Armor",
-        "equipped": 3,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-06T07:19:02.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 226885,
-        "name": "Beastmaster's Bindings",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Beastmaster Armor",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 13,
-        "total": 16
-      }
     }
   ],
   "explored": [
@@ -5101,7 +5079,7 @@
       "Mako Blade": 39,
       "Zet Blade": 60,
       "Lia Valentine": 60,
-      "Bloolust Jadebreaker": 58,
+      "Bloolust Jadebreaker": 59,
       "Bone Danger": 25,
       "Torcula Sinus": 60,
       "Goat Vanios": 25,
@@ -5111,7 +5089,7 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 51,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 55,
+      "Gar Jon": 56,
       "Oom Athurman": 60,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
@@ -5125,15 +5103,15 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 39,
-      "Zen Fuzz": 43,
-      "Damelia Shadowbourn": 29,
+      "Zen Fuzz": 44,
+      "Damelia Shadowbourn": 30,
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 54,
+      "Dunka Dunka": 55,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 14,
       "Yeti Wintermane": 12,
