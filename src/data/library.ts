@@ -65,6 +65,8 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24' };
+const RAID_ITEMS_DEC_12: Source = { label: 'Blizzard: raid items update incoming', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823' };
 const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040' };
 const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
 const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
@@ -203,6 +205,37 @@ export const tomes: Tome[] = [
 
   // ---- All raids ----
   {
+    id: 'raid-keep-drops',
+    shelf: 'raids',
+    title: "Don't disenchant raid drops before Dec 14",
+    text: 'Blizzard is reworking most raid loot with the Dec 14 hotfixes and asked raiders to hold on to what drops until then. Items from the first half of each raid get more useful stats; items from the second half also gain a few item levels. A piece that loses to your dungeon gear today may not after Monday.',
+    standing: 'confirmed',
+    sources: [RAID_ITEMS_DEC_12],
+    dated: '2026-12-12',
+    added: '2026-12-12',
+  },
+  {
+    id: 'raid-undermine-crates',
+    shelf: 'raids',
+    title: 'Open Damaged Undermine Supply Crates instead of selling them',
+    text: 'Since Dec 11 they give more, weighted toward the herbs raiders use, and can hold Dark Rune and Death Lotus. The squid, eels, Devilsaur Leather, and Huge Emeralds are gone from the pool. Open them before buying herbs for flasks.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_11],
+    dated: '2026-12-11',
+    added: '2026-12-12',
+  },
+  {
+    id: 'raid-de-crafted-essence',
+    shelf: 'raids',
+    title: 'Disenchant crafted raid gear for Malleable Essence of Nature',
+    text: 'Crafted raid items broke down into Malleable Essence of Nature, so a crafter could turn materials into essences without seeing a raid boss.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_11],
+    dated: '2026-12-11',
+    added: '2026-12-12',
+    burned: { on: '2026-12-11', why: 'Hotfix: disenchanting crafted raid items no longer yields Malleable Essence of Nature.', source: HOTFIXES_DEC_11 },
+  },
+  {
     id: 'raid-hunter-pet-hit',
     shelf: 'raids',
     title: 'Count ranged hit twice on a Hunter',
@@ -292,12 +325,12 @@ export const tomes: Tome[] = [
     id: 'hs-anara',
     shelf: 'hyjal-summit',
     title: 'Spread out for Anara Chillwind',
-    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you.',
+    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you. Since Dec 11, Lunar Mark takes five players instead of six on a longer cooldown, and Starfall and Singularity can be resisted, so one fewer spread spot is needed.',
     standing: 'datamined',
-    sources: [WFR_HS, RAID_ADJ_DEC_10],
-    dated: '2026-12-10',
+    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11],
+    dated: '2026-12-11',
     added: SEEDED,
-    checked: '2026-12-11',
+    checked: '2026-12-12',
   },
   {
     id: 'hs-windows',

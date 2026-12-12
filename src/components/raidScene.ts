@@ -118,7 +118,7 @@ const DRAGON = [
 // name Blizzard has given (`named` in foreverRaids.ts) that nobody has killed yet, so out-of-order kills
 // never leave a shape in the wrong slot. Bosses nobody has named stay placeholders. Matched on a word from
 // the name, since guides spell some of them differently. Creature types are read off the names and the
-// abilities in Blizzard's Dec 10 post, not confirmed art: fix a shape here when the real one turns out
+// abilities in Blizzard's Dec 10 post and Dec 11 hotfixes, not confirmed art: fix a shape here when the real one turns out
 // different. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
   [/chillhowl/, [ // wolf, sitting, snout up
@@ -228,6 +228,40 @@ const NAMED: [RegExp, string[]][] = [
     'X..X.X..X',
     'XXXXXXXXX',
   ]],
+  [/bandalar/, [ // bristling with thorns, which he keeps as an aura
+    '.X.X.X.',
+    'X.XXX.X',
+    '.XEXEX.',
+    'X.XXX.X',
+    '.XXXXX.',
+    'XXXXXXX',
+    'X.XXX.X',
+    '.XXXXX.',
+    '.XX.XX.',
+  ]],
+  [/gloomlurker/, [ // hunched low, mouth open for the Gruesome Wail
+    '..XXXX...',
+    '.XXXXXX..',
+    'XXEXEXXX.',
+    'XX...XXXX',
+    'XXXXXXXXX',
+    '.XXXXXXXX',
+    '.X.X..X.X',
+    'XX.X.XX.X',
+  ]],
+  [/gharalis/, [ // big, with a wide open mouth for the Boiling Scream
+    '..XXXXX..',
+    '.XXXXXXX.',
+    '.XEXXXEX.',
+    '.XX...XX.',
+    '.XX...XX.',
+    '..XXXXX..',
+    'XXXXXXXXX',
+    'X.XXXXX.X',
+    'X.XXXXX.X',
+    '..XX.XX..',
+    '.XXX.XXX.',
+  ]],
   [/wild king/, [ // antlers
     'X.X...X.X',
     '.XX...XX.',
@@ -264,7 +298,7 @@ const maskFor = (name: string | null) => {
 // drips Corrupted Tears, Amethrax sits among geodes, and Chillhowl brings stalagmites and a blizzard.
 const TOTEM = { earth: '#9C5A3C', fire: '#FF7A1A', wind: '#d8e2f0', water: '#6F9BC4' };
 const ARRAX = ['X.X.X', '.EXE.', 'XXXXX', 'X.X.X'];
-type Anim = { px: Px[]; kind: 'drip' | 'pulse' | 'bob' | 'flurry'; delay: number; fall?: number };
+type Anim = { px: Px[]; kind: 'drip' | 'pulse' | 'bob' | 'flurry' | 'rise'; delay: number; fall?: number };
 function encounter(name: string, sx: number, floor: number, ceiling: number, eye: string) {
   const props: Px[] = [];
   const anim: Anim[] = [];
@@ -297,6 +331,76 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
     for (const [dx, d] of [[9, 0], [11, 1.2]]) {
       props.push({ x: sx + dx - (dx === 9 ? 0 : 1), y: floor - 2, w: dx === 9 ? 2 : 1, h: 2, f: '#2b2a52' });
       anim.push({ px: [{ x: sx + dx, y: floor - 3, w: 1, h: 1, f: eye }], kind: 'pulse', delay: d });
+    }
+  }
+  return { props, anim };
+}
+
+// Hyjal Summit, from the Dec 10 post and the Dec 11 hotfixes: what each named boss brings while it's
+// standing. Bandalar's Treants, the Battalion's Phasic Rend (one of them half out of time), the Mist-Forgotten
+// Horrors around Old Gloomlurker, Moonfire on Elder Minderel with Ala'ro beside him, the Ancient of Decay's
+// Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, and The Wild King's Dreamfall. No
+// shapes for Ala'ro or the Horrors beyond their eyes: nobody has said what they look like.
+// Out here there's no ceiling; `top` is the top of the boss's own sprite.
+const MOON = '#FFE7A8';
+const SAPLING = ['X.X', '.X.', 'XEX', '.X.', 'X.X'];
+function hyjalEncounter(name: string, sx: number, floor: number, top: number, eye: string) {
+  const props: Px[] = [];
+  const anim: Anim[] = [];
+  const n = name.toLowerCase();
+  const sil = SIL['hyjal-summit'];
+  if (/bandalar/.test(n)) {
+    const px: Px[] = [];
+    SAPLING.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c !== '.') px.push({ x: sx + 9 + x, y: floor - SAPLING.length + y, w: 1, h: 1, f: c === 'E' ? eye : sil });
+    }));
+    anim.push({ px, kind: 'bob', delay: 0.8 });
+  } else if (/battalion/.test(n)) {
+    anim.push({
+      px: [
+        { x: sx + 10, y: floor - 7, w: 1, h: 7, f: '#3a4470' },
+        { x: sx + 11, y: floor - 5, w: 1, h: 3, f: '#3a4470' },
+        { x: sx + 11, y: floor - 5, w: 1, h: 1, f: eye },
+      ],
+      kind: 'pulse', delay: 0.4,
+    });
+  } else if (/gloomlurker/.test(n)) {
+    // Mist in front of him, thickening and thinning, with eyes in it
+    anim.push({ px: [{ x: sx, y: floor - 2, w: 12, h: 1, f: '#2d3559' }, { x: sx + 2, y: floor - 3, w: 6, h: 1, f: '#2d3559' }], kind: 'pulse', delay: 0 });
+    anim.push({ px: [{ x: sx + 9, y: floor - 1, w: 1, h: 1, f: eye }, { x: sx + 11, y: floor - 1, w: 1, h: 1, f: eye }], kind: 'pulse', delay: 1.3 });
+  } else if (/minder/.test(n)) {
+    const y = Math.max(0, top - 12);
+    anim.push({ px: [{ x: sx + 4, y, w: 1, h: top - y, f: MOON }], kind: 'pulse', delay: 0.6 });
+    anim.push({ px: [{ x: sx + 10, y: floor - 6, w: 1, h: 1, f: eye }, { x: sx + 11, y: floor - 6, w: 1, h: 1, f: eye }], kind: 'pulse', delay: 1.9 });
+  } else if (/ancient of decay/.test(n)) {
+    props.push({ x: sx + 10, y: floor - 1, w: 1, h: 1, f: '#3a4470' }, { x: sx + 9, y: floor - 2, w: 3, h: 1, f: '#4a3a5c' });
+    for (const [dx, d] of [[10, 0], [9, 1.4], [11, 2.7]]) {
+      anim.push({ px: [{ x: sx + dx, y: floor - 3, w: 1, h: 1, f: eye }], kind: 'rise', delay: d });
+    }
+  } else if (/gharalis/.test(n)) {
+    for (const [dx, d] of [[3, 0], [5, 0.9], [4, 1.8]]) {
+      anim.push({ px: [{ x: sx + dx, y: top + 3, w: 1, h: 1, f: '#9aa3c7' }], kind: 'rise', delay: d });
+    }
+  } else if (/anara/.test(n)) {
+    // Starfall marks the ground, then lands; the Singularity hangs to one side
+    for (const [dx, d] of [[9, 0], [11, 2.2]]) {
+      const y = Math.max(0, top - 10);
+      props.push({ x: sx + dx, y: floor, w: 1, h: 1, f: '#6F9BC4' });
+      anim.push({ px: [{ x: sx + dx, y, w: 1, h: 1, f: MOON }], kind: 'drip', delay: d, fall: floor - 1 - y });
+    }
+    const oy = Math.max(1, top - 4);
+    anim.push({
+      px: [
+        { x: sx + 9, y: oy, w: 3, h: 3, f: '#6F9BC4' },
+        { x: sx + 10, y: oy - 1, w: 1, h: 5, f: '#6F9BC4' },
+        { x: sx + 8, y: oy + 1, w: 5, h: 1, f: '#6F9BC4' },
+        { x: sx + 10, y: oy + 1, w: 1, h: 1, f: '#05060d' },
+      ],
+      kind: 'bob', delay: 1,
+    });
+  } else if (/wild king/.test(n)) {
+    for (const [dx, d] of [[0, 0], [3, 1.1], [7, 2.0], [10, 0.6], [5, 2.9]]) {
+      anim.push({ px: [{ x: sx + dx, y: Math.max(0, top - 8), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });
     }
   }
   return { props, anim };
@@ -497,6 +601,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       const b = bosses.at(-1)!;
       const headY = Math.min(...b.body.map(r => r.y));
       for (const r of b.body) if (r.y === headY) r.f = C.snow;
+      if (b.name && !b.dead) Object.assign(b, hyjalEncounter(b.name, sx, f, headY, EYE[raid.key]));
     }
     // Nordrassil at the top
     const tx = x0 + 6 + n * SLOT;

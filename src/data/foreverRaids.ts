@@ -24,9 +24,12 @@ export interface ForeverRaid {
   // Expected boss names, from datamined achievement criteria (Dec 2026 guides). Not confirmed, and not
   // the kill order. Kept for reference only; the scene draws from `named`.
   roster: string[];
-  // Bosses Blizzard has named, in the order its post lists them (which may not be the order they're met).
-  // These get their own shape and a label in the scene; everything else stays a placeholder.
+  // Bosses Blizzard has named, in the order its posts list them (which may not be the order they're met).
+  // These get a label in the scene, and their own shape once something says what they are; everything
+  // else stays a placeholder.
   named: string[];
+  // Later posts that named more of this raid's bosses, appended to `named` in that order.
+  alsoNamedIn?: { label: string; url: string; short: string }[];
 }
 
 // Blizzard's raid adjustments, Dec 10: the first post to name the bosses.
@@ -48,7 +51,14 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
       'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
       'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
     named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Elder Minderel', 'Ancient of Decay', 'Gharalis',
-      'Anara Chillwind', 'The Wild King'],
+      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong'],
+    // Vaelorian and Sylvestris Dusksong came out of the item examples in Blizzard's Dec 12 post, with no
+    // word on what they are or where they stand.
+    alsoNamedIn: [{
+      label: 'Blizzard: raid items update, Dec 12',
+      short: 'Dec 12 raid items update',
+      url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823',
+    }],
   },
   { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'] },
 ];

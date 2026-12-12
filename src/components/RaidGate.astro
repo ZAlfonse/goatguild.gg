@@ -333,7 +333,9 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
               ))}
           </ol>
           <p class="text-[11px] text-gray-500">
-              {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>.
+              {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
+                <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
+              ))}.
               Kills come first, in the order the herd got them. The rest follow the order of the post, which may not be the way in.
             </p>
         </div>
@@ -564,7 +566,7 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
     from { opacity: 0.55; }
     to { opacity: 1; }
   }
-  /* Barrow Deeps encounters: Arrax on its thread, totem tips and geodes, tears into the well, a small blizzard. */
+  /* Encounter touches: Arrax on its thread and Bandalar's treant bob, totem tips, geodes, mist, and Moonfire pulse, tears and Starfall drop, blizzards and Dreamfall drift. */
   .raid-bob { animation: raid-bob 4s steps(1, end) infinite; }
   @keyframes raid-bob {
     0%, 100% { transform: translateY(0); }
@@ -589,13 +591,20 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
     15% { opacity: 0.9; }
     100% { opacity: 0; transform: translate(-3px, 18px); }
   }
+  /* Hyjal: spores off the Ancient of Decay, steam off Gharalis's scream. */
+  .raid-rise { opacity: 0; animation: raid-rise 3.2s ease-out infinite; }
+  @keyframes raid-rise {
+    0% { opacity: 0; transform: translate(0, 0); }
+    20% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(1px, -9px); }
+  }
   /* The raid on show */
   [data-raid-tab][aria-selected='true'] { box-shadow: inset 0 0 0 2px #FFC20E; }
   [data-raid-tab]:focus-visible { outline: 2px solid #FFC20E; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .raid-eye, .raid-snow, .raid-fire, .raid-goat, .raid-loom, .raid-bob, .raid-pulse { animation: none; }
     .raid-drip { animation: none; opacity: 1; }
-    .raid-flurry { animation: none; opacity: 0.6; }
+    .raid-flurry, .raid-rise { animation: none; opacity: 0.6; }
     .raid-ember { animation: none; opacity: 0; }
   }
 </style>
