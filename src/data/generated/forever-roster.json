@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T23:17:17.095Z",
+  "updatedAt": "2026-12-12T00:17:19.632Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 51,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-11T21:16:47.000Z",
+      "lastLogin": "2026-12-11T23:41:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-11T03:17:31.000Z"
@@ -191,13 +191,13 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 54,
+      "level": 55,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-11T03:42:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-11T03:42:33.000Z"
+      "lastLevelUp": "2026-12-12T00:17:19.632Z"
     },
     {
       "name": "Oom Athurman",
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-11T04:56:03.000Z",
+      "lastLogin": "2026-12-11T23:58:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -301,13 +301,13 @@
     {
       "name": "Mobak Mohunt",
       "slug": "mobak-mohunt",
-      "level": 53,
+      "level": 54,
       "classId": 3,
       "rank": 2,
       "lastLogin": "2026-12-11T22:51:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-10T16:17:55.829Z"
+      "lastLevelUp": "2026-12-12T00:17:19.632Z"
     },
     {
       "name": "Blump Trickel",
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 53,
+      "level": 54,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-11T03:43:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-11T08:17:21.715Z"
+      "lastLevelUp": "2026-12-12T00:17:19.632Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -570,15 +570,56 @@
     {
       "name": "Chieph Damage",
       "slug": "chieph-damage",
-      "level": 9,
+      "level": 10,
       "classId": 8,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-11T21:28:07.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-11",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-12T00:17:19.632Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-12T00:17:19.632Z",
+      "approx": true,
+      "after": "2026-12-11T23:17:17.095Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 54,
+      "to": 55
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T00:17:19.632Z",
+      "approx": true,
+      "after": "2026-12-11T23:17:17.095Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T00:17:19.632Z",
+      "approx": true,
+      "after": "2026-12-11T23:17:17.095Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-12T00:17:19.632Z",
+      "approx": true,
+      "after": "2026-12-11T23:17:17.095Z",
+      "name": "Chieph Damage",
+      "classId": 8,
+      "from": 9,
+      "to": 10
+    },
     {
       "type": "gear",
       "at": "2026-12-11T21:47:50.000Z",
@@ -3019,65 +3060,6 @@
         "have": 13,
         "total": 16
       }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-06T06:37:00.000Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "achievement": "Master Hunter"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-06T05:10:09.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 15058,
-        "name": "Stormshroud Shoulders",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Stormshroud Armor",
-        "equipped": 3,
-        "total": 4
-      },
-      "bis": {
-        "have": 4,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-06T05:10:09.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 226830,
-        "name": "Darkmantle Bracers",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Darkmantle Armor",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 4,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T03:58:40.532Z",
-      "approx": true,
-      "after": "2026-12-06T03:17:21.537Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 46,
-      "to": 47
     }
   ],
   "explored": [
@@ -5129,7 +5111,7 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 51,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 54,
+      "Gar Jon": 55,
       "Oom Athurman": 60,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
@@ -5139,7 +5121,7 @@
       "Fillibuster Picklelord": 60,
       "Tommy Masala": 20,
       "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 53,
+      "Mobak Mohunt": 54,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 39,
@@ -5151,7 +5133,7 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 53,
+      "Dunka Dunka": 54,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 14,
       "Yeti Wintermane": 12,
@@ -5164,7 +5146,7 @@
       "Harvey Birdshaman": 6,
       "Maya Hopf": 16,
       "Zen Undead": 5,
-      "Chieph Damage": 9
+      "Chieph Damage": 10
     }
   }
 }
