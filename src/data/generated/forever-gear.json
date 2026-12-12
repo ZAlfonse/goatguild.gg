@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T20:17:21.198Z",
+  "updatedAt": "2026-12-12T21:17:18.938Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T20:17:21.198Z",
@@ -25049,7 +25049,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-12T18:17:27.367Z",
+      "checkedAt": "2026-12-12T21:17:18.938Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -25071,8 +25071,8 @@
         },
         {
           "slot": "NECK",
-          "id": 10824,
-          "name": "Amberglow Talisman",
+          "id": 19159,
+          "name": "Woven Ivy Necklace",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -25100,9 +25100,9 @@
         },
         {
           "slot": "WAIST",
-          "id": 15428,
-          "name": "Peerless Belt of the Monkey",
-          "quality": "UNCOMMON",
+          "id": 280070,
+          "name": "Veilpiercer Girdle",
+          "quality": "RARE",
           "inv": "WAIST"
         },
         {
@@ -25150,9 +25150,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 17774,
-          "name": "Mark of the Chosen",
-          "quality": "UNCOMMON",
+          "id": 280071,
+          "name": "Flamebreak Talisman",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -25334,7 +25334,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
         "updated": "2026-12-06",
         "have": 0,
-        "alt": 1,
+        "alt": 2,
         "total": 16,
         "slots": [
           {
@@ -25384,8 +25384,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10824,
-              "name": "Amberglow Talisman",
+              "id": 19159,
+              "name": "Woven Ivy Necklace",
               "quality": "RARE"
             }
           },
@@ -25540,9 +25540,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 15428,
-              "name": "Peerless Belt of the Monkey",
-              "quality": "UNCOMMON"
+              "id": 280070,
+              "name": "Veilpiercer Girdle",
+              "quality": "RARE"
             }
           },
           {
@@ -25668,11 +25668,11 @@
                 "source": "Blackmaw Behemoth"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 17774,
-              "name": "Mark of the Chosen",
-              "quality": "UNCOMMON"
+              "id": 280071,
+              "name": "Flamebreak Talisman",
+              "quality": "RARE"
             }
           },
           {
@@ -26562,7 +26562,8 @@
                 "bis": false,
                 "source": "Unbound Spirit (Blackmaw Hold)",
                 "icon": "inv_misc_qirajicrystal_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280065,
@@ -32078,6 +32079,16 @@
       "icon": "inv_pants_06",
       "quality": "RARE"
     },
+    "280070": {
+      "ilvl": 61,
+      "icon": "inv_belt_26",
+      "quality": "RARE"
+    },
+    "280071": {
+      "ilvl": 61,
+      "icon": "inv_misc_qirajicrystal_02",
+      "quality": "RARE"
+    },
     "280073": {
       "ilvl": 61,
       "icon": "inv_chest_plate07",
@@ -32160,6 +32171,16 @@
     }
   },
   "log": [
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 280071,
+      "item": "Flamebreak Talisman",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-12T20:53:39.000Z"
+    },
     {
       "name": "Fillibuster Picklelord",
       "classId": 9,
@@ -34747,7 +34768,7 @@
         0
       ],
       "Mobak Mohunt": [
-        1,
+        2,
         0
       ],
       "Gar Jon": [
