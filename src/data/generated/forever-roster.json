@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:17:19.504Z",
+  "updatedAt": "2026-12-12T16:17:19.896Z",
   "maxLevel": 60,
   "members": [
     {
@@ -485,13 +485,13 @@
     {
       "name": "Ten Zien",
       "slug": "ten-zien",
-      "level": 16,
+      "level": 18,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-12T13:52:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-09T00:17:20.133Z"
+      "lastLevelUp": "2026-12-12T16:17:19.896Z"
     },
     {
       "name": "Ketchup Tom",
@@ -580,6 +580,16 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-12T16:17:19.896Z",
+      "approx": true,
+      "after": "2026-12-12T15:17:19.504Z",
+      "name": "Ten Zien",
+      "classId": 8,
+      "from": 16,
+      "to": 18
+    },
     {
       "type": "level",
       "at": "2026-12-12T12:17:16.739Z",
@@ -3027,16 +3037,6 @@
       "classId": 1,
       "from": 54,
       "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-06T20:17:22.815Z",
-      "approx": true,
-      "after": "2026-12-06T19:17:22.260Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 24,
-      "to": 25
     }
   ],
   "explored": [
@@ -5215,7 +5215,7 @@
       "Jeaph Redeemed": 15,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
-      "Ten Zien": 16,
+      "Ten Zien": 18,
       "Ketchup Tom": 44,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
