@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:17:21.290Z",
+  "updatedAt": "2026-12-12T14:17:21.149Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-12T06:17:25.923Z",
@@ -4968,7 +4968,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-12T05:17:18.366Z",
+      "checkedAt": "2026-12-12T14:17:21.149Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -11347,7 +11347,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-12T04:17:20.989Z",
+      "checkedAt": "2026-12-12T14:17:21.149Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -19650,23 +19650,23 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-12T00:22:41.133Z",
+      "checkedAt": "2026-12-12T14:17:21.149Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 4,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Enhancement": 36,
+            "Restoration": 8
           }
         },
         {
           "active": false,
           "trees": {
-            "Enhancement": 36,
-            "Restoration": 7
+            "Elemental Combat": 5,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         }
       ],
@@ -19701,8 +19701,8 @@
         },
         {
           "slot": "CHEST",
-          "id": 274639,
-          "name": "Sacrificial Chain Vest",
+          "id": 276739,
+          "name": "Cutthroat Chestguard",
           "quality": "RARE",
           "inv": "CHEST"
         },
@@ -19774,18 +19774,24 @@
         },
         {
           "slot": "BACK",
-          "id": 6340,
-          "name": "Fenrus' Hide",
+          "id": 276737,
+          "name": "Cloak of the Tidemistress",
           "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 17766,
-          "name": "Princess Theradras' Scepter",
+          "id": 15237,
+          "name": "Corpse Harvester of the Champion",
+          "quality": "UNCOMMON",
+          "inv": "WEAPON"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 279831,
+          "name": "Fatebound Buckler",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 3"
+          "inv": "SHIELD"
         },
         {
           "slot": "RANGED",
@@ -19961,8 +19967,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 6340,
-              "name": "Fenrus' Hide",
+              "id": 276737,
+              "name": "Cloak of the Tidemistress",
               "quality": "RARE"
             }
           },
@@ -19987,8 +19993,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274639,
-              "name": "Sacrificial Chain Vest",
+              "id": 276739,
+              "name": "Cutthroat Chestguard",
               "quality": "RARE"
             }
           },
@@ -20243,9 +20249,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17766,
-              "name": "Princess Theradras' Scepter",
-              "quality": "RARE"
+              "id": 15237,
+              "name": "Corpse Harvester of the Champion",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -30531,6 +30537,11 @@
     "15172": {
       "ilvl": 47,
       "icon": "inv_bracer_14",
+      "quality": "UNCOMMON"
+    },
+    "15237": {
+      "ilvl": 55,
+      "icon": "inv_axe_16",
       "quality": "UNCOMMON"
     },
     "15278": {
