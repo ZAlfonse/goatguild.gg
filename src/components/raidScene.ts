@@ -118,8 +118,9 @@ const DRAGON = [
 // name Blizzard has given (`named` in foreverRaids.ts) that nobody has killed yet, so out-of-order kills
 // never leave a shape in the wrong slot. Bosses nobody has named stay placeholders. Matched on a word from
 // the name, since guides spell some of them differently. Creature types are read off the names and the
-// abilities in Blizzard's Dec 10 post, not confirmed art: fix a shape here when the real one turns out
-// different. At most 9 wide, so the banner still fits in the slot.
+// abilities in Blizzard's posts (Dec 10 adjustments, Dec 11 items update), not confirmed art: fix a shape
+// here when the real one turns out different. A name with nothing said about it (Vaelorian, so far) gets
+// a label but keeps its placeholder. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
   [/chillhowl/, [ // wolf, sitting, snout up
     '..X......',
@@ -217,16 +218,49 @@ const NAMED: [RegExp, string[]][] = [
     'XX.X.XX',
     'X..X..X',
   ]],
-  [/minder/, [ // frozen in a block of ice
-    'XXXXXXXXX',
-    'X...X...X',
-    'X..XXX..X',
-    'X..EXE..X',
-    'X..XXX..X',
-    'X.XXXXX.X',
-    'X..XXX..X',
+  [/minder/, [ // an elder with a staff, for Moonfire; the moon on its tip is drawn with the encounter
+    'X..XXX...',
+    'X.XXXXX..',
+    'X.XEXEX..',
+    'X..XXX...',
+    'XXXXXXX..',
+    'X.XXXXX..',
+    'X.XXXXX..',
+    'X.XXXXX..',
+    'XXXXXXXX.',
+  ]],
+  [/bandalar/, [ // bristling with thorns (a Thorns aura)
     'X..X.X..X',
+    '.X.XXX.X.',
+    '..XXXXX..',
+    'XXXEXEXXX',
+    '..XXXXX..',
     'XXXXXXXXX',
+    '..XXXXX..',
+    'X.XXXXX.X',
+    '..XX.XX..',
+    '.XX...XX.',
+  ]],
+  [/gloomlurker/, [ // low and hunched, mouth open for Gruesome Wail
+    '..XXXX...',
+    '.XXEXEX..',
+    '.XX...X..',
+    'XXXXXXXX.',
+    'XXXXXXXXX',
+    'X.XXXXX.X',
+    'X.X...X.X',
+  ]],
+  [/gharalis/, [ // head back, mouth boiling (Boiling Scream)
+    '..XXXXX..',
+    '.XEXXXEX.',
+    '.XXFFFXX.',
+    '..XFFFX..',
+    '...XXX...',
+    '.XXXXXXX.',
+    'XXXXXXXXX',
+    'X.XXXXX.X',
+    '..XX.XX..',
+    '.XX...XX.',
   ]],
   [/wild king/, [ // antlers
     'X.X...X.X',
@@ -298,6 +332,54 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
       props.push({ x: sx + dx - (dx === 9 ? 0 : 1), y: floor - 2, w: dx === 9 ? 2 : 1, h: 2, f: '#2b2a52' });
       anim.push({ px: [{ x: sx + dx, y: floor - 3, w: 1, h: 1, f: eye }], kind: 'pulse', delay: d });
     }
+  }
+  return { props, anim };
+}
+
+// Hyjal Summit, from the Dec 10 post: what each named boss brings while it's standing. Thorns around
+// Bandalar, Gruesome Wail rippling off Old Gloomlurker, steam from Gharalis's Boiling Scream, a moon on
+// Elder Minderel's staff with Ala'ro at his side, fungus under the Ancient of Decay (Mycosis), Starfall's
+// marked spot by Anara Chillwind, Dreamfall drifting down on The Wild King, and the Time-Lost Battalion's
+// phased echo. `sx` is the slot's left edge; 9-wide shapes start there, 7-wide ones a pixel in.
+const HY = { thorn: '#1d3328', wail: '#6b7aa6', steam: '#c8d0e0', moon: '#FFE7A8', spore: '#9C8BC4', cap: '#4b3550', stem: '#5b4636', dream: '#5fae3a', echo: '#2d3559' };
+const ALARO = ['.X.', 'XXX', 'EXE', 'XXX', 'X.X'];
+function hyjalEncounter(name: string, sx: number, floor: number, eye: string) {
+  const props: Px[] = [];
+  const anim: Anim[] = [];
+  const n = name.toLowerCase();
+  const sky = 4;
+  if (/bandalar/.test(n)) {
+    // A bramble at his feet
+    props.push(
+      { x: sx + 9, y: floor - 3, w: 1, h: 3, f: HY.thorn }, { x: sx + 10, y: floor - 2, w: 2, h: 1, f: HY.thorn },
+      { x: sx + 11, y: floor - 4, w: 1, h: 2, f: HY.thorn }, { x: sx + 10, y: floor - 5, w: 1, h: 1, f: HY.thorn },
+    );
+  } else if (/gloomlurker/.test(n)) {
+    // Two rings of the wail, going out from its mouth
+    anim.push({ px: [{ x: sx + 9, y: floor - 6, w: 1, h: 3, f: HY.wail }], kind: 'pulse', delay: 0 });
+    anim.push({ px: [{ x: sx + 11, y: floor - 7, w: 1, h: 5, f: HY.wail }], kind: 'pulse', delay: 0.9 });
+  } else if (/gharalis/.test(n)) {
+    // Steam off the scream
+    const mouth = floor - 11;
+    for (const [dx, d] of [[3, 0], [5, 1.5], [4, 3]]) anim.push({ px: [{ x: sx + dx, y: mouth, w: 1, h: 1, f: HY.steam }], kind: 'drip', delay: d, fall: -5 });
+  } else if (/minder/.test(n)) {
+    anim.push({ px: [{ x: sx, y: floor - 10, w: 1, h: 1, f: HY.moon }], kind: 'pulse', delay: 0 });
+    // Ala'ro, small, beside him
+    ALARO.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c !== '.') props.push({ x: sx + 9 + x, y: floor - ALARO.length + y, w: 1, h: 1, f: c === 'E' ? eye : SIL['hyjal-summit'] });
+    }));
+  } else if (/ancient of decay/.test(n)) {
+    props.push({ x: sx + 10, y: floor - 2, w: 1, h: 2, f: HY.stem }, { x: sx + 9, y: floor - 3, w: 3, h: 1, f: HY.cap });
+    for (const [dx, dy, d] of [[10, 5, 0], [11, 7, 1.1], [9, 8, 2.2]]) anim.push({ px: [{ x: sx + dx, y: floor - dy, w: 1, h: 1, f: HY.spore }], kind: 'pulse', delay: d });
+  } else if (/anara/.test(n)) {
+    // The marked spot, and the star that lands on it
+    anim.push({ px: [{ x: sx + 9, y: floor - 1, w: 3, h: 1, f: HY.moon }], kind: 'pulse', delay: 0 });
+    anim.push({ px: [{ x: sx + 10, y: sky, w: 1, h: 1, f: HY.moon }], kind: 'drip', delay: 0.4, fall: floor - 2 - sky });
+  } else if (/wild king/.test(n)) {
+    for (const [dx, d] of [[10, 0], [11, 1.6], [9, 3.2]]) anim.push({ px: [{ x: sx + dx, y: sky, w: 1, h: 1, f: HY.dream }], kind: 'drip', delay: d, fall: floor - 1 - sky });
+  } else if (/battalion/.test(n)) {
+    // A rank of spear tips a step out of time, behind the real one
+    anim.push({ px: [3, 6, 9].map(dx => ({ x: sx + dx, y: floor - 8, w: 1, h: 2, f: HY.echo })), kind: 'pulse', delay: 0.5 });
   }
   return { props, anim };
 }
@@ -497,6 +579,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       const b = bosses.at(-1)!;
       const headY = Math.min(...b.body.map(r => r.y));
       for (const r of b.body) if (r.y === headY) r.f = C.snow;
+      if (b.name && !b.dead) Object.assign(b, hyjalEncounter(b.name, sx, f, EYE[raid.key]));
     }
     // Nordrassil at the top
     const tx = x0 + 6 + n * SLOT;

@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_11 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040';
 const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
 const HOTFIXES_DEC_9 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040';
 const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
@@ -30,6 +31,30 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-11',
+    title: 'Hotfixes, December 11',
+    date: '2026-12-11',
+    url: HOTFIXES_DEC_11,
+    all: [
+      { kind: 'nerf', text: "Hyjal Summit, Anara Chillwind: Singularity and Starfall deal 35% less damage and can be resisted. Lunar Mark hits 5 targets (was 6) on a 7 second longer cooldown, Starfall starts 2 seconds later, Lunar Fire comes 2 seconds sooner, and Lunar Venting deals 35% less." },
+      { kind: 'change', text: 'Alchemy: 30-minute stat Elixirs now last 1 hour, Winterfall Firewater and Distilled Firewater last 30 minutes, and Flasks and most raid Elixirs and Potions take fewer herbs.' },
+      { kind: 'change', text: 'Damaged Undermine Supply Crate: more raiding herbs, a better chance of a rare bonus material, and now Dark Rune and Death Lotus.' },
+      { kind: 'nerf', text: 'Disenchanting crafted raid items no longer yields a Malleable Essence of Nature.' },
+      { kind: 'fix', text: 'Two enemies by the Barrow Deeps portal in Winterspring were removed.' },
+    ],
+    classes: {
+      mage: [
+        { kind: 'buff', text: 'Ice Barrier ranks 1-2 +20% and rank 3 +10%. Mana Shield ranks 1-4 +20% and rank 5 +8%. Fire Ward and Frost Ward ranks 1-3 +30% and rank 4 +15%. Top ranks unchanged.' },
+      ],
+      priest: [
+        { kind: 'buff', text: 'Power Word: Shield ranks 1-6 +30%, rank 7 +20%, rank 8 +15%, rank 9 +7%. Rank 10 unchanged.' },
+      ],
+      warlock: [
+        { kind: 'buff', text: 'Drain Life ranks 1-4 +20% and rank 5 +9%. Rank 6 unchanged.' },
+      ],
+    },
+  },
   {
     id: 'hotfix-dec-10',
     title: 'Hotfixes, December 10',

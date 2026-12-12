@@ -1,5 +1,5 @@
 // WoW: Forever raids. Sizes and boss counts are from Blizzard's Dec 3 article. Boss names come from
-// Blizzard's Dec 10 raid adjustments (`named`) and from kills (generated/forever-raids.json, written by
+// Blizzard's posts (`named`: the Dec 10 raid adjustments, then the Dec 11 raid items update) and from kills (generated/forever-raids.json, written by
 // scripts/update-site-data.mjs).
 
 export const RAIDS_OPEN = '2026-12-09T23:00:00Z'; // Dec 9, 3:00 pm PST
@@ -24,15 +24,23 @@ export interface ForeverRaid {
   // Expected boss names, from datamined achievement criteria (Dec 2026 guides). Not confirmed, and not
   // the kill order. Kept for reference only; the scene draws from `named`.
   roster: string[];
-  // Bosses Blizzard has named, in the order its post lists them (which may not be the order they're met).
-  // These get their own shape and a label in the scene; everything else stays a placeholder.
+  // Bosses Blizzard has named, in the order its posts list them (which may not be the order they're met).
+  // These get a label in the scene, and their own shape once a post says enough to draw one; everything
+  // else stays a placeholder.
   named: string[];
+  // The posts the names come from, oldest first.
+  namedFrom: { label: string; url: string }[];
 }
 
 // Blizzard's raid adjustments, Dec 10: the first post to name the bosses.
 export const NAMED_SOURCE = {
-  label: 'Blizzard: raid adjustments, Dec 10',
+  label: 'Dec 10 raid adjustments',
   url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356',
+};
+// The raid items update, Dec 11: its before-and-after examples name two more Hyjal bosses.
+export const ITEMS_SOURCE = {
+  label: 'Dec 11 raid items update',
+  url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823',
 };
 
 const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
@@ -41,6 +49,7 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
     roster: ['Chillhowl', 'Elder Tangleclaw', 'Khalith the Dreadspinner', 'Well of Sorrow', 'Amethrax',
       "Del'lynar Songwood", 'Ravus and Darlissa', 'Sonya Darkhallow'],
     named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow'],
+    namedFrom: [NAMED_SOURCE],
   },
   {
     key: 'hyjal-summit', name: 'Hyjal Summit', size: 20, totalBosses: 13,
@@ -48,9 +57,10 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
       'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
       'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
     named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Elder Minderel', 'Ancient of Decay', 'Gharalis',
-      'Anara Chillwind', 'The Wild King'],
+      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong'],
+    namedFrom: [NAMED_SOURCE, ITEMS_SOURCE],
   },
-  { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'] },
+  { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'], namedFrom: [] },
 ];
 
 interface RaidsFile {

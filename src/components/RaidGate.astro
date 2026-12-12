@@ -12,7 +12,7 @@ import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
-import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE } from '../data/foreverRaids';
+import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
 const ANNOUNCED = '2026-12-03';
@@ -333,8 +333,10 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
               ))}
           </ol>
           <p class="text-[11px] text-gray-500">
-              {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>.
-              Kills come first, in the order the herd got them. The rest follow the order of the post, which may not be the way in.
+              {raid.named.length} of {raid.totalBosses} named by Blizzard, in its {raid.namedFrom.map((src, k) => (
+                <>{k > 0 && (k === raid.namedFrom.length - 1 ? ' and ' : ', ')}<a href={src.url} target="_blank" rel="noopener noreferrer" class="link">{src.label}</a></>
+              ))}.
+              Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.
             </p>
         </div>
       ))}
@@ -564,7 +566,8 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
     from { opacity: 0.55; }
     to { opacity: 1; }
   }
-  /* Barrow Deeps encounters: Arrax on its thread, totem tips and geodes, tears into the well, a small blizzard. */
+  /* Encounters. Barrow Deeps: Arrax on its thread, totem tips and geodes, tears into the well, a small blizzard.
+     Hyjal: wail rings, steam, spores, Starfall's mark and its star, Dreamfall, the Battalion's echo. */
   .raid-bob { animation: raid-bob 4s steps(1, end) infinite; }
   @keyframes raid-bob {
     0%, 100% { transform: translateY(0); }

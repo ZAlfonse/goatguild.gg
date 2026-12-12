@@ -64,6 +64,8 @@ const WFR_BD: Source = { label: 'wowforeverraid: Barrow Deeps', url: 'https://wo
 const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https://wowforeverraid.com/news/hyjal-summit-boss-abilities-datamined' };
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
+const RAID_ITEMS_DEC_11: Source = { label: 'Blizzard: raid items update incoming', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823' };
+const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040' };
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
 const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040' };
 const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
@@ -202,6 +204,27 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
+  {
+    id: 'raid-keep-drops',
+    shelf: 'raids',
+    title: 'Hold on to raid drops until the Dec 14 hotfixes',
+    text: 'Blizzard is reworking most raid loot, expected with the hotfixes on Monday, Dec 14. Items from the first half of each raid get more useful stats; the second half also gets modest item level increases. Pieces that look like vendor or disenchant fodder now may not be by Tuesday night, so bank them.',
+    standing: 'confirmed',
+    sources: [RAID_ITEMS_DEC_11],
+    dated: '2026-12-11',
+    added: '2026-12-12',
+  },
+  {
+    id: 'raid-de-crafted-essence',
+    shelf: 'raids',
+    title: 'Disenchant crafted raid items for Malleable Essence of Nature',
+    text: 'Disenchanting a crafted raid item yielded a Malleable Essence of Nature, so crafting a piece just to break it down was a way to get the essence without the raid.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_11],
+    dated: '2026-12-11',
+    added: '2026-12-12',
+    burned: { on: '2026-12-11', why: 'Hotfix: crafted raid items no longer yield a Malleable Essence of Nature when disenchanted.', source: HOTFIXES_DEC_11 },
+  },
   {
     id: 'raid-hunter-pet-hit',
     shelf: 'raids',
