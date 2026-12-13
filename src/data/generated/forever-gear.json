@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T19:17:24.506Z",
+  "updatedAt": "2026-12-13T20:17:23.662Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T06:17:20.522Z",
@@ -11418,7 +11418,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-13T04:17:17.674Z",
+      "checkedAt": "2026-12-13T20:17:23.662Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -11534,8 +11534,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 17907,
-          "name": "Frostwolf Insignia Rank 4",
+          "id": 11819,
+          "name": "Second Wind",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -11562,10 +11562,17 @@
         },
         {
           "slot": "RANGED",
-          "id": 22397,
-          "name": "Idol of Ferocity",
+          "id": 272429,
+          "name": "Idol of Synthesis",
           "quality": "RARE",
           "inv": "RELIC"
+        },
+        {
+          "slot": "TABARD",
+          "id": 272449,
+          "name": "Scout's Tabard",
+          "quality": "COMMON",
+          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -11723,8 +11730,8 @@
         "title": "Restoration Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-09",
-        "have": 1,
-        "alt": 4,
+        "have": 2,
+        "alt": 5,
         "total": 17,
         "slots": [
           {
@@ -12058,11 +12065,11 @@
                 "source": "Pix Xizzix (125 )"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 11819,
+              "name": "Second Wind",
+              "quality": "RARE"
             }
           },
           {
@@ -12086,9 +12093,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17907,
-              "name": "Frostwolf Insignia Rank 4",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -12158,10 +12165,10 @@
                 "source": "Formula: Talons of Wrath"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 22397,
-              "name": "Idol of Ferocity",
+              "id": 272429,
+              "name": "Idol of Synthesis",
               "quality": "RARE"
             }
           }
@@ -12900,7 +12907,8 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach (Blackrock Depths)",
                 "icon": "inv_jewelry_talisman_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 1713,
@@ -13072,7 +13080,8 @@
                 "bis": true,
                 "source": "Pix Xizzix (50 )",
                 "icon": "inv_elemental_primal_life",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 249396,
@@ -13105,10 +13114,10 @@
           }
         ],
         "offSpec": {
-          "list": "druid/feral-dps",
-          "title": "Feral DPS Druid",
+          "list": "druid/feral-tank",
+          "title": "Feral Tank Druid",
           "have": 0,
-          "alt": 1,
+          "alt": 0,
           "total": 16
         }
       }
@@ -16050,7 +16059,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-13T15:17:20.882Z",
+      "checkedAt": "2026-12-13T20:17:23.662Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16081,8 +16090,8 @@
         },
         {
           "slot": "NECK",
-          "id": 19159,
-          "name": "Woven Ivy Necklace",
+          "id": 12929,
+          "name": "Emberfury Talisman",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -16102,10 +16111,11 @@
         },
         {
           "slot": "CHEST",
-          "id": 13168,
-          "name": "Plate of the Shaman King",
+          "id": 16726,
+          "name": "Lightforge Breastplate",
           "quality": "RARE",
-          "inv": "CHEST"
+          "inv": "CHEST",
+          "setId": 188
         },
         {
           "slot": "WAIST",
@@ -16208,7 +16218,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 4,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -16229,7 +16239,7 @@
             {
               "id": 16726,
               "name": "Lightforge Breastplate",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16724,
@@ -16330,10 +16340,10 @@
                 "source": "Falrin's Vendetta"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19159,
-              "name": "Woven Ivy Necklace",
+              "id": 12929,
+              "name": "Emberfury Talisman",
               "quality": "RARE"
             }
           },
@@ -16408,10 +16418,10 @@
                 "source": "Sabella No-Eyes (Blackmaw Hold)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13168,
-              "name": "Plate of the Shaman King",
+              "id": 16726,
+              "name": "Lightforge Breastplate",
               "quality": "RARE"
             }
           },
@@ -16856,7 +16866,8 @@
                 "bis": false,
                 "source": "Pyroguard Emberseer (Upper Blackrock Spire)",
                 "icon": "inv_jewelry_necklace_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18317,
@@ -17194,8 +17205,7 @@
                 "bis": false,
                 "source": "Highlord Omokk (Lower Blackrock Spire)",
                 "icon": "inv_chest_plate13",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -21002,7 +21012,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-13T04:17:17.674Z",
+      "checkedAt": "2026-12-13T20:17:23.662Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21066,9 +21076,9 @@
         },
         {
           "slot": "FEET",
-          "id": 9633,
-          "name": "Jangdor's Handcrafted Boots",
-          "quality": "UNCOMMON",
+          "id": 18043,
+          "name": "Coal Miner Boots",
+          "quality": "RARE",
           "inv": "FEET"
         },
         {
@@ -21122,8 +21132,8 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 22458,
-          "name": "Moonshadow Stave",
+          "id": 11750,
+          "name": "Kindling Stave",
           "quality": "RARE",
           "inv": "TWOHWEAPON"
         },
@@ -21396,9 +21406,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 9633,
-              "name": "Jangdor's Handcrafted Boots",
-              "quality": "UNCOMMON"
+              "id": 18043,
+              "name": "Coal Miner Boots",
+              "quality": "RARE"
             }
           },
           {
@@ -21526,8 +21536,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 22458,
-              "name": "Moonshadow Stave",
+              "id": 11750,
+              "name": "Kindling Stave",
               "quality": "RARE"
             }
           },
@@ -30440,6 +30450,11 @@
       "icon": "spell_frost_frostbrand",
       "quality": "EPIC"
     },
+    "11750": {
+      "ilvl": 53,
+      "icon": "inv_staff_18",
+      "quality": "RARE"
+    },
     "11755": {
       "ilvl": 56,
       "icon": "inv_misc_bandage_14",
@@ -30664,6 +30679,11 @@
       "ilvl": 62,
       "icon": "inv_chest_plate09",
       "quality": "EPIC"
+    },
+    "12929": {
+      "ilvl": 61,
+      "icon": "inv_jewelry_necklace_05",
+      "quality": "RARE"
     },
     "12930": {
       "ilvl": 60,
@@ -31160,6 +31180,11 @@
       "icon": "inv_gauntlets_19",
       "quality": "RARE"
     },
+    "16726": {
+      "ilvl": 63,
+      "icon": "inv_chest_plate03",
+      "quality": "RARE"
+    },
     "16727": {
       "ilvl": 62,
       "icon": "inv_helmet_08",
@@ -31278,6 +31303,11 @@
     "17907": {
       "ilvl": 60,
       "icon": "inv_jewelry_frostwolftrinket_03",
+      "quality": "RARE"
+    },
+    "18043": {
+      "ilvl": 57,
+      "icon": "inv_boots_08",
       "quality": "RARE"
     },
     "18296": {
@@ -32530,6 +32560,11 @@
       "icon": "ui_profession_engineering",
       "quality": "RARE"
     },
+    "272449": {
+      "ilvl": 20,
+      "icon": "inv_misc_tabardpvp_02",
+      "quality": "COMMON"
+    },
     "272850": {
       "ilvl": 65,
       "icon": "inv_staff_14",
@@ -32922,6 +32957,36 @@
     }
   },
   "log": [
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 272429,
+      "item": "Idol of Synthesis",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "bis": true,
+      "at": "2026-12-13T19:56:01.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 12929,
+      "item": "Emberfury Talisman",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-13T19:32:40.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 16726,
+      "item": "Lightforge Breastplate",
+      "quality": "RARE",
+      "slot": "CHEST",
+      "set": "Lightforge Armor",
+      "at": "2026-12-13T19:32:40.000Z"
+    },
     {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
@@ -35735,8 +35800,8 @@
         2
       ],
       "Oom Athurman": [
-        5,
-        1
+        7,
+        2
       ],
       "Fillibuster Picklelord": [
         8,

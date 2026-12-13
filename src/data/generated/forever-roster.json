@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T19:17:24.506Z",
+  "updatedAt": "2026-12-13T20:17:23.662Z",
   "maxLevel": 60,
   "members": [
     {
@@ -172,7 +172,7 @@
       "level": 52,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-13T03:50:21.000Z",
+      "lastLogin": "2026-12-13T19:21:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-13T03:50:21.000Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-13T03:47:59.000Z",
+      "lastLogin": "2026-12-13T19:56:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-13T14:17:56.000Z",
+      "lastLogin": "2026-12-13T19:32:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -590,6 +590,53 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-13T19:56:01.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 272429,
+        "name": "Idol of Synthesis",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 7,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-13T19:32:40.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 12929,
+        "name": "Emberfury Talisman",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-13T19:32:40.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 16726,
+        "name": "Lightforge Breastplate",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Lightforge Armor",
+        "equipped": 5,
+        "total": 8
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-13T18:38:55.000Z",
@@ -3017,37 +3064,6 @@
         "have": 10,
         "total": 16,
         "gold": true
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-07T15:55:00.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "achievement": "Novice Spelunker"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T15:31:32.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 57,
-      "to": 58
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T09:49:12.000Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "item": {
-        "id": 16711,
-        "name": "Shadowcraft Boots",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Shadowcraft Armor",
-        "equipped": 1,
-        "total": 8
       }
     }
   ],
