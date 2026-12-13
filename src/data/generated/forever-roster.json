@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T02:17:21.594Z",
+  "updatedAt": "2026-12-13T03:17:17.479Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-12T19:19:04.000Z",
+      "lastLogin": "2026-12-13T02:29:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -194,7 +194,7 @@
       "level": 57,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-12T06:02:23.000Z",
+      "lastLogin": "2026-12-13T02:31:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T08:14:26.344Z"
@@ -590,6 +590,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-13T02:29:55.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 13213,
+        "name": "Smolderweb's Eye",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-13T00:13:53.112Z",
@@ -3037,21 +3052,6 @@
         "name": "Battlegear of Heroism",
         "equipped": 6,
         "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T02:28:31.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 11815,
-        "name": "Hand of Justice",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 17
       }
     }
   ],
