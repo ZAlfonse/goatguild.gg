@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:17:22.526Z",
+  "updatedAt": "2026-12-13T19:17:24.506Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-13T14:51:14.000Z",
+      "lastLogin": "2026-12-13T18:38:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-13T15:57:46.000Z",
+      "lastLogin": "2026-12-13T18:36:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -590,6 +590,38 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-13T18:38:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 16673,
+        "name": "Cord of Elements",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Elements",
+        "equipped": 1,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-13T18:38:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 18471,
+        "name": "Royal Seal of Eldre'Thalas",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 8,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-13T15:16:47.000Z",
@@ -3017,26 +3049,6 @@
         "equipped": 1,
         "total": 8
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T08:17:28.799Z",
-      "approx": true,
-      "after": "2026-12-07T07:17:23.527Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 56,
-      "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T08:17:28.799Z",
-      "approx": true,
-      "after": "2026-12-07T07:17:23.527Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 9,
-      "to": 10
     }
   ],
   "explored": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:17:22.526Z",
+  "updatedAt": "2026-12-13T19:17:24.506Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T06:17:20.522Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-13T16:17:22.582Z",
+      "checkedAt": "2026-12-13T19:17:24.506Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -22296,7 +22296,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-13T15:17:20.882Z",
+      "checkedAt": "2026-12-13T19:17:24.506Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -22350,14 +22350,16 @@
           "id": 280057,
           "name": "Robes of Dark Summons",
           "quality": "RARE",
-          "inv": "ROBE"
+          "inv": "ROBE",
+          "enchant": "Spell Power +6 and Armor +40"
         },
         {
           "slot": "WAIST",
-          "id": 281262,
-          "name": "Crystal-flecked Waistguard",
-          "quality": "UNCOMMON",
-          "inv": "WAIST"
+          "id": 16673,
+          "name": "Cord of Elements",
+          "quality": "RARE",
+          "inv": "WAIST",
+          "setId": 187
         },
         {
           "slot": "LEGS",
@@ -22403,8 +22405,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 20503,
-          "name": "Enamored Water Spirit",
+          "id": 18471,
+          "name": "Royal Seal of Eldre'Thalas",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -22437,13 +22439,84 @@
           "inv": "RELIC"
         }
       ],
-      "sets": [],
+      "sets": [
+        {
+          "id": 187,
+          "name": "The Elements",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16673,
+              "name": "Cord of Elements",
+              "equipped": true
+            },
+            {
+              "id": 16670,
+              "name": "Boots of Elements",
+              "equipped": false
+            },
+            {
+              "id": 16671,
+              "name": "Bindings of Elements",
+              "equipped": false
+            },
+            {
+              "id": 16667,
+              "name": "Coif of Elements",
+              "equipped": false
+            },
+            {
+              "id": 16672,
+              "name": "Gauntlets of Elements",
+              "equipped": false
+            },
+            {
+              "id": 16668,
+              "name": "Kilt of Elements",
+              "equipped": false
+            },
+            {
+              "id": 16669,
+              "name": "Pauldrons of Elements",
+              "equipped": false
+            },
+            {
+              "id": 16666,
+              "name": "Vest of Elements",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+            },
+            {
+              "count": 4,
+              "text": "When struck in melee combat, has a 5% chance of Disarming the attacker for 4 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
+        }
+      ],
       "bis": {
         "list": "shaman/elemental",
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-05",
-        "have": 5,
+        "have": 6,
         "alt": 2,
         "total": 16,
         "slots": [
@@ -22650,9 +22723,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 281262,
-              "name": "Crystal-flecked Waistguard",
-              "quality": "UNCOMMON"
+              "id": 16673,
+              "name": "Cord of Elements",
+              "quality": "RARE"
             }
           },
           {
@@ -22761,9 +22834,9 @@
           },
           {
             "label": "Trinket",
-            "id": 272438,
-            "name": "Weakness Analyzer",
-            "source": "Pix Xizzix 125 Tarnished Undermine Real",
+            "id": 18471,
+            "name": "Royal Seal of Eldre'Thalas",
+            "source": "Frost Shock and You",
             "alternatives": [
               {
                 "name": "Briarwood Reed",
@@ -22778,18 +22851,18 @@
                 "source": "Mother Smolderweb Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 20503,
-              "name": "Enamored Water Spirit",
+              "id": 18471,
+              "name": "Royal Seal of Eldre'Thalas",
               "quality": "RARE"
             }
           },
           {
             "label": "Trinket",
-            "id": 18471,
-            "name": "Royal Seal of Eldre'Thalas",
-            "source": "Frost Shock and You",
+            "id": 272438,
+            "name": "Weakness Analyzer",
+            "source": "Pix Xizzix 125 Tarnished Undermine Real",
             "alternatives": [
               {
                 "name": "Briarwood Reed",
@@ -23545,7 +23618,8 @@
                 "bis": true,
                 "source": "Frost Shock and You",
                 "icon": "inv_jewelry_talisman_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12930,
@@ -32849,6 +32923,26 @@
   },
   "log": [
     {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 16673,
+      "item": "Cord of Elements",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "The Elements",
+      "at": "2026-12-13T18:38:55.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 18471,
+      "item": "Royal Seal of Eldre'Thalas",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "bis": true,
+      "at": "2026-12-13T18:38:55.000Z"
+    },
+    {
       "name": "Torcula Sinus",
       "classId": 8,
       "id": 226934,
@@ -35665,8 +35759,8 @@
         0
       ],
       "Bloolust Jadebreaker": [
-        7,
-        5
+        8,
+        6
       ],
       "Krazykiller Forever": [
         4,
