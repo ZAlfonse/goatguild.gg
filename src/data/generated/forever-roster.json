@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:17:22.605Z",
+  "updatedAt": "2026-12-13T00:13:53.112Z",
   "maxLevel": 60,
   "members": [
     {
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-12T23:09:08.000Z",
+      "lastLogin": "2026-12-12T23:42:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -301,13 +301,13 @@
     {
       "name": "Mobak Mohunt",
       "slug": "mobak-mohunt",
-      "level": 55,
+      "level": 56,
       "classId": 3,
       "rank": 2,
       "lastLogin": "2026-12-12T20:53:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-12T08:14:26.344Z"
+      "lastLevelUp": "2026-12-13T00:13:53.112Z"
     },
     {
       "name": "Blump Trickel",
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-12T18:22:54.000Z",
+      "lastLogin": "2026-12-13T00:05:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -488,7 +488,7 @@
       "level": 20,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-12T17:32:17.000Z",
+      "lastLogin": "2026-12-13T00:04:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T20:17:21.198Z"
@@ -590,6 +590,30 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-13T00:13:53.112Z",
+      "approx": true,
+      "after": "2026-12-12T23:17:22.605Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "from": 55,
+      "to": 56
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-13T00:04:00.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "achievement": "Expert Enchanter"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-13T00:04:00.000Z",
+      "name": "Ten Zien",
+      "classId": 8,
+      "achievement": "Expert Enchanter"
+    },
     {
       "type": "level",
       "at": "2026-12-12T20:17:21.198Z",
@@ -3029,48 +3053,6 @@
         "have": 6,
         "total": 17
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T02:15:48.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 226865,
-        "name": "Wristguards of Heroism",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Battlegear of Heroism",
-        "equipped": 1,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T02:15:48.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 16737,
-        "name": "Gauntlets of Valor",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Battlegear of Valor",
-        "equipped": 2,
-        "total": 8
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T00:17:21.766Z",
-      "approx": true,
-      "after": "2026-12-06T23:17:22.918Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [
@@ -5232,7 +5214,7 @@
       "Fillibuster Picklelord": 60,
       "Tommy Masala": 20,
       "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 55,
+      "Mobak Mohunt": 56,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 39,
