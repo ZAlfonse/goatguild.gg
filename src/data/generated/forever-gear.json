@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T03:17:17.479Z",
+  "updatedAt": "2026-12-13T04:17:17.674Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T03:17:17.479Z",
@@ -11638,7 +11638,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-12T14:17:21.149Z",
+      "checkedAt": "2026-12-13T04:17:17.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -11704,8 +11704,8 @@
         },
         {
           "slot": "LEGS",
-          "id": 13169,
-          "name": "Tressermane Leggings",
+          "id": 18390,
+          "name": "Tanglemoss Leggings",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -11733,30 +11733,30 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 12545,
-          "name": "Eye of Orgrimmar",
-          "quality": "RARE",
-          "inv": "FINGER"
-        },
-        {
-          "slot": "FINGER_2",
           "id": 12038,
           "name": "Lagrave's Seal",
           "quality": "UNCOMMON",
           "inv": "FINGER"
         },
         {
-          "slot": "TRINKET_1",
-          "id": 11819,
-          "name": "Second Wind",
+          "slot": "FINGER_2",
+          "id": 12545,
+          "name": "Eye of Orgrimmar",
           "quality": "RARE",
+          "inv": "FINGER"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 17907,
+          "name": "Frostwolf Insignia Rank 4",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -11768,8 +11768,8 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 11923,
-          "name": "The Hammer of Grace",
+          "id": 18491,
+          "name": "Lorespinner",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND"
         },
@@ -12174,10 +12174,10 @@
                 "source": "Fineous Darkvire (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13169,
-              "name": "Tressermane Leggings",
+              "id": 18390,
+              "name": "Tanglemoss Leggings",
               "quality": "RARE"
             }
           },
@@ -12228,9 +12228,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12545,
-              "name": "Eye of Orgrimmar",
-              "quality": "RARE"
+              "id": 12038,
+              "name": "Lagrave's Seal",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -12254,9 +12254,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12038,
-              "name": "Lagrave's Seal",
-              "quality": "UNCOMMON"
+              "id": 12545,
+              "name": "Eye of Orgrimmar",
+              "quality": "RARE"
             }
           },
           {
@@ -12278,11 +12278,11 @@
                 "source": "Pix Xizzix (125 )"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 11819,
-              "name": "Second Wind",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -12306,9 +12306,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 17907,
+              "name": "Frostwolf Insignia Rank 4",
+              "quality": "RARE"
             }
           },
           {
@@ -12332,8 +12332,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 11923,
-              "name": "The Hammer of Grace",
+              "id": 18491,
+              "name": "Lorespinner",
               "quality": "RARE"
             }
           },
@@ -12884,7 +12884,8 @@
                 "bis": false,
                 "source": "Tendris Warpwood (Dire Maul West)",
                 "icon": "inv_pants_14",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -13119,8 +13120,7 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach (Blackrock Depths)",
                 "icon": "inv_jewelry_talisman_06",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 1713,
@@ -13180,7 +13180,8 @@
                 "bis": false,
                 "source": "Lethtendris's Web / Lethtendris's Web (Dire Maul East)",
                 "icon": "inv_weapon_shortblade_21",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 276404,
@@ -13216,8 +13217,7 @@
                 "bis": false,
                 "source": "Chest of The Seven (Blackrock Depths)",
                 "icon": "inv_hammer_07",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18717,
@@ -13334,7 +13334,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-13T02:17:21.594Z",
+      "checkedAt": "2026-12-13T04:17:17.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13350,11 +13350,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16698,
-          "name": "Dreadmist Mask",
-          "quality": "RARE",
-          "inv": "HEAD",
-          "setId": 183
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -13546,76 +13545,6 @@
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
-        },
-        {
-          "id": 183,
-          "name": "Dreadmist Raiment",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16702,
-              "name": "Dreadmist Belt",
-              "equipped": false
-            },
-            {
-              "id": 16703,
-              "name": "Dreadmist Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16699,
-              "name": "Dreadmist Leggings",
-              "equipped": false
-            },
-            {
-              "id": 16701,
-              "name": "Dreadmist Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16700,
-              "name": "Dreadmist Robe",
-              "equipped": false
-            },
-            {
-              "id": 16704,
-              "name": "Dreadmist Sandals",
-              "equipped": false
-            },
-            {
-              "id": 16698,
-              "name": "Dreadmist Mask",
-              "equipped": true
-            },
-            {
-              "id": 16705,
-              "name": "Dreadmist Wraps",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Your spellcasts have a 5% chance to heal you for 270 to 330."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
-            }
-          ]
         }
       ],
       "bis": {
@@ -13624,7 +13553,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-01",
         "have": 1,
-        "alt": 7,
+        "alt": 6,
         "total": 16,
         "slots": [
           {
@@ -13646,11 +13575,11 @@
                 "source": "Plugger Spazzring Blackrock Depths"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 16698,
-              "name": "Dreadmist Mask",
-              "quality": "RARE"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -14195,8 +14124,7 @@
                 "bis": false,
                 "source": "Darkmaster Gandling Scholomance",
                 "icon": "inv_helmet_29",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 16686,
@@ -19942,14 +19870,14 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-12T23:17:22.605Z",
+      "checkedAt": "2026-12-13T04:17:17.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 5,
+            "Elemental Combat": 6,
             "Enhancement": 34,
             "Restoration": 5
           }
@@ -20076,8 +20004,7 @@
           "id": 17766,
           "name": "Princess Theradras' Scepter",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 3"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -21147,7 +21074,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-12T03:17:20.493Z",
+      "checkedAt": "2026-12-13T04:17:17.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21155,7 +21082,7 @@
           "active": true,
           "trees": {
             "Balance": 36,
-            "Restoration": 6
+            "Restoration": 7
           }
         },
         {
@@ -21225,8 +21152,8 @@
         },
         {
           "slot": "HANDS",
-          "id": 7480,
-          "name": "Ranger Gloves of the Bandit",
+          "id": 19119,
+          "name": "Owlbeast Hide Gloves",
           "quality": "UNCOMMON",
           "inv": "HAND"
         },
@@ -21463,8 +21390,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 7480,
-              "name": "Ranger Gloves of the Bandit",
+              "id": 19119,
+              "name": "Owlbeast Hide Gloves",
               "quality": "UNCOMMON"
             }
           },
@@ -31059,6 +30986,11 @@
       "icon": "inv_belt_25",
       "quality": "UNCOMMON"
     },
+    "17907": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_frostwolftrinket_03",
+      "quality": "RARE"
+    },
     "18296": {
       "ilvl": 56,
       "icon": "inv_bracer_06",
@@ -31107,6 +31039,11 @@
     "18388": {
       "ilvl": 62,
       "icon": "inv_weapon_crossbow_08",
+      "quality": "RARE"
+    },
+    "18390": {
+      "ilvl": 61,
+      "icon": "inv_pants_14",
       "quality": "RARE"
     },
     "18392": {
@@ -31162,6 +31099,11 @@
     "18471": {
       "ilvl": 62,
       "icon": "inv_jewelry_talisman_10",
+      "quality": "RARE"
+    },
+    "18491": {
+      "ilvl": 57,
+      "icon": "inv_weapon_shortblade_21",
       "quality": "RARE"
     },
     "18495": {
@@ -31253,6 +31195,11 @@
       "ilvl": 63,
       "icon": "inv_wand_01",
       "quality": "RARE"
+    },
+    "19119": {
+      "ilvl": 50,
+      "icon": "inv_gauntlets_08",
+      "quality": "UNCOMMON"
     },
     "19120": {
       "ilvl": 51,
@@ -32651,6 +32598,26 @@
     }
   },
   "log": [
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 18390,
+      "item": "Tanglemoss Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-13T03:47:59.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 18491,
+      "item": "Lorespinner",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-13T03:47:59.000Z"
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
@@ -35230,7 +35197,7 @@
         1
       ],
       "Fillibuster Picklelord": [
-        8,
+        7,
         1
       ],
       "Ten Zion": [
