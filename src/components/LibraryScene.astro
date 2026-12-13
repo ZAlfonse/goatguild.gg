@@ -3,9 +3,12 @@
 // toward a back wall with the goat banner and a doorway into more stacks. Up to six goats from the pasture
 // (everyone who logged in on the day of the last sync) visit, sized by how close they stand: 3x at the front,
 // 2x at the reading table, 1x at the back. The site rebuilds hourly and the visitors are drawn again each hour.
+// The candle on the reading table burns down with the current raid lockout and is a fresh one after each reset;
+// the stubs of past lockouts stand beside it (up to four).
 import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey, pastureGoats } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
+import { RAIDS_OPEN, lockoutOf, lockoutStart, lockoutEnd } from '../data/foreverRaids';
 
 const VW = 320;
 const VH = 180;
@@ -229,7 +232,32 @@ onTable.px('#24402f', 136, 119, 12, 3);
 onTable.px('#d8d2bf', 152, 126, 9, 3);
 onTable.px('#d8d2bf', 162, 126, 9, 3);
 onTable.px('#5a3524', 161, 126, 1, 3);
-onTable.px('#e9e2c8', 180, 117, 3, 11);
+
+// ---- The lockout candle: full when a lockout starts, a stub on reset morning ----
+const nowMs = Date.now();
+const raidsOpen = nowMs >= Date.parse(RAIDS_OPEN);
+const lockout = lockoutOf(nowMs);
+const candleLeft = raidsOpen
+  ? Math.min(1, Math.max(0, (lockoutEnd(lockout) - nowMs) / (lockoutEnd(lockout) - lockoutStart(lockout))))
+  : 1;
+const CANDLE_BASE = 128;
+const CANDLE_MAX = 16;
+const candleH = Math.max(1, Math.round(CANDLE_MAX * candleLeft));
+const candleTop = CANDLE_BASE - candleH;
+const burned = 1 - candleLeft;
+// Wax runs down the side and pools at the foot as it goes
+const wax = layer();
+if (burned > 0.25 && candleH > 3) wax.px('#d8d2bf', 180, candleTop + 1, 1, Math.min(3, candleH - 2));
+if (burned > 0.55 && candleH > 2) wax.px('#d8d2bf', 182, candleTop + 1, 1, Math.min(2, candleH - 1));
+if (burned > 0.3) wax.px('#d8d2bf', burned > 0.7 ? 178 : 179, CANDLE_BASE - 1, burned > 0.7 ? 7 : 5, 1);
+// One stub for each lockout already gone
+const stubs = [185, 188, 174, 177].slice(0, raidsOpen ? Math.min(4, lockout - 1) : 0);
+const ptLabel = (ms: number) =>
+  new Date(ms).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const goesOut = ptLabel(lockoutEnd(lockout));
+const candleTitle = raidsOpen
+  ? `Lockout ${lockout}. Goes out ${goesOut} PST.`
+  : 'Not lit yet.';
 
 // ---- Visitors: up to six goats from the pasture, drawn again every hour ----
 const pasture = pastureGoats();
@@ -343,9 +371,20 @@ const goatTransform = (g: (typeof goats)[number]) =>
     {onTable.paths().map(p => <path d={p.d} fill={p.fill} />)}
     <rect x="153" y="127" width="7" height="1" fill="#8a8473" />
     <rect x="163" y="127" width="6" height="1" fill="#8a8473" />
-    <g class="lib-glow"><rect x="174" y="106" width="15" height="16" fill="#FFC20E" opacity="0.06" /></g>
-    <rect x="181" y="113" width="1" height="4" fill="#FFC20E" class="lib-candle" />
-    <rect x="181" y="116" width="1" height="1" fill="#FFE7A8" />
+    {stubs.map(x => (
+      <g>
+        <rect x={x} y="126" width="2" height="2" fill="#bdb6a2" />
+        <rect x={x} y="125" width="1" height="1" fill="#1a1411" />
+      </g>
+    ))}
+    <g>
+      <title>{candleTitle}</title>
+      <g class="lib-glow"><rect x="174" y={candleTop - 11} width="15" height="16" fill="#FFC20E" opacity="0.06" /></g>
+      <rect x="180" y={candleTop} width="3" height={candleH} fill="#e9e2c8" />
+      {wax.paths().map(p => <path d={p.d} fill={p.fill} />)}
+      <rect x="181" y={candleTop - 4} width="1" height="4" fill="#FFC20E" class="lib-candle" />
+      <rect x="181" y={candleTop - 1} width="1" height="1" fill="#FFE7A8" />
+    </g>
 
     <!-- the closer visitors -->
     {[...midGoats, ...frontGoats].map(g => (
@@ -373,6 +412,11 @@ const goatTransform = (g: (typeof goats)[number]) =>
       </p>
     ) : (
       <p class="text-gray-400">Nobody has logged in today. Someone left a candle burning.</p>
+    )}
+    {raidsOpen && (
+      <p class="text-gray-500 mt-1.5">
+        The candle on the table burns with the lockout. What's left of it goes out <span class="tabular-nums">{goesOut}</span> PST{stubs.length > 0 ? `, beside the stubs of the last ${stubs.length === 1 ? 'one' : stubs.length}.` : '.'}
+      </p>
     )}
   </div>
 </div>

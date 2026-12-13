@@ -4,6 +4,14 @@
 
 export const RAIDS_OPEN = '2026-12-09T23:00:00Z'; // Dec 9, 3:00 pm PST
 
+// Lockouts reset Tuesdays at 7:00 am Pacific (Blizzard, Dec 3). Lockout 1 is the short first week, from the
+// opening to Dec 15; each Tuesday 7:00 am PST after that starts the next.
+export const FIRST_RESET = Date.parse('2026-12-15T15:00:00Z');
+const WEEK = 7 * 86400000;
+export const lockoutOf = (ms: number) => (ms < FIRST_RESET ? 1 : 2 + Math.floor((ms - FIRST_RESET) / WEEK));
+export const lockoutStart = (k: number) => (k === 1 ? Date.parse(RAIDS_OPEN) : FIRST_RESET + (k - 2) * WEEK);
+export const lockoutEnd = (k: number) => FIRST_RESET + (k - 1) * WEEK;
+
 export interface RaidKiller {
   name: string;
   kills: number;
