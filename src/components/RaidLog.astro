@@ -7,16 +7,10 @@ import GoatName from './GoatName.astro';
 import { foreverRoster, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 import { RAID_HUE } from './raidScene';
-import { foreverRaids, bossesTotal, raidsUpdatedAt, RAIDS_OPEN } from '../data/foreverRaids';
+import { foreverRaids, bossesTotal, raidsUpdatedAt, RAIDS_OPEN, lockoutOf, lockoutStart, lockoutEnd } from '../data/foreverRaids';
 
 const open = Date.now() >= Date.parse(RAIDS_OPEN);
 
-const FIRST_RESET = Date.parse('2026-12-15T15:00:00Z');
-const WEEK = 7 * 86400000;
-// Lockout 1 is the short first week; each Tuesday 7:00 am PST after that starts the next.
-const lockoutOf = (ms: number) => (ms < FIRST_RESET ? 1 : 2 + Math.floor((ms - FIRST_RESET) / WEEK));
-const lockoutStart = (k: number) => (k === 1 ? Date.parse(RAIDS_OPEN) : FIRST_RESET + (k - 2) * WEEK);
-const lockoutEnd = (k: number) => FIRST_RESET + (k - 1) * WEEK;
 const pt = (ms: number, o: Intl.DateTimeFormatOptions) => new Date(ms).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', ...o });
 const dayLabel = (ms: number) => pt(ms, { month: 'short', day: 'numeric' });
 const timeLabel = (ms: number) => pt(ms, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
