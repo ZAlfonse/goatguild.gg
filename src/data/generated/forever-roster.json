@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T16:17:25.092Z",
+  "updatedAt": "2026-12-14T17:17:22.197Z",
   "maxLevel": 60,
   "members": [
     {
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-14T04:36:49.000Z",
+      "lastLogin": "2026-12-14T17:11:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-14T04:18:43.000Z",
+      "lastLogin": "2026-12-14T17:09:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -590,6 +590,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-14T17:11:10.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "item": {
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 15,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-14T08:17:22.531Z",
@@ -3016,16 +3031,6 @@
       "classId": 2,
       "from": 40,
       "to": 41
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T04:17:19.263Z",
-      "approx": true,
-      "after": "2026-12-08T03:17:17.926Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 13,
-      "to": 14
     }
   ],
   "explored": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T16:17:25.092Z",
+  "updatedAt": "2026-12-14T17:17:22.197Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-14T05:06:53.681Z",
+      "checkedAt": "2026-12-14T17:17:22.197Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1279,12 +1279,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 15063,
-          "name": "Devilsaur Gauntlets",
+          "id": 287010,
+          "name": "Outrider's Gloves",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 143,
-          "enchant": "Agility +7"
+          "enchant": "Stamina +3 and Armor +24"
         },
         {
           "slot": "FINGER_1",
@@ -1435,7 +1434,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 2,
+          "equipped": 1,
           "total": 2,
           "pieces": [
             {
@@ -1446,7 +1445,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -1462,7 +1461,7 @@
         "title": "Survival Hunter (Full Melee)",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-13",
-        "have": 6,
+        "have": 5,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -1641,10 +1640,10 @@
                 "source": "Illyanna Ravenoak (Dire Maul)"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 15063,
-              "name": "Devilsaur Gauntlets",
+              "id": 287010,
+              "name": "Outrider's Gloves",
               "quality": "RARE"
             }
           },
@@ -2276,8 +2275,7 @@
                 "bis": true,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13963,
@@ -2865,13 +2863,13 @@
           "list": "hunter/survival/melee-weaving",
           "title": "Survival Hunter (Melee Weaving)",
           "have": 3,
-          "alt": 6,
+          "alt": 5,
           "total": 16
         }
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-14T05:06:53.681Z",
+      "checkedAt": "2026-12-14T17:17:22.197Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -2886,8 +2884,9 @@
         {
           "active": false,
           "trees": {
-            "Arms": 17,
-            "Fury": 34
+            "Arms": 3,
+            "Fury": 31,
+            "Protection": 17
           }
         }
       ],
@@ -2990,8 +2989,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 18466,
+          "name": "Royal Seal of Eldre'Thalas",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -3016,7 +3015,7 @@
           "name": "Scaleguard Scimitar",
           "quality": "RARE",
           "inv": "WEAPON",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -3469,9 +3468,9 @@
           },
           {
             "label": "Trinket",
-            "id": 18466,
-            "name": "Royal Seal of Eldre'Thalas",
-            "source": "Codex of Defense",
+            "id": 22321,
+            "name": "Heart of Wyrmthalak",
+            "source": "Overlord Wyrmthalak",
             "alternatives": [
               {
                 "name": "Royal Seal of Eldre'Thalas",
@@ -3488,8 +3487,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 18466,
+              "name": "Royal Seal of Eldre'Thalas",
               "quality": "RARE"
             }
           },
@@ -4247,7 +4246,8 @@
                 "bis": false,
                 "source": "Codex of Defense",
                 "icon": "inv_jewelry_talisman_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22321,
@@ -4301,8 +4301,7 @@
                 "bis": false,
                 "source": "General Drakkisath's Demise For The Horde!",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14557,
@@ -4582,7 +4581,7 @@
         "offSpec": {
           "list": "warrior/fury",
           "title": "Fury Warrior",
-          "have": 3,
+          "have": 2,
           "alt": 3,
           "total": 17
         }
@@ -34035,6 +34034,16 @@
   },
   "log": [
     {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 18466,
+      "item": "Royal Seal of Eldre'Thalas",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-14T17:11:10.000Z"
+    },
+    {
       "name": "Dunka Dunka",
       "classId": 5,
       "id": 13102,
@@ -37020,8 +37029,8 @@
         10
       ],
       "Mully Midrange": [
-        9,
-        6
+        8,
+        5
       ],
       "Clo Vis": [
         15,
