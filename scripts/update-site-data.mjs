@@ -460,10 +460,13 @@ async function updateForever(newPosts) {
 //
 // forever-raids.json holds, per raid, every boss a goat has killed: its name, the guild's first kill,
 // and who has it. Forever's journal API is empty, so boss names only appear once someone kills them.
-// Source: /profile/.../encounters/raids, read for goats at the cap. Its shape is assumed to match
-// retail (expansions -> instances -> modes -> progress.encounters); if Forever differs, a raw sample
-// is logged. last_kill_timestamp is the goat's latest kill, so a first kill is dated by the earliest
-// one seen on the sync that first finds it.
+// Sources, read for goats at the cap:
+// - /profile/.../achievements/statistics: the "Boss Kills" statistics, "Onyxia kills (Onyxia's Lair)"
+//   and so on, with a count and when it last changed. This is where Forever records raid kills.
+// - /profile/.../encounters/raids: retail's encounter list (expansions -> instances -> modes ->
+//   progress.encounters). Empty on Forever so far (Dec 2026); kept in case it starts filling in.
+// Both give the goat's latest kill, so a first kill is dated by the earliest one seen on the sync that
+// first finds it.
 
 const FOREVER_RAIDS_OPEN = '2026-12-09T23:00:00Z';
 const FOREVER_RAIDS = { 'barrow-deeps': 'Barrow Deeps', 'hyjal-summit': 'Hyjal Summit', 'onyxias-lair': "Onyxia's Lair" };
@@ -486,8 +489,24 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
   let sampled = false;
   await mapLimit(atCap, 4, async (m) => {
     try {
-      const data = await api(`/profile/wow/character/${encodeURIComponent(m.slug)}/encounters/raids`);
+      const path = `/profile/wow/character/${encodeURIComponent(m.slug)}`;
+      const [stats, data] = await Promise.all([api(`${path}/achievements/statistics`), api(`${path}/encounters/raids`).catch(() => ({}))]);
       read.add(m.name);
+      // "Boss Kills" statistics: "<boss> kills (<instance>)"
+      const statList = (c) => [...(c.statistics ?? []), ...(c.sub_categories ?? []).flatMap(statList)];
+      for (const st of (stats.categories ?? []).flatMap(statList)) {
+        const hit = /^(.+?) kills \((.+)\)$/i.exec(st.name ?? '');
+        const raid = hit && raidKey(hit[2]);
+        if (!raid || !(st.quantity > 0)) continue;
+        kills.push({
+          raid,
+          id: null,
+          name: hit[1],
+          goat: m.name,
+          count: st.quantity,
+          at: st.last_updated_timestamp ? new Date(st.last_updated_timestamp).toISOString() : now,
+        });
+      }
       const instances = (data.expansions ?? []).flatMap((x) => x.instances ?? []);
       if (!instances.length && Object.keys(data).some((k) => !['_links', 'character'].includes(k)) && !sampled) {
         sampled = true;
@@ -499,6 +518,7 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
         for (const mode of inst.modes ?? []) {
           for (const e of mode.progress?.encounters ?? []) {
             if (!e.completed_count || !e.encounter?.name) continue;
+            if (kills.some((x) => x.goat === m.name && x.raid === raid && x.name === e.encounter.name)) continue;
             kills.push({
               raid,
               id: e.encounter.id ?? null,
@@ -549,7 +569,7 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
       date: day,
       author: CURATOR_NAME,
       category: 'raid',
-      summary: `${down < total[k] ? `${down} of ${total[k]} bosses down.` : total[k] === 1 ? `${list} is down.` : `All ${total[k]} bosses down.`} ${goats} ${goats === 1 ? 'goat was' : 'goats were'} there.`,
+      summary: `${down < total[k] ? `${down} of ${total[k]} bosses down.` : total[k] === 1 ? `${list} is down.` : `All ${total[k]} bosses down.`} ${goats} ${goats === 1 ? 'goat has' : 'goats have'} the kill.`,
       auto: true,
     });
   }
