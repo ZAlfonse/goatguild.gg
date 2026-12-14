@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:17:20.589Z",
+  "updatedAt": "2026-12-14T22:44:50.641Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-14T17:17:22.197Z",
+      "checkedAt": "2026-12-14T22:44:50.641Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1279,11 +1279,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 287010,
-          "name": "Outrider's Gloves",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Stamina +3 and Armor +24"
+          "setId": 143,
+          "enchant": "Agility +7"
         },
         {
           "slot": "FINGER_1",
@@ -1434,7 +1435,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 2,
           "pieces": [
             {
@@ -1445,7 +1446,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -1461,7 +1462,7 @@
         "title": "Survival Hunter (Full Melee)",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-13",
-        "have": 5,
+        "have": 6,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -1640,10 +1641,10 @@
                 "source": "Illyanna Ravenoak (Dire Maul)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 287010,
-              "name": "Outrider's Gloves",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -2275,7 +2276,8 @@
                 "bis": true,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13963,
@@ -2863,7 +2865,7 @@
           "list": "hunter/survival/melee-weaving",
           "title": "Survival Hunter (Melee Weaving)",
           "have": 3,
-          "alt": 5,
+          "alt": 6,
           "total": 16
         }
       }
@@ -12247,7 +12249,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-14T22:17:20.589Z",
+      "checkedAt": "2026-12-14T22:44:50.641Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -15669,7 +15671,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-14T21:17:20.323Z",
+      "checkedAt": "2026-12-14T22:44:50.641Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -15700,9 +15702,9 @@
         },
         {
           "slot": "NECK",
-          "id": 16787,
-          "name": "Amulet of Draconic Subversion",
-          "quality": "COMMON",
+          "id": 12929,
+          "name": "Emberfury Talisman",
+          "quality": "RARE",
           "inv": "NECK"
         },
         {
@@ -15807,7 +15809,7 @@
           "name": "Destiny",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "RANGED",
@@ -15902,7 +15904,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-13",
         "have": 5,
-        "alt": 1,
+        "alt": 2,
         "total": 16,
         "slots": [
           {
@@ -15950,11 +15952,11 @@
                 "source": "Falrin's Vendetta"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16787,
-              "name": "Amulet of Draconic Subversion",
-              "quality": "COMMON"
+              "id": 12929,
+              "name": "Emberfury Talisman",
+              "quality": "RARE"
             }
           },
           {
@@ -16480,7 +16482,8 @@
                 "bis": false,
                 "source": "Pyroguard Emberseer (Upper Blackrock Spire)",
                 "icon": "inv_jewelry_necklace_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18317,
@@ -36057,8 +36060,8 @@
         10
       ],
       "Mully Midrange": [
-        8,
-        5
+        9,
+        6
       ],
       "Clo Vis": [
         4,
@@ -36089,7 +36092,7 @@
         1
       ],
       "Ten Zion": [
-        6,
+        7,
         5
       ],
       "Za Kk": [
