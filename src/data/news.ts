@@ -2,9 +2,10 @@
 // Hand-written posts live here. Boss kills and level-60 dings are added automatically
 // to generated/auto-news.json by the daily job, and merged in `allNews` below.
 import autoNews from './generated/auto-news.json';
-import { RAIDS_OPEN } from './foreverRaids';
+import { RAIDS_OPEN, FIRST_RESET } from './foreverRaids';
 
 const raidsOpen = Date.now() >= Date.parse(RAIDS_OPEN);
+const firstResetDone = Date.now() >= FIRST_RESET;
 export interface NewsPost {
   id: string;
   title: string;
@@ -60,6 +61,22 @@ export const news: NewsPost[] = [
           { value: '3:00 pm', label: 'today, PST' },
         ],
       },
+  // The herd's first raid kill. Pinned through the first lockout; the raid log has it after that.
+  {
+    id: 'forever-first-boss-onyxia',
+    title: 'First boss down: Onyxia',
+    date: '2026-12-13',
+    author: 'Billidan Stormrage',
+    category: 'raid',
+    summary: "Torcula Sinus killed Onyxia on Thursday, Dec 10, at 6:59 pm PST, a minute short of 28 hours after the raids opened. It's the herd's first raid boss in WoW: Forever. Clo Vis followed on Saturday morning. That's 2 of the 12 goats at the cap. The other ten have until the reset on Tuesday at 7:00 am PST, and she isn't going anywhere.",
+    pinned: !firstResetDone,
+    game: 'forever',
+    stats: [
+      { value: '1 of 22', label: 'bosses down' },
+      { value: '2 of 12', label: 'goats at 60 with the kill' },
+      { value: 'Tue', label: 'reset, 7:00 am PST' },
+    ],
+  },
   {
     id: 'forever-first-60s',
     title: 'Seven goats at the summit',

@@ -493,6 +493,23 @@ export interface RaidPanel {
   fires: { px: Px[]; delay: number }[];
   embers: Particle[];
   herd: HerdSpot | null;
+  tally: TallyMark[];
+}
+// Scratched into a wall once a boss is down: one notch per goat with the kill, in the order of their
+// latest kill, five to a group with a line through. `who` is the goat's name; strikes have none.
+export interface TallyMark { x: number; y: number; w: number; h: number; who: string | null }
+
+// Groups of five notches (1 wide, 3 tall, a pixel apart), stacked down `cols`, each up to `rows` groups.
+function tallyMarks(names: string[], cols: number[], top: number, rows: number): TallyMark[] {
+  const out: TallyMark[] = [];
+  names.slice(0, cols.length * rows * 5).forEach((who, k) => {
+    const g = Math.floor(k / 5);
+    const x = cols[Math.floor(g / rows)] + (k % 5) * 2;
+    const y = top + (g % rows) * 5;
+    out.push({ x, y, w: 1, h: 3, who });
+    if (k % 5 === 4) out.push({ x: x - 9, y: y + 1, w: 11, h: 1, who: null });
+  });
+  return out;
 }
 
 const VH = 64;
@@ -509,6 +526,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const fires: { px: Px[]; delay: number }[] = [];
   const embers: Particle[] = [];
   let snowClip: Px | null = null;
+  let tally: TallyMark[] = [];
   let eyeDelay = 0;
   const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
   const floors: number[] = []; // floor under each boss slot
@@ -669,10 +687,17 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     b.hit = { x: cx, y: 13, w: CW, h: caveFloor - 13, f: 'transparent' };
     // Waiting at the door, or in the chamber once she's down
     herd = frontier === -1 ? { x: x0 + 20, floor: tunnel[4] } : doorway;
+    // Once she's down, the goats who have the kill are scratched into the chamber walls either side of
+    // her, by the order of their latest kill: 20 on the left wall, then 20 on the right.
+    const ony = raid.bosses[0];
+    if (ony) {
+      const who = [...ony.killers].sort((a, b) => a.last.localeCompare(b.last)).map(k => k.name);
+      tally = tallyMarks(who, [cx + 3, cx + CW - 10], 26, 4);
+    }
     VW = end;
   }
 
-  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null, tally };
 }
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {

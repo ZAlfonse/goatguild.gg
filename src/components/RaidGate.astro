@@ -179,6 +179,12 @@ const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
 const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
+// A notch in the tally takes the goat's class color.
+const tallyHue = (name: string) => {
+  const g = r?.members.find(c => c.name === name);
+  const k = g ? classKey(g.classId) : null;
+  return (k && CLASS_HEX[k]) || '#FFC20E';
+};
 const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} more at 60` : name;
 ---
 
@@ -292,6 +298,15 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
                   )}
                 </g>
               ))}
+              {p.tally.length > 0 && (
+                <g data-tally>
+                  {p.tally.map(t => t.who ? (
+                    <rect x={t.x} y={t.y} width={t.w} height={t.h} fill={tallyHue(t.who)}><title>{`${t.who} has the kill`}</title></rect>
+                  ) : (
+                    <rect x={t.x} y={t.y} width={t.w} height={t.h} fill="#B5850A" />
+                  ))}
+                </g>
+              )}
               {p.fires.map(fi => (
                 <g class="raid-fire" style={`animation-delay: ${fi.delay}s`}>
                   {fi.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}

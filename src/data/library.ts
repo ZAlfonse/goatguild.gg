@@ -213,6 +213,7 @@ export const tomes: Tome[] = [
     sources: [RAID_ITEMS_DEC_12],
     dated: '2026-12-12',
     added: '2026-12-12',
+    checked: '2026-12-14',
   },
   {
     id: 'raid-undermine-crates',
