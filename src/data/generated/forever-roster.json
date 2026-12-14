@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-13T23:17:19.633Z",
+  "updatedAt": "2026-12-14T00:17:25.307Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 53,
+      "level": 54,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-13T17:38:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T08:17:19.559Z"
+      "lastLevelUp": "2026-12-14T00:17:25.307Z"
     },
     {
       "name": "Chieph Beef",
@@ -191,13 +191,13 @@
     {
       "name": "Gar Jon",
       "slug": "gar-jon",
-      "level": 59,
+      "level": 60,
       "classId": 7,
       "rank": 2,
       "lastLogin": "2026-12-13T17:48:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T04:17:17.674Z"
+      "lastLevelUp": "2026-12-14T00:17:25.307Z"
     },
     {
       "name": "Oom Athurman",
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-13T14:03:21.000Z",
+      "lastLogin": "2026-12-14T00:17:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -282,7 +282,7 @@
       "level": 21,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-13T08:20:21.000Z",
+      "lastLogin": "2026-12-14T00:04:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-13T08:17:19.559Z"
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 58,
+      "level": 59,
       "classId": 5,
       "rank": 2,
       "lastLogin": "2026-12-13T17:44:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T04:17:17.674Z"
+      "lastLevelUp": "2026-12-14T00:17:25.307Z"
     },
     {
       "name": "Vateau Dubois",
@@ -506,13 +506,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 46,
+      "level": 47,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-13T21:26:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-13T08:17:19.559Z"
+      "lastLevelUp": "2026-12-14T00:17:25.307Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 18,
+      "level": 19,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-13T05:31:10.000Z",
+      "lastLogin": "2026-12-13T23:56:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-13T08:17:19.559Z"
+      "lastLevelUp": "2026-12-13T23:56:00.000Z"
     },
     {
       "name": "Zen Undead",
@@ -590,6 +590,83 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-14T00:17:25.307Z",
+      "approx": true,
+      "after": "2026-12-13T23:17:19.633Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T00:17:25.307Z",
+      "approx": true,
+      "after": "2026-12-13T23:17:19.633Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T00:17:25.307Z",
+      "approx": true,
+      "after": "2026-12-13T23:17:19.633Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T00:17:25.307Z",
+      "approx": true,
+      "after": "2026-12-13T23:17:19.633Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 46,
+      "to": 47
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-14T00:17:09.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 18761,
+        "name": "Oblivion's Touch",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 8,
+        "total": 16
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-13T23:58:00.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "achievement": "Field of Honor: Week 4"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-13T23:58:00.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "achievement": "Rank 3"
+    },
+    {
+      "type": "level",
+      "at": "2026-12-13T23:56:00.000Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 18,
+      "to": 19
+    },
     {
       "type": "gear",
       "at": "2026-12-13T19:56:01.000Z",
@@ -2965,106 +3042,6 @@
         "total": 16,
         "gold": true
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 272411,
-        "name": "Arcanoweave Cloak",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 280023,
-        "name": "Nanaya's Control Spire",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 23197,
-        "name": "Idol of the Moon",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-07T20:38:00.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Master Druid"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T20:10:50.000Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 10,
-      "to": 11
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-07T19:16:13.000Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "achievement": "Explore Durotar"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T16:06:23.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "item": {
-        "id": 272406,
-        "name": "Channeler's Ring",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T16:06:23.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "item": {
-        "id": 13968,
-        "name": "Eye of the Beast",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -5275,7 +5252,7 @@
       "Vateau Dubois": 3
     },
     "2026-12-13": {
-      "Za Kk": 53,
+      "Za Kk": 54,
       "Chieph Beef": 60,
       "Turb Low": 53,
       "Malanyr Malafjar": 23,
@@ -5292,7 +5269,7 @@
       "Pryme Priest": 21,
       "Alder Stormhide": 52,
       "Zari Spiritwalker": 10,
-      "Gar Jon": 59,
+      "Gar Jon": 60,
       "Oom Athurman": 60,
       "Clo Vis": 60,
       "Hobo Magemon": 34,
@@ -5314,20 +5291,20 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 58,
+      "Dunka Dunka": 59,
       "Vateau Dubois": 3,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 15,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 46,
+      "Ketchup Tom": 47,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Mully Mindbend": 16,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 18,
+      "Maya Hopf": 19,
       "Zen Undead": 5
     }
   }

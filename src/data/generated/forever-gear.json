@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T23:17:19.633Z",
+  "updatedAt": "2026-12-14T00:17:25.307Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T06:17:20.522Z",
@@ -13123,7 +13123,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-13T14:17:20.409Z",
+      "checkedAt": "2026-12-14T00:17:25.307Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13254,14 +13254,13 @@
           "id": 20536,
           "name": "Soul Harvester",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Spellstone 3"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
-          "id": 275837,
-          "name": "Felflick's Fire Flicker",
-          "quality": "UNCOMMON",
+          "id": 18761,
+          "name": "Oblivion's Touch",
+          "quality": "RARE",
           "inv": "RANGEDRIGHT"
         }
       ],
@@ -13827,9 +13826,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 275837,
-              "name": "Felflick's Fire Flicker",
-              "quality": "UNCOMMON"
+              "id": 18761,
+              "name": "Oblivion's Touch",
+              "quality": "RARE"
             }
           }
         ],
@@ -15978,7 +15977,8 @@
                 "bis": false,
                 "source": "Death Knight Darkreaver Scholomance",
                 "icon": "inv_wand_12",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 249385,
@@ -16005,8 +16005,7 @@
                 "bis": false,
                 "source": "A Revenge Now Bitter Mount Hyjal",
                 "icon": "inv_wand_11",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 18301,
@@ -31495,6 +31494,11 @@
       "icon": "inv_shoulder_14",
       "quality": "RARE"
     },
+    "18761": {
+      "ilvl": 62,
+      "icon": "inv_wand_12",
+      "quality": "RARE"
+    },
     "19022": {
       "ilvl": 50,
       "icon": "inv_fishingpole_01",
@@ -32957,6 +32961,16 @@
     }
   },
   "log": [
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 18761,
+      "item": "Oblivion's Touch",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-14T00:17:09.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
