@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T04:17:24.238Z",
+  "updatedAt": "2026-12-14T05:06:53.681Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-13T05:54:50.000Z",
+      "lastLogin": "2026-12-14T04:44:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-13T17:48:45.000Z",
+      "lastLogin": "2026-12-14T04:37:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-14T00:53:14.000Z",
+      "lastLogin": "2026-12-14T04:36:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-14T02:26:21.000Z",
+      "lastLogin": "2026-12-14T04:18:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-13T13:46:56.000Z",
+      "lastLogin": "2026-12-14T05:02:37.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-14T00:17:09.000Z",
+      "lastLogin": "2026-12-14T04:27:37.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -282,7 +282,7 @@
       "level": 21,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-14T00:04:43.000Z",
+      "lastLogin": "2026-12-14T05:01:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-13T08:17:19.559Z"
@@ -433,7 +433,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-13T17:44:38.000Z",
+      "lastLogin": "2026-12-14T04:37:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -590,6 +590,51 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-14T04:37:04.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 18386,
+        "name": "Padre's Trousers",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-14T04:37:04.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 18491,
+        "name": "Lorespinner",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-14T04:27:37.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 22149,
+        "name": "Beads of Ogre Mojo",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-14T04:17:24.238Z",
@@ -2976,42 +3021,6 @@
       "classId": 9,
       "from": 11,
       "to": 13
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T23:35:07.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 57,
-      "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-12-07T23:31:22.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 226772,
-        "name": "Feralheart Sash",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
     }
   ],
   "explored": [
@@ -5222,6 +5231,62 @@
       "Vateau Dubois": 3
     },
     "2026-12-13": {
+      "Za Kk": 54,
+      "Chieph Beef": 60,
+      "Turb Low": 53,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 39,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 60,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 59,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 52,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 60,
+      "Oom Athurman": 60,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 30,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 60,
+      "Tommy Masala": 21,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 56,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 40,
+      "Zen Fuzz": 46,
+      "Damelia Shadowbourn": 31,
+      "Ten Zion": 60,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 60,
+      "Vateau Dubois": 3,
+      "Lunch Mcbox": 32,
+      "Jeaph Redeemed": 15,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 20,
+      "Ketchup Tom": 48,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Mully Mindbend": 16,
+      "Harvey Birdshaman": 6,
+      "Chieph Damage": 10,
+      "Maya Hopf": 20,
+      "Zen Undead": 5
+    },
+    "2026-12-14": {
       "Za Kk": 54,
       "Chieph Beef": 60,
       "Turb Low": 53,

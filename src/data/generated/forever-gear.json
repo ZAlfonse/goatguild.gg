@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-14T04:17:24.238Z",
+  "updatedAt": "2026-12-14T05:06:53.681Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-13T06:17:20.522Z",
+      "checkedAt": "2026-12-14T05:06:53.681Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -10,8 +10,8 @@
           "active": true,
           "trees": {
             "Balance": 9,
-            "Feral Combat": 32,
-            "Restoration": 10
+            "Feral Combat": 37,
+            "Restoration": 5
           }
         },
         {
@@ -105,8 +105,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 276396,
+          "name": "Ezra's Seal of Authenticity",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -143,7 +143,8 @@
           "id": 280059,
           "name": "Tuskblade Halberd",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -242,7 +243,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-11",
         "have": 10,
-        "alt": 5,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -498,10 +499,10 @@
                 "source": "Frostwolf Clan (Exalted) / Stormpike Guard (Exalted)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 276396,
+              "name": "Ezra's Seal of Authenticity",
               "quality": "RARE"
             }
           },
@@ -987,8 +988,7 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 19325,
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-14T03:17:21.916Z",
+      "checkedAt": "2026-12-14T05:06:53.681Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1328,7 +1328,7 @@
           "name": "Sword of Zeal",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
@@ -1336,7 +1336,7 @@
           "name": "Frightalon",
           "quality": "RARE",
           "inv": "WEAPON",
-          "enchant": "Agility +15, Sharpened +8"
+          "enchant": "Agility +15"
         },
         {
           "slot": "RANGED",
@@ -1355,9 +1355,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 13377,
-          "name": "Miniature Cannon Balls",
-          "quality": "RARE",
+          "id": 11284,
+          "name": "Accurate Slugs",
+          "quality": "COMMON",
           "inv": "AMMO"
         }
       ],
@@ -2871,7 +2871,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-14T01:17:20.912Z",
+      "checkedAt": "2026-12-14T05:06:53.681Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -2941,11 +2941,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 226868,
-          "name": "Legguards of Heroism",
+          "id": 13498,
+          "name": "Handcrafted Mastersmith Leggings",
           "quality": "RARE",
           "inv": "LEGS",
-          "setId": 1778,
           "enchant": "Stamina +5 and Armor +40"
         },
         {
@@ -2977,8 +2976,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 17713,
-          "name": "Blackstone Ring",
+          "id": 275968,
+          "name": "Initiate's Signet of Ferocity",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -3021,11 +3020,11 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 12602,
-          "name": "Draconian Deflector",
-          "quality": "RARE",
+          "id": 1168,
+          "name": "Skullflame Shield",
+          "quality": "EPIC",
           "inv": "SHIELD",
-          "enchant": "Stamina +9"
+          "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
@@ -3053,7 +3052,7 @@
         {
           "id": 1778,
           "name": "Battlegear of Heroism",
-          "equipped": 7,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
@@ -3077,9 +3076,9 @@
               "equipped": false
             },
             {
-              "id": 226868,
-              "name": "Legguards of Heroism",
-              "equipped": true
+              "id": 226876,
+              "name": "Legs of Heroism",
+              "equipped": false
             },
             {
               "id": 226867,
@@ -3126,8 +3125,8 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
-        "have": 4,
-        "alt": 13,
+        "have": 5,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -3357,10 +3356,10 @@
                 "source": "Nanaya"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 226868,
-              "name": "Legguards of Heroism",
+              "id": 13498,
+              "name": "Handcrafted Mastersmith Leggings",
               "quality": "RARE"
             }
           },
@@ -3411,16 +3410,16 @@
             ],
             "status": "alt",
             "current": {
-              "id": 17713,
-              "name": "Blackstone Ring",
+              "id": 272408,
+              "name": "Cutthroat's Signet",
               "quality": "RARE"
             }
           },
           {
             "label": "Ring",
-            "id": 12548,
-            "name": "Magni's Will",
-            "source": "The Princess's Surprise",
+            "id": 17713,
+            "name": "Blackstone Ring",
+            "source": "Princess Theradras",
             "alternatives": [
               {
                 "name": "Cutthroat's Signet",
@@ -3435,10 +3434,10 @@
                 "source": "The Princess's Surprise"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 272408,
-              "name": "Cutthroat's Signet",
+              "id": 275968,
+              "name": "Initiate's Signet of Ferocity",
               "quality": "RARE"
             }
           },
@@ -3539,11 +3538,11 @@
                 "source": "Avalanchion"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12602,
-              "name": "Draconian Deflector",
-              "quality": "RARE"
+              "id": 1168,
+              "name": "Skullflame Shield",
+              "quality": "EPIC"
             }
           },
           {
@@ -4055,7 +4054,8 @@
                 "bis": true,
                 "source": "Goraluk Anvilcrack",
                 "icon": "inv_pants_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22672,
@@ -4073,8 +4073,7 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_pants_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 280024,
@@ -4178,8 +4177,7 @@
                 "bis": false,
                 "source": "Princess Theradras",
                 "icon": "inv_jewelry_ring_17",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 12548,
@@ -4506,8 +4504,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -13288,7 +13285,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-14T00:17:25.307Z",
+      "checkedAt": "2026-12-14T05:06:53.681Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13312,8 +13309,8 @@
         },
         {
           "slot": "NECK",
-          "id": 279833,
-          "name": "Courier's Clasp",
+          "id": 22149,
+          "name": "Beads of Ogre Mojo",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -13577,7 +13574,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-13",
         "have": 1,
-        "alt": 7,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -13625,10 +13622,10 @@
                 "source": "Kathris Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 279833,
-              "name": "Courier's Clasp",
+              "id": 22149,
+              "name": "Beads of Ogre Mojo",
               "quality": "RARE"
             }
           },
@@ -14294,7 +14291,8 @@
                 "bis": false,
                 "source": "Falrin's Vendetta",
                 "icon": "inv_jewelry_amulet_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 15856,
@@ -28270,7 +28268,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-13T18:17:22.526Z",
+      "checkedAt": "2026-12-14T05:06:53.681Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -28279,7 +28277,7 @@
           "trees": {
             "Elemental Combat": 17,
             "Enhancement": 26,
-            "Restoration": 7
+            "Restoration": 8
           }
         },
         {
@@ -29543,7 +29541,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-13T18:17:22.526Z",
+      "checkedAt": "2026-12-14T05:06:53.681Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -29551,6 +29549,7 @@
           "active": true,
           "trees": {
             "Discipline": 17,
+            "Holy": 2,
             "Shadow Magic": 32
           }
         },
@@ -29558,7 +29557,7 @@
           "active": false,
           "trees": {
             "Discipline": 17,
-            "Holy": 32
+            "Holy": 34
           }
         }
       ],
@@ -29608,16 +29607,16 @@
         },
         {
           "slot": "LEGS",
-          "id": 11929,
-          "name": "Haunting Specter Leggings",
+          "id": 18386,
+          "name": "Padre's Trousers",
           "quality": "RARE",
           "inv": "LEGS"
         },
         {
           "slot": "FEET",
-          "id": 274721,
-          "name": "Tattered Sandals",
-          "quality": "UNCOMMON",
+          "id": 287038,
+          "name": "Naturopathy Footpads",
+          "quality": "RARE",
           "inv": "FEET"
         },
         {
@@ -29645,8 +29644,8 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 12545,
-          "name": "Eye of Orgrimmar",
+          "id": 286428,
+          "name": "Band of Bossman",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -29673,23 +29672,24 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 18372,
-          "name": "Blade of the New Moon",
+          "id": 18491,
+          "name": "Lorespinner",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Insight"
         },
         {
           "slot": "OFF_HAND",
-          "id": 18316,
-          "name": "Obsidian Bauble",
+          "id": 18523,
+          "name": "Brightly Glowing Stone",
           "quality": "RARE",
           "inv": "HOLDABLE"
         },
         {
           "slot": "RANGED",
-          "id": 20082,
-          "name": "Woestave",
-          "quality": "RARE",
+          "id": 15281,
+          "name": "Glowstar Rod of Healing",
+          "quality": "UNCOMMON",
           "inv": "RANGEDRIGHT"
         },
         {
@@ -29778,7 +29778,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-11",
         "have": 0,
-        "alt": 2,
+        "alt": 4,
         "total": 17,
         "slots": [
           {
@@ -30008,10 +30008,10 @@
                 "source": "Pattern: Mooncloth Leggings (Tailoring)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11929,
-              "name": "Haunting Specter Leggings",
+              "id": 18386,
+              "name": "Padre's Trousers",
               "quality": "RARE"
             }
           },
@@ -30036,9 +30036,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274721,
-              "name": "Tattered Sandals",
-              "quality": "UNCOMMON"
+              "id": 287038,
+              "name": "Naturopathy Footpads",
+              "quality": "RARE"
             }
           },
           {
@@ -30080,8 +30080,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12545,
-              "name": "Eye of Orgrimmar",
+              "id": 286428,
+              "name": "Band of Bossman",
               "quality": "RARE"
             }
           },
@@ -30156,10 +30156,10 @@
                 "source": "Isalien (Dire Maul)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18372,
-              "name": "Blade of the New Moon",
+              "id": 18491,
+              "name": "Lorespinner",
               "quality": "RARE"
             }
           },
@@ -30180,8 +30180,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 18316,
-              "name": "Obsidian Bauble",
+              "id": 18523,
+              "name": "Brightly Glowing Stone",
               "quality": "RARE"
             }
           },
@@ -30206,9 +30206,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 20082,
-              "name": "Woestave",
-              "quality": "RARE"
+              "id": 15281,
+              "name": "Glowstar Rod of Healing",
+              "quality": "UNCOMMON"
             }
           }
         ],
@@ -30597,7 +30597,8 @@
                 "bis": false,
                 "source": "Illyanna Ravenoak (Dire Maul)",
                 "icon": "inv_pants_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 14137,
@@ -30775,7 +30776,8 @@
                 "bis": false,
                 "source": "Lethtendris's Web (Dire Maul)",
                 "icon": "inv_weapon_shortblade_21",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 276404,
@@ -30897,7 +30899,7 @@
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 4,
+          "alt": 0,
           "total": 17
         }
       }
@@ -32204,6 +32206,11 @@
       "icon": "inv_bracer_07",
       "quality": "RARE"
     },
+    "18386": {
+      "ilvl": 61,
+      "icon": "inv_pants_06",
+      "quality": "RARE"
+    },
     "18388": {
       "ilvl": 62,
       "icon": "inv_weapon_crossbow_08",
@@ -32283,6 +32290,11 @@
       "ilvl": 62,
       "icon": "inv_misc_cape_01",
       "quality": "EPIC"
+    },
+    "18523": {
+      "ilvl": 63,
+      "icon": "inv_misc_orb_01",
+      "quality": "RARE"
     },
     "18531": {
       "ilvl": 62,
@@ -32568,6 +32580,11 @@
       "ilvl": 60,
       "icon": "inv_boots_plate_07",
       "quality": "EPIC"
+    },
+    "22149": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_amulet_05",
+      "quality": "RARE"
     },
     "22150": {
       "ilvl": 63,
@@ -33499,6 +33516,11 @@
       "icon": "inv_wand_11",
       "quality": "UNCOMMON"
     },
+    "275968": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_ring_25",
+      "quality": "RARE"
+    },
     "275977": {
       "ilvl": 60,
       "icon": "inv_jewelry_ring_09",
@@ -33513,6 +33535,11 @@
       "ilvl": 65,
       "icon": "inv_jewelry_ring_11",
       "quality": "EPIC"
+    },
+    "276396": {
+      "ilvl": 59,
+      "icon": "inv_jewelry_ring_21",
+      "quality": "RARE"
     },
     "276734": {
       "ilvl": 52,
@@ -33994,6 +34021,11 @@
       "icon": "inv_boots_chain_08",
       "quality": "RARE"
     },
+    "287038": {
+      "ilvl": 59,
+      "icon": "inv_boots_05",
+      "quality": "RARE"
+    },
     "287040": {
       "ilvl": 61,
       "icon": "inv_belt_09",
@@ -34001,6 +34033,58 @@
     }
   },
   "log": [
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 13102,
+      "item": "Cassandra's Grace",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-14T05:06:53.681Z",
+      "baseline": true
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 13178,
+      "item": "Rosewine Circle",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-14T05:06:53.681Z",
+      "baseline": true
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 18386,
+      "item": "Padre's Trousers",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-14T04:37:04.000Z"
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 18491,
+      "item": "Lorespinner",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-14T04:37:04.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 22149,
+      "item": "Beads of Ogre Mojo",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-14T04:27:37.000Z"
+    },
     {
       "name": "Ten Zion",
       "classId": 2,
@@ -36926,6 +37010,80 @@
       ],
       "Dunka Dunka": [
         2,
+        0
+      ]
+    },
+    "2026-12-14": {
+      "Chieph Beef": [
+        14,
+        10
+      ],
+      "Mully Midrange": [
+        9,
+        6
+      ],
+      "Clo Vis": [
+        15,
+        5
+      ],
+      "Torcula Sinus": [
+        12,
+        6
+      ],
+      "Evil Zebra": [
+        9,
+        8
+      ],
+      "Lia Valentine": [
+        3,
+        2
+      ],
+      "Zet Blade": [
+        7,
+        2
+      ],
+      "Oom Athurman": [
+        8,
+        0
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        6,
+        3
+      ],
+      "Za Kk": [
+        5,
+        0
+      ],
+      "Turb Low": [
+        0,
+        0
+      ],
+      "Alder Stormhide": [
+        1,
+        0
+      ],
+      "Bloolust Jadebreaker": [
+        8,
+        6
+      ],
+      "Krazykiller Forever": [
+        4,
+        0
+      ],
+      "Mobak Mohunt": [
+        2,
+        0
+      ],
+      "Gar Jon": [
+        1,
+        0
+      ],
+      "Dunka Dunka": [
+        4,
         0
       ]
     }
