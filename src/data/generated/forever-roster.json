@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-14T07:17:21.864Z",
+  "updatedAt": "2026-12-14T08:17:22.531Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 54,
+      "level": 55,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-14T03:38:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-14T00:17:25.307Z"
+      "lastLevelUp": "2026-12-14T08:17:22.531Z"
     },
     {
       "name": "Chieph Beef",
@@ -334,13 +334,13 @@
     {
       "name": "Hilla Kelkin",
       "slug": "hilla-kelkin",
-      "level": 40,
+      "level": 41,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-13T07:16:10.000Z",
+      "lastLogin": "2026-12-14T07:32:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T08:17:19.559Z"
+      "lastLevelUp": "2026-12-14T07:32:25.000Z"
     },
     {
       "name": "Zen Fuzz",
@@ -538,13 +538,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 16,
+      "level": 18,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-14T06:18:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-12T08:14:26.344Z"
+      "lastLevelUp": "2026-12-14T08:17:22.531Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 20,
+      "level": 21,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-14T06:39:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-14T04:17:24.238Z"
+      "lastLevelUp": "2026-12-14T08:17:22.531Z"
     },
     {
       "name": "Zen Undead",
@@ -590,6 +590,44 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-14T08:17:22.531Z",
+      "approx": true,
+      "after": "2026-12-14T07:17:21.864Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 54,
+      "to": 55
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T08:17:22.531Z",
+      "approx": true,
+      "after": "2026-12-14T07:17:21.864Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 16,
+      "to": 18
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T08:17:22.531Z",
+      "approx": true,
+      "after": "2026-12-14T07:17:21.864Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 20,
+      "to": 21
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T07:32:25.000Z",
+      "name": "Hilla Kelkin",
+      "classId": 7,
+      "from": 40,
+      "to": 41
+    },
     {
       "type": "gear",
       "at": "2026-12-14T04:37:04.000Z",
@@ -2988,39 +3026,6 @@
       "classId": 9,
       "from": 13,
       "to": 14
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T03:51:34.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 50,
-      "to": 51
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T03:49:56.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 48,
-      "to": 49
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-08T02:45:41.000Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "achievement": "Explore Moonglade"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T00:17:23.715Z",
-      "approx": true,
-      "after": "2026-12-07T23:17:20.944Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 11,
-      "to": 13
     }
   ],
   "explored": [
@@ -5287,7 +5292,7 @@
       "Zen Undead": 5
     },
     "2026-12-14": {
-      "Za Kk": 54,
+      "Za Kk": 55,
       "Chieph Beef": 60,
       "Turb Low": 53,
       "Malanyr Malafjar": 23,
@@ -5317,7 +5322,7 @@
       "Mobak Mohunt": 56,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
-      "Hilla Kelkin": 40,
+      "Hilla Kelkin": 41,
       "Zen Fuzz": 46,
       "Damelia Shadowbourn": 31,
       "Ten Zion": 60,
@@ -5336,10 +5341,10 @@
       "Ketchup Tom": 48,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 16,
+      "Mully Mindbend": 18,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 20,
+      "Maya Hopf": 21,
       "Zen Undead": 5
     }
   }
