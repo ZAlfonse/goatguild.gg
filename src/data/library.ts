@@ -279,6 +279,30 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-tangleclaw-direct-damage',
+    shelf: 'barrow-deeps',
+    title: "Hit Elder Tangleclaw's totems with direct damage, not DoTs or bleeds",
+    text: "Raiders report the totems ignore debuffs: DoTs, channels, and bleeds do nothing to them, while direct spells land. Shadow priests are swapping to Mind Blast and Smite for the totem phase, and feral druids and rogues lose their bleeds there. Put the totem swap on whoever hits hardest up front, not on whoever tops the meter.",
+    standing: 'reported',
+    sources: [{ label: 'Blizzard forums: Barrow Deeps is still overtuned after nerfs', url: 'https://us.forums.blizzard.com/en/wow/t/barrow-deeps-is-still-overtuned-after-nerfs/2449176' }],
+    dated: '2026-12-13',
+    added: '2026-12-14',
+  },
+  {
+    id: 'bd-khalith-arrax',
+    shelf: 'barrow-deeps',
+    title: 'Keep Khalith slowed and kill her with Arrax',
+    text: "Name a slow and a backup before the pull: Hamstring, Crippling Poison, Frostbolt, Frost Shock, or Earthbind. A slowed Khalith can't reach her fixate target, and whoever she fixates kites her in a loop around Arrax so melee cleave both. Whichever spider dies first leaves the other enraged; one guide gives no delay and another says about ten seconds, so bring them down together either way.",
+    standing: 'reported',
+    sources: [
+      { label: 'Method: Khalith the Dreadspinner', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/khalith-the-dreadspinner' },
+      { label: 'Talents Forever: Khalith the Dreadspinner', url: 'https://talentsforever.com/raids/barrow-deeps/khalith-the-dreadspinner' },
+      { label: 'Blizzard forums: Barrow Deeps is still overtuned after nerfs', url: 'https://us.forums.blizzard.com/en/wow/t/barrow-deeps-is-still-overtuned-after-nerfs/2449176' },
+    ],
+    dated: '2026-12-11',
+    added: '2026-12-14',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",

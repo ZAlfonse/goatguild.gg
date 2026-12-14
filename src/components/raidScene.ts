@@ -493,6 +493,8 @@ export interface RaidPanel {
   fires: { px: Px[]; delay: number }[];
   embers: Particle[];
   herd: HerdSpot | null;
+  // Where the goats who killed a raid's last boss stand beside it (Onyxia only, for now).
+  victors: HerdSpot | null;
 }
 
 const VH = 64;
@@ -550,6 +552,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
 
   let VW = x0;
   let herd: HerdSpot | null = null;
+  let victors: HerdSpot | null = null;
   const doorway: HerdSpot = { x: x0 - 22, floor: GATE_FLOOR }; // inside the gate's arch
 
   if (raid.key === 'barrow-deeps') {
@@ -669,10 +672,12 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     b.hit = { x: cx, y: 13, w: CW, h: caveFloor - 13, f: 'transparent' };
     // Waiting at the door, or in the chamber once she's down
     herd = frontier === -1 ? { x: x0 + 20, floor: tunnel[4] } : doorway;
+    // The goats who have the kill stand on the chamber floor, under her lowered jaw
+    if (frontier === -1) victors = { x: cx + 21, floor: caveFloor };
     VW = end;
   }
 
-  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null, victors: open ? victors : null };
 }
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {

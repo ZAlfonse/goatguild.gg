@@ -178,7 +178,23 @@ const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
+// Onyxia's chamber, once she's down: the goats who have the kill stand under her jaw, first kill first.
+// Three fit; the rest are named in the last one's tooltip.
+const VICTOR_SPOTS = [{ dx: 0, dy: 0, flip: true }, { dx: 7, dy: -1, flip: false }, { dx: 3, dy: -2, flip: false }];
+const onyKill = foreverRaids.find(x => x.key === 'onyxias-lair')?.bosses[0];
+const classOfName = new Map((r?.members ?? []).map(m => [m.name, m.classId]));
+const onyKillers = (onyKill?.killers ?? []).slice().sort((a, b) => a.last.localeCompare(b.last));
+const victors = onyKillers.slice(0, VICTOR_SPOTS.length).map((g, k) => ({
+  name: g.name, cls: classKey(classOfName.get(g.name) ?? null) ?? 'none', ...VICTOR_SPOTS[k], dur: 0, delay: 0,
+}));
+const victorTitle = (name: string, k: number) => {
+  const more = onyKillers.length - victors.length;
+  const g = onyKillers[k];
+  const when = short(ptDay(Date.parse(g.last)));
+  const base = g.kills === 1 ? `${name}, Onyxia on ${when}.` : `${name}, Onyxia ${g.kills} times, last on ${when}.`;
+  return k === victors.length - 1 && more > 0 ? `${base} And ${more} more with the kill.` : base;
+};
+const herdClasses = [...new Set([...herd, ...atGate, ...victors].map(g => g.cls))];
 const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} more at 60` : name;
 ---
 
@@ -307,6 +323,18 @@ const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} m
                     <g class="raid-goat" style={`animation-duration: ${g.dur}s; animation-delay: ${g.delay}s`}>
                       <title>{herdTitle(g.name)}</title>
                       <g transform={goatTransform(p.herd!, g)}>
+                        <use href={`#raid-goat-${g.cls}`} />
+                      </g>
+                    </g>
+                  ))}
+                </g>
+              )}
+              {p.victors && victors.length > 0 && (
+                <g data-victors>
+                  {victors.map((g, k) => (
+                    <g>
+                      <title>{victorTitle(g.name, k)}</title>
+                      <g transform={goatTransform(p.victors!, g)}>
                         <use href={`#raid-goat-${g.cls}`} />
                       </g>
                     </g>

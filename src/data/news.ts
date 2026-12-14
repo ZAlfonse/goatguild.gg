@@ -61,6 +61,21 @@ export const news: NewsPost[] = [
         ],
       },
   {
+    id: 'forever-first-raid-kill',
+    title: 'First raid kill: Onyxia',
+    date: '2026-12-14',
+    author: 'Billidan Stormrage',
+    category: 'raid',
+    summary: "Torcula Sinus killed Onyxia on Dec 10 at 6:59 pm PST, a day after the raids opened. It's the herd's first WoW: Forever raid kill. Clo Vis followed on Dec 12. The sync only noticed this weekend, which is why it's news on a Monday. Barrow Deeps and Hyjal Summit have no kills yet, and the first lockout ends Tuesday at 7:00 am PST. Both now stand in her chamber in the raid scene.",
+    pinned: true,
+    game: 'forever',
+    stats: [
+      { value: '1 of 22', label: 'bosses down' },
+      { value: '2', label: 'goats with the kill' },
+      { value: '13', label: 'goats at 60' },
+    ],
+  },
+  {
     id: 'forever-first-60s',
     title: 'Seven goats at the summit',
     date: '2026-11-24',
