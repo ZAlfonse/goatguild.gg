@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:26:37.673Z",
+  "updatedAt": "2026-12-14T02:17:25.759Z",
   "raids": {
     "barrow-deeps": {
       "name": "Barrow Deeps",
@@ -11,7 +11,25 @@
     },
     "onyxias-lair": {
       "name": "Onyxia's Lair",
-      "bosses": []
+      "bosses": [
+        {
+          "name": "Onyxia",
+          "id": null,
+          "firstKill": "2026-12-11T02:59:12.000Z",
+          "killers": [
+            {
+              "name": "Clo Vis",
+              "kills": 1,
+              "last": "2026-12-12T17:10:42.000Z"
+            },
+            {
+              "name": "Torcula Sinus",
+              "kills": 1,
+              "last": "2026-12-11T02:59:12.000Z"
+            }
+          ]
+        }
+      ]
     }
   }
 }
