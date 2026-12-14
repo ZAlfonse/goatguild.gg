@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T00:38:00.562Z",
+  "updatedAt": "2026-12-14T01:17:20.912Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T06:17:20.522Z",
@@ -3249,7 +3249,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-13T23:17:19.633Z",
+      "checkedAt": "2026-12-14T01:17:20.912Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3319,10 +3319,11 @@
         },
         {
           "slot": "LEGS",
-          "id": 13498,
-          "name": "Handcrafted Mastersmith Leggings",
+          "id": 226868,
+          "name": "Legguards of Heroism",
           "quality": "RARE",
           "inv": "LEGS",
+          "setId": 1778,
           "enchant": "Stamina +5 and Armor +40"
         },
         {
@@ -3398,11 +3399,11 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 1168,
-          "name": "Skullflame Shield",
-          "quality": "EPIC",
+          "id": 12602,
+          "name": "Draconian Deflector",
+          "quality": "RARE",
           "inv": "SHIELD",
-          "enchant": "Thorium Spike (20-30)"
+          "enchant": "Stamina +9"
         },
         {
           "slot": "RANGED",
@@ -3430,7 +3431,7 @@
         {
           "id": 1778,
           "name": "Battlegear of Heroism",
-          "equipped": 6,
+          "equipped": 7,
           "total": 8,
           "pieces": [
             {
@@ -3454,9 +3455,9 @@
               "equipped": false
             },
             {
-              "id": 226876,
-              "name": "Legs of Heroism",
-              "equipped": false
+              "id": 226868,
+              "name": "Legguards of Heroism",
+              "equipped": true
             },
             {
               "id": 226867,
@@ -3503,8 +3504,8 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
-        "have": 5,
-        "alt": 11,
+        "have": 4,
+        "alt": 13,
         "total": 17,
         "slots": [
           {
@@ -3734,10 +3735,10 @@
                 "source": "Nanaya"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
-              "id": 13498,
-              "name": "Handcrafted Mastersmith Leggings",
+              "id": 226868,
+              "name": "Legguards of Heroism",
               "quality": "RARE"
             }
           },
@@ -3916,11 +3917,11 @@
                 "source": "Avalanchion"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 1168,
-              "name": "Skullflame Shield",
-              "quality": "EPIC"
+              "id": 12602,
+              "name": "Draconian Deflector",
+              "quality": "RARE"
             }
           },
           {
@@ -4432,8 +4433,7 @@
                 "bis": true,
                 "source": "Goraluk Anvilcrack",
                 "icon": "inv_pants_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 22672,
@@ -4451,7 +4451,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_pants_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280024,
@@ -4883,7 +4884,8 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -4962,7 +4964,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 3,
-          "alt": 4,
+          "alt": 3,
           "total": 17
         }
       }
@@ -35578,8 +35580,8 @@
         5
       ],
       "Clo Vis": [
-        16,
-        5
+        17,
+        4
       ],
       "Torcula Sinus": [
         12,
