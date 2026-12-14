@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:17:21.916Z",
+  "updatedAt": "2026-12-14T04:17:24.238Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 54,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-13T17:38:57.000Z",
+      "lastLogin": "2026-12-14T03:38:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-13T20:51:20.000Z",
+      "lastLogin": "2026-12-14T03:30:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -193,7 +193,7 @@
       "slug": "gar-jon",
       "level": 60,
       "classId": 7,
-      "rank": 2,
+      "rank": 1,
       "lastLogin": "2026-12-13T17:48:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
@@ -304,7 +304,7 @@
       "level": 56,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-13T21:34:33.000Z",
+      "lastLogin": "2026-12-14T03:48:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-13T00:13:53.112Z"
@@ -348,7 +348,7 @@
       "level": 46,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-14T01:35:31.000Z",
+      "lastLogin": "2026-12-14T03:52:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-13T08:17:19.559Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-14T00:21:31.000Z",
+      "lastLogin": "2026-12-14T04:07:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -430,13 +430,13 @@
     {
       "name": "Dunka Dunka",
       "slug": "dunka-dunka",
-      "level": 59,
+      "level": 60,
       "classId": 5,
-      "rank": 2,
+      "rank": 1,
       "lastLogin": "2026-12-13T17:44:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-14T00:17:25.307Z"
+      "lastLevelUp": "2026-12-14T04:17:24.238Z"
     },
     {
       "name": "Vateau Dubois",
@@ -506,13 +506,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 47,
+      "level": 48,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-13T21:26:19.000Z",
+      "lastLogin": "2026-12-14T04:08:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-14T00:17:25.307Z"
+      "lastLevelUp": "2026-12-14T04:08:20.000Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 19,
+      "level": 20,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-13T23:56:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-13T23:56:00.000Z"
+      "lastLevelUp": "2026-12-14T04:17:24.238Z"
     },
     {
       "name": "Zen Undead",
@@ -590,6 +590,50 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-14T04:17:24.238Z",
+      "approx": true,
+      "after": "2026-12-14T03:17:21.916Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T04:17:24.238Z",
+      "approx": true,
+      "after": "2026-12-14T03:17:21.916Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 19,
+      "to": 20
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T04:08:20.000Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-14T04:07:46.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 13965,
+        "name": "Blackhand's Breadth",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-14T03:13:52.000Z",
@@ -2968,79 +3012,6 @@
         "have": 9,
         "total": 16
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 252486,
-        "name": "Ironfeather Leggings",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 18322,
-        "name": "Waterspout Boots",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 226775,
-        "name": "Feralheart Wraps",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 9,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 226777,
-        "name": "Feralheart Hands",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 9,
-        "total": 16,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -5290,20 +5261,20 @@
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Guy Numberone": 9,
-      "Dunka Dunka": 59,
+      "Dunka Dunka": 60,
       "Vateau Dubois": 3,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 15,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 47,
+      "Ketchup Tom": 48,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Mully Mindbend": 16,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 19,
+      "Maya Hopf": 20,
       "Zen Undead": 5
     }
   }

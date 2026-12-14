@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:17:21.916Z",
+  "updatedAt": "2026-12-14T04:17:24.238Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T06:17:20.522Z",
@@ -4592,7 +4592,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-13T21:17:22.059Z",
+      "checkedAt": "2026-12-14T04:17:24.238Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -16709,7 +16709,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-14T00:38:00.562Z",
+      "checkedAt": "2026-12-14T04:17:24.238Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16829,8 +16829,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -16941,7 +16941,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-13",
-        "have": 2,
+        "have": 3,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -17302,10 +17302,10 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -18428,7 +18428,8 @@
                 "bis": true,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272438,
@@ -18761,14 +18762,14 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-13T18:17:22.526Z",
+      "checkedAt": "2026-12-14T04:17:24.238Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Frost": 44
+            "Frost": 46
           }
         }
       ],
@@ -18840,10 +18841,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 10019,
-          "name": "Dreamweave Gloves",
+          "id": 16684,
+          "name": "Magister's Gloves",
           "quality": "RARE",
-          "inv": "HAND"
+          "inv": "HAND",
+          "setId": 181
         },
         {
           "slot": "FINGER_1",
@@ -18861,9 +18863,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 276744,
-          "name": "Zarla's Snack Pouch",
-          "quality": "RARE",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -18913,7 +18915,7 @@
         {
           "id": 181,
           "name": "Magister's Regalia",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -18934,7 +18936,7 @@
             {
               "id": 16684,
               "name": "Magister's Gloves",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16687,
@@ -18987,7 +18989,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-13",
         "have": 0,
-        "alt": 4,
+        "alt": 5,
         "total": 17,
         "slots": [
           {
@@ -19161,10 +19163,10 @@
                 "source": "Alcaz Prison Trash BoE"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 10019,
-              "name": "Dreamweave Gloves",
+              "id": 16684,
+              "name": "Magister's Gloves",
               "quality": "RARE"
             }
           },
@@ -19345,9 +19347,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276744,
-              "name": "Zarla's Snack Pouch",
-              "quality": "RARE"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -19929,7 +19931,8 @@
                 "bis": false,
                 "source": "Scholomance Trash BoE",
                 "icon": "inv_gauntlets_17",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -26535,7 +26538,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-13T22:17:22.205Z",
+      "checkedAt": "2026-12-14T04:17:24.238Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -33999,6 +34002,27 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 13965,
+      "item": "Blackhand's Breadth",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "bis": true,
+      "at": "2026-12-14T04:07:46.000Z"
+    },
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 16684,
+      "item": "Magister's Gloves",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Magister's Regalia",
+      "listed": true,
+      "at": "2026-12-14T03:38:36.000Z"
+    },
+    {
       "name": "Oom Athurman",
       "classId": 11,
       "id": 19312,
@@ -36869,11 +36893,11 @@
         1
       ],
       "Ten Zion": [
-        5,
-        2
+        6,
+        3
       ],
       "Za Kk": [
-        4,
+        5,
         0
       ],
       "Turb Low": [
