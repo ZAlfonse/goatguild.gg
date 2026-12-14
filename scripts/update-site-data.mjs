@@ -773,17 +773,27 @@ const BIS_SPECS = {
   warlock: ['affliction', 'demonology', 'destruction'],
   warrior: ['arms', 'fury', 'protection'],
 };
+// Guides whose slot sections have a tab per build: each named tab becomes its own list
+// (hunter/survival/full-melee). Other guides use tabs for other things (mage "General DPS" vs "Target
+// or Zone specific", elemental raid vs pre-raid per slot); those stay one list, every tab read together.
+const BIS_BUILDS = { 'hunter/survival': ['Full Melee', 'Melee Weaving'] };
 const bisUrl = (cls, spec) =>
   spec.startsWith('feral-') ? `${BIS_SOURCE}/${cls}/feral/bis-gear-${spec.slice(6)}` : `${BIS_SOURCE}/${cls}/${spec}/bis-gear`;
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const titleCase = (s) => s.split('-').map((w) => (w === 'dps' ? 'DPS' : w[0].toUpperCase() + w.slice(1))).join(' ');
 // Classic talent trees whose names differ from the guide's spec slug
 const TREE_LIST = { 'elemental-combat': 'elemental', 'shadow-magic': 'shadow' };
 const CLASS_SLUG = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
 // Talents say Feral Combat but not bear or cat. Goats whose role we know use that list; any other
-// feral druid is scored against both and gets whichever they're further along. A goat with two specs
+// feral druid is scored against both and gets whichever they're further along. The same goes for a
+// spec whose guide has several builds (Survival: full melee or melee weaving). A goat with two specs
 // can also be set to the list for their inactive one (leveling as shadow, gearing for holy); the
 // active-talent list then shows as the off-spec.
-const BIS_ROLE = { 'Chieph Beef': 'druid/feral-tank', 'Dunka Dunka': 'priest/holy' };
+const BIS_ROLE = {
+  'Chieph Beef': 'druid/feral-tank',
+  'Dunka Dunka': 'priest/holy',
+  'Mully Midrange': 'hunter/survival/full-melee',
+};
 
 // Guide sections -> a slot group. Weapons are pooled for the main hand; two-handers are told apart by
 // their equip slot in Wowhead's item data. Ammo and quivers aren't in the equipment data.
@@ -801,7 +811,7 @@ const groupFor = (heading) => BIS_GROUPS.find(([, re]) => re.test(heading.toLowe
 const GATHERER = { npc: 1, object: 2, item: 3, quest: 5, spell: 6, zone: 7, faction: 8, currency: 17 };
 const SKILL = { 164: 'Blacksmithing', 165: 'Leatherworking', 171: 'Alchemy', 197: 'Tailoring', 202: 'Engineering', 333: 'Enchanting' };
 
-function parseWowheadGuide(html) {
+function parseWowheadGuide(html, buildNames = []) {
   const blocks = [...html.matchAll(/WH\.markup\.printHtml\(("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]));
   const markup = blocks.sort((a, b) => b.length - a.length)[0] ?? '';
   const data = {};
@@ -885,61 +895,75 @@ function parseWowheadGuide(html) {
       .map((cells) => [r < 0 ? 'Other option' : cells[r] ?? '', cells[i] ?? '', cells[so] ?? '']);
   });
 
-  // The summary table: the first one whose rows are named after slots
-  const SUMMARY = {
-    head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back: 'Back', chest: 'Chest', wrist: 'Wrists', wrists: 'Wrists',
-    hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', 'ring 1': 'Ring', 'ring 2': 'Ring', 'trinket 1': 'Trinket',
-    'trinket 2': 'Trinket', 'main hand': 'Main hand', 'off hand': 'Off hand', ranged: 'Ranged',
-  };
-  const summary = {};
-  for (const t of markup.matchAll(/\[table[\s\S]*?\[\/table\]/g)) {
-    const rows = rowsOf(t[0]).filter((c) => SUMMARY[text(c[0]).toLowerCase()]);
-    if (rows.length < 10) continue;
-    for (const cells of rows) {
-      const label = SUMMARY[text(cells[0]).toLowerCase()];
-      const id = Number(/\[item=(\d+)/.exec(cells[1])?.[1]);
-      if (id) (summary[label] ??= []).push(id);
-    }
-    break;
-  }
-
-  // Slot sections
-  const groups = {};
+  // Builds named in BIS_BUILDS are read from their own tab in each slot section. A build missing from
+  // the guide is skipped with a warning; with none found the guide is read as one list.
+  const tabsOf = (chunk) => [...chunk.matchAll(/\[tab name="([^"]*)"\]([\s\S]*?)\[\/tab\]/g)].map((m) => [m[1], m[2]]);
   const heads = [...markup.matchAll(/\[h3 toc="([^"]*)"\]/g)];
-  heads.forEach((h, i) => {
-    const g = groupFor(h[1]);
-    if (!g) return;
-    const [label, , slots] = g;
-    const chunk = markup.slice(h.index, heads[i + 1]?.index ?? markup.length);
-    const entry = (groups[label] ??= { label, slots, picks: [], alternatives: [] });
-    for (const cells of rankedRows(chunk)) {
-      for (const { bis, opt } of optionsOf(cells)) {
-        if ([...entry.picks, ...entry.alternatives].some((o) => o.ids.join() === opt.ids.join())) continue;
-        (bis ? entry.picks : entry.alternatives).push(opt);
+  const chunks = heads.map((h, i) => [groupFor(h[1]), markup.slice(h.index, heads[i + 1]?.index ?? markup.length)])
+    .filter(([g]) => g);
+  const tabNames = new Set(chunks.flatMap(([, c]) => tabsOf(c).map(([name]) => name)));
+  const builds = buildNames.filter((name) => tabNames.has(name) || console.warn(`  no "${name}" tab in the guide`));
+  const groupsFor = (build) => {
+    const pick = (chunk) => (build ? tabsOf(chunk).find(([name]) => name === build)?.[1] ?? chunk : chunk);
+    // The summary table comes from the gear planner tab of the same name, when there is one
+    const planner = build ? tabsOf(markup).find(([name]) => name === build)?.[1] : null;
+    return readGroups(chunks.map(([g, c]) => [g, pick(c)]), planner ?? markup);
+  };
+  const updated = /"dateModified":"(\d{4}-\d{2}-\d{2})/.exec(html)?.[1] ?? null;
+  return builds.length
+    ? { updated, builds: builds.map((name) => ({ name, groups: groupsFor(name) })) }
+    : { updated, groups: groupsFor(null) };
+
+  function readGroups(sections, summaryFrom) {
+    // The summary table: the first one whose rows are named after slots
+    const SUMMARY = {
+      head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back: 'Back', chest: 'Chest', wrist: 'Wrists', wrists: 'Wrists',
+      hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', 'ring 1': 'Ring', 'ring 2': 'Ring', 'trinket 1': 'Trinket',
+      'trinket 2': 'Trinket', 'main hand': 'Main hand', 'off hand': 'Off hand', ranged: 'Ranged',
+    };
+    const summary = {};
+    for (const t of summaryFrom.matchAll(/\[table[\s\S]*?\[\/table\]/g)) {
+      const rows = rowsOf(t[0]).filter((c) => SUMMARY[text(c[0]).toLowerCase()]);
+      if (rows.length < 10) continue;
+      for (const cells of rows) {
+        const label = SUMMARY[text(cells[0]).toLowerCase()];
+        const id = Number(/\[item=(\d+)/.exec(cells[1])?.[1]);
+        if (id) (summary[label] ??= []).push(id);
+      }
+      break;
+    }
+
+    // Slot sections
+    const groups = {};
+    sections.forEach(([g, chunk]) => {
+      const [label, , slots] = g;
+      const entry = (groups[label] ??= { label, slots, picks: [], alternatives: [] });
+      for (const cells of rankedRows(chunk)) {
+        for (const { bis, opt } of optionsOf(cells)) {
+          if ([...entry.picks, ...entry.alternatives].some((o) => o.ids.join() === opt.ids.join())) continue;
+          (bis ? entry.picks : entry.alternatives).push(opt);
+        }
+      }
+    });
+    // Summary rows lead the picks for their slot (pulled up from the alternatives if ranked lower there)
+    for (const [label, ids] of Object.entries(summary)) {
+      const g = groups[label];
+      if (!g) continue;
+      for (const id of [...ids].reverse()) {
+        const all = [...g.picks, ...g.alternatives];
+        const opt = all.find((o) => o.ids.includes(id)) ?? {
+          ids: [id], name: item(id)?.name_enus ?? `Item ${id}`, source: null, rank: 'BiS',
+          icon: item(id)?.icon ?? null, quality: WOWHEAD_QUALITY[item(id)?.quality] ?? null,
+          ...(item(id)?.jsonequip?.slotbak === 17 ? { twoHand: true } : {}),
+        };
+        // The summary table's pick is BiS whatever its row in the slot section said
+        if (!g.picks.includes(opt)) opt.rank = 'BiS';
+        g.picks = [opt, ...g.picks.filter((o) => o !== opt)];
+        g.alternatives = g.alternatives.filter((o) => o !== opt);
       }
     }
-  });
-  // Summary rows lead the picks for their slot (pulled up from the alternatives if ranked lower there)
-  for (const [label, ids] of Object.entries(summary)) {
-    const g = groups[label];
-    if (!g) continue;
-    for (const id of [...ids].reverse()) {
-      const all = [...g.picks, ...g.alternatives];
-      const opt = all.find((o) => o.ids.includes(id)) ?? {
-        ids: [id], name: item(id)?.name_enus ?? `Item ${id}`, source: null, rank: 'BiS',
-        icon: item(id)?.icon ?? null, quality: WOWHEAD_QUALITY[item(id)?.quality] ?? null,
-        ...(item(id)?.jsonequip?.slotbak === 17 ? { twoHand: true } : {}),
-      };
-      // The summary table's pick is BiS whatever its row in the slot section said
-      if (!g.picks.includes(opt)) opt.rank = 'BiS';
-      g.picks = [opt, ...g.picks.filter((o) => o !== opt)];
-      g.alternatives = g.alternatives.filter((o) => o !== opt);
-    }
+    return BIS_GROUPS.map(([label]) => groups[label]).filter((g) => g && (g.picks.length || g.alternatives.length));
   }
-  return {
-    updated: /"dateModified":"(\d{4}-\d{2}-\d{2})/.exec(html)?.[1] ?? null,
-    groups: BIS_GROUPS.map(([label]) => groups[label]).filter((g) => g && (g.picks.length || g.alternatives.length)),
-  };
 }
 
 async function updateBisLists() {
@@ -957,10 +981,18 @@ async function updateBisLists() {
     for (const spec of specs) {
       const url = bisUrl(cls, spec);
       try {
-        const page = parseWowheadGuide(await getText(url));
-        const slots = page.groups.reduce((n, g) => n + g.slots.length, 0);
-        if (page.groups.length < 12) throw new Error(`only ${page.groups.length} slot sections parsed (${slots} slots)`);
-        lists[`${cls}/${spec}`] = { title: `${titleCase(spec)} ${titleCase(cls)}`, url, ...page };
+        const { updated, groups, builds } = parseWowheadGuide(await getText(url), BIS_BUILDS[`${cls}/${spec}`]);
+        const title = `${titleCase(spec)} ${titleCase(cls)}`;
+        // A guide with builds becomes one list per build: hunter/survival/full-melee and so on
+        const found = builds
+          ? builds.map((b) => [`${cls}/${spec}/${slugify(b.name)}`, { title: `${title} (${b.name})`, groups: b.groups }])
+          : [[`${cls}/${spec}`, { title, groups }]];
+        for (const [key, list] of found) {
+          const slots = list.groups.reduce((n, g) => n + g.slots.length, 0);
+          if (list.groups.length < 12) throw new Error(`${key}: only ${list.groups.length} slot sections parsed (${slots} slots)`);
+        }
+        for (const key of Object.keys(lists)) if (key === `${cls}/${spec}` || key.startsWith(`${cls}/${spec}/`)) delete lists[key];
+        for (const [key, list] of found) lists[key] = { title: list.title, url, updated, groups: list.groups };
         ok++;
       } catch (e) {
         failed++;
@@ -1045,14 +1077,16 @@ function bisFor(gear, member, lists) {
     const alt = out.filter((x) => x.status === 'alt').length;
     return { list: key, title: list.title, url: list.url, updated: list.updated, have, alt, total: out.length, slots: out, guide };
   };
-  // Talent tree with the most points -> list key(s); Feral Combat has a tank and a DPS list
+  // Talent tree with the most points -> list key(s); Feral Combat has a tank and a DPS list, and a
+  // guide with builds a list per build. With more than one, the goat gets whichever they're further along.
   const listFor = (trees) => {
     const [tree] = Object.entries(trees).sort((a, b) => b[1] - a[1])[0] ?? [];
     if (!tree) return [];
     const raw = tree.toLowerCase().replace(/ /g, '-');
     const slug = TREE_LIST[raw] ?? raw;
     const keys = slug === 'feral-combat' ? ['feral-tank', 'feral-dps'] : [slug];
-    return keys.map((k) => `${cls}/${k}`).filter((k) => lists[k]);
+    // A spec whose guide has builds has one list per build (hunter/survival/full-melee)
+    return keys.flatMap((k) => Object.keys(lists).filter((x) => x === `${cls}/${k}` || x.startsWith(`${cls}/${k}/`)));
   };
   const best = (keys) => keys.map(score).filter(Boolean).sort((a, b) => b.have + b.alt - (a.have + a.alt) || b.have - a.have)[0] ?? null;
   const set = BIS_ROLE[member.name];

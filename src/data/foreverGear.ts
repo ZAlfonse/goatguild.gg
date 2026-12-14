@@ -65,7 +65,7 @@ export interface BisProgress {
   slots: BisSlot[];
   guide?: BisGuideGroup[];
   offSpec?: { list: string; title: string; have: number; alt: number; total: number };
-  setByHand?: boolean; // the list was chosen by hand (feral druids: bear or cat), not from talents
+  setByHand?: boolean; // the list was chosen by hand (bear or cat, full melee or weaving), not from talents
   offTalents?: boolean; // the hand-set list follows the inactive talent spec; offSpec is the active one
 }
 

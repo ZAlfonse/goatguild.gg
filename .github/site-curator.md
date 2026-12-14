@@ -197,8 +197,10 @@ guildie who visited yesterday notice something new today? If not, do more.
   not exist). Per raid, every boss a goat has killed: its name, the guild's first kill, and who has it.
 - `src/data/generated/forever-bis.json`: per-spec BiS lists parsed from Wowhead's WoW: Forever BiS
   guides, refreshed weekly. Each slot has `picks` (items the guide ranks BiS; any of them counts) and
-  ranked `alternatives`. Credit Wowhead when the site shows them. Which feral druids use the tank
-  list, and goats gearing for their inactive spec, are set by hand in `BIS_ROLE` in
+  ranked `alternatives`. Credit Wowhead when the site shows them. A guide with build tabs (Survival
+  hunter: Full Melee, Melee Weaving) gives one list per build, `hunter/survival/full-melee` and so on.
+  Which feral druids use the tank list, which build a goat follows, and goats gearing for their
+  inactive spec are set by hand in `BIS_ROLE` in
   `scripts/update-site-data.mjs`.
 - The site source in `src/`, plus `tailwind.config.mjs`
 - WebSearch and WebFetch, for the Dark Library (see its standing task).

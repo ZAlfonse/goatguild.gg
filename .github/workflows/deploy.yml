@@ -10,6 +10,11 @@ on:
       - 'LICENSE'
       - '.gitignore'
   workflow_dispatch:
+    inputs:
+      force_bis:
+        description: 'Re-read the Wowhead BiS guides now instead of waiting for the weekly refresh'
+        type: boolean
+        default: false
   schedule:
     # Off the top of the hour on purpose: GitHub delays or drops :00 schedules under load.
     - cron: '17 * * * *' # Hourly at :17: refresh Raider.io / blue posts / Forever data
@@ -49,6 +54,7 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           FOREVER_GUILD_SLUG: ${{ vars.FOREVER_GUILD_SLUG }}
           FOREVER_NAMESPACE: ${{ vars.FOREVER_NAMESPACE }}
+          FORCE_BIS: ${{ inputs.force_bis && '1' || '' }}
         run: node scripts/update-site-data.mjs
 
       - name: Commit refreshed data
