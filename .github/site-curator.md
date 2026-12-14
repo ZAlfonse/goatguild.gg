@@ -198,7 +198,8 @@ guildie who visited yesterday notice something new today? If not, do more.
 - `src/data/generated/forever-bis.json`: per-spec BiS lists parsed from Wowhead's WoW: Forever BiS
   guides, refreshed weekly. Each slot has `picks` (items the guide ranks BiS; any of them counts) and
   ranked `alternatives`. Credit Wowhead when the site shows them. Which feral druids use the tank
-  list is set by hand in `BIS_ROLE` in `scripts/update-site-data.mjs`.
+  list, and goats gearing for their inactive spec, are set by hand in `BIS_ROLE` in
+  `scripts/update-site-data.mjs`.
 - The site source in `src/`, plus `tailwind.config.mjs`
 - WebSearch and WebFetch, for the Dark Library (see its standing task).
 - `.reddit-digest/reddit.json`: this week's Forever threads and comments from Reddit, for the Dark

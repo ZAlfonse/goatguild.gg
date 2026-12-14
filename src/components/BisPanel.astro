@@ -33,7 +33,8 @@ const journey = gear.bisJourney;
 const firstDay = journey[0]?.day;
 const gained = journey.length ? journey[journey.length - 1].on - journey[0].on : 0;
 
-const active = gear.talents[0];
+// The talent spec the list follows: the inactive one when it was set by hand that way
+const active = bis.offTalents ? gear.talents[1] : gear.talents[0];
 const build = active ? Object.values(active.trees).join('/') : null;
 ---
 
@@ -93,7 +94,7 @@ const build = active ? Object.values(active.trees).join('/') : null;
   <BisGuide bis={bis} hex={hex} />
 
   <p class="text-xs text-gray-500 mt-5">
-    The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.setByHand ? 'set by hand, since talents only say Feral' : 'picked from active talents'}{build && <> ({build})</>}. Items it ranks BiS show as top picks; everything else it lists counts as an option.
+    The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.offTalents ? 'set by hand to the inactive talent spec' : bis.setByHand ? 'set by hand, since talents only say Feral' : 'picked from active talents'}{build && <> ({build})</>}. Items it ranks BiS show as top picks; everything else it lists counts as an option.
     {bis.offSpec && <> Off-spec, {bis.offSpec.title}: <span class="tabular-nums">{bis.offSpec.have + bis.offSpec.alt}</span> of <span class="tabular-nums">{bis.offSpec.total}</span>.</>}
     {bis.list.startsWith('hunter/') && ' Ammo and quivers aren\'t tracked.'}
   </p>

@@ -780,8 +780,10 @@ const titleCase = (s) => s.split('-').map((w) => (w === 'dps' ? 'DPS' : w[0].toU
 const TREE_LIST = { 'elemental-combat': 'elemental', 'shadow-magic': 'shadow' };
 const CLASS_SLUG = { 1: 'warrior', 2: 'paladin', 3: 'hunter', 4: 'rogue', 5: 'priest', 7: 'shaman', 8: 'mage', 9: 'warlock', 11: 'druid' };
 // Talents say Feral Combat but not bear or cat. Goats whose role we know use that list; any other
-// feral druid is scored against both and gets whichever they're further along.
-const BIS_ROLE = { 'Chieph Beef': 'druid/feral-tank' };
+// feral druid is scored against both and gets whichever they're further along. A goat with two specs
+// can also be set to the list for their inactive one (leveling as shadow, gearing for holy); the
+// active-talent list then shows as the off-spec.
+const BIS_ROLE = { 'Chieph Beef': 'druid/feral-tank', 'Dunka Dunka': 'priest/holy' };
 
 // Guide sections -> a slot group. Weapons are pooled for the main hand; two-handers are told apart by
 // their equip slot in Wowhead's item data. Ammo and quivers aren't in the equipment data.
@@ -1055,10 +1057,14 @@ function bisFor(gear, member, lists) {
   const best = (keys) => keys.map(score).filter(Boolean).sort((a, b) => b.have + b.alt - (a.have + a.alt) || b.have - a.have)[0] ?? null;
   const set = BIS_ROLE[member.name];
   const activeKeys = listFor(gear.talents[0].trees);
-  // The hand-set role wins when it's one of the lists the active talents allow
-  const active = set && activeKeys.includes(set) ? { ...score(set), setByHand: true } : best(activeKeys);
+  const offKeys = gear.talents[1] ? listFor(gear.talents[1].trees) : [];
+  // The hand-set role wins when it's one of the lists either talent spec allows
+  const byHandOff = !!set && !activeKeys.includes(set) && offKeys.includes(set);
+  const active = set && activeKeys.includes(set) ? { ...score(set), setByHand: true }
+    : byHandOff ? { ...score(set), setByHand: true, offTalents: true }
+    : best(activeKeys);
   if (!active?.list) return null;
-  const off = gear.talents[1] ? best(listFor(gear.talents[1].trees).filter((k) => k !== active.list)) : null;
+  const off = best((byHandOff ? activeKeys : offKeys).filter((k) => k !== active.list));
   return {
     ...active,
     ...(off && off.list !== active.list ? { offSpec: { list: off.list, title: off.title, have: off.have, alt: off.alt, total: off.total } } : {}),
