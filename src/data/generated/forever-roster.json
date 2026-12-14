@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:17:25.533Z",
+  "updatedAt": "2026-12-14T20:17:19.398Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-14T02:57:19.000Z",
+      "lastLogin": "2026-12-14T19:28:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 21,
+      "level": 22,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-14T06:39:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-14T08:17:22.531Z"
+      "lastLevelUp": "2026-12-14T20:17:19.398Z"
     },
     {
       "name": "Zen Undead",
@@ -590,6 +590,16 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-14T20:17:19.398Z",
+      "approx": true,
+      "after": "2026-12-14T19:17:25.533Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 21,
+      "to": 22
+    },
     {
       "type": "gear",
       "at": "2026-12-14T17:11:10.000Z",
@@ -3021,16 +3031,6 @@
       "classId": 2,
       "from": 58,
       "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T04:17:19.263Z",
-      "approx": true,
-      "after": "2026-12-08T03:17:17.926Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 40,
-      "to": 41
     }
   ],
   "explored": [
@@ -5349,7 +5349,7 @@
       "Mully Mindbend": 18,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 21,
+      "Maya Hopf": 22,
       "Zen Undead": 5
     }
   }
