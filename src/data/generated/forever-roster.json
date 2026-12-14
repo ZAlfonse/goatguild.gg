@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:17:19.398Z",
+  "updatedAt": "2026-12-14T21:17:20.323Z",
   "maxLevel": 60,
   "members": [
     {
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-14T17:11:10.000Z",
+      "lastLogin": "2026-12-14T21:03:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-14T11:51:10.000Z",
+      "lastLogin": "2026-12-14T20:38:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-14T04:07:46.000Z",
+      "lastLogin": "2026-12-14T20:38:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -590,6 +590,45 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-14T20:38:27.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 272406,
+        "name": "Channeler's Ring",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-14T20:38:27.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 272411,
+        "name": "Arcanoweave Cloak",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-14T20:24:42.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "achievement": "Explore Dustwallow Marsh"
+    },
     {
       "type": "level",
       "at": "2026-12-14T20:17:19.398Z",
@@ -2996,41 +3035,6 @@
         "have": 13,
         "total": 16
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T04:32:51.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 13282,
-        "name": "Ogreseer Tower Boots",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 4,
-        "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T04:17:19.263Z",
-      "approx": true,
-      "after": "2026-12-08T03:17:17.926Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 10,
-      "to": 12
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T04:17:19.263Z",
-      "approx": true,
-      "after": "2026-12-08T03:17:17.926Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "from": 58,
-      "to": 59
     }
   ],
   "explored": [
@@ -4138,6 +4142,16 @@
       "name": "Dunka Dunka",
       "zone": "Mount Hyjal",
       "at": "2026-12-13T17:02:20.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "zone": "Deadwind Pass",
+      "at": "2026-12-14T12:38:22.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "zone": "Dustwallow Marsh",
+      "at": "2026-12-14T20:24:42.000Z"
     }
   ],
   "history": {
