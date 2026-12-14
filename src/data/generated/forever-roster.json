@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:17:25.759Z",
+  "updatedAt": "2026-12-14T03:17:21.916Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-13T18:38:55.000Z",
+      "lastLogin": "2026-12-14T02:57:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-13T19:56:01.000Z",
+      "lastLogin": "2026-12-14T03:13:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-14T00:34:32.000Z",
+      "lastLogin": "2026-12-14T02:26:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -590,6 +590,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-14T03:13:52.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 19312,
+        "name": "Lei of the Lifegiver",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 8,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-14T00:17:25.307Z",
@@ -3020,22 +3035,6 @@
         "name": "Feralheart Raiment",
         "equipped": 3,
         "total": 8
-      },
-      "bis": {
-        "have": 9,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-07T22:51:22.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 13968,
-        "name": "Eye of the Beast",
-        "quality": "RARE"
       },
       "bis": {
         "have": 9,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:17:25.759Z",
+  "updatedAt": "2026-12-14T03:17:21.916Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-13T06:17:20.522Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-14T00:38:00.562Z",
+      "checkedAt": "2026-12-14T03:17:21.916Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1279,11 +1279,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 287010,
-          "name": "Outrider's Gloves",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Stamina +3 and Armor +24"
+          "setId": 143,
+          "enchant": "Agility +7"
         },
         {
           "slot": "FINGER_1",
@@ -1327,7 +1328,7 @@
           "name": "Sword of Zeal",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -1335,7 +1336,7 @@
           "name": "Frightalon",
           "quality": "RARE",
           "inv": "WEAPON",
-          "enchant": "Agility +15"
+          "enchant": "Agility +15, Sharpened +8"
         },
         {
           "slot": "RANGED",
@@ -1354,9 +1355,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 11284,
-          "name": "Accurate Slugs",
-          "quality": "COMMON",
+          "id": 13377,
+          "name": "Miniature Cannon Balls",
+          "quality": "RARE",
           "inv": "AMMO"
         }
       ],
@@ -1434,7 +1435,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 2,
           "pieces": [
             {
@@ -1445,7 +1446,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -1461,7 +1462,7 @@
         "title": "Survival Hunter (Full Melee)",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-13",
-        "have": 5,
+        "have": 6,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -1640,10 +1641,10 @@
                 "source": "Illyanna Ravenoak (Dire Maul)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 287010,
-              "name": "Outrider's Gloves",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -2275,7 +2276,8 @@
                 "bis": true,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13963,
@@ -2863,7 +2865,7 @@
           "list": "hunter/survival/melee-weaving",
           "title": "Survival Hunter (Melee Weaving)",
           "have": 3,
-          "alt": 5,
+          "alt": 6,
           "total": 16
         }
       }
@@ -11120,7 +11122,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-13T20:17:23.662Z",
+      "checkedAt": "2026-12-14T03:17:21.916Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -11150,8 +11152,8 @@
         },
         {
           "slot": "NECK",
-          "id": 281636,
-          "name": "Museum Keeper's Chain",
+          "id": 19159,
+          "name": "Woven Ivy Necklace",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -11257,9 +11259,9 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 22253,
-          "name": "Tome of the Lost",
-          "quality": "RARE",
+          "id": 19312,
+          "name": "Lei of the Lifegiver",
+          "quality": "EPIC",
           "inv": "HOLDABLE"
         },
         {
@@ -11433,7 +11435,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-13",
         "have": 0,
-        "alt": 7,
+        "alt": 8,
         "total": 17,
         "slots": [
           {
@@ -11483,8 +11485,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 281636,
-              "name": "Museum Keeper's Chain",
+              "id": 19159,
+              "name": "Woven Ivy Necklace",
               "quality": "RARE"
             }
           },
@@ -11845,11 +11847,11 @@
                 "source": "Onyxia (Onyxia's Lair)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 22253,
-              "name": "Tome of the Lost",
-              "quality": "RARE"
+              "id": 19312,
+              "name": "Lei of the Lifegiver",
+              "quality": "EPIC"
             }
           },
           {
@@ -13182,7 +13184,8 @@
                 "bis": false,
                 "source": "Thanthaldis Snowgleam / Jekyll Flandring",
                 "icon": "inv_misc_flower_04",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 15805,
@@ -23243,7 +23246,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-13T19:17:24.506Z",
+      "checkedAt": "2026-12-14T03:17:21.916Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -23359,9 +23362,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 12846,
-          "name": "Argent Dawn Commission",
-          "quality": "COMMON",
+          "id": 20503,
+          "name": "Enamored Water Spirit",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -23826,9 +23829,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12846,
-              "name": "Argent Dawn Commission",
-              "quality": "COMMON"
+              "id": 20503,
+              "name": "Enamored Water Spirit",
+              "quality": "RARE"
             }
           },
           {
@@ -31643,6 +31646,11 @@
       "icon": "inv_weapon_shortblade_12",
       "quality": "RARE"
     },
+    "13377": {
+      "ilvl": 61,
+      "icon": "inv_ammo_bullet_02",
+      "quality": "RARE"
+    },
     "13378": {
       "ilvl": 58,
       "icon": "inv_chest_cloth_38",
@@ -33990,6 +33998,16 @@
     }
   },
   "log": [
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 19312,
+      "item": "Lei of the Lifegiver",
+      "quality": "EPIC",
+      "slot": "OFF_HAND",
+      "listed": true,
+      "at": "2026-12-14T03:13:52.000Z"
+    },
     {
       "name": "Fillibuster Picklelord",
       "classId": 9,
@@ -36819,8 +36837,8 @@
         10
       ],
       "Mully Midrange": [
-        8,
-        5
+        9,
+        6
       ],
       "Clo Vis": [
         17,
@@ -36843,7 +36861,7 @@
         2
       ],
       "Oom Athurman": [
-        7,
+        8,
         0
       ],
       "Fillibuster Picklelord": [
