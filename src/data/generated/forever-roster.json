@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T01:17:19.776Z",
+  "updatedAt": "2026-12-15T02:17:20.523Z",
   "maxLevel": 60,
   "members": [
     {
@@ -172,7 +172,7 @@
       "level": 53,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-13T19:21:21.000Z",
+      "lastLogin": "2026-12-15T01:49:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-15T00:17:22.974Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-14T17:17:43.000Z",
+      "lastLogin": "2026-12-15T02:00:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-14T21:03:20.000Z",
+      "lastLogin": "2026-12-15T01:25:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-14T23:22:50.000Z",
+      "lastLogin": "2026-12-15T02:16:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -282,7 +282,7 @@
       "level": 22,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-14T23:27:46.000Z",
+      "lastLogin": "2026-12-15T02:10:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T23:27:46.000Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-13T05:43:39.000Z",
+      "lastLogin": "2026-12-15T02:00:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -590,6 +590,53 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-15T02:00:09.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 19325,
+        "name": "Don Julio's Band",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 12,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-15T02:00:09.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 13965,
+        "name": "Blackhand's Breadth",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-15T02:00:09.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 272414,
+        "name": "Howler's Furs",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-15T00:17:22.974Z",
@@ -2988,36 +3035,6 @@
         "have": 6,
         "total": 17
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T08:17:19.838Z",
-      "approx": true,
-      "after": "2026-12-08T07:17:28.440Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 47,
-      "to": 48
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T08:17:19.838Z",
-      "approx": true,
-      "after": "2026-12-08T07:17:28.440Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "from": 58,
-      "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T08:17:19.838Z",
-      "approx": true,
-      "after": "2026-12-08T07:17:28.440Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 5,
-      "to": 6
     }
   ],
   "explored": [
