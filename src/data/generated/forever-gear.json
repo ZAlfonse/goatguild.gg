@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:17:20.826Z",
+  "updatedAt": "2026-12-15T23:17:19.273Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-15T22:17:20.826Z",
+      "checkedAt": "2026-12-15T23:17:19.273Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -2864,7 +2864,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-15T07:17:22.302Z",
+      "checkedAt": "2026-12-15T23:17:19.273Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -2879,9 +2879,8 @@
         {
           "active": false,
           "trees": {
-            "Arms": 3,
-            "Fury": 31,
-            "Protection": 17
+            "Arms": 17,
+            "Fury": 34
           }
         }
       ],
@@ -2985,8 +2984,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 18466,
-          "name": "Royal Seal of Eldre'Thalas",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -3007,10 +3006,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 280022,
-          "name": "Scaleguard Scimitar",
-          "quality": "RARE",
-          "inv": "WEAPON",
+          "id": 18348,
+          "name": "Quel'Serrar",
+          "quality": "EPIC",
+          "inv": "WEAPONMAINHAND",
           "enchant": "Crusader"
         },
         {
@@ -3121,7 +3120,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
         "have": 4,
-        "alt": 11,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -3464,9 +3463,9 @@
           },
           {
             "label": "Trinket",
-            "id": 22321,
-            "name": "Heart of Wyrmthalak",
-            "source": "Overlord Wyrmthalak",
+            "id": 18466,
+            "name": "Royal Seal of Eldre'Thalas",
+            "source": "Codex of Defense",
             "alternatives": [
               {
                 "name": "Royal Seal of Eldre'Thalas",
@@ -3481,10 +3480,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18466,
-              "name": "Royal Seal of Eldre'Thalas",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -3507,11 +3506,11 @@
                 "source": "Warchief Rend Blackhand"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 280022,
-              "name": "Scaleguard Scimitar",
-              "quality": "RARE"
+              "id": 18348,
+              "name": "Quel'Serrar",
+              "quality": "EPIC"
             }
           },
           {
@@ -4242,8 +4241,7 @@
                 "bis": false,
                 "source": "Codex of Defense",
                 "icon": "inv_jewelry_talisman_10",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 22321,
@@ -4384,8 +4382,7 @@
                 "bis": false,
                 "source": "Direhorn Matriarch",
                 "icon": "inv_sword_33",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 12940,
@@ -4578,7 +4575,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 2,
-          "alt": 2,
+          "alt": 3,
           "total": 17
         }
       }
@@ -16708,7 +16705,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-15T18:17:18.809Z",
+      "checkedAt": "2026-12-15T23:17:19.273Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16731,10 +16728,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 16727,
+          "name": "Lightforge Helm",
+          "quality": "RARE",
+          "inv": "HEAD",
+          "setId": 188
         },
         {
           "slot": "NECK",
@@ -16797,11 +16795,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -16840,10 +16839,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -16864,7 +16864,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -16890,7 +16890,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -16905,7 +16905,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -16937,7 +16937,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-13",
-        "have": 4,
+        "have": 5,
         "alt": 2,
         "total": 16,
         "slots": [
@@ -16962,9 +16962,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 16727,
+              "name": "Lightforge Helm",
+              "quality": "RARE"
             }
           },
           {
@@ -17118,8 +17118,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -17324,11 +17324,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -18530,7 +18530,8 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -32227,6 +32228,11 @@
       "icon": "inv_misc_cape_17",
       "quality": "RARE"
     },
+    "18348": {
+      "ilvl": 70,
+      "icon": "inv_sword_01",
+      "quality": "EPIC"
+    },
     "18368": {
       "ilvl": 60,
       "icon": "inv_gauntlets_01",
@@ -34134,6 +34140,15 @@
     }
   },
   "log": [
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 18348,
+      "item": "Quel'Serrar",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "at": "2026-12-15T23:07:45.000Z"
+    },
     {
       "name": "Fillibuster Picklelord",
       "classId": 9,
@@ -37299,7 +37314,7 @@
         6
       ],
       "Clo Vis": [
-        15,
+        13,
         4
       ],
       "Torcula Sinus": [
@@ -37327,8 +37342,8 @@
         1
       ],
       "Ten Zion": [
-        6,
-        4
+        7,
+        5
       ],
       "Za Kk": [
         5,
