@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T20:17:19.059Z",
+  "updatedAt": "2026-12-15T21:17:22.108Z",
   "maxLevel": 60,
   "members": [
     {
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 22,
+      "level": 23,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-15T19:51:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-14T23:27:46.000Z"
+      "lastLevelUp": "2026-12-15T21:17:22.108Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-15T02:00:09.000Z",
+      "lastLogin": "2026-12-15T20:36:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -506,13 +506,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 48,
+      "level": 49,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-15T04:49:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-14T04:08:20.000Z"
+      "lastLevelUp": "2026-12-15T21:17:22.108Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -538,13 +538,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 18,
+      "level": 19,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-15T06:44:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-14T08:17:22.531Z"
+      "lastLevelUp": "2026-12-15T21:17:22.108Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -590,6 +590,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-15T21:17:22.108Z",
+      "approx": true,
+      "after": "2026-12-15T20:17:19.059Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 22,
+      "to": 23
+    },
+    {
+      "type": "level",
+      "at": "2026-12-15T21:17:22.108Z",
+      "approx": true,
+      "after": "2026-12-15T20:17:19.059Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 48,
+      "to": 49
+    },
+    {
+      "type": "level",
+      "at": "2026-12-15T21:17:22.108Z",
+      "approx": true,
+      "after": "2026-12-15T20:17:19.059Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 18,
+      "to": 19
+    },
     {
       "type": "gear",
       "at": "2026-12-15T05:06:17.000Z",
@@ -3008,36 +3038,6 @@
       "classId": 2,
       "from": 59,
       "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T20:17:23.646Z",
-      "approx": true,
-      "after": "2026-12-08T19:17:22.240Z",
-      "name": "Ten Zien",
-      "classId": 8,
-      "from": 11,
-      "to": 15
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T20:17:23.646Z",
-      "approx": true,
-      "after": "2026-12-08T19:17:22.240Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 6,
-      "to": 7
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T20:17:23.646Z",
-      "approx": true,
-      "after": "2026-12-08T19:17:22.240Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 14,
-      "to": 15
     }
   ],
   "explored": [
@@ -5405,7 +5405,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 22,
+      "Tommy Masala": 23,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 56,
       "Blump Trickel": 28,
@@ -5426,10 +5426,10 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 48,
+      "Ketchup Tom": 49,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 18,
+      "Mully Mindbend": 19,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 23,
