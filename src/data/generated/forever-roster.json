@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:17:20.574Z",
+  "updatedAt": "2026-12-15T00:17:22.974Z",
   "maxLevel": 60,
   "members": [
     {
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 52,
+      "level": 53,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-13T19:21:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T03:50:21.000Z"
+      "lastLevelUp": "2026-12-15T00:17:22.974Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-14T20:38:44.000Z",
+      "lastLogin": "2026-12-14T23:22:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-14T22:19:04.000Z",
+      "lastLogin": "2026-12-14T23:41:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 21,
+      "level": 22,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-14T22:28:13.000Z",
+      "lastLogin": "2026-12-14T23:27:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T08:17:19.559Z"
+      "lastLevelUp": "2026-12-14T23:27:46.000Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -573,7 +573,7 @@
       "level": 22,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-14T23:07:50.000Z",
+      "lastLogin": "2026-12-14T23:52:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-14T20:17:19.398Z"
@@ -590,6 +590,24 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-15T00:17:22.974Z",
+      "approx": true,
+      "after": "2026-12-14T23:17:20.574Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 52,
+      "to": 53
+    },
+    {
+      "type": "level",
+      "at": "2026-12-14T23:27:46.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 21,
+      "to": 22
+    },
     {
       "type": "gear",
       "at": "2026-12-14T20:38:27.000Z",
@@ -3000,41 +3018,6 @@
       "classId": 5,
       "from": 5,
       "to": 6
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T05:25:54.000Z",
-      "name": "Lia Valentine",
-      "classId": 3,
-      "item": {
-        "id": 13967,
-        "name": "Windreaver Greaves",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 3,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T04:55:37.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "item": {
-        "id": 16687,
-        "name": "Magister's Leggings",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Magister's Regalia",
-        "equipped": 4,
-        "total": 8
-      },
-      "bis": {
-        "have": 13,
-        "total": 16
-      }
     }
   ],
   "explored": [
@@ -5326,7 +5309,7 @@
       "Krazykiller Forever": 59,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 52,
+      "Alder Stormhide": 53,
       "Zari Spiritwalker": 10,
       "Gar Jon": 60,
       "Oom Athurman": 60,
@@ -5336,7 +5319,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 21,
+      "Tommy Masala": 22,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 56,
       "Blump Trickel": 28,
