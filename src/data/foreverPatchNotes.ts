@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_14 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25';
 const HOTFIXES_DEC_11 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24';
 const WARRIOR_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2';
 const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
@@ -32,6 +33,23 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-14',
+    title: 'Hotfixes, December 14',
+    date: '2026-12-14',
+    url: HOTFIXES_DEC_14,
+    all: [
+      { kind: 'buff', text: "Most gear from Barrow Deeps, Hyjal Summit, and Onyxia's Lair was modestly improved." },
+      { kind: 'fix', text: 'Barrow Deeps, Well of Sorrow: having Power Overwhelming and Clearcasting at the same time no longer blocks spellcasting.' },
+      { kind: 'fix', text: 'Power Overwhelming can no longer be taken outside raid instances.' },
+      { kind: 'nerf', text: 'Hyjal Summit: the Underdusk Frenzies hit significantly less hard in melee.' },
+      { kind: 'change', text: 'More guards at the Summit of Eternity flight point on Mount Hyjal, to cut down on brawling.' },
+      { kind: 'fix', text: 'Lady Katrana Prestor and Highlord Bolvar Fordragon stay available longer for "The True Masters" while "The Great Masquerade" is active.' },
+    ],
+    classes: {
+      mage: [{ kind: 'change', spec: 'Frost', text: "Winter's Chill's chance to apply from Frostbolt scales with that Frostbolt's cast time against the longest Frostbolt cast, so five stacks take about as long at any rank." }],
+    },
+  },
   {
     // Announced Dec 12 for the Dec 15 maintenance. Not live until then.
     id: 'warrior-dec-15',

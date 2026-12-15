@@ -9,7 +9,7 @@ const typeColors: Record<string, string> = {
 
 // Hide events that have already happened (compared at build time; the site rebuilds daily)
 const today = new Date().toISOString().slice(0, 10);
-const futureEvents = upcomingEvents.filter(event => event.date >= today);
+const futureEvents = upcomingEvents.filter(event => event.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
 const eventTypeColors: Record<string, string> = {
   raid: 'bg-purple-500',
