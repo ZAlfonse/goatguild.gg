@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T21:17:22.108Z",
+  "updatedAt": "2026-12-15T22:17:20.826Z",
   "maxLevel": 60,
   "members": [
     {
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-15T19:06:59.000Z",
+      "lastLogin": "2026-12-15T22:00:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-15T05:06:17.000Z",
+      "lastLogin": "2026-12-15T22:08:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -590,6 +590,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-15T21:52:00.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "achievement": "Conqueror of the Lair"
+    },
     {
       "type": "level",
       "at": "2026-12-15T21:17:22.108Z",
@@ -3026,16 +3033,6 @@
       "after": "2026-12-08T19:17:22.240Z",
       "name": "Fillibuster Picklelord",
       "classId": 9,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T20:17:23.646Z",
-      "approx": true,
-      "after": "2026-12-08T19:17:22.240Z",
-      "name": "Ten Zion",
-      "classId": 2,
       "from": 59,
       "to": 60
     }
