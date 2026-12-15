@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:17:23.747Z",
+  "updatedAt": "2026-12-15T18:17:18.809Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -16708,7 +16708,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-15T14:17:23.850Z",
+      "checkedAt": "2026-12-15T18:17:18.809Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16731,11 +16731,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16727,
-          "name": "Lightforge Helm",
-          "quality": "RARE",
-          "inv": "HEAD",
-          "setId": 188
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -16798,12 +16797,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 16724,
-          "name": "Lightforge Gauntlets",
+          "id": 13071,
+          "name": "Plated Fist of Hakoo",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 188,
-          "enchant": "Holy Damage +20"
+          "enchant": "Fishing +2"
         },
         {
           "slot": "FINGER_1",
@@ -16842,11 +16840,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 647,
-          "name": "Destiny",
-          "quality": "EPIC",
-          "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -16867,7 +16864,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 5,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -16893,7 +16890,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16728,
@@ -16908,7 +16905,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -16940,7 +16937,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-13",
-        "have": 5,
+        "have": 4,
         "alt": 2,
         "total": 16,
         "slots": [
@@ -16965,9 +16962,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16727,
-              "name": "Lightforge Helm",
-              "quality": "RARE"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -17121,8 +17118,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16724,
-              "name": "Lightforge Gauntlets",
+              "id": 13071,
+              "name": "Plated Fist of Hakoo",
               "quality": "RARE"
             }
           },
@@ -17327,11 +17324,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 647,
-              "name": "Destiny",
-              "quality": "EPIC"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -18533,8 +18530,7 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 9418,
@@ -37331,8 +37327,8 @@
         1
       ],
       "Ten Zion": [
-        7,
-        5
+        6,
+        4
       ],
       "Za Kk": [
         5,
