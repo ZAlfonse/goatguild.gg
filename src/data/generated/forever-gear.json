@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T05:17:18.307Z",
+  "updatedAt": "2026-12-15T06:17:26.091Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -1182,23 +1182,23 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-14T22:44:50.641Z",
+      "checkedAt": "2026-12-15T06:17:26.091Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Beast Mastery": 16,
-            "Marksmanship": 10,
-            "Survival": 25
+            "Beast Mastery": 22,
+            "Survival": 29
           }
         },
         {
           "active": false,
           "trees": {
-            "Marksmanship": 20,
-            "Survival": 31
+            "Beast Mastery": 16,
+            "Marksmanship": 10,
+            "Survival": 25
           }
         }
       ],
@@ -1227,13 +1227,6 @@
           "quality": "RARE",
           "inv": "SHOULDER",
           "setId": 1669
-        },
-        {
-          "slot": "SHIRT",
-          "id": 221316,
-          "name": "Premo's Poise-Demanding Uniform",
-          "quality": "COMMON",
-          "inv": "BODY"
         },
         {
           "slot": "CHEST",
@@ -1332,10 +1325,10 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 14024,
-          "name": "Frightalon",
+          "id": 18392,
+          "name": "Distracting Dagger",
           "quality": "RARE",
-          "inv": "WEAPON",
+          "inv": "WEAPONOFFHAND",
           "enchant": "Agility +15"
         },
         {
