@@ -179,7 +179,9 @@ const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
 const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-const herdTitle = (name: string) => herdExtra > 0 ? `${name}, and ${herdExtra} more at 60` : name;
+// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length;
+const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
 <section id="raids" class="reveal">

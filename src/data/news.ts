@@ -2,9 +2,10 @@
 // Hand-written posts live here. Boss kills and level-60 dings are added automatically
 // to generated/auto-news.json by the daily job, and merged in `allNews` below.
 import autoNews from './generated/auto-news.json';
-import { RAIDS_OPEN } from './foreverRaids';
+import { RAIDS_OPEN, FIRST_RESET } from './foreverRaids';
 
 const raidsOpen = Date.now() >= Date.parse(RAIDS_OPEN);
+const firstReset = Date.now() >= FIRST_RESET;
 export interface NewsPost {
   id: string;
   title: string;
@@ -26,6 +27,23 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 1 recap: only shown once the first reset has passed (Dec 15, 7:00 am PST). Facts from
+  // generated/forever-raids.json and the roster as of Dec 15.
+  ...(firstReset ? [{
+    id: 'forever-lockout-1',
+    title: 'Lockout 1: one dragon',
+    date: '2026-12-15',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "The first lockout ended Tuesday, Dec 15, at 7:00 am PST. The herd's one kill was Onyxia: Torcula Sinus on the evening of Dec 10, then Clo Vis on Dec 12. Barrow Deeps and Hyjal Summit kept all 21 of their bosses. Bloolust Jadebreaker, Gar Jon, and Dunka Dunka reached 60 during the week, so lockout 2 starts with 13 goats at the cap, a full Barrow Deeps group and three to spare. Krazykiller Forever is at 59.",
+    pinned: true,
+    game: 'forever' as const,
+    stats: [
+      { value: '1 of 22', label: 'bosses down' },
+      { value: '2', label: 'goats with a kill' },
+      { value: '10 → 13', label: 'goats at 60' },
+    ],
+  }] : []),
   // Raid day: the site rebuilds hourly, so this post switches tense at the opening and gives up its pin
   // to the raid log and the automatic kill posts.
   raidsOpen
@@ -127,6 +145,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2026-12-22',
+    time: '7:00 AM PST',
+    description: 'Lockout 2 ends. The first full week, seven days this time.',
+    type: 'raid',
+  },
   {
     title: 'First WoW: Forever raid reset',
     date: '2026-12-15',
