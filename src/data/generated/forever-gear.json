@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T03:17:19.922Z",
+  "updatedAt": "2026-12-15T04:17:21.103Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -4277,7 +4277,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-15T03:17:19.922Z",
+      "checkedAt": "2026-12-15T04:17:21.103Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -18453,7 +18453,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-14T04:17:24.238Z",
+      "checkedAt": "2026-12-15T04:17:21.103Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -22941,7 +22941,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-14T20:17:19.398Z",
+      "checkedAt": "2026-12-15T04:17:21.103Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -22974,7 +22974,8 @@
           "id": 22403,
           "name": "Nacreous Shell Necklace",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "+6 Spell Power"
         },
         {
           "slot": "SHOULDER",
@@ -23029,9 +23030,9 @@
         },
         {
           "slot": "HANDS",
-          "id": 280064,
-          "name": "Withering Grips",
-          "quality": "RARE",
+          "id": 20133,
+          "name": "Skyfury Gauntlets",
+          "quality": "EPIC",
           "inv": "HAND"
         },
         {
@@ -23057,9 +23058,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 20503,
-          "name": "Enamored Water Spirit",
-          "quality": "RARE",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -23162,7 +23163,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-11",
         "have": 6,
-        "alt": 2,
+        "alt": 3,
         "total": 16,
         "slots": [
           {
@@ -23340,11 +23341,11 @@
                 "source": "Urok Doomhowl Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280064,
-              "name": "Withering Grips",
-              "quality": "RARE"
+              "id": 20133,
+              "name": "Skyfury Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -23524,9 +23525,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 20503,
-              "name": "Enamored Water Spirit",
-              "quality": "RARE"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -24011,7 +24012,8 @@
                 "bis": false,
                 "source": "The Darkreaver Menace The Darkreaver Menace",
                 "icon": "inv_gauntlets_30",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 12632,
@@ -24618,7 +24620,7 @@
           "list": "shaman/restoration",
           "title": "Restoration Shaman",
           "have": 0,
-          "alt": 0,
+          "alt": 1,
           "total": 15
         }
       }
@@ -32245,6 +32247,11 @@
       "icon": "inv_drink_01",
       "quality": "RARE"
     },
+    "20133": {
+      "ilvl": 62,
+      "icon": "inv_gauntlets_30",
+      "quality": "EPIC"
+    },
     "20220": {
       "ilvl": 60,
       "icon": "inv_wand_04",
@@ -33812,6 +33819,16 @@
     }
   },
   "log": [
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 20133,
+      "item": "Skyfury Gauntlets",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "listed": true,
+      "at": "2026-12-15T03:30:16.000Z"
+    },
     {
       "name": "Alder Stormhide",
       "classId": 11,
@@ -36917,7 +36934,7 @@
         0
       ],
       "Bloolust Jadebreaker": [
-        8,
+        9,
         6
       ],
       "Krazykiller Forever": [

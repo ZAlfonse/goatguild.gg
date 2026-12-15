@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T03:17:19.922Z",
+  "updatedAt": "2026-12-15T04:17:21.103Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 55,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-14T03:38:36.000Z",
+      "lastLogin": "2026-12-15T03:56:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T08:17:22.531Z"
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-14T19:28:31.000Z",
+      "lastLogin": "2026-12-15T03:30:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-15T02:31:11.000Z",
+      "lastLogin": "2026-12-15T03:51:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 22,
+      "level": 23,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-14T23:52:16.000Z",
+      "lastLogin": "2026-12-15T04:04:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-14T20:17:19.398Z"
+      "lastLevelUp": "2026-12-15T04:04:32.000Z"
     },
     {
       "name": "Zen Undead",
@@ -590,6 +590,29 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-15T04:04:32.000Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 22,
+      "to": 23
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-15T03:30:16.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 20133,
+        "name": "Skyfury Gauntlets",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-15T02:00:09.000Z",
@@ -3013,28 +3036,6 @@
         "have": 16,
         "total": 17
       }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-08T17:18:00.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "achievement": "Lord Valthalak Laid to Rest"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T09:23:30.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 15806,
-        "name": "Mirah's Song",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 17
-      }
     }
   ],
   "explored": [
@@ -5363,7 +5364,7 @@
       "Mully Mindbend": 18,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 22,
+      "Maya Hopf": 23,
       "Zen Undead": 5
     }
   }
