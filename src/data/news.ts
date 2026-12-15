@@ -61,6 +61,21 @@ export const news: NewsPost[] = [
         ],
       },
   {
+    id: 'forever-lockout-1',
+    title: 'Lockout 1: one dragon',
+    date: '2026-12-15',
+    author: 'Billidan Stormrage',
+    category: 'raid',
+    summary: "The first lockout ran from the Dec 9 opening to the Dec 15 reset. The herd's first raid kill was Onyxia: Torcula Sinus had her on Dec 10 at 6:59 pm PST, and Clo Vis followed on Dec 12. Barrow Deeps and Hyjal Summit kept all 21 of their bosses. Bloolust Jadebreaker, Gar Jon, and Dunka Dunka reached 60 during the week, which makes 13 at the cap, and Krazykiller Forever is one level short. The Dec 14 hotfixes improved most raid gear, so what drops in lockout 2 is a little better than what dropped in lockout 1.",
+    pinned: true,
+    game: 'forever',
+    stats: [
+      { value: '1 of 22', label: 'bosses down' },
+      { value: '2', label: 'goats with a kill' },
+      { value: '10 → 13', label: 'goats at 60' },
+    ],
+  },
+  {
     id: 'forever-first-60s',
     title: 'Seven goats at the summit',
     date: '2026-11-24',

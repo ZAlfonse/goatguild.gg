@@ -65,6 +65,7 @@ const headline = kills.length === 0
   : [
       `${kills.length} ${kills.length === 1 ? 'boss' : 'bosses'} down, ${tally.length} ${tally.length === 1 ? 'goat' : 'goats'} with a kill.`,
       `The latest is ${kills[0].boss.name}, in ${kills[0].raid.name}.`,
+      ...(lockoutOf(kills[0].at) < current ? [`Nothing yet in lockout ${current}.`] : []),
     ].join(' ');
 ---
 

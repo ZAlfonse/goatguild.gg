@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_14 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25';
 const HOTFIXES_DEC_11 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24';
 const WARRIOR_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2';
 const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
@@ -32,6 +33,24 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    id: 'hotfix-dec-14',
+    title: 'Hotfixes, December 14',
+    date: '2026-12-14',
+    url: HOTFIXES_DEC_14,
+    all: [
+      { kind: 'buff', text: "Most gear from raid encounters in Barrow Deeps, Hyjal Summit, and Onyxia's Lair was modestly improved." },
+      { kind: 'nerf', text: 'Hyjal Summit: Underdusk Frenzies deal significantly less melee damage.' },
+      { kind: 'fix', text: 'Barrow Deeps, Well of Sorrow: spells can be cast again while Power Overwhelming and Clearcasting are both active.' },
+      { kind: 'fix', text: 'Power Overwhelming can no longer be carried outside raid instances.' },
+      { kind: 'change', text: 'More guards at the Summit of Eternity flight point on Mount Hyjal, to cut down on brawling.' },
+    ],
+    classes: {
+      mage: [
+        { kind: 'change', spec: 'Frost', text: "Winter's Chill's chance to apply from Frostbolt scales with Frostbolt's cast time against its maximum: 40% for a 1-second cast with Improved Frostbolt, 50% for a 1.5-second cast without it." },
+      ],
+    },
+  },
   {
     // Announced Dec 12 for the Dec 15 maintenance. Not live until then.
     id: 'warrior-dec-15',

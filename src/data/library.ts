@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
 const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24' };
 const RAID_ITEMS_DEC_12: Source = { label: 'Blizzard: raid items update incoming', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823' };
 const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040' };
@@ -207,12 +208,13 @@ export const tomes: Tome[] = [
   {
     id: 'raid-keep-drops',
     shelf: 'raids',
-    title: "Don't disenchant raid drops before Dec 14",
-    text: 'Blizzard is reworking most raid loot with the Dec 14 hotfixes and asked raiders to hold on to what drops until then. Items from the first half of each raid get more useful stats; items from the second half also gain a few item levels. A piece that loses to your dungeon gear today may not after Monday.',
+    title: 'Compare the raid drops you kept before disenchanting them',
+    text: "The Dec 14 hotfixes improved most raid gear from all three raids. Blizzard had asked raiders to keep their drops through the change, and said pieces from the second half of each raid would also gain item levels. Anything that lost to dungeon gear last week deserves a second look before it goes to an enchanter.",
     standing: 'confirmed',
-    sources: [RAID_ITEMS_DEC_12],
-    dated: '2026-12-12',
+    sources: [RAID_ITEMS_DEC_12, HOTFIXES_DEC_14],
+    dated: '2026-12-14',
     added: '2026-12-12',
+    checked: '2026-12-15',
   },
   {
     id: 'raid-undermine-crates',
