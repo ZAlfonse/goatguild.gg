@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:17:21.103Z",
+  "updatedAt": "2026-12-15T05:17:18.307Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -12977,7 +12977,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-15T00:17:22.974Z",
+      "checkedAt": "2026-12-15T05:17:18.307Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13038,18 +13038,17 @@
         },
         {
           "slot": "LEGS",
-          "id": 11929,
-          "name": "Haunting Specter Leggings",
+          "id": 12965,
+          "name": "Spiritshroud Leggings",
           "quality": "RARE",
           "inv": "LEGS"
         },
         {
           "slot": "FEET",
-          "id": 279843,
-          "name": "Enchanted Sandals",
+          "id": 18735,
+          "name": "Maleki's Footwraps",
           "quality": "RARE",
-          "inv": "FEET",
-          "enchant": "Stamina +4 and Armor +32"
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
@@ -13108,7 +13107,8 @@
           "id": 20536,
           "name": "Soul Harvester",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -13266,7 +13266,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-13",
         "have": 1,
-        "alt": 8,
+        "alt": 10,
         "total": 16,
         "slots": [
           {
@@ -13496,10 +13496,10 @@
                 "source": "Lord Valthalak Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11929,
-              "name": "Haunting Specter Leggings",
+              "id": 12965,
+              "name": "Spiritshroud Leggings",
               "quality": "RARE"
             }
           },
@@ -13522,10 +13522,10 @@
                 "source": "Golem Lord Argelmach Blackrock Depths"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 279843,
-              "name": "Enchanted Sandals",
+              "id": 18735,
+              "name": "Maleki's Footwraps",
               "quality": "RARE"
             }
           },
@@ -15321,7 +15321,8 @@
                 "bis": false,
                 "source": "The Beast Blackrock Spire",
                 "icon": "inv_pants_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272561,
@@ -15510,7 +15511,8 @@
                 "bis": false,
                 "source": "Maleki the Pallid Stratholme",
                 "icon": "inv_boots_03",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278254,
@@ -16399,7 +16401,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-14T22:44:50.641Z",
+      "checkedAt": "2026-12-15T05:17:18.307Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16537,7 +16539,7 @@
           "name": "Destiny",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -22941,7 +22943,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-15T04:17:21.103Z",
+      "checkedAt": "2026-12-15T05:17:18.307Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -31257,6 +31259,11 @@
       "icon": "inv_sword_43",
       "quality": "RARE"
     },
+    "12965": {
+      "ilvl": 63,
+      "icon": "inv_pants_06",
+      "quality": "RARE"
+    },
     "13023": {
       "ilvl": 63,
       "icon": "inv_weapon_bow_11",
@@ -32055,6 +32062,11 @@
     "18734": {
       "ilvl": 62,
       "icon": "inv_misc_cape_11",
+      "quality": "RARE"
+    },
+    "18735": {
+      "ilvl": 62,
+      "icon": "inv_boots_03",
       "quality": "RARE"
     },
     "18736": {
@@ -33819,6 +33831,26 @@
     }
   },
   "log": [
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 12965,
+      "item": "Spiritshroud Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-15T05:06:17.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 18735,
+      "item": "Maleki's Footwraps",
+      "quality": "RARE",
+      "slot": "FEET",
+      "listed": true,
+      "at": "2026-12-15T05:06:17.000Z"
+    },
     {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
@@ -36915,6 +36947,80 @@
       ],
       "Fillibuster Picklelord": [
         9,
+        1
+      ],
+      "Ten Zion": [
+        7,
+        5
+      ],
+      "Za Kk": [
+        5,
+        0
+      ],
+      "Turb Low": [
+        0,
+        0
+      ],
+      "Alder Stormhide": [
+        1,
+        0
+      ],
+      "Bloolust Jadebreaker": [
+        9,
+        6
+      ],
+      "Krazykiller Forever": [
+        4,
+        0
+      ],
+      "Mobak Mohunt": [
+        2,
+        0
+      ],
+      "Gar Jon": [
+        1,
+        0
+      ],
+      "Dunka Dunka": [
+        4,
+        0
+      ]
+    },
+    "2026-12-15": {
+      "Chieph Beef": [
+        14,
+        10
+      ],
+      "Mully Midrange": [
+        9,
+        6
+      ],
+      "Clo Vis": [
+        4,
+        2
+      ],
+      "Torcula Sinus": [
+        12,
+        6
+      ],
+      "Evil Zebra": [
+        12,
+        10
+      ],
+      "Lia Valentine": [
+        3,
+        2
+      ],
+      "Zet Blade": [
+        7,
+        2
+      ],
+      "Oom Athurman": [
+        8,
+        0
+      ],
+      "Fillibuster Picklelord": [
+        11,
         1
       ],
       "Ten Zion": [

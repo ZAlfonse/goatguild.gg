@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:17:21.103Z",
+  "updatedAt": "2026-12-15T05:17:18.307Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-15T03:30:16.000Z",
+      "lastLogin": "2026-12-15T04:27:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-14T23:41:53.000Z",
+      "lastLogin": "2026-12-15T05:06:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-14T22:18:32.000Z",
+      "lastLogin": "2026-12-15T04:26:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -509,7 +509,7 @@
       "level": 48,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-14T23:13:26.000Z",
+      "lastLogin": "2026-12-15T04:49:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-14T04:08:20.000Z"
@@ -590,6 +590,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-15T05:06:17.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 12965,
+        "name": "Spiritshroud Leggings",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 11,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-15T05:06:17.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 18735,
+        "name": "Maleki's Footwraps",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 11,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-15T04:04:32.000Z",
@@ -3008,34 +3038,6 @@
       "classId": 9,
       "from": 14,
       "to": 15
-    },
-    {
-      "type": "level",
-      "at": "2026-12-08T19:23:44.000Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 12,
-      "to": 14
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T17:59:24.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 226862,
-        "name": "Breastplate of Heroism",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Battlegear of Heroism",
-        "equipped": 6,
-        "total": 8
-      },
-      "bis": {
-        "have": 16,
-        "total": 17
-      }
     }
   ],
   "explored": [
@@ -5312,6 +5314,62 @@
       "Zen Undead": 5
     },
     "2026-12-14": {
+      "Za Kk": 55,
+      "Chieph Beef": 60,
+      "Turb Low": 53,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 39,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 60,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 59,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 53,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 60,
+      "Oom Athurman": 60,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 30,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 60,
+      "Tommy Masala": 22,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 56,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 41,
+      "Zen Fuzz": 46,
+      "Damelia Shadowbourn": 31,
+      "Ten Zion": 60,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 60,
+      "Vateau Dubois": 3,
+      "Lunch Mcbox": 32,
+      "Jeaph Redeemed": 15,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 20,
+      "Ketchup Tom": 48,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Mully Mindbend": 18,
+      "Harvey Birdshaman": 6,
+      "Chieph Damage": 10,
+      "Maya Hopf": 23,
+      "Zen Undead": 5
+    },
+    "2026-12-15": {
       "Za Kk": 55,
       "Chieph Beef": 60,
       "Turb Low": 53,
