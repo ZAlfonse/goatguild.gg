@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:17:21.247Z",
+  "updatedAt": "2026-12-16T18:17:21.523Z",
   "maxLevel": 60,
   "members": [
     {
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-16T16:15:33.000Z",
+      "lastLogin": "2026-12-16T18:02:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -282,7 +282,7 @@
       "level": 24,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-16T04:09:35.000Z",
+      "lastLogin": "2026-12-16T18:04:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T05:17:18.029Z"
@@ -590,6 +590,20 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-16T17:40:00.000Z",
+      "name": "Kerry Goldhand",
+      "classId": 2,
+      "achievement": "Novice Mage"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-16T17:40:00.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "achievement": "Novice Mage"
+    },
     {
       "type": "level",
       "at": "2026-12-16T17:17:21.247Z",
@@ -2942,38 +2956,6 @@
       "item": {
         "id": 16727,
         "name": "Lightforge Helm",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Lightforge Armor",
-        "equipped": 4,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:06:05.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 16722,
-        "name": "Lightforge Bracers",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Lightforge Armor",
-        "equipped": 4,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:06:05.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 16724,
-        "name": "Lightforge Gauntlets",
         "quality": "RARE"
       },
       "set": {
