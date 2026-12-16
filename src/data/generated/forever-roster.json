@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T18:17:21.523Z",
+  "updatedAt": "2026-12-16T18:57:56.407Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-14T04:44:15.000Z",
+      "lastLogin": "2026-12-16T18:44:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -30,7 +30,7 @@
       "level": 55,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-16T05:28:15.000Z",
+      "lastLogin": "2026-12-16T18:22:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T17:17:21.247Z"
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-16T04:58:11.000Z",
+      "lastLogin": "2026-12-16T18:21:37.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-16T06:01:25.000Z",
+      "lastLogin": "2026-12-16T18:26:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-16T18:02:10.000Z",
+      "lastLogin": "2026-12-16T18:49:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -282,7 +282,7 @@
       "level": 24,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-16T18:04:21.000Z",
+      "lastLogin": "2026-12-16T18:36:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T05:17:18.029Z"
@@ -476,7 +476,7 @@
       "level": 12,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-11T03:41:59.000Z",
+      "lastLogin": "2026-12-16T18:25:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
@@ -590,6 +590,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-16T18:44:41.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 19120,
+        "name": "Rune of the Guard Captain",
+        "quality": "UNCOMMON"
+      },
+      "bis": {
+        "have": 16,
+        "total": 16
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-16T17:40:00.000Z",
@@ -2946,22 +2961,6 @@
         "have": 5,
         "total": 17,
         "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:06:05.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 16727,
-        "name": "Lightforge Helm",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Lightforge Armor",
-        "equipped": 4,
-        "total": 8
       }
     }
   ],
