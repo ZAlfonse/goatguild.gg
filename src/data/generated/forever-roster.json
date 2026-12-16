@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T00:17:26.065Z",
+  "updatedAt": "2026-12-16T01:17:20.704Z",
   "maxLevel": 60,
   "members": [
     {
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 53,
+      "level": 54,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-15T18:42:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-15T00:17:22.974Z"
+      "lastLevelUp": "2026-12-16T01:17:20.704Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -282,7 +282,7 @@
       "level": 23,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-15T19:51:53.000Z",
+      "lastLogin": "2026-12-16T00:42:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-15T21:17:22.108Z"
@@ -345,13 +345,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 46,
+      "level": 47,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-15T02:39:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-13T08:17:19.559Z"
+      "lastLevelUp": "2026-12-16T01:17:20.704Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -590,6 +590,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-16T01:17:20.704Z",
+      "approx": true,
+      "after": "2026-12-16T00:17:26.065Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-16T01:17:20.704Z",
+      "approx": true,
+      "after": "2026-12-16T00:17:26.065Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 46,
+      "to": 47
+    },
     {
       "type": "gear",
       "at": "2026-12-15T23:07:45.000Z",
@@ -3000,42 +3020,6 @@
         "have": 14,
         "total": 17
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T22:11:57.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 12939,
-        "name": "Dal'Rend's Tribal Guardian",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Dal'Rend's Arms",
-        "equipped": 2,
-        "total": 2
-      },
-      "bis": {
-        "have": 14,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T21:29:20.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 14153,
-        "name": "Robe of the Void",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 8,
-        "total": 16,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -5393,7 +5377,7 @@
       "Krazykiller Forever": 59,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 53,
+      "Alder Stormhide": 54,
       "Zari Spiritwalker": 10,
       "Gar Jon": 60,
       "Oom Athurman": 60,
@@ -5409,7 +5393,7 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 41,
-      "Zen Fuzz": 46,
+      "Zen Fuzz": 47,
       "Damelia Shadowbourn": 31,
       "Ten Zion": 60,
       "Anz Zu": 13,
