@@ -12,7 +12,7 @@ import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
-import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE } from '../data/foreverRaids';
+import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, RAID_NERF_DEC_17 } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
 const ANNOUNCED = '2026-12-03';
@@ -87,6 +87,13 @@ const ptParts = (ms: number) => {
   const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms));
   return { wd: f.find(p => p.type === 'weekday')!.value, hour: Number(f.find(p => p.type === 'hour')!.value) };
 };
+// Blizzard's Dec 16 post: both new raids get lighter on Dec 17. Mentioned until the week after.
+const ptToday = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+const nerfNote = ptToday < RAID_NERF_DEC_17.on
+  ? 'From Dec 17, almost every boss in Barrow Deeps and Hyjal Summit has less health and hits softer. Umbrinoth, who is optional, does not.'
+  : ptToday < '2026-12-24'
+    ? 'Since Dec 17, almost every boss in Barrow Deeps and Hyjal Summit has less health and hits softer. Umbrinoth, who is optional, does not.'
+    : null;
 const nextReset = (() => {
   // Walk forward a day at a time (at noon UTC, early morning Pacific) to the next Tuesday not yet past 7 am.
   const now = Date.now();
@@ -365,6 +372,7 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
           <p class="text-sm text-gray-400 mb-5">
             Raids reset Tuesdays at 7:00 am Pacific.{nextReset && ` Next reset ${new Date(nextReset + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })}.`}
             {Date.now() < Date.parse(FIRST_RESET) && ` The first lockout is ${firstWeek} long.`}
+            {nerfNote && <> {nerfNote} <a href={RAID_NERF_DEC_17.url} target="_blank" rel="noopener noreferrer" class="link">Blizzard, Dec 16</a>.</>}
           </p>
 
           <div role="tablist" aria-label="Raids" class="grid sm:grid-cols-3 gap-3 mb-4">

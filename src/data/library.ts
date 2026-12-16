@@ -65,6 +65,8 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const RAID_ADJ_DEC_16: Source = { label: 'Blizzard: additional raid adjustments, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302' };
+const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
 const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24' };
 const RAID_ITEMS_DEC_12: Source = { label: 'Blizzard: raid items update incoming', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823' };
@@ -205,6 +207,26 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
+  {
+    id: 'raid-wait-for-thursday',
+    shelf: 'raids',
+    title: 'Hold the Barrow Deeps and Hyjal flasks until Thursday, Dec 17',
+    text: "Blizzard said on Dec 16 that almost every encounter in both raids loses health and damage from Dec 17, on top of the Dec 15 cuts, because progress was costing too many consumables. A Wednesday attempt pays full price for the harder version. Umbrinoth, an optional boss, keeps his numbers, so leave him for after the rest.",
+    standing: 'confirmed',
+    sources: [RAID_ADJ_DEC_16, HOTFIXES_DEC_15],
+    dated: '2026-12-16',
+    added: '2026-12-16',
+  },
+  {
+    id: 'raid-power-infusion-away',
+    shelf: 'raids',
+    title: 'Give Power Infusion to a caster; the Priest gets it anyway',
+    text: "Since Dec 15, Power Infusion always applies to the Priest as well as the target, and Power Word: Shield now benefits from it. Casting it on yourself wastes half of it. During the window the Priest's own Shields are stronger too, and with Soul Warding they cost 60% less.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_15],
+    dated: '2026-12-15',
+    added: '2026-12-16',
+  },
   {
     id: 'raid-frostbolt-rank',
     shelf: 'raids',

@@ -146,6 +146,13 @@ export interface GuildEvent {
 
 export const upcomingEvents: GuildEvent[] = [
   {
+    title: 'Barrow Deeps and Hyjal Summit get lighter',
+    date: '2026-12-17',
+    time: 'Hotfix',
+    description: 'Blizzard lowers health and damage for almost every encounter in both raids. Umbrinoth, an optional boss, stays as he is.',
+    type: 'raid',
+  },
+  {
     title: 'WoW: Forever raid reset',
     date: '2026-12-22',
     time: '7:00 AM PST',

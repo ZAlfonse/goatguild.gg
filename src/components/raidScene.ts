@@ -339,8 +339,9 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
 // Hyjal Summit, from the Dec 10 post and the Dec 11 hotfixes: what each named boss brings while it's
 // standing. Bandalar's Treants, the Battalion's Phasic Rend (one of them half out of time), the Mist-Forgotten
 // Horrors around Old Gloomlurker, Moonfire on Elder Minderel with Ala'ro beside him, the Ancient of Decay's
-// Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, and The Wild King's Dreamfall. No
-// shapes for Ala'ro or the Horrors beyond their eyes: nobody has said what they look like.
+// Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, The Wild King's Dreamfall, and
+// (from the Dec 15 hotfixes) the Fragmented Souls that drift off Kathris the Haunted. No shapes for Ala'ro,
+// the Horrors, or the Souls beyond a glint each: nobody has said what they look like.
 // Out here there's no ceiling; `top` is the top of the boss's own sprite.
 const MOON = '#FFE7A8';
 const SAPLING = ['X.X', '.X.', 'XEX', '.X.', 'X.X'];
@@ -398,6 +399,20 @@ function hyjalEncounter(name: string, sx: number, floor: number, top: number, ey
       ],
       kind: 'bob', delay: 1,
     });
+  } else if (/kathris|haunted/.test(n)) {
+    // Pieces of a soul hanging around the ghost: a shard of the same dark with a glint in it, out of step
+    const SHARD = '#2d3559';
+    for (const [dx, dy, d, kind] of [[9, 4, 0, 'bob'], [8, 10, 1.3, 'pulse'], [4, -3, 2.1, 'bob']] as const) {
+      const y = Math.max(1, top + dy - 6);
+      anim.push({
+        px: [
+          { x: sx + dx, y, w: 2, h: 1, f: SHARD },
+          { x: sx + dx, y: y + 1, w: 1, h: 1, f: SHARD },
+          { x: sx + dx + 1, y: y + 1, w: 1, h: 1, f: eye },
+        ],
+        kind, delay: d,
+      });
+    }
   } else if (/wild king/.test(n)) {
     for (const [dx, d] of [[0, 0], [3, 1.1], [7, 2.0], [10, 0.6], [5, 2.9]]) {
       anim.push({ px: [{ x: sx + dx, y: Math.max(0, top - 8), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });

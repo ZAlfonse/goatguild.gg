@@ -46,12 +46,29 @@ export const NAMED_SOURCE = {
   url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356',
 };
 
+// The Dec 15 hotfixes: tuning for both raids, naming two more bosses along the way.
+const HOTFIXES_DEC_15 = {
+  label: 'Blizzard: WoW: Forever hotfixes, Dec 15',
+  short: 'Dec 15 hotfixes',
+  url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26',
+};
+
+// Blizzard, Dec 16: lower health and damage for almost every encounter in Barrow Deeps and Hyjal Summit from
+// Dec 17. Umbrinoth, an optional boss, is left as he is; the post doesn't say which raid he's in.
+export const RAID_NERF_DEC_17 = {
+  on: '2026-12-17',
+  url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302',
+};
+
 const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
   {
     key: 'barrow-deeps', name: 'Barrow Deeps', size: 10, totalBosses: 8,
     roster: ['Chillhowl', 'Elder Tangleclaw', 'Khalith the Dreadspinner', 'Well of Sorrow', 'Amethrax',
       "Del'lynar Songwood", 'Ravus and Darlissa', 'Sonya Darkhallow'],
-    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow'],
+    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow', "Del'lynar Songwood"],
+    // Del'lynar Songwood came out of the Dec 15 hotfixes (a fix for the encounter not ending), with no word
+    // on what it is.
+    alsoNamedIn: [HOTFIXES_DEC_15],
   },
   {
     key: 'hyjal-summit', name: 'Hyjal Summit', size: 20, totalBosses: 13,
@@ -59,14 +76,15 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
       'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
       'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
     named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Elder Minderel', 'Ancient of Decay', 'Gharalis',
-      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong'],
+      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong', 'Kathris the Haunted'],
     // Vaelorian and Sylvestris Dusksong came out of the item examples in Blizzard's Dec 12 post, with no
-    // word on what they are or where they stand.
+    // word on what they are or where they stand. Kathris the Haunted came out of the Dec 15 hotfixes, along
+    // with the encounter's Fragmented Souls.
     alsoNamedIn: [{
       label: 'Blizzard: raid items update, Dec 12',
       short: 'Dec 12 raid items update',
       url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823',
-    }],
+    }, HOTFIXES_DEC_15],
   },
   { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'] },
 ];
