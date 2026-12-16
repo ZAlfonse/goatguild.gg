@@ -12,7 +12,7 @@ import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
-import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE } from '../data/foreverRaids';
+import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
 const ANNOUNCED = '2026-12-03';
@@ -251,6 +251,16 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               </g>
             )}
             <rect x={GX + 13} y="8" width="4" height="2" fill="#FFC20E" data-lamp />
+            {open && (
+              <g data-lurker>
+                <title>{`Something up in the arch. Blizzard's Dec 16 post mentions ${OPTIONAL_BOSS.name}, an optional challenge it won't be tuning down, and doesn't say where he is.`}</title>
+                <rect x={GX + 9} y="12" width="12" height="4" fill="transparent" />
+                <g class="raid-lurk">
+                  <rect x={GX + 13} y="13" width="1" height="1" fill="#c9c2e8" />
+                  <rect x={GX + 16} y="13" width="1" height="1" fill="#c9c2e8" />
+                </g>
+              </g>
+            )}
             {open && atGate.map(g => (
               <g data-gate-goat>
                 <title>{`${g.name}, on the gate. Barrow Deeps takes ${foreverRaids[0].size}.`}</title>
@@ -354,7 +364,10 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
                 <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
               ))}.
-              Kills come first, in the order the herd got them. The rest follow the order of the post, which may not be the way in.
+              Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.
+            </p>
+          <p class="text-[11px] text-gray-500 mt-1">
+              The <a href={OPTIONAL_BOSS.url} target="_blank" rel="noopener noreferrer" class="link">{OPTIONAL_BOSS.short}</a> also mention {OPTIONAL_BOSS.name}, an optional fight left out of the cuts. Which raid, they don't say. He waits in the arch for now.
             </p>
         </div>
       ))}
@@ -619,6 +632,15 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
     20% { opacity: 0.9; }
     100% { opacity: 0; transform: translate(1px, -9px); }
   }
+  /* Umbrinoth, raid unknown: a pair of eyes in the gate's arch that opens now and then. */
+  .raid-lurk { opacity: 0; animation: raid-lurk 13s steps(1, end) infinite; animation-delay: 4s; }
+  @keyframes raid-lurk {
+    0%, 80% { opacity: 0; }
+    81%, 92% { opacity: 0.8; }
+    93%, 94% { opacity: 0; }
+    95%, 99% { opacity: 0.8; }
+    100% { opacity: 0; }
+  }
   /* The raid on show */
   [data-raid-tab][aria-selected='true'] { box-shadow: inset 0 0 0 2px #FFC20E; }
   [data-raid-tab]:focus-visible { outline: 2px solid #FFC20E; outline-offset: 2px; }
@@ -626,6 +648,7 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
     .raid-eye, .raid-snow, .raid-fire, .raid-goat, .raid-loom, .raid-bob, .raid-pulse { animation: none; }
     .raid-drip { animation: none; opacity: 1; }
     .raid-flurry, .raid-rise { animation: none; opacity: 0.6; }
+    .raid-lurk { animation: none; opacity: 0.5; }
     .raid-ember { animation: none; opacity: 0; }
   }
 </style>

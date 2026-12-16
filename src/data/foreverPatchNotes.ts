@@ -23,9 +23,10 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const RAID_ADJ_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302';
+const HOTFIXES_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26';
 const HOTFIXES_DEC_14 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25';
 const HOTFIXES_DEC_11 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24';
-const WARRIOR_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2';
 const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
 const HOTFIXES_DEC_9 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040';
 const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
@@ -33,6 +34,54 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    // Posted the evening of Dec 15 PST, for the next day.
+    id: 'raid-adj-dec-16',
+    title: 'Raid adjustments, December 16',
+    date: '2026-12-16',
+    url: RAID_ADJ_DEC_16,
+    all: [
+      { kind: 'nerf', text: 'Barrow Deeps and Hyjal Summit: further cuts to the health and damage of almost every encounter, aiming for the difficulty of an opening raid tier. Umbrinoth, an optional encounter, is not changed.' },
+      { kind: 'change', text: 'Blizzard is discussing targeted changes to how many consumables and materials are available, with more on the January WoW: Forever Podcast.' },
+    ],
+    classes: {},
+  },
+  {
+    id: 'hotfix-dec-15',
+    title: 'Hotfixes, December 15',
+    date: '2026-12-15',
+    url: HOTFIXES_DEC_15,
+    all: [
+      { kind: 'nerf', text: 'Barrow Deeps: trash has 15% less health. Less damage from Chillhowl\'s Stalagmite Upheaval, Khalith the Dreadspinner\'s Ruinous Blight, Elder Tangleclaw\'s Flame Nova, and the Well of Sorrow\'s Power Overwhelming.' },
+      { kind: 'fix', text: "Barrow Deeps: Elder Tangleclaw no longer resets mid-fight, Del'lynar Songwood's encounter ends as it should, and Khalith's Coiled Gallows behaves when Paralyzing Venom is broken early." },
+      { kind: 'nerf', text: "Hyjal Summit: trash has 15% less health. Bandalar's Thorns Aura, the Ancient of Decay's Mycosis, Gharalis's Boiling Scream, and The Wild King's Dreamfall hit less hard. Kathris the Haunted's Fragmented Souls and The Wild King's Wild Spirits have less health. Anara Chillwind's Lunar Mark hits 4 targets (was 5)." },
+      { kind: 'change', text: "Shaper's Terrace: Snowtalon, Cinder, Bolt, and Vitrix drop Tarnished Undermine Reals." },
+      { kind: 'change', text: "Silverpine Forest: enemies in Beren's Peril respawn more slowly." },
+      { kind: 'fix', text: 'The 4-piece bonuses for Rock Sentinel Slicer, Matron\'s Call, and Spirit of Eskhandar now activate.' },
+      { kind: 'fix', text: '"The Wild King Must Die" now gives a reward. If you already finished it, Rix Xizzix in Booty Bay has it.' },
+    ],
+    classes: {
+      paladin: [
+        { kind: 'buff', spec: 'Holy', text: "Holy Shock's base healing doubled, and Oath of Light's bonus to it is 74% higher. Flash of Light's bonus doubled." },
+        { kind: 'buff', spec: 'Holy', text: 'Oath of Light costs no mana. Infusion of Light has no charges: Holy Light is 1 second faster for the full 15 seconds.' },
+        { kind: 'buff', spec: 'Holy', text: "Illumination refunds 70% (was 50%), and Light's Vigil costs 20% less mana." },
+      ],
+      priest: [
+        { kind: 'buff', text: 'Soul Warding cuts the mana cost of Power Word: Shield by 60% (was 15%). Penance base healing doubled.' },
+        { kind: 'buff', text: 'Power Infusion always applies to the Priest as well as the target, and Power Word: Shield benefits from it.' },
+      ],
+      shaman: [
+        { kind: 'buff', text: "Riptide: 8 second cooldown (was 12), 20% of spell power per tick (was 10%), an initial tick on application, and a 50% bonus to Chain Heal (was 25%)." },
+        { kind: 'buff', text: 'Purification shortens Healing Wave and Chain Heal casts by up to 0.5 seconds. Tidal Focus reduces mana costs by up to 10% (was 5%). Mana Tide Totem grants 25% more mana.' },
+      ],
+      warrior: [
+        { kind: 'buff', spec: 'Arms', text: 'Spearing Strike generates 15 Rage instead of costing 15, has a 15 second cooldown (was 20), and its bonus damage also applies to targets with a physical damage absorb such as Ice Barrier, Mana Shield, Power Word: Shield, or Templar\'s Bulwark.' },
+        { kind: 'buff', spec: 'Arms', text: 'Mortal Strike deals 150% weapon damage (was 100%).' },
+        { kind: 'buff', spec: 'Fury', text: 'Enrage lasts 12 seconds: a 30% chance when hit to deal 2-10% more physical damage, or a 100% chance when critically hit to deal 5-25% more. The weaker one only replaces the crit version in its last 3 seconds.' },
+        { kind: 'change', spec: 'Protection', text: 'Iron Will is now 3 points for 5/10/15% shorter Fear and Stun (was 5 points for 3-15%).' },
+      ],
+    },
+  },
   {
     id: 'hotfix-dec-14',
     title: 'Hotfixes, December 14',
@@ -48,21 +97,6 @@ export const patchBatches: PatchBatch[] = [
     ],
     classes: {
       mage: [{ kind: 'change', spec: 'Frost', text: "Winter's Chill's chance to apply from Frostbolt scales with that Frostbolt's cast time against the longest Frostbolt cast, so five stacks take about as long at any rank." }],
-    },
-  },
-  {
-    // Announced Dec 12 for the Dec 15 maintenance. Not live until then.
-    id: 'warrior-dec-15',
-    title: 'Warrior tuning, due December 15',
-    date: '2026-12-12',
-    url: WARRIOR_DEC_15,
-    classes: {
-      warrior: [
-        { kind: 'buff', spec: 'Arms', text: 'Spearing Strike generates 15 Rage instead of costing 15, and its bonus damage also applies to targets with a physical damage absorb such as Ice Barrier, Mana Shield, or Power Word: Shield.' },
-        { kind: 'buff', spec: 'Arms', text: 'Mortal Strike deals 150% weapon damage (was 100%).' },
-        { kind: 'buff', spec: 'Fury', text: 'Enrage lasts 12 seconds: a 30% chance when hit to deal 2-10% more physical damage, or a 100% chance when critically hit to deal 5-25% more. The weaker one only replaces the crit version in its last 3 seconds.' },
-        { kind: 'change', spec: 'Protection', text: 'Iron Will is now 3 points for 5/10/15% shorter Fear and Stun (was 5 points for 3-15%).' },
-      ],
     },
   },
   {
