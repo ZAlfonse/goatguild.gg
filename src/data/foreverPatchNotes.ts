@@ -25,7 +25,7 @@ export interface PatchBatch {
 
 const HOTFIXES_DEC_14 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25';
 const HOTFIXES_DEC_11 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24';
-const WARRIOR_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2';
+const HOTFIXES_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26';
 const HOTFIXES_DEC_10 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040';
 const HOTFIXES_DEC_9 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040';
 const HOTFIXES_DEC_8 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040';
@@ -51,17 +51,40 @@ export const patchBatches: PatchBatch[] = [
     },
   },
   {
-    // Announced Dec 12 for the Dec 15 maintenance. Not live until then.
-    id: 'warrior-dec-15',
-    title: 'Warrior tuning, due December 15',
-    date: '2026-12-12',
-    url: WARRIOR_DEC_15,
+    // The healer changes were previewed Dec 11; the Warrior batch was announced Dec 12 and went live here.
+    id: 'hotfix-dec-15',
+    title: 'Hotfixes, December 15',
+    date: '2026-12-15',
+    url: HOTFIXES_DEC_15,
+    all: [
+      { kind: 'nerf', text: 'Barrow Deeps and Hyjal Summit: trash has 15% less health.' },
+      { kind: 'nerf', text: 'Barrow Deeps: Chillhowl\'s Stalagmite Upheaval, Khalith\'s Ruinous Blight, Elder Tangleclaw\'s Flame Nova, and the Well of Sorrow\'s Power Overwhelming all hit 9-15% less hard.' },
+      { kind: 'fix', text: "Barrow Deeps: Elder Tangleclaw no longer resets mid-fight, and the Del'lynar Songwood encounter ends as it should." },
+      { kind: 'nerf', text: "Hyjal Summit: Bandalar's Thorns Aura -15%, Kathris the Haunted's Fragmented Souls -20% health, Mycosis -33%, Boiling Scream -20%, Lunar Mark on 4 targets (was 5) and -10%, Lunar Bombardment -15%, Wild Spirits -25% health, Dreamfall -15%." },
+      { kind: 'fix', text: 'The Rock Sentinel Slicer, Matron\'s Call, and Spirit of Eskhandar 4-piece bonuses now work.' },
+      { kind: 'buff', text: '"The Wild King Must Die" now has a reward. Anyone who already finished it can collect it from Rix Xizzix in Booty Bay.' },
+      { kind: 'change', text: "Shaper's Terrace: Snowtalon, Cinder, Bolt, and Vitrix drop Tarnished Undermine Reals. Beren's Peril in Silverpine respawns more slowly." },
+    ],
     classes: {
       warrior: [
-        { kind: 'buff', spec: 'Arms', text: 'Spearing Strike generates 15 Rage instead of costing 15, and its bonus damage also applies to targets with a physical damage absorb such as Ice Barrier, Mana Shield, or Power Word: Shield.' },
+        { kind: 'buff', spec: 'Arms', text: 'Spearing Strike generates 15 Rage instead of costing 15, has a 15-second cooldown (was 20), and its bonus damage also applies to targets with a physical damage absorb such as Ice Barrier, Mana Shield, or Power Word: Shield.' },
         { kind: 'buff', spec: 'Arms', text: 'Mortal Strike deals 150% weapon damage (was 100%).' },
         { kind: 'buff', spec: 'Fury', text: 'Enrage lasts 12 seconds: a 30% chance when hit to deal 2-10% more physical damage, or a 100% chance when critically hit to deal 5-25% more. The weaker one only replaces the crit version in its last 3 seconds.' },
         { kind: 'change', spec: 'Protection', text: 'Iron Will is now 3 points for 5/10/15% shorter Fear and Stun (was 5 points for 3-15%).' },
+      ],
+      paladin: [
+        { kind: 'buff', text: 'Holy Shock base healing +100%. Oath of Light adds 600 to Holy Shock at max level (was 345) and costs no mana.' },
+        { kind: 'buff', text: 'Flash of Light bonus +100%, to 350 at max level (was 175).' },
+        { kind: 'buff', text: 'Infusion of Light has no charges: Holy Light casts 1 second faster for the full 15 seconds.' },
+        { kind: 'buff', text: "Illumination refunds 70% of base cost (was 50%). Light's Vigil costs 20% less mana." },
+      ],
+      priest: [
+        { kind: 'buff', text: 'Soul Warding makes Power Word: Shield 60% cheaper (was 15%). Penance base healing +100%.' },
+        { kind: 'buff', text: 'Power Infusion always applies to the Priest as well as the target, and now boosts Power Word: Shield.' },
+      ],
+      shaman: [
+        { kind: 'buff', text: 'Riptide: 8-second cooldown (was 12), 20% spell power per tick (was 10%), an initial tick on cast, and +50% to Chain Heal (was 25%).' },
+        { kind: 'buff', text: 'Purification cuts 0.1-0.5 seconds off Healing Wave and Chain Heal. Tidal Focus: 2-10% cheaper heals (was 1-5%). Mana Tide Totem restores 25% more.' },
       ],
     },
   },
@@ -193,8 +216,8 @@ export const patchBatches: PatchBatch[] = [
         { kind: 'nerf', text: 'Seal of Fury, Judgement of Fury, and Holy Shield damage reduced by about 18%.' },
         { kind: 'buff', text: 'Seal of Fury converts 100% of its damage into an absorb (was 50%).' },
         { kind: 'buff', text: 'Improved Righteous Fury reduces damage taken by 4/8/12% (was 3/6/9%).' },
-        { kind: 'buff', spec: 'Holy', text: 'Holy Shock base healing increased by 20%.' },
-        { kind: 'buff', spec: 'Holy', text: "Oath of Light's benefits increased by about 50%." },
+        { kind: 'buff', text: 'Holy Shock base healing increased by 20%.' },
+        { kind: 'buff', text: "Oath of Light's benefits increased by about 50%." },
       ],
       priest: [
         { kind: 'buff', spec: 'Shadow', text: 'Shadow Weaving increases Shadow damage by 3% per stack (was 2%).' },
@@ -301,7 +324,7 @@ export const patchBatches: PatchBatch[] = [
       paladin: [
         { kind: 'buff', text: 'Judgements on enemies now refresh from attacks below 20 seconds.' },
         { kind: 'buff', text: 'Exorcism can now critically strike.' },
-        { kind: 'buff', spec: 'Holy', text: 'Oath of Light lasts 60 minutes.' },
+        { kind: 'buff', text: 'Oath of Light lasts 60 minutes.' },
       ],
       rogue: [
         { kind: 'change', text: 'Poisons and Blinding Powder are temporarily bind-on-pickup while Blizzard fixes a bug.' },

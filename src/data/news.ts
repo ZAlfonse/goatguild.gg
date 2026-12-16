@@ -27,6 +27,23 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 2, first day. Facts from generated/forever-raids.json, the roster, and auto-news as of Dec 16.
+  // Kill times converted to PST (21:52 and 03:39 UTC). Shown once the first reset has passed.
+  ...(firstReset ? [{
+    id: 'forever-lockout-2-day-1',
+    title: 'Lockout 2 opens with Onyxia, twice',
+    date: '2026-12-16',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "Onyxia fell twice on the first day of lockout 2. Clo Vis and Mully Midrange had her at 1:52 pm PST on Dec 15, and Torcula Sinus again at 7:39 pm. Mully is the third goat with the kill. Krazykiller Forever reached 60 overnight, so 14 goats are at the cap, and Mobak Mohunt is next at 56. Blizzard cut health and damage on almost every Barrow Deeps and Hyjal Summit encounter from Dec 16. Those 21 bosses are a little weaker now and still untouched.",
+    pinned: true,
+    game: 'forever' as const,
+    stats: [
+      { value: '3', label: 'goats with Onyxia' },
+      { value: '14', label: 'goats at 60' },
+      { value: '0 of 21', label: 'Barrow Deeps and Hyjal bosses' },
+    ],
+  }] : []),
   // Lockout 1 recap: only shown once the first reset has passed (Dec 15, 7:00 am PST). Facts from
   // generated/forever-raids.json and the roster as of Dec 15.
   ...(firstReset ? [{
@@ -36,7 +53,7 @@ export const news: NewsPost[] = [
     author: 'Billidan Stormrage',
     category: 'raid' as const,
     summary: "The first lockout ended Tuesday, Dec 15, at 7:00 am PST. The herd's one kill was Onyxia: Torcula Sinus on the evening of Dec 10, then Clo Vis on Dec 12. Barrow Deeps and Hyjal Summit kept all 21 of their bosses. Bloolust Jadebreaker, Gar Jon, and Dunka Dunka reached 60 during the week, so lockout 2 starts with 13 goats at the cap, a full Barrow Deeps group and three to spare. Krazykiller Forever is at 59.",
-    pinned: true,
+    pinned: false, // gave its pin to lockout 2 on Dec 16
     game: 'forever' as const,
     stats: [
       { value: '1 of 22', label: 'bosses down' },

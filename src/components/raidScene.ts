@@ -118,7 +118,7 @@ const DRAGON = [
 // name Blizzard has given (`named` in foreverRaids.ts) that nobody has killed yet, so out-of-order kills
 // never leave a shape in the wrong slot. Bosses nobody has named stay placeholders. Matched on a word from
 // the name, since guides spell some of them differently. Creature types are read off the names and the
-// abilities in Blizzard's Dec 10 post and Dec 11 hotfixes, not confirmed art: fix a shape here when the real one turns out
+// abilities in Blizzard's Dec 10 post and Dec 11 and 15 hotfixes, not confirmed art: fix a shape here when the real one turns out
 // different. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
   [/chillhowl/, [ // wolf, sitting, snout up
@@ -340,6 +340,7 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
 // standing. Bandalar's Treants, the Battalion's Phasic Rend (one of them half out of time), the Mist-Forgotten
 // Horrors around Old Gloomlurker, Moonfire on Elder Minderel with Ala'ro beside him, the Ancient of Decay's
 // Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, and The Wild King's Dreamfall. No
+// Kathris the Haunted (named in the Dec 15 hotfixes) sheds Fragmented Souls. No
 // shapes for Ala'ro or the Horrors beyond their eyes: nobody has said what they look like.
 // Out here there's no ceiling; `top` is the top of the boss's own sprite.
 const MOON = '#FFE7A8';
@@ -398,6 +399,12 @@ function hyjalEncounter(name: string, sx: number, floor: number, top: number, ey
       ],
       kind: 'bob', delay: 1,
     });
+  } else if (/kathris|haunted/.test(n)) {
+    // Fragmented Souls (Dec 15 hotfixes): pale shards that come off him and hang about before fading
+    for (const [dx, dy, d] of [[0, 3, 0], [9, 1, 0.8], [10, 5, 1.7], [0, 7, 2.5]]) {
+      anim.push({ px: [{ x: sx + dx, y: top + dy, w: 1, h: 1, f: '#b8c6e8' }], kind: 'rise', delay: d });
+    }
+    anim.push({ px: [{ x: sx + 10, y: top + 2, w: 1, h: 2, f: '#b8c6e8' }, { x: sx + 11, y: top + 3, w: 1, h: 1, f: eye }], kind: 'bob', delay: 1.2 });
   } else if (/wild king/.test(n)) {
     for (const [dx, d] of [[0, 0], [3, 1.1], [7, 2.0], [10, 0.6], [5, 2.9]]) {
       anim.push({ px: [{ x: sx + dx, y: Math.max(0, top - 8), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });

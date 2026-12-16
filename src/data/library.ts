@@ -65,6 +65,8 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
+const RAID_ADJ_DEC_16: Source = { label: 'Blizzard: additional raid adjustments, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
 const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24' };
 const RAID_ITEMS_DEC_12: Source = { label: 'Blizzard: raid items update incoming', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823' };
@@ -206,6 +208,26 @@ export const tomes: Tome[] = [
 
   // ---- All raids ----
   {
+    id: 'raid-retry-walls-dec-16',
+    shelf: 'raids',
+    title: "Go back to the boss you stopped at before buying more flasks",
+    text: "From Dec 16, almost every Barrow Deeps and Hyjal Summit encounter has less health and damage, on top of the Dec 15 cuts (15% less trash health and named ability nerfs). Blizzard said progress was costing too much in consumables and is weighing changes to how easy they are to get, so last week's flask count per pull is now an overestimate. Umbrinoth was left out of the cuts on purpose, as an optional challenge: pull it last.",
+    standing: 'confirmed',
+    sources: [RAID_ADJ_DEC_16, HOTFIXES_DEC_15],
+    dated: '2026-12-16',
+    added: '2026-12-16',
+  },
+  {
+    id: 'raid-broken-set-bonuses',
+    shelf: 'raids',
+    title: "Recompare Matron's Call, Rock Sentinel Slicer, and Spirit of Eskhandar",
+    text: "Until the Dec 15 hotfixes, the 4-piece bonuses of these three sets never turned on. Any comparison made before then, by a sim or by eye, judged them without their best part. Pieces sold or banked on that basis are worth another look.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_15],
+    dated: '2026-12-15',
+    added: '2026-12-16',
+  },
+  {
     id: 'raid-frostbolt-rank',
     shelf: 'raids',
     title: "Stack Winter's Chill with whatever Frostbolt rank the mana allows",
@@ -337,12 +359,12 @@ export const tomes: Tome[] = [
     id: 'hs-anara',
     shelf: 'hyjal-summit',
     title: 'Spread out for Anara Chillwind',
-    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you. Since Dec 11, Lunar Mark takes five players instead of six on a longer cooldown, and Starfall and Singularity can be resisted, so one fewer spread spot is needed.',
+    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you. Lunar Mark took six players at launch, five from Dec 11, and four from Dec 15, with 10% less damage, so the spread needs two fewer spots than on opening night. Starfall and Singularity can be resisted since Dec 11, and Lunar Bombardment hits 15% softer since Dec 15.',
     standing: 'datamined',
-    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11],
-    dated: '2026-12-11',
+    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11, HOTFIXES_DEC_15],
+    dated: '2026-12-15',
     added: SEEDED,
-    checked: '2026-12-12',
+    checked: '2026-12-16',
   },
   {
     id: 'hs-windows',

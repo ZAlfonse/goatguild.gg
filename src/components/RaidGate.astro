@@ -12,7 +12,7 @@ import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
-import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE } from '../data/foreverRaids';
+import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, RAID_NOTE } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
 const ANNOUNCED = '2026-12-03';
@@ -366,6 +366,11 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
             Raids reset Tuesdays at 7:00 am Pacific.{nextReset && ` Next reset ${new Date(nextReset + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })}.`}
             {Date.now() < Date.parse(FIRST_RESET) && ` The first lockout is ${firstWeek} long.`}
           </p>
+          {Date.now() < Date.parse(RAID_NOTE.until) && (
+            <p class="panel panel-inset text-xs text-gray-400 px-3 py-2 mb-5 -mt-2">
+              {RAID_NOTE.text} <a href={RAID_NOTE.url} target="_blank" rel="noopener noreferrer" class="link">{RAID_NOTE.label}</a>
+            </p>
+          )}
 
           <div role="tablist" aria-label="Raids" class="grid sm:grid-cols-3 gap-3 mb-4">
             {foreverRaids.map(raid => {
