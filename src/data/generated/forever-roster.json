@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:17:22.173Z",
+  "updatedAt": "2026-12-16T22:17:21.888Z",
   "maxLevel": 60,
   "members": [
     {
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-16T21:06:27.000Z",
+      "lastLogin": "2026-12-16T21:55:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-16T04:31:53.000Z",
+      "lastLogin": "2026-12-16T21:59:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -433,7 +433,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-16T04:57:00.000Z",
+      "lastLogin": "2026-12-16T21:46:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -541,7 +541,7 @@
       "level": 20,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-16T06:25:32.000Z",
+      "lastLogin": "2026-12-16T21:37:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-16T21:17:22.173Z"
@@ -590,6 +590,45 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-16T21:46:11.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 18510,
+        "name": "Hide of the Wild",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 6,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T21:46:11.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 22254,
+        "name": "Wand of Eternal Light",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-16T21:38:00.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "achievement": "Expert Enchanter"
+    },
     {
       "type": "level",
       "at": "2026-12-16T21:17:22.173Z",
@@ -2935,36 +2974,6 @@
       "classId": 7,
       "from": 49,
       "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:17:20.945Z",
-      "approx": true,
-      "after": "2026-12-09T03:17:17.945Z",
-      "name": "Mako Blade",
-      "classId": 4,
-      "from": 38,
-      "to": 39
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:17:20.945Z",
-      "approx": true,
-      "after": "2026-12-09T03:17:17.945Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 57,
-      "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:17:20.945Z",
-      "approx": true,
-      "after": "2026-12-09T03:17:17.945Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 27,
-      "to": 28
     }
   ],
   "explored": [
