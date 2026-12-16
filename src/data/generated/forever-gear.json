@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T02:17:21.800Z",
+  "updatedAt": "2026-12-16T03:17:24.257Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-14T05:06:53.681Z",
@@ -13281,7 +13281,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-16T00:17:26.065Z",
+      "checkedAt": "2026-12-16T03:17:24.257Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -13387,9 +13387,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 19812,
-          "name": "Rune of the Dawn",
-          "quality": "RARE",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -13932,9 +13932,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19812,
-              "name": "Rune of the Dawn",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -21828,7 +21828,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-15T19:17:21.653Z",
+      "checkedAt": "2026-12-16T03:17:24.257Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21836,7 +21836,7 @@
           "active": true,
           "trees": {
             "Balance": 36,
-            "Restoration": 8
+            "Restoration": 9
           }
         },
         {
@@ -21885,8 +21885,8 @@
         },
         {
           "slot": "LEGS",
-          "id": 10842,
-          "name": "Windscale Sarong",
+          "id": 11823,
+          "name": "Luminary Kilt",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -22200,8 +22200,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10842,
-              "name": "Windscale Sarong",
+              "id": 11823,
+              "name": "Luminary Kilt",
               "quality": "RARE"
             }
           },
@@ -31351,6 +31351,11 @@
     "11822": {
       "ilvl": 59,
       "icon": "inv_boots_05",
+      "quality": "RARE"
+    },
+    "11823": {
+      "ilvl": 59,
+      "icon": "inv_pants_13",
       "quality": "RARE"
     },
     "11824": {
