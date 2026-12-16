@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:17:24.257Z",
+  "updatedAt": "2026-12-16T04:17:23.165Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 55,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-15T03:56:46.000Z",
+      "lastLogin": "2026-12-16T03:46:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T08:17:22.531Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-15T03:51:07.000Z",
+      "lastLogin": "2026-12-16T04:00:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-15T02:00:48.000Z",
+      "lastLogin": "2026-12-16T04:08:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -282,7 +282,7 @@
       "level": 23,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-16T02:53:56.000Z",
+      "lastLogin": "2026-12-16T04:09:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-15T21:17:22.108Z"
@@ -590,6 +590,73 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-16T04:08:58.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 18723,
+        "name": "Animated Chain Necklace",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 11,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T04:08:58.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 226780,
+        "name": "Feralheart Cord",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 3,
+        "total": 8
+      },
+      "bis": {
+        "have": 11,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T04:08:58.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 226784,
+        "name": "Feralheart Gauntlets",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 3,
+        "total": 8
+      },
+      "bis": {
+        "have": 11,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T04:00:47.000Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "item": {
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "quality": "EPIC"
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-16T01:17:20.704Z",
@@ -2949,76 +3016,6 @@
         "have": 14,
         "total": 17,
         "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T22:11:57.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 226861,
-        "name": "Gauntlets of Heroism",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Battlegear of Heroism",
-        "equipped": 5,
-        "total": 8
-      },
-      "bis": {
-        "have": 14,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T22:11:57.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 13098,
-        "name": "Painweaver Band",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 14,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T22:11:57.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 13209,
-        "name": "Seal of the Dawn",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 14,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T22:11:57.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 12940,
-        "name": "Dal'Rend's Sacred Charge",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Dal'Rend's Arms",
-        "equipped": 2,
-        "total": 2
-      },
-      "bis": {
-        "have": 14,
-        "total": 17
       }
     }
   ],
