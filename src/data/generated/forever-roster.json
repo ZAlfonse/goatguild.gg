@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:17:18.029Z",
+  "updatedAt": "2026-12-16T06:17:21.494Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 54,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-15T12:22:52.000Z",
+      "lastLogin": "2026-12-16T05:28:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T05:17:18.029Z"
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-15T18:59:21.000Z",
+      "lastLogin": "2026-12-16T06:08:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-15T22:38:32.000Z",
+      "lastLogin": "2026-12-16T06:01:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -509,7 +509,7 @@
       "level": 50,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-15T04:49:16.000Z",
+      "lastLogin": "2026-12-16T05:41:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-16T05:17:18.029Z"
@@ -590,6 +590,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-16T06:08:26.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 287034,
+        "name": "Grove Subjugator's Blade",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T06:08:26.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 22253,
+        "name": "Tome of the Lost",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-16T05:17:18.029Z",
@@ -2957,32 +2987,6 @@
       "classId": 8,
       "from": 15,
       "to": 16
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T00:17:20.133Z",
-      "approx": true,
-      "after": "2026-12-08T23:17:19.660Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 7,
-      "to": 8
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-08T23:28:35.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 16727,
-        "name": "Lightforge Helm",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Lightforge Armor",
-        "equipped": 1,
-        "total": 8
-      }
     }
   ],
   "explored": [
@@ -4112,9 +4116,19 @@
       "at": "2026-12-14T20:24:42.000Z"
     },
     {
+      "name": "Ketchup Tom",
+      "zone": "Dustwallow Marsh",
+      "at": "2026-12-15T22:39:34.000Z"
+    },
+    {
       "name": "Krazykiller Forever",
       "zone": "Mount Hyjal",
       "at": "2026-12-16T00:00:39.000Z"
+    },
+    {
+      "name": "Ketchup Tom",
+      "zone": "Un'Goro Crater",
+      "at": "2026-12-16T04:00:39.000Z"
     }
   ],
   "history": {
