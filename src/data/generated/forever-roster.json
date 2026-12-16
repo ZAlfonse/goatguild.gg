@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:17:24.821Z",
+  "updatedAt": "2026-12-16T17:17:21.247Z",
   "maxLevel": 60,
   "members": [
     {
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 54,
+      "level": 55,
       "classId": 7,
       "rank": 4,
       "lastLogin": "2026-12-16T05:28:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-16T05:17:18.029Z"
+      "lastLevelUp": "2026-12-16T17:17:21.247Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -118,7 +118,7 @@
       "level": 25,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-11-30T14:18:06.000Z",
+      "lastLogin": "2026-12-16T16:53:22.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T15:32:29.240Z"
@@ -506,13 +506,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 50,
+      "level": 51,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-16T05:41:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-16T05:17:18.029Z"
+      "lastLevelUp": "2026-12-16T17:17:21.247Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -590,6 +590,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-16T17:17:21.247Z",
+      "approx": true,
+      "after": "2026-12-16T16:17:24.821Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 54,
+      "to": 55
+    },
+    {
+      "type": "level",
+      "at": "2026-12-16T17:17:21.247Z",
+      "approx": true,
+      "after": "2026-12-16T16:17:24.821Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 50,
+      "to": 51
+    },
     {
       "type": "gear",
       "at": "2026-12-16T06:08:26.000Z",
@@ -2961,32 +2981,6 @@
         "equipped": 4,
         "total": 8
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:06:05.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 647,
-        "name": "Destiny",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T00:17:20.133Z",
-      "approx": true,
-      "after": "2026-12-08T23:17:19.660Z",
-      "name": "Ten Zien",
-      "classId": 8,
-      "from": 15,
-      "to": 16
     }
   ],
   "explored": [
@@ -3896,6 +3890,11 @@
       "at": "2026-12-08T23:28:28.000Z"
     },
     {
+      "name": "Goat Vanios",
+      "zone": "Dustwallow Marsh",
+      "at": "2026-12-09T15:56:00.000Z"
+    },
+    {
       "name": "Dunka Dunka",
       "zone": "Dustwallow Marsh",
       "at": "2026-12-09T15:56:54.000Z"
@@ -4066,6 +4065,11 @@
       "at": "2026-12-11T00:19:23.000Z"
     },
     {
+      "name": "Goat Vanios",
+      "zone": "Moonglade",
+      "at": "2026-12-11T01:54:00.000Z"
+    },
+    {
       "name": "Dunka Dunka",
       "zone": "Moonglade",
       "at": "2026-12-11T01:54:16.000Z"
@@ -4084,6 +4088,11 @@
       "name": "Zen Fuzz",
       "zone": "Deadwind Pass",
       "at": "2026-12-13T15:37:47.000Z"
+    },
+    {
+      "name": "Goat Vanios",
+      "zone": "Mount Hyjal",
+      "at": "2026-12-13T17:02:00.000Z"
     },
     {
       "name": "Gar Jon",
@@ -5402,7 +5411,7 @@
     "2026-12-16": {
       "Za Kk": 55,
       "Chieph Beef": 60,
-      "Turb Low": 54,
+      "Turb Low": 55,
       "Malanyr Malafjar": 23,
       "Mako Blade": 39,
       "Zet Blade": 60,
@@ -5446,7 +5455,7 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 50,
+      "Ketchup Tom": 51,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Mully Mindbend": 19,
