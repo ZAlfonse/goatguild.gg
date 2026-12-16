@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T20:17:25.111Z",
+  "updatedAt": "2026-12-16T21:17:22.173Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-16T19:11:42.000Z",
+      "lastLogin": "2026-12-16T21:02:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-16T18:21:37.000Z",
+      "lastLogin": "2026-12-16T21:06:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 24,
+      "level": 25,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-16T19:52:02.000Z",
+      "lastLogin": "2026-12-16T20:21:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-16T05:17:18.029Z"
+      "lastLevelUp": "2026-12-16T20:21:06.000Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -345,13 +345,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 47,
+      "level": 48,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-16T03:00:34.000Z",
+      "lastLogin": "2026-12-16T21:10:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-16T01:17:20.704Z"
+      "lastLevelUp": "2026-12-16T21:10:29.000Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -538,13 +538,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 19,
+      "level": 20,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-16T06:25:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-15T21:17:22.108Z"
+      "lastLevelUp": "2026-12-16T21:17:22.173Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -573,7 +573,7 @@
       "level": 23,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-15T04:04:32.000Z",
+      "lastLogin": "2026-12-16T20:57:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-15T04:04:32.000Z"
@@ -590,6 +590,88 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-16T21:17:22.173Z",
+      "approx": true,
+      "after": "2026-12-16T20:17:25.111Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 19,
+      "to": 20
+    },
+    {
+      "type": "level",
+      "at": "2026-12-16T21:10:29.000Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T21:06:27.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 15062,
+        "name": "Devilsaur Leggings",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Devilsaur Armor",
+        "equipped": 2,
+        "total": 2
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T21:06:27.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 15063,
+        "name": "Devilsaur Gauntlets",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Devilsaur Armor",
+        "equipped": 2,
+        "total": 2
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-16T21:06:27.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 272411,
+        "name": "Arcanoweave Cloak",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "level",
+      "at": "2026-12-16T20:21:06.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 24,
+      "to": 25
+    },
     {
       "type": "gear",
       "at": "2026-12-16T18:44:41.000Z",
@@ -2883,85 +2965,6 @@
       "classId": 5,
       "from": 27,
       "to": 28
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:17:20.945Z",
-      "approx": true,
-      "after": "2026-12-09T03:17:17.945Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 41,
-      "to": 42
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:10:04.000Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 14,
-      "to": 15
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T03:47:02.000Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 51,
-      "to": 52
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:40:39.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 226832,
-        "name": "Darkmantle Belt",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Darkmantle Armor",
-        "equipped": 2,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:16:25.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 16716,
-        "name": "Wildheart Belt",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Wildheart Raiment",
-        "equipped": 1,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T02:16:25.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 226782,
-        "name": "Feralheart Bindings",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 5,
-        "total": 17,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -5415,13 +5418,13 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 24,
+      "Tommy Masala": 25,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 56,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 41,
-      "Zen Fuzz": 47,
+      "Zen Fuzz": 48,
       "Damelia Shadowbourn": 31,
       "Ten Zion": 60,
       "Anz Zu": 13,
@@ -5439,7 +5442,7 @@
       "Ketchup Tom": 51,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 19,
+      "Mully Mindbend": 20,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 23,

@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-16T20:17:25.111Z",
+  "updatedAt": "2026-12-16T21:17:22.173Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-16T19:17:19.935Z",
+      "checkedAt": "2026-12-16T21:17:22.173Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -28240,7 +28240,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-16T18:57:56.407Z",
+      "checkedAt": "2026-12-16T21:17:22.173Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -28307,10 +28307,11 @@
         },
         {
           "slot": "LEGS",
-          "id": 13169,
-          "name": "Tressermane Leggings",
+          "id": 15062,
+          "name": "Devilsaur Leggings",
           "quality": "RARE",
-          "inv": "LEGS"
+          "inv": "LEGS",
+          "setId": 143
         },
         {
           "slot": "FEET",
@@ -28328,16 +28329,16 @@
         },
         {
           "slot": "HANDS",
-          "id": 16705,
-          "name": "Dreadmist Wraps",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 183
+          "setId": 143
         },
         {
           "slot": "FINGER_1",
-          "id": 275044,
-          "name": "Bloodsport Band",
+          "id": 280015,
+          "name": "Venomvessel Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -28350,8 +28351,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280060,
-          "name": "Lucky Shovelnose Tuft",
+          "id": 280065,
+          "name": "Behemoth Bones",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -28364,17 +28365,18 @@
         },
         {
           "slot": "BACK",
-          "id": 18328,
-          "name": "Shadewood Cloak",
+          "id": 272411,
+          "name": "Arcanoweave Cloak",
           "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 18420,
-          "name": "Bonecrusher",
+          "id": 280056,
+          "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -28514,72 +28516,26 @@
           ]
         },
         {
-          "id": 183,
-          "name": "Dreadmist Raiment",
-          "equipped": 1,
-          "total": 8,
+          "id": 143,
+          "name": "Devilsaur Armor",
+          "equipped": 2,
+          "total": 2,
           "pieces": [
             {
-              "id": 16702,
-              "name": "Dreadmist Belt",
-              "equipped": false
+              "id": 15062,
+              "name": "Devilsaur Leggings",
+              "equipped": true
             },
             {
-              "id": 16703,
-              "name": "Dreadmist Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16699,
-              "name": "Dreadmist Leggings",
-              "equipped": false
-            },
-            {
-              "id": 16701,
-              "name": "Dreadmist Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16700,
-              "name": "Dreadmist Robe",
-              "equipped": false
-            },
-            {
-              "id": 16704,
-              "name": "Dreadmist Sandals",
-              "equipped": false
-            },
-            {
-              "id": 16698,
-              "name": "Dreadmist Mask",
-              "equipped": false
-            },
-            {
-              "id": 16705,
-              "name": "Dreadmist Wraps",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "equipped": true
             }
           ],
           "bonuses": [
             {
               "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Your spellcasts have a 5% chance to heal you for 270 to 330."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
+              "text": "Improves your chance to hit by 2.0%."
             }
           ]
         }
@@ -28589,8 +28545,8 @@
         "title": "Enhancement Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-12",
-        "have": 0,
-        "alt": 1,
+        "have": 1,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -28686,10 +28642,10 @@
                 "source": "Guard Mol'dar/Guard Slip'kik"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 18328,
-              "name": "Shadewood Cloak",
+              "id": 272411,
+              "name": "Arcanoweave Cloak",
               "quality": "RARE"
             }
           },
@@ -28760,10 +28716,10 @@
                 "source": "Crafted by Leatherworking"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16705,
-              "name": "Dreadmist Wraps",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -28812,10 +28768,10 @@
                 "source": "Crafted by Leatherworking"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13169,
-              "name": "Tressermane Leggings",
+              "id": 15062,
+              "name": "Devilsaur Leggings",
               "quality": "RARE"
             }
           },
@@ -28866,8 +28822,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 275044,
-              "name": "Bloodsport Band",
+              "id": 280015,
+              "name": "Venomvessel Ring",
               "quality": "RARE"
             }
           },
@@ -28944,8 +28900,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280060,
-              "name": "Lucky Shovelnose Tuft",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -28968,10 +28924,10 @@
                 "source": "Thunderhoof"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18420,
-              "name": "Bonecrusher",
+              "id": 280056,
+              "name": "Flameslash Crescent",
               "quality": "RARE"
             }
           },
@@ -29127,7 +29083,8 @@
                 "bis": true,
                 "source": "Sold by Pix Xizzix",
                 "icon": "inv_misc_cape_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272414,
@@ -29271,7 +29228,8 @@
                 "bis": false,
                 "source": "Crafted by Leatherworking",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -29355,7 +29313,8 @@
                 "bis": false,
                 "source": "Crafted by Leatherworking",
                 "icon": "inv_pants_wolf",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -29515,7 +29474,8 @@
                 "bis": false,
                 "source": "Impaan the Imprisoner",
                 "icon": "inv_weapon_halberd_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280018,
@@ -36088,6 +36048,11 @@
       "icon": "inv_chest_chain_07",
       "quality": "RARE"
     },
+    "280015": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_ring_41",
+      "quality": "RARE"
+    },
     "280020": {
       "ilvl": 63,
       "icon": "inv_weapon_rifle_04",
@@ -36350,6 +36315,38 @@
     }
   },
   "log": [
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 15062,
+      "item": "Devilsaur Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Devilsaur Armor",
+      "listed": true,
+      "at": "2026-12-16T21:06:27.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 15063,
+      "item": "Devilsaur Gauntlets",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Devilsaur Armor",
+      "listed": true,
+      "at": "2026-12-16T21:06:27.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 272411,
+      "item": "Arcanoweave Cloak",
+      "quality": "RARE",
+      "slot": "BACK",
+      "bis": true,
+      "at": "2026-12-16T21:06:27.000Z"
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
@@ -39779,8 +39776,8 @@
         0
       ],
       "Gar Jon": [
-        1,
-        0
+        5,
+        1
       ],
       "Dunka Dunka": [
         4,
