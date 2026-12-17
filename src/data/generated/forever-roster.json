@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T00:57:23.271Z",
+  "updatedAt": "2026-12-17T01:17:22.561Z",
   "maxLevel": 60,
   "members": [
     {
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 54,
+      "level": 55,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-16T22:46:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-16T01:17:20.704Z"
+      "lastLevelUp": "2026-12-17T01:17:22.561Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 25,
+      "level": 26,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-17T00:14:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-16T20:21:06.000Z"
+      "lastLevelUp": "2026-12-17T01:17:22.561Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -587,9 +587,48 @@
       "lastLogin": null,
       "firstSeen": "2026-12-11",
       "lastLevelUp": null
+    },
+    {
+      "name": "Gar Garblinks",
+      "slug": "gar-garblinks",
+      "level": 1,
+      "classId": 8,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-16",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-17T01:17:22.561Z",
+      "approx": true,
+      "after": "2026-12-17T00:57:23.271Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 54,
+      "to": 55
+    },
+    {
+      "type": "level",
+      "at": "2026-12-17T01:17:22.561Z",
+      "approx": true,
+      "after": "2026-12-17T00:57:23.271Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 25,
+      "to": 26
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-17T01:17:22.561Z",
+      "approx": true,
+      "after": "2026-12-17T00:57:23.271Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "level": 1
+    },
     {
       "type": "gear",
       "at": "2026-12-16T21:46:11.000Z",
@@ -2939,41 +2978,6 @@
         "have": 5,
         "total": 16
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:28:56.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 19120,
-        "name": "Rune of the Guard Captain",
-        "quality": "UNCOMMON"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:17:20.945Z",
-      "approx": true,
-      "after": "2026-12-09T03:17:17.945Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 48,
-      "to": 49
-    },
-    {
-      "type": "level",
-      "at": "2026-12-09T04:17:20.945Z",
-      "approx": true,
-      "after": "2026-12-09T03:17:17.945Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 49,
-      "to": 50
     }
   ],
   "explored": [
@@ -5422,7 +5426,7 @@
       "Krazykiller Forever": 60,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 54,
+      "Alder Stormhide": 55,
       "Zari Spiritwalker": 10,
       "Gar Jon": 60,
       "Oom Athurman": 60,
@@ -5432,7 +5436,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 25,
+      "Tommy Masala": 26,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 56,
       "Blump Trickel": 28,
@@ -5460,7 +5464,8 @@
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 23,
-      "Zen Undead": 5
+      "Zen Undead": 5,
+      "Gar Garblinks": 1
     }
   }
 }
