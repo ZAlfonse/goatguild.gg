@@ -274,8 +274,8 @@ const unexploredNames = [...anchors.entries()].filter(([name]) => !explored.has(
         </div>
         <figcaption class="mt-1.5 text-xs text-gray-500 text-center">
           {complete
-            ? <>Flags mark the first goats to explore each zone, in class colors.</>
-            : <>Flags mark zones explored since {since}, in class colors.</>}
+            ? <>Flags mark the first goats to explore each zone, in class colors. One flag per player, on their highest-level character.</>
+            : <>Flags mark zones explored since {since}, in class colors. One flag per player, on their highest-level character.</>}
           The map is traced by hand, not surveyed.
           {offMap.length > 0 && <> Not on this map yet: {offMap.join(', ')}.</>}
         </figcaption>

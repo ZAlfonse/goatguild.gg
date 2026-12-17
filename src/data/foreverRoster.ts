@@ -283,6 +283,44 @@ export interface FieldNote {
   by: { name: string; classId: number | null; at: string }[];
 }
 const NOT_ZONES = new Set(['Azeroth', 'Kalimdor', 'Eastern Kingdoms']);
+
+/** Characters that share a Battle.net account, inferred from exploration. Explore achievements are
+ *  account-wide, so every character on an account gets each one at the same moment. Two characters are
+ *  linked when they share at least two zones, every shared zone is within two minutes, and one's zones
+ *  are a subset of the other's (alts lag a sync behind at most). Goats exploring together in a group
+ *  match on a few zones but not all, so they stay apart. Returns each character's account
+ *  representative: the highest level, then the most recently online. */
+function accountsFromExplored(f: RosterFile): Map<string, string> {
+  const zonesOf = new Map<string, Map<string, number>>();
+  for (const e of f.explored ?? []) {
+    const m = zonesOf.get(e.name) ?? new Map<string, number>();
+    m.set(e.zone, Date.parse(e.at));
+    zonesOf.set(e.name, m);
+  }
+  const names = [...zonesOf.keys()];
+  const parent = new Map(names.map(n => [n, n]));
+  const root = (n: string): string => (parent.get(n) === n ? n : root(parent.get(n)!));
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      const [a, b] = [zonesOf.get(names[i])!, zonesOf.get(names[j])!];
+      const [small, big] = a.size <= b.size ? [a, b] : [b, a];
+      const shared = [...small].filter(([z]) => big.has(z));
+      const linked = shared.length >= 2 && shared.length === small.size
+        && shared.every(([z, t]) => Math.abs(big.get(z)! - t) <= 120e3);
+      if (linked) parent.set(root(names[i]), root(names[j]));
+    }
+  }
+  const member = new Map(f.members.map(m => [m.name, m]));
+  const better = (a: string, b: string) => {
+    const [ma, mb] = [member.get(a), member.get(b)];
+    const d = (mb?.level ?? 0) - (ma?.level ?? 0) || (mb?.lastLogin ?? '').localeCompare(ma?.lastLogin ?? '');
+    return d > 0 ? b : a;
+  };
+  const rep = new Map<string, string>();
+  for (const n of names) rep.set(root(n), rep.has(root(n)) ? better(rep.get(root(n))!, n) : n);
+  return new Map(names.map(n => [n, rep.get(root(n))!]));
+}
+
 function fieldNotes(f: RosterFile) {
   const events = f.activity ?? [];
   const complete = Array.isArray(f.explored);
@@ -303,7 +341,17 @@ function fieldNotes(f: RosterFile) {
     if (isZone && complete) continue;
     add(isZone ? zones : badges, isZone ? zone : e.achievement, { name: e.name, classId: e.classId, at: e.at });
   }
-  for (const z of zones.values()) z.by.sort((a, b) => a.at.localeCompare(b.at));
+  // One entry per account in each zone: the account's representative, dated by its earliest character
+  const account = accountsFromExplored(f);
+  for (const z of zones.values()) {
+    const first = new Map<string, FieldNote['by'][number]>();
+    for (const b of z.by) {
+      const rep = account.get(b.name) ?? b.name;
+      const seen = first.get(rep);
+      if (!seen || b.at < seen.at) first.set(rep, { name: rep, classId: classOf.get(rep) ?? b.classId, at: b.at });
+    }
+    z.by = [...first.values()].sort((a, b) => a.at.localeCompare(b.at));
+  }
   const newestFirst = (a: FieldNote, b: FieldNote) => b.latest.localeCompare(a.latest);
   const since = events.reduce<string | null>((min, e) => (min == null || e.at < min ? e.at : min), null);
   return { since, complete, zones: [...zones.values()].sort(newestFirst), badges: [...badges.values()].sort(newestFirst) };
