@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:17:22.262Z",
+  "updatedAt": "2026-12-17T22:17:22.810Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-17T18:17:21.156Z",
+      "checkedAt": "2026-12-17T22:17:22.810Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -2864,7 +2864,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-17T16:17:22.547Z",
+      "checkedAt": "2026-12-17T22:17:22.810Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -2970,9 +2970,9 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 275968,
-          "name": "Initiate's Signet of Ferocity",
-          "quality": "RARE",
+          "id": 19325,
+          "name": "Don Julio's Band",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -3119,7 +3119,7 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
-        "have": 4,
+        "have": 5,
         "alt": 10,
         "total": 17,
         "slots": [
@@ -3402,11 +3402,11 @@
                 "source": "The Princess's Surprise"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 272408,
-              "name": "Cutthroat's Signet",
-              "quality": "RARE"
+              "id": 19325,
+              "name": "Don Julio's Band",
+              "quality": "EPIC"
             }
           },
           {
@@ -3428,10 +3428,10 @@
                 "source": "The Princess's Surprise"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 275968,
-              "name": "Initiate's Signet of Ferocity",
+              "id": 272408,
+              "name": "Cutthroat's Signet",
               "quality": "RARE"
             }
           },
@@ -4152,7 +4152,8 @@
                 "bis": true,
                 "source": "Exalted with Stormpike Guard",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 272408,
@@ -4575,7 +4576,7 @@
         "offSpec": {
           "list": "warrior/fury",
           "title": "Fury Warrior",
-          "have": 2,
+          "have": 3,
           "alt": 2,
           "total": 17
         }
@@ -21757,7 +21758,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-17T17:17:25.722Z",
+      "checkedAt": "2026-12-17T22:17:22.810Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21793,8 +21794,8 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 11685,
-          "name": "Splinthide Shoulders",
+          "id": 13961,
+          "name": "Halycon's Muzzle",
           "quality": "RARE",
           "inv": "SHOULDER"
         },
@@ -21828,23 +21829,23 @@
         },
         {
           "slot": "WRIST",
-          "id": 11962,
-          "name": "Manacle Cuffs",
+          "id": 13208,
+          "name": "Bleak Howler Armguards",
           "quality": "RARE",
           "inv": "WRIST"
         },
         {
           "slot": "HANDS",
-          "id": 19119,
-          "name": "Owlbeast Hide Gloves",
+          "id": 10140,
+          "name": "High Councillor's Gloves of the Sorcerer",
           "quality": "UNCOMMON",
           "inv": "HAND"
         },
         {
           "slot": "FINGER_1",
-          "id": 11934,
-          "name": "Emperor's Seal of the Physician",
-          "quality": "RARE",
+          "id": 12038,
+          "name": "Lagrave's Seal",
+          "quality": "UNCOMMON",
           "inv": "FINGER"
         },
         {
@@ -21973,8 +21974,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11685,
-              "name": "Splinthide Shoulders",
+              "id": 13961,
+              "name": "Halycon's Muzzle",
               "quality": "RARE"
             }
           },
@@ -22051,8 +22052,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11962,
-              "name": "Manacle Cuffs",
+              "id": 13208,
+              "name": "Bleak Howler Armguards",
               "quality": "RARE"
             }
           },
@@ -22077,8 +22078,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19119,
-              "name": "Owlbeast Hide Gloves",
+              "id": 10140,
+              "name": "High Councillor's Gloves of the Sorcerer",
               "quality": "UNCOMMON"
             }
           },
@@ -22181,9 +22182,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11934,
-              "name": "Emperor's Seal of the Physician",
-              "quality": "RARE"
+              "id": 12038,
+              "name": "Lagrave's Seal",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -23170,7 +23171,7 @@
           "list": "druid/restoration",
           "title": "Restoration Druid",
           "have": 0,
-          "alt": 1,
+          "alt": 2,
           "total": 16
         }
       }
@@ -33334,6 +33335,11 @@
       "icon": "inv_boots_08",
       "quality": "UNCOMMON"
     },
+    "10140": {
+      "ilvl": 61,
+      "icon": "inv_gauntlets_06",
+      "quality": "UNCOMMON"
+    },
     "10141": {
       "ilvl": 63,
       "icon": "inv_pants_13",
@@ -33869,6 +33875,11 @@
       "icon": "inv_jewelry_ring_22",
       "quality": "RARE"
     },
+    "13208": {
+      "ilvl": 61,
+      "icon": "inv_bracer_07",
+      "quality": "RARE"
+    },
     "13209": {
       "ilvl": 61,
       "icon": "inv_misc_armorkit_18",
@@ -33992,6 +34003,11 @@
     "13944": {
       "ilvl": 62,
       "icon": "inv_chest_chain_17",
+      "quality": "RARE"
+    },
+    "13961": {
+      "ilvl": 60,
+      "icon": "inv_shoulder_24",
       "quality": "RARE"
     },
     "13963": {
@@ -36576,6 +36592,16 @@
     }
   },
   "log": [
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 19325,
+      "item": "Don Julio's Band",
+      "quality": "EPIC",
+      "slot": "FINGER_1",
+      "bis": true,
+      "at": "2026-12-17T21:43:47.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
@@ -40242,8 +40268,8 @@
         6
       ],
       "Clo Vis": [
-        14,
-        4
+        15,
+        5
       ],
       "Torcula Sinus": [
         11,
