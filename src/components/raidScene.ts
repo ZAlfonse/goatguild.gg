@@ -1,7 +1,8 @@
 // The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase,
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
 // climbs the Hyjal ridge to Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
-// with glowing eyes; a kill puts the eyes out and plants a gold banner.
+// with glowing eyes; a kill puts the eyes out and plants a gold banner. The Barrow Deeps end in Sonya
+// Darkhallow's chamber, the last of the eight Blizzard listed on Dec 16.
 
 import type { ForeverRaid } from '../data/foreverRaids';
 
@@ -118,7 +119,7 @@ const DRAGON = [
 // name Blizzard has given (`named` in foreverRaids.ts) that nobody has killed yet, so out-of-order kills
 // never leave a shape in the wrong slot. Bosses nobody has named stay placeholders. Matched on a word from
 // the name, since guides spell some of them differently. Creature types are read off the names and the
-// abilities in Blizzard's Dec 10 post and Dec 11 hotfixes, not confirmed art: fix a shape here when the real one turns out
+// abilities in Blizzard's Dec 10 post and Dec 11 and Dec 16 hotfixes, not confirmed art: fix a shape here when the real one turns out
 // different. At most 9 wide, so the banner still fits in the slot.
 const NAMED: [RegExp, string[]][] = [
   [/chillhowl/, [ // wolf, sitting, snout up
@@ -187,7 +188,7 @@ const NAMED: [RegExp, string[]][] = [
     '.XXX.XXX.',
     '.X.X.X.X.',
   ]],
-  [/battalion/, [ // a rank of spears
+  [/battalion|vaelorian/, [ // a rank of spears (Vaelorian is one of them, Dec 16)
     '..X..X..X',
     'XEXXEXXEX',
     'XXXXXXXXX',
@@ -205,6 +206,29 @@ const NAMED: [RegExp, string[]][] = [
     '.XXXXX.',
     '.XXXXX.',
     'XXXXXXX',
+  ]],
+  [/del'?lynar|songwood/, [ // a caster with a staff: Arcane Orb, Ruinic Tempest (Dec 16)
+    'X..XXX...',
+    'X.XXXXX..',
+    'X.XEXEX..',
+    'X..XXX...',
+    'XXXXXXX..',
+    'X.XXXXX..',
+    'X.XXXXXX.',
+    'X.XXXXXX.',
+    'XXXXXXXXX',
+  ]],
+  [/sonya|darkhallow/, [ // hooded, a knife in each hand: Fan of Knives (Dec 16)
+    '...XXX...',
+    '..XXXXX..',
+    '..XEXEX..',
+    '..XXXXX..',
+    'X.XXXXX.X',
+    '.XXXXXXX.',
+    '...XXX...',
+    '..XXXXX..',
+    '..XX.XX..',
+    '.XX...XX.',
   ]],
   [/kathris|haunted/, [ // ghost
     '..XXX..',
@@ -298,7 +322,7 @@ const maskFor = (name: string | null) => {
 // drips Corrupted Tears, Amethrax sits among geodes, and Chillhowl brings stalagmites and a blizzard.
 const TOTEM = { earth: '#9C5A3C', fire: '#FF7A1A', wind: '#d8e2f0', water: '#6F9BC4' };
 const ARRAX = ['X.X.X', '.EXE.', 'XXXXX', 'X.X.X'];
-type Anim = { px: Px[]; kind: 'drip' | 'pulse' | 'bob' | 'flurry' | 'rise'; delay: number; fall?: number };
+type Anim = { px: Px[]; kind: 'drip' | 'pulse' | 'bob' | 'flurry' | 'rise' | 'fan'; delay: number; fall?: number; fx?: number; fy?: number };
 function encounter(name: string, sx: number, floor: number, ceiling: number, eye: string) {
   const props: Px[] = [];
   const anim: Anim[] = [];
@@ -327,6 +351,24 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
       const y = ceiling + 1;
       anim.push({ px: [{ x: sx + dx, y, w: 1, h: 1, f: '#4f7aa0' }], kind: 'drip', delay: d, fall: floor - 5 - y });
     }
+  } else if (/ravus|darlissa/.test(n)) {
+    // Passion Nova: a ring at their feet that comes and goes, in pink
+    const NOVA = '#E8A0B4';
+    anim.push({
+      px: [
+        { x: sx, y: floor - 1, w: 2, h: 1, f: NOVA }, { x: sx + 9, y: floor - 1, w: 2, h: 1, f: NOVA },
+        { x: sx - 1, y: floor - 3, w: 1, h: 2, f: NOVA }, { x: sx + 11, y: floor - 3, w: 1, h: 2, f: NOVA },
+        { x: sx, y: floor - 5, w: 1, h: 1, f: NOVA }, { x: sx + 10, y: floor - 5, w: 1, h: 1, f: NOVA },
+      ],
+      kind: 'pulse', delay: 0.5,
+    });
+  } else if (/del'?lynar|songwood/.test(n)) {
+    // An Arcane Orb drifting off the staff, and runes for the Ruinic Tempest lighting in turn on the floor
+    const oy = floor - 13;
+    anim.push({ px: [{ x: sx + 9, y: oy, w: 2, h: 2, f: eye }, { x: sx + 10, y: oy - 1, w: 1, h: 1, f: '#6F9BC4' }], kind: 'bob', delay: 0.3 });
+    for (const [dx, d] of [[1, 0], [5, 0.9], [10, 1.8]]) {
+      anim.push({ px: [{ x: sx + dx, y: floor, w: 2, h: 1, f: eye }], kind: 'pulse', delay: d });
+    }
   } else if (/amethrax/.test(n)) {
     for (const [dx, d] of [[9, 0], [11, 1.2]]) {
       props.push({ x: sx + dx - (dx === 9 ? 0 : 1), y: floor - 2, w: dx === 9 ? 2 : 1, h: 2, f: '#2b2a52' });
@@ -334,6 +376,56 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
     }
   }
   return { props, anim };
+}
+
+// The last of the Barrow Deeps, from the Dec 16 hotfixes: Sonya Darkhallow's own chamber, past a doorway.
+// Behind her while she stands, her Avatar of Vengeance at double size; now and then a Fan of Knives; and
+// Deepening Shadows dimming the pale fires on either side.
+const AVATAR = [
+  '..XXXX..',
+  '.XXXXXX.',
+  '.XEXXEX.',
+  '.XXXXXX.',
+  'XXXXXXXX',
+  'XXXXXXXX',
+  '.XXXXXX.',
+  '.XXXXXX.',
+  'XXXXXXXX',
+  'XXXXXXXX',
+];
+const CHAMBER_W = 34;
+function chamber(cx: number, floor: number, eye: string) {
+  const scenery: Px[] = [
+    // a vaulted ceiling, stepping up to the middle, and a doorway post on the way in
+    { x: cx, y: 0, w: CHAMBER_W, h: 6, f: C.hill },
+    { x: cx, y: 0, w: 4, h: 18, f: C.hill }, { x: cx + CHAMBER_W - 4, y: 0, w: 4, h: 18, f: C.hill },
+    { x: cx + 4, y: 0, w: 4, h: 12, f: C.hill }, { x: cx + CHAMBER_W - 8, y: 0, w: 4, h: 12, f: C.hill },
+    { x: cx + 8, y: 0, w: 4, h: 9, f: C.hill }, { x: cx + CHAMBER_W - 12, y: 0, w: 4, h: 9, f: C.hill },
+    { x: cx - 1, y: 0, w: 2, h: floor - 17, f: C.tread },
+    // two braziers by the walls
+    { x: cx + 5, y: floor - 4, w: 1, h: 4, f: C.tread }, { x: cx + 4, y: floor - 5, w: 3, h: 1, f: C.treadHi },
+    { x: cx + CHAMBER_W - 6, y: floor - 4, w: 1, h: 4, f: C.tread }, { x: cx + CHAMBER_W - 7, y: floor - 5, w: 3, h: 1, f: C.treadHi },
+  ];
+  const flames: Anim[] = [cx + 5, cx + CHAMBER_W - 6].map((x, k) => ({
+    px: [{ x, y: floor - 7, w: 1, h: 2, f: eye }, { x: x - 1, y: floor - 6, w: 3, h: 1, f: '#6F9BC4' }],
+    kind: 'pulse', delay: k * 1.3,
+  }));
+  return { scenery, flames };
+}
+function sonya(left: number, floor: number) {
+  const avatar = sprite(AVATAR, left - 4, floor, false, '#6F9BC4', '#0e1229', 2); // centred over her
+  // Knives out from her hands, fanned
+  const hx = left + 4;
+  const hy = floor - 6;
+  const knives: Anim[] = [[-14, -4], [-12, 2], [-6, -9], [6, -9], [12, 2], [14, -4]].map(([fx, fy]) => ({
+    px: [{ x: hx, y: hy, w: 1, h: 1, f: '#c9ccd6' }], kind: 'fan', delay: 0, fx, fy,
+  }));
+  return {
+    behind: avatar.body,
+    avatarEyes: { px: avatar.eyes, kind: 'pulse', delay: 1.1 } as Anim,
+    blades: [{ x: left, y: floor - 6, w: 1, h: 1, f: '#9aa3c7' }, { x: left + 8, y: floor - 6, w: 1, h: 1, f: '#9aa3c7' }],
+    knives,
+  };
 }
 
 // Hyjal Summit, from the Dec 10 post and the Dec 11 hotfixes: what each named boss brings while it's
@@ -563,11 +655,13 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const doorway: HerdSpot = { x: x0 - 22, floor: GATE_FLOOR }; // inside the gate's arch
 
   if (raid.key === 'barrow-deeps') {
-    // A cavern, sloping down, under a ceiling of stalactites that drops the deeper it goes
+    // A cavern, sloping down, under a ceiling of stalactites that drops the deeper it goes. The last boss
+    // has a chamber of her own past a doorway, a step lower.
     const n = raid.totalBosses;
-    const W = 6 + n * SLOT + 4;
+    const cx = x0 + 6 + (n - 1) * SLOT; // the chamber's left edge
+    const W = 6 + (n - 1) * SLOT + CHAMBER_W + 4;
     back.push({ x: x0, y: 0, w: W, h: VH, f: C.cave });
-    for (let k = 0; k < W; k += 2) {
+    for (let k = 0; k < cx - x0; k += 2) {
       const base = 8 + Math.floor((k / W) * 6);
       const drip = (k * 7 + 3) % 5;
       scenery.push({ x: x0 + k, y: 0, w: 2, h: base + (drip > 2 ? drip - 1 : 0), f: C.hill });
@@ -575,12 +669,30 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     scenery.push(...ground(x0, 6, GATE_FLOOR, VH));
     let f = GATE_FLOOR;
     for (let i = 0; i < n; i++) {
+      const last = i === n - 1;
       const sx = x0 + 6 + i * SLOT;
-      f = GATE_FLOOR + Math.round(1.5 * (i + 1));
+      f = GATE_FLOOR + Math.round(1.5 * (i + 1)) + (last ? 1 : 0);
       slotX.push(sx);
       floors.push(f);
+      const name = slotName(raid, i);
+      const mask = maskFor(name) ?? SPRITES[i % SPRITES.length];
+      if (last) {
+        const room = chamber(cx, f, EYE[raid.key]);
+        scenery.push(...ground(cx, CHAMBER_W, f, VH), ...room.scenery);
+        const left = cx + 12;
+        const her = name && /sonya|darkhallow/i.test(name) && i >= raid.bosses.length ? sonya(left, f) : null;
+        addBoss(i, mask, left, f, cx + 22);
+        const b = bosses.at(-1)!;
+        b.hit = { x: cx, y: 18, w: CHAMBER_W, h: f - 18, f: 'transparent' };
+        b.label = { x: b.label!.x, y: f + 7 };
+        b.anim.push(...room.flames);
+        if (her) {
+          b.props.push(...her.behind, ...her.blades);
+          b.anim.push(her.avatarEyes, ...her.knives);
+        }
+        continue;
+      }
       scenery.push(...ground(sx, SLOT, f, VH));
-      const mask = maskFor(slotName(raid, i)) ?? SPRITES[i % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
       const b = bosses.at(-1)!;
       if (b.name && !b.dead) {
@@ -591,7 +703,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       }
     }
     scenery.push(...ground(x0 + W - 4, 4, f, VH));
-    herd = herdBefore(doorway, { x: slotX[n - 1], floor: f });
+    herd = herdBefore(doorway, { x: cx + 2, floor: f });
     VW = x0 + W;
   } else if (raid.key === 'hyjal-summit') {
     // An open ridge in the snow, climbing to the World Tree
