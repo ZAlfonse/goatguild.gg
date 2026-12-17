@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T18:17:21.156Z",
+  "updatedAt": "2026-12-17T19:17:21.206Z",
   "maxLevel": 60,
   "members": [
     {
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-17T17:15:00.000Z",
+      "lastLogin": "2026-12-17T18:54:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-17T14:40:35.000Z",
+      "lastLogin": "2026-12-17T19:03:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-17T01:31:15.000Z",
+      "lastLogin": "2026-12-17T19:00:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -600,6 +600,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-17T19:03:31.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 22272,
+        "name": "Forest's Embrace",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 13,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T19:03:31.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 272407,
+        "name": "Blessed Band of Light",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 13,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-17T17:17:25.722Z",
@@ -2977,43 +3007,6 @@
       "bis": {
         "have": 10,
         "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T05:40:04.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 226774,
-        "name": "Feralheart Galoshes",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 5,
-        "total": 8
-      },
-      "bis": {
-        "have": 10,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T04:35:30.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 272408,
-        "name": "Cutthroat's Signet",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 17,
         "gold": true
       }
     }
