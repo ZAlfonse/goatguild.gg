@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T06:17:26.692Z",
+  "updatedAt": "2026-12-17T07:17:25.746Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -19846,14 +19846,14 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-16T18:57:56.407Z",
+      "checkedAt": "2026-12-17T07:17:25.746Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 8,
+            "Elemental Combat": 9,
             "Enhancement": 34,
             "Restoration": 5
           }
@@ -19876,17 +19876,18 @@
         },
         {
           "slot": "NECK",
-          "id": 19159,
-          "name": "Woven Ivy Necklace",
+          "id": 11933,
+          "name": "Imperial Jewel",
           "quality": "RARE",
           "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
-          "id": 9389,
-          "name": "Revelosh's Spaulders of the Bandit",
+          "id": 277117,
+          "name": "Savage Gladiator Shoulders",
           "quality": "RARE",
-          "inv": "SHOULDER"
+          "inv": "SHOULDER",
+          "setId": 1
         },
         {
           "slot": "SHIRT",
@@ -19897,9 +19898,9 @@
         },
         {
           "slot": "CHEST",
-          "id": 9650,
-          "name": "Honorguard Chestpiece",
-          "quality": "UNCOMMON",
+          "id": 11926,
+          "name": "Deathdealer Breastplate",
+          "quality": "RARE",
           "inv": "CHEST"
         },
         {
@@ -19920,11 +19921,10 @@
         },
         {
           "slot": "FEET",
-          "id": 9398,
-          "name": "Worn Running Boots",
+          "id": 270120,
+          "name": "Boots of Requite",
           "quality": "RARE",
-          "inv": "FEET",
-          "enchant": "Mithril Spurs"
+          "inv": "FEET"
         },
         {
           "slot": "WRIST",
@@ -20051,6 +20051,62 @@
               "text": "Taking damage while at or below 20% health grants you a shield, absorbing 480 damage for 10 sec. This effect can only trigger once every 4 min."
             }
           ]
+        },
+        {
+          "id": 1,
+          "name": "The Gladiator",
+          "equipped": 1,
+          "total": 6,
+          "pieces": [
+            {
+              "id": 11729,
+              "name": "Savage Gladiator Helm",
+              "equipped": false
+            },
+            {
+              "id": 11726,
+              "name": "Savage Gladiator Chain",
+              "equipped": false
+            },
+            {
+              "id": 11728,
+              "name": "Savage Gladiator Leggings",
+              "equipped": false
+            },
+            {
+              "id": 11731,
+              "name": "Savage Gladiator Greaves",
+              "equipped": false
+            },
+            {
+              "id": 11730,
+              "name": "Savage Gladiator Grips",
+              "equipped": false
+            },
+            {
+              "id": 277117,
+              "name": "Savage Gladiator Shoulders",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Reduces the hit chance of Fear effects against you by 8%."
+            },
+            {
+              "count": 3,
+              "text": "+20 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "Chance on hit to gain 5% attack speed for 10 sec. Attacks while no allies are within 20 yds are 2 times as likely to activate this effect."
+            },
+            {
+              "count": 5,
+              "text": "Improves your chance to get a critical strike by 1.0%."
+            }
+          ]
         }
       ],
       "bis": {
@@ -20059,7 +20115,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-12",
         "have": 0,
-        "alt": 0,
+        "alt": 1,
         "total": 16,
         "slots": [
           {
@@ -20105,8 +20161,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19159,
-              "name": "Woven Ivy Necklace",
+              "id": 11933,
+              "name": "Imperial Jewel",
               "quality": "RARE"
             }
           },
@@ -20129,10 +20185,10 @@
                 "source": "Tailoring"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 9389,
-              "name": "Revelosh's Spaulders of the Bandit",
+              "id": 277117,
+              "name": "Savage Gladiator Shoulders",
               "quality": "RARE"
             }
           },
@@ -20183,9 +20239,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 9650,
-              "name": "Honorguard Chestpiece",
-              "quality": "UNCOMMON"
+              "id": 11926,
+              "name": "Deathdealer Breastplate",
+              "quality": "RARE"
             }
           },
           {
@@ -20309,8 +20365,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 9398,
-              "name": "Worn Running Boots",
+              "id": 270120,
+              "name": "Boots of Requite",
               "quality": "RARE"
             }
           },
@@ -20563,7 +20619,8 @@
                 "bis": false,
                 "source": "Grizzle",
                 "icon": "inv_shoulder_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 14503,
@@ -32918,6 +32975,11 @@
       "icon": "inv_helmet_41",
       "quality": "RARE"
     },
+    "11926": {
+      "ilvl": 57,
+      "icon": "inv_chest_chain_07",
+      "quality": "RARE"
+    },
     "11929": {
       "ilvl": 57,
       "icon": "inv_pants_11",
@@ -32926,6 +32988,11 @@
     "11932": {
       "ilvl": 59,
       "icon": "inv_staff_30",
+      "quality": "RARE"
+    },
+    "11933": {
+      "ilvl": 60,
+      "icon": "inv_misc_gem_sapphire_01",
       "quality": "RARE"
     },
     "11934": {
@@ -34978,6 +35045,11 @@
       "icon": "inv_helmet_13",
       "quality": "RARE"
     },
+    "270120": {
+      "ilvl": 55,
+      "icon": "inv_boots_plate_07",
+      "quality": "RARE"
+    },
     "270123": {
       "ilvl": 55,
       "icon": "inv_helmet_46",
@@ -35341,6 +35413,11 @@
     "276754": {
       "ilvl": 55,
       "icon": "inv_shield_13",
+      "quality": "RARE"
+    },
+    "277117": {
+      "ilvl": 57,
+      "icon": "inv_shoulder_02",
       "quality": "RARE"
     },
     "277221": {
@@ -35845,6 +35922,17 @@
     }
   },
   "log": [
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 277117,
+      "item": "Savage Gladiator Shoulders",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "The Gladiator",
+      "listed": true,
+      "at": "2026-12-17T06:37:52.000Z"
+    },
     {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
@@ -39516,7 +39604,7 @@
         0
       ],
       "Turb Low": [
-        0,
+        1,
         0
       ],
       "Alder Stormhide": [
