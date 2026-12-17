@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:17:22.547Z",
+  "updatedAt": "2026-12-17T17:17:25.722Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -1182,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-17T05:17:21.352Z",
+      "checkedAt": "2026-12-17T17:17:25.722Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -15928,7 +15928,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-17T14:17:29.181Z",
+      "checkedAt": "2026-12-17T17:17:25.722Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16063,8 +16063,7 @@
           "id": 19022,
           "name": "Nat Pagle's Extreme Angler FC-5000",
           "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -21104,7 +21103,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-17T04:17:22.608Z",
+      "checkedAt": "2026-12-17T17:17:25.722Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -25916,7 +25915,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-17T03:17:17.786Z",
+      "checkedAt": "2026-12-17T17:17:25.722Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -26017,15 +26016,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280071,
-          "name": "Flamebreak Talisman",
+          "id": 280074,
+          "name": "Scalding Flamehoof",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 280060,
-          "name": "Lucky Shovelnose Tuft",
+          "id": 19992,
+          "name": "Devilsaur Tooth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -26201,7 +26200,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
         "updated": "2026-12-13",
         "have": 0,
-        "alt": 2,
+        "alt": 1,
         "total": 16,
         "slots": [
           {
@@ -26535,10 +26534,10 @@
                 "source": "Blackmaw Behemoth"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 280071,
-              "name": "Flamebreak Talisman",
+              "id": 280074,
+              "name": "Scalding Flamehoof",
               "quality": "RARE"
             }
           },
@@ -26563,8 +26562,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280060,
-              "name": "Lucky Shovelnose Tuft",
+              "id": 19992,
+              "name": "Devilsaur Tooth",
               "quality": "RARE"
             }
           },
@@ -27429,8 +27428,7 @@
                 "bis": false,
                 "source": "Unbound Spirit (Blackmaw Hold)",
                 "icon": "inv_misc_qirajicrystal_02",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 280065,
@@ -27648,7 +27646,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-17T16:17:22.547Z",
+      "checkedAt": "2026-12-17T17:17:25.722Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -27784,7 +27782,8 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -34166,6 +34165,11 @@
       "icon": "inv_misc_eye_01",
       "quality": "RARE"
     },
+    "19992": {
+      "ilvl": 52,
+      "icon": "inv_misc_bone_07",
+      "quality": "RARE"
+    },
     "20037": {
       "ilvl": 52,
       "icon": "inv_misc_gem_topaz_01",
@@ -39616,7 +39620,7 @@
         0
       ],
       "Mobak Mohunt": [
-        2,
+        1,
         0
       ],
       "Gar Jon": [
