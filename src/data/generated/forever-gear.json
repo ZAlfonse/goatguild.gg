@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:17:21.352Z",
+  "updatedAt": "2026-12-17T06:17:26.692Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -22470,7 +22470,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-17T03:17:17.786Z",
+      "checkedAt": "2026-12-17T06:17:26.692Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -22493,10 +22493,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 11124,
-          "name": "Helm of Exile",
+          "id": 16667,
+          "name": "Coif of Elements",
           "quality": "RARE",
-          "inv": "HEAD"
+          "inv": "HEAD",
+          "setId": 187
         },
         {
           "slot": "NECK",
@@ -22588,8 +22589,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 20503,
-          "name": "Enamored Water Spirit",
+          "id": 19812,
+          "name": "Rune of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -22626,7 +22627,7 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 1,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -22647,7 +22648,7 @@
             {
               "id": 16667,
               "name": "Coif of Elements",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16672,
@@ -22724,8 +22725,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11124,
-              "name": "Helm of Exile",
+              "id": 16667,
+              "name": "Coif of Elements",
               "quality": "RARE"
             }
           },
@@ -23062,8 +23063,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 20503,
-              "name": "Enamored Water Spirit",
+              "id": 19812,
+              "name": "Rune of the Dawn",
               "quality": "RARE"
             }
           },
@@ -33492,6 +33493,11 @@
       "icon": "inv_jewelry_ring_19",
       "quality": "RARE"
     },
+    "16667": {
+      "ilvl": 62,
+      "icon": "inv_helmet_04",
+      "quality": "RARE"
+    },
     "16673": {
       "ilvl": 58,
       "icon": "inv_belt_16",
@@ -35839,6 +35845,16 @@
     }
   },
   "log": [
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 16667,
+      "item": "Coif of Elements",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "set": "The Elements",
+      "at": "2026-12-17T05:56:11.000Z"
+    },
     {
       "name": "Krazykiller Forever",
       "classId": 1,
