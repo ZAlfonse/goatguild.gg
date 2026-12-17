@@ -51,7 +51,14 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
     key: 'barrow-deeps', name: 'Barrow Deeps', size: 10, totalBosses: 8,
     roster: ['Chillhowl', 'Elder Tangleclaw', 'Khalith the Dreadspinner', 'Well of Sorrow', 'Amethrax',
       "Del'lynar Songwood", 'Ravus and Darlissa', 'Sonya Darkhallow'],
-    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow'],
+    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow', "Del'lynar Songwood"],
+    // Del'lynar Songwood came out of the Dec 15 hotfixes (a fix for the encounter not ending), with no word
+    // on what it is.
+    alsoNamedIn: [{
+      label: 'Blizzard: WoW: Forever hotfixes, Dec 15',
+      short: 'Dec 15 hotfixes',
+      url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26',
+    }],
   },
   {
     key: 'hyjal-summit', name: 'Hyjal Summit', size: 20, totalBosses: 13,
@@ -59,17 +66,31 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
       'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
       'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
     named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Elder Minderel', 'Ancient of Decay', 'Gharalis',
-      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong'],
+      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong', 'Kathris the Haunted'],
     // Vaelorian and Sylvestris Dusksong came out of the item examples in Blizzard's Dec 12 post, with no
-    // word on what they are or where they stand.
+    // word on what they are or where they stand. Kathris the Haunted came out of the Dec 15 hotfixes, which
+    // cut the health of its Fragmented Souls.
     alsoNamedIn: [{
       label: 'Blizzard: raid items update, Dec 12',
       short: 'Dec 12 raid items update',
       url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823',
+    }, {
+      label: 'Blizzard: WoW: Forever hotfixes, Dec 15',
+      short: 'Dec 15 hotfixes',
+      url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26',
     }],
   },
   { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'] },
 ];
+
+// Blizzard's Dec 16 post mentions a "recently discovered" Umbrinoth, an optional challenge it won't tune down,
+// without saying which raid he is in. The scene keeps him in the dark of the gate's arch until it does.
+export const OPTIONAL_BOSS = {
+  name: 'Umbrinoth',
+  label: 'Blizzard: additional raid adjustments, Dec 16',
+  short: 'Dec 16 raid adjustments',
+  url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302',
+};
 
 interface RaidsFile {
   updatedAt: string;

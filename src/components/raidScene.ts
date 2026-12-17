@@ -339,8 +339,9 @@ function encounter(name: string, sx: number, floor: number, ceiling: number, eye
 // Hyjal Summit, from the Dec 10 post and the Dec 11 hotfixes: what each named boss brings while it's
 // standing. Bandalar's Treants, the Battalion's Phasic Rend (one of them half out of time), the Mist-Forgotten
 // Horrors around Old Gloomlurker, Moonfire on Elder Minderel with Ala'ro beside him, the Ancient of Decay's
-// Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, and The Wild King's Dreamfall. No
-// shapes for Ala'ro or the Horrors beyond their eyes: nobody has said what they look like.
+// Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, and The Wild King's Dreamfall. From the
+// Dec 15 hotfixes, the Fragmented Souls that drift around Kathris the Haunted. No shapes for Ala'ro, the
+// Horrors, or the Souls beyond a glint: nobody has said what they look like.
 // Out here there's no ceiling; `top` is the top of the boss's own sprite.
 const MOON = '#FFE7A8';
 const SAPLING = ['X.X', '.X.', 'XEX', '.X.', 'X.X'];
@@ -398,6 +399,15 @@ function hyjalEncounter(name: string, sx: number, floor: number, top: number, ey
       ],
       kind: 'bob', delay: 1,
     });
+  } else if (/kathris|haunted/.test(n)) {
+    // Broken-off pieces of a soul, each a different shape, drifting out of step with each other
+    const SHARD = '#8f9cc4';
+    const pieces: [Px[], number][] = [
+      [[{ x: sx + 9, y: floor - 9, w: 2, h: 1, f: SHARD }, { x: sx + 10, y: floor - 8, w: 1, h: 1, f: eye }], 0],
+      [[{ x: sx + 11, y: floor - 5, w: 1, h: 2, f: SHARD }, { x: sx + 10, y: floor - 4, w: 1, h: 1, f: SHARD }], 1.4],
+      [[{ x: sx, y: Math.max(0, top - 3), w: 1, h: 1, f: SHARD }, { x: sx + 1, y: Math.max(0, top - 4), w: 1, h: 1, f: eye }], 2.6],
+    ];
+    for (const [px, d] of pieces) anim.push({ px, kind: 'bob', delay: d });
   } else if (/wild king/.test(n)) {
     for (const [dx, d] of [[0, 0], [3, 1.1], [7, 2.0], [10, 0.6], [5, 2.9]]) {
       anim.push({ px: [{ x: sx + dx, y: Math.max(0, top - 8), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });
