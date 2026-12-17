@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_16: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27' };
 const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
 const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24' };
@@ -207,6 +208,16 @@ export const tomes: Tome[] = [
 
   // ---- All raids ----
   {
+    id: 'raid-in-dreams-tirion',
+    shelf: 'raids',
+    title: "Turn in \"In Dreams\" in Eastern Plaguelands when Tirion has wandered off",
+    text: "Since Dec 16 the quest can be handed to Tirion in Eastern Plaguelands if he isn't in Western Plaguelands. Taelan now despawns as soon as a group finishes and Tirion about a minute later, so arriving behind another group means waiting a minute, not resetting the evening. Its rewards (Mark of Fordring, Fordring's Seal, Shroud of the Exile) sit on several of Wowhead's pre-raid lists.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_16],
+    dated: '2026-12-16',
+    added: '2026-12-17',
+  },
+  {
     id: 'raid-power-infusion-self',
     shelf: 'raids',
     title: 'Give Power Infusion to a caster and shield through the window',
@@ -302,15 +313,25 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-trash-cc',
+    shelf: 'barrow-deeps',
+    title: 'Tank Crystal Revenants and Felhounds instead of crowd-controlling them',
+    text: 'Since Dec 16, Crystal Revenants are immune to crowd control, and Hungering Felhounds can no longer be Subjugated or Feared. Warlocks can still Subjugate a Legashi Satyr, which now hits softer while it works for you.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_16],
+    dated: '2026-12-16',
+    added: '2026-12-17',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",
-    text: "Each totem gets worse the longer it stands: the fire totem's raid-wide Flame Nova grows 20% per cast for up to a minute, and the earth totem adds an Earthen Rumbler every 5 seconds after the first four. Breaking the wind totem resets his stacking attack speed, and his Chain Lightning jumps to up to five players, so nobody stands together. Since Dec 10 all four totems have 20% less health, so the swap costs less than it did on opening night.",
+    text: "Each totem gets worse the longer it stands: the fire totem's raid-wide Flame Nova grows 20% per cast for up to a minute, and the earth totem adds an Earthen Rumbler every 5 seconds after the first four. Breaking the wind totem resets his stacking attack speed, and his Chain Lightning jumps to up to five players, so nobody stands together. The totems lost 20% of their health on Dec 10 and another 20% on Dec 16, so the swap costs well under what it did on opening night.",
     standing: 'datamined',
-    sources: [{ label: 'Umbral Market: Elder Tangleclaw (client build 1.60.1)', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/elder-tangleclaw' }, RAID_ADJ_DEC_10],
+    sources: [{ label: 'Umbral Market: Elder Tangleclaw (client build 1.60.1)', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/elder-tangleclaw' }, RAID_ADJ_DEC_10, HOTFIXES_DEC_16],
     dated: '2026-12-10',
     added: '2026-12-10',
-    checked: '2026-12-11',
+    checked: '2026-12-17',
   },
   {
     id: 'bd-entrances',
@@ -335,6 +356,16 @@ export const tomes: Tome[] = [
 
   // ---- Hyjal Summit ----
   {
+    id: 'hs-council-starsong-los',
+    shelf: 'hyjal-summit',
+    title: 'Stop hiding from Lady Starsong on the Council of Thorns',
+    text: "Since Dec 16, breaking line of sight no longer dodges her Astral Influence, Starsurge, or Arcane Wrath, so a pillar plan only costs uptime now. Heal through them instead. Hurricane ticks every 3 seconds and slows half as much, and Mass Insect Swarm takes 5 targets (was 10).",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_16],
+    dated: '2026-12-16',
+    added: '2026-12-17',
+  },
+  {
     id: 'hs-wild-king',
     shelf: 'hyjal-summit',
     title: 'Bring fear immunity and big heals for The Wild King',
@@ -348,12 +379,12 @@ export const tomes: Tome[] = [
     id: 'hs-anara',
     shelf: 'hyjal-summit',
     title: 'Spread out for Anara Chillwind',
-    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you. Lunar Mark took six players on opening night, five after Dec 11, and four since Dec 15, on a longer cooldown and for less damage. Plan four spread spots, not six. Starfall and Singularity can be resisted since Dec 11.',
+    text: 'Umbral Mark leaves a black hole wherever it comes off, and Singularity opens a gravity well for 15 seconds that kills anyone pulled in. Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it. Since Dec 16, Lunar Mark takes three players (six on opening night), and Lunar and Umbral Expulsion reach 10 yards instead of 20, so three marked players a little over 10 yards apart is enough: no need to send them to the walls.',
     standing: 'datamined',
-    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11, HOTFIXES_DEC_15],
-    dated: '2026-12-15',
+    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11, HOTFIXES_DEC_15, HOTFIXES_DEC_16],
+    dated: '2026-12-16',
     added: SEEDED,
-    checked: '2026-12-16',
+    checked: '2026-12-17',
   },
   {
     id: 'hs-windows',

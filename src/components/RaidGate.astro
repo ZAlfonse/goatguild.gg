@@ -293,7 +293,7 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                   {b.body.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
                   {b.eyes.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} class={b.frontier ? 'raid-loom' : 'raid-eye'} style={`animation-delay: ${b.delay}s`} />)}
                   {b.anim.map(a => (
-                    <g class={`raid-${a.kind}`} style={`animation-delay: ${a.delay}s${a.fall ? `; --fall: ${a.fall}px` : ''}`}>
+                    <g class={`raid-${a.kind}`} style={`animation-delay: ${a.delay}s${a.fall ? `; --fall: ${a.fall}px` : ''}${a.to ? `; --tx: ${a.to[0]}px; --ty: ${a.to[1]}px` : ''}`}>
                       {a.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
                     </g>
                   ))}
@@ -361,10 +361,12 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               ))}
           </ol>
           <p class="text-[11px] text-gray-500">
-              {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
+              {raid.named.length >= raid.totalBosses ? `All ${raid.totalBosses}` : `${raid.named.length} of ${raid.totalBosses}`} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
                 <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
               ))}.
-              Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.
+              Kills come first, in the order the herd got them. The rest follow {raid.key === 'barrow-deeps'
+                ? 'the order Blizzard\'s posts have used every time, which is probably the way in. Sonya Darkhallow keeps the room at the bottom.'
+                : 'the order of the latest post, which may not be the way in.'}
             </p>
           <p class="text-[11px] text-gray-500 mt-1">
               The <a href={OPTIONAL_BOSS.url} target="_blank" rel="noopener noreferrer" class="link">{OPTIONAL_BOSS.short}</a> also mention {OPTIONAL_BOSS.name}, an optional fight left out of the cuts. Which raid, they don't say. He waits in the arch for now.
@@ -632,6 +634,19 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
     20% { opacity: 0.9; }
     100% { opacity: 0; transform: translate(1px, -9px); }
   }
+  /* Sonya Darkhallow: her Avatar of Vengeance's eyes come and go; Fan of Knives goes out from both hands. */
+  .raid-breathe { animation: raid-breathe 5s ease-in-out infinite alternate; }
+  @keyframes raid-breathe {
+    from { opacity: 0.15; }
+    to { opacity: 0.85; }
+  }
+  .raid-throw { opacity: 0; animation: raid-throw 4.4s steps(6, end) infinite; }
+  @keyframes raid-throw {
+    0%, 70% { opacity: 0; transform: translate(0, 0); }
+    72% { opacity: 1; transform: translate(0, 0); }
+    92% { opacity: 1; transform: translate(var(--tx), var(--ty)); }
+    93%, 100% { opacity: 0; transform: translate(var(--tx), var(--ty)); }
+  }
   /* Umbrinoth, raid unknown: a pair of eyes in the gate's arch that opens now and then. */
   .raid-lurk { opacity: 0; animation: raid-lurk 13s steps(1, end) infinite; animation-delay: 4s; }
   @keyframes raid-lurk {
@@ -649,6 +664,8 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
     .raid-drip { animation: none; opacity: 1; }
     .raid-flurry, .raid-rise { animation: none; opacity: 0.6; }
     .raid-lurk { animation: none; opacity: 0.5; }
+    .raid-breathe { animation: none; opacity: 0.5; }
+    .raid-throw { animation: none; opacity: 0; }
     .raid-ember { animation: none; opacity: 0; }
   }
 </style>

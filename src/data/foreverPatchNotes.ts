@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27';
 const RAID_ADJ_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302';
 const HOTFIXES_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26';
 const HOTFIXES_DEC_14 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25';
@@ -34,6 +35,26 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    // Posted the evening of Dec 16 PST. The tuning promised in the Dec 16 raid adjustments, boss by boss.
+    id: 'hotfix-dec-16',
+    title: 'Hotfixes, December 16',
+    date: '2026-12-16',
+    url: HOTFIXES_DEC_16,
+    all: [
+      { kind: 'nerf', text: 'Barrow Deeps and Hyjal Summit: trash has 15% less health and deals 10% less melee damage. Every boss in both raids has less health or damage, Onyxia has 33% less health, and her guards and whelps 30% less.' },
+      { kind: 'change', text: 'Barrow Deeps: Crystal Revenants are immune to crowd control. Hungering Felhounds can no longer be Subjugated or Feared, and Legashi Satyrs hit softer while Subjugated.' },
+      { kind: 'change', text: "Hyjal Summit: Lady Starsong's Astral Influence, Starsurge, and Arcane Wrath on the Council of Thorns can no longer be avoided by breaking line of sight. Nythus's Crushing Brambles can no longer be stunned. Tracker Stillwind no longer Thrashes or casts Biting Chill." },
+      { kind: 'nerf', text: 'Hyjal Summit: Anara Chillwind\'s Lunar Mark hits 3 targets, and Lunar and Umbral Expulsion reach 10 yards (was 20).' },
+      { kind: 'change', text: 'Hyjal Berries drop from Hyjal Bears and the local Deadwood Furbolgs. Snowballs no longer trigger other effects, except holiday cheer.' },
+      { kind: 'fix', text: '"In Dreams" (Western Plaguelands): Taelan despawns as soon as it ends, Tirion about a minute after, and the quest can be turned in to Tirion in Eastern Plaguelands if he is missing.' },
+    ],
+    classes: {
+      warrior: [
+        { kind: 'fix', spec: 'Fury', text: 'Enrage now grants the right damage bonus when the Warrior is critically hit.' },
+      ],
+    },
+  },
   {
     // Posted the evening of Dec 15 PST, for the next day.
     id: 'raid-adj-dec-16',

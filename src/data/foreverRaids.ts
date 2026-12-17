@@ -1,5 +1,5 @@
 // WoW: Forever raids. Sizes and boss counts are from Blizzard's Dec 3 article. Boss names come from
-// Blizzard's Dec 10 raid adjustments (`named`) and from kills (generated/forever-raids.json, written by
+// Blizzard's posts, Dec 10 to Dec 16 (`named`) and from kills (generated/forever-raids.json, written by
 // scripts/update-site-data.mjs).
 
 export const RAIDS_OPEN = '2026-12-09T23:00:00Z'; // Dec 9, 3:00 pm PST
@@ -51,13 +51,20 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
     key: 'barrow-deeps', name: 'Barrow Deeps', size: 10, totalBosses: 8,
     roster: ['Chillhowl', 'Elder Tangleclaw', 'Khalith the Dreadspinner', 'Well of Sorrow', 'Amethrax',
       "Del'lynar Songwood", 'Ravus and Darlissa', 'Sonya Darkhallow'],
-    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow', "Del'lynar Songwood"],
-    // Del'lynar Songwood came out of the Dec 15 hotfixes (a fix for the encounter not ending), with no word
-    // on what it is.
+    named: ['Chillhowl', 'Khalith the Dreadspinner', 'Amethrax', 'Elder Tangleclaw', 'Well of Sorrow', "Del'lynar Songwood",
+      'Ravus and Darlissa', 'Sonya Darkhallow'],
+    // Del'lynar Songwood came out of the Dec 15 hotfixes (a fix for the encounter not ending). The Dec 16
+    // hotfixes tune all eight, adding Ravus and Darlissa and Sonya Darkhallow, in the same order as the
+    // Dec 10 and Dec 15 posts. Three posts agreeing is the best evidence of the way in so far, so the
+    // scene treats the last name as the last boss.
     alsoNamedIn: [{
       label: 'Blizzard: WoW: Forever hotfixes, Dec 15',
       short: 'Dec 15 hotfixes',
       url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26',
+    }, {
+      label: 'Blizzard: WoW: Forever hotfixes, Dec 16',
+      short: 'Dec 16 hotfixes',
+      url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27',
     }],
   },
   {
@@ -65,11 +72,13 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
     roster: ['Bandalar', 'Ancient of Decay', 'Time-Lost Battalion', 'Sylvestris Dusksong', 'Old Gloomlurker',
       'Gharalis the Abyssal', 'Kathris the Haunted', 'Anara Chillwind', 'Elder Minderel', 'Tracker Stillwind',
       'Council of Thorns', 'Nythus the Dreambound', 'The Wild King'],
-    named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Elder Minderel', 'Ancient of Decay', 'Gharalis',
-      'Anara Chillwind', 'The Wild King', 'Vaelorian', 'Sylvestris Dusksong', 'Kathris the Haunted'],
-    // Vaelorian and Sylvestris Dusksong came out of the item examples in Blizzard's Dec 12 post, with no
-    // word on what they are or where they stand. Kathris the Haunted came out of the Dec 15 hotfixes, which
-    // cut the health of its Fragmented Souls.
+    named: ['Bandalar', 'Time-Lost Battalion', 'Old Gloomlurker', 'Kathris the Haunted', 'Elder Minderel',
+      'Council of Thorns', 'Ancient of Decay', 'Sylvestris Dusksong', 'Gharalis', 'Anara Chillwind', 'Tracker Stillwind',
+      'Nythus', 'The Wild King'],
+    // Sylvestris Dusksong came out of the item examples in Blizzard's Dec 12 post, Kathris the Haunted out of
+    // the Dec 15 hotfixes. The Dec 16 hotfixes tune all thirteen and add the Council of Thorns, Tracker
+    // Stillwind, and Nythus; `named` follows that post's order. Vaelorian, named on Dec 12, turned out to be
+    // one of the Time-Lost Battalion, with Basaltus and Astraea.
     alsoNamedIn: [{
       label: 'Blizzard: raid items update, Dec 12',
       short: 'Dec 12 raid items update',
@@ -78,6 +87,10 @@ const RAIDS: Omit<ForeverRaid, 'bosses'>[] = [
       label: 'Blizzard: WoW: Forever hotfixes, Dec 15',
       short: 'Dec 15 hotfixes',
       url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26',
+    }, {
+      label: 'Blizzard: WoW: Forever hotfixes, Dec 16',
+      short: 'Dec 16 hotfixes',
+      url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27',
     }],
   },
   { key: 'onyxias-lair', name: "Onyxia's Lair", size: 40, totalBosses: 1, roster: ['Onyxia'], named: ['Onyxia'] },
