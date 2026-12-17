@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:17:22.561Z",
+  "updatedAt": "2026-12-17T02:17:22.786Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T00:57:23.271Z",
@@ -1184,7 +1184,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-17T00:17:20.898Z",
+      "checkedAt": "2026-12-17T02:17:22.786Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1274,11 +1274,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 287010,
-          "name": "Outrider's Gloves",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Stamina +3 and Armor +24"
+          "setId": 143,
+          "enchant": "Agility +7"
         },
         {
           "slot": "FINGER_1",
@@ -1429,7 +1430,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 2,
           "pieces": [
             {
@@ -1440,7 +1441,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -1456,7 +1457,7 @@
         "title": "Survival Hunter (Full Melee)",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-13",
-        "have": 5,
+        "have": 6,
         "alt": 3,
         "total": 16,
         "slots": [
@@ -1635,10 +1636,10 @@
                 "source": "Illyanna Ravenoak (Dire Maul)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 287010,
-              "name": "Outrider's Gloves",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -2270,7 +2271,8 @@
                 "bis": true,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13963,
@@ -2858,13 +2860,13 @@
           "list": "hunter/survival/melee-weaving",
           "title": "Survival Hunter (Melee Weaving)",
           "have": 3,
-          "alt": 5,
+          "alt": 6,
           "total": 16
         }
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-15T23:17:19.273Z",
+      "checkedAt": "2026-12-17T02:17:22.786Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -2984,8 +2986,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 18466,
+          "name": "Royal Seal of Eldre'Thalas",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -3120,7 +3122,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
         "have": 4,
-        "alt": 9,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -3463,9 +3465,9 @@
           },
           {
             "label": "Trinket",
-            "id": 18466,
-            "name": "Royal Seal of Eldre'Thalas",
-            "source": "Codex of Defense",
+            "id": 22321,
+            "name": "Heart of Wyrmthalak",
+            "source": "Overlord Wyrmthalak",
             "alternatives": [
               {
                 "name": "Royal Seal of Eldre'Thalas",
@@ -3480,10 +3482,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 18466,
+              "name": "Royal Seal of Eldre'Thalas",
               "quality": "RARE"
             }
           },
@@ -4241,7 +4243,8 @@
                 "bis": false,
                 "source": "Codex of Defense",
                 "icon": "inv_jewelry_talisman_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22321,
@@ -4575,13 +4578,13 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 2,
-          "alt": 3,
+          "alt": 2,
           "total": 17
         }
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-16T04:17:23.165Z",
+      "checkedAt": "2026-12-17T02:17:22.786Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -6477,7 +6480,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-16T05:17:18.029Z",
+      "checkedAt": "2026-12-17T02:17:22.786Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -24902,7 +24905,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-16T05:17:18.029Z",
+      "checkedAt": "2026-12-17T02:17:22.786Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -24973,8 +24976,8 @@
         },
         {
           "slot": "WRIST",
-          "id": 11767,
-          "name": "Emberplate Armguards of the Monkey",
+          "id": 280010,
+          "name": "Gargantuan Wristguards",
           "quality": "RARE",
           "inv": "WRIST"
         },
@@ -25063,7 +25066,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
         "have": 0,
-        "alt": 4,
+        "alt": 5,
         "total": 17,
         "slots": [
           {
@@ -25215,10 +25218,10 @@
                 "source": "Timmy the Cruel"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11767,
-              "name": "Emberplate Armguards of the Monkey",
+              "id": 280010,
+              "name": "Gargantuan Wristguards",
               "quality": "RARE"
             }
           },
@@ -25832,7 +25835,8 @@
                 "bis": false,
                 "source": "Titanosaur",
                 "icon": "inv_bracer_14",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13400,
@@ -36040,6 +36044,11 @@
       "icon": "inv_boots_05",
       "quality": "RARE"
     },
+    "280010": {
+      "ilvl": 63,
+      "icon": "inv_bracer_14",
+      "quality": "RARE"
+    },
     "280013": {
       "ilvl": 63,
       "icon": "inv_chest_chain_07",
@@ -36312,6 +36321,16 @@
     }
   },
   "log": [
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 280010,
+      "item": "Gargantuan Wristguards",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "listed": true,
+      "at": "2026-12-17T01:19:39.000Z"
+    },
     {
       "name": "Dunka Dunka",
       "classId": 5,
@@ -39733,11 +39752,11 @@
         10
       ],
       "Mully Midrange": [
-        8,
-        5
+        9,
+        6
       ],
       "Clo Vis": [
-        13,
+        14,
         4
       ],
       "Torcula Sinus": [
@@ -39785,7 +39804,7 @@
         6
       ],
       "Krazykiller Forever": [
-        4,
+        5,
         0
       ],
       "Mobak Mohunt": [
