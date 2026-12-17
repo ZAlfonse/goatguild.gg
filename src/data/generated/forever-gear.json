@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:17:21.079Z",
+  "updatedAt": "2026-12-17T16:17:22.547Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -2864,7 +2864,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-17T04:17:22.608Z",
+      "checkedAt": "2026-12-17T16:17:22.547Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3010,15 +3010,15 @@
           "name": "Quel'Serrar",
           "quality": "EPIC",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
-          "id": 12602,
-          "name": "Draconian Deflector",
-          "quality": "RARE",
+          "id": 1168,
+          "name": "Skullflame Shield",
+          "quality": "EPIC",
           "inv": "SHIELD",
-          "enchant": "Stamina +9"
+          "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
@@ -3120,7 +3120,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
         "have": 4,
-        "alt": 11,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -3532,11 +3532,11 @@
                 "source": "Avalanchion"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12602,
-              "name": "Draconian Deflector",
-              "quality": "RARE"
+              "id": 1168,
+              "name": "Skullflame Shield",
+              "quality": "EPIC"
             }
           },
           {
@@ -4497,8 +4497,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -27649,7 +27648,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-17T05:17:21.352Z",
+      "checkedAt": "2026-12-17T16:17:22.547Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -39565,7 +39564,7 @@
         6
       ],
       "Clo Vis": [
-        15,
+        14,
         4
       ],
       "Torcula Sinus": [
