@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-17T04:17:22.608Z",
+  "updatedAt": "2026-12-17T05:17:21.352Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-17T00:57:23.271Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -105,8 +105,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 276396,
+          "name": "Ezra's Seal of Authenticity",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -126,9 +126,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 11810,
+          "name": "Force of Will",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -243,7 +243,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-11",
         "have": 10,
-        "alt": 6,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -499,10 +499,10 @@
                 "source": "Frostwolf Clan (Exalted) / Stormpike Guard (Exalted)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 276396,
+              "name": "Ezra's Seal of Authenticity",
               "quality": "RARE"
             }
           },
@@ -551,11 +551,11 @@
                 "source": "For The Horde! / General Drakkisath's Demise"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 11810,
+              "name": "Force of Will",
+              "quality": "RARE"
             }
           },
           {
@@ -988,8 +988,7 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 19325,
@@ -1090,8 +1089,7 @@
                 "bis": false,
                 "source": "Saving Sharpbeak / Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_coin_09",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               }
             ]
           },
@@ -1184,7 +1182,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-17T02:17:22.786Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -4585,7 +4583,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-17T02:17:22.786Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -4723,7 +4721,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Revelation"
+          "enchant": "Revelation, Greater Flame"
         },
         {
           "slot": "RANGED",
@@ -12504,7 +12502,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-17T03:17:17.786Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -12629,8 +12627,8 @@
         },
         {
           "slot": "BACK",
-          "id": 19121,
-          "name": "Deep Woodlands Cloak",
+          "id": 272411,
+          "name": "Arcanoweave Cloak",
           "quality": "RARE",
           "inv": "CLOAK"
         },
@@ -12900,8 +12898,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19121,
-              "name": "Deep Woodlands Cloak",
+              "id": 272411,
+              "name": "Arcanoweave Cloak",
               "quality": "RARE"
             }
           },
@@ -13860,7 +13858,8 @@
                 "bis": false,
                 "source": "Pix Xizzix Stranglethorn Vale",
                 "icon": "inv_misc_cape_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 17078,
@@ -13941,8 +13940,7 @@
                 "bis": false,
                 "source": "WANTED: Vile Priestess Hexx and Her Minions",
                 "icon": "inv_misc_cape_17",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278215,
@@ -24256,14 +24254,15 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-17T02:17:22.786Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Fury": 19,
+            "Arms": 4,
+            "Fury": 15,
             "Protection": 32
           }
         }
@@ -24355,8 +24354,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11815,
-          "name": "Hand of Justice",
+          "id": 280065,
+          "name": "Behemoth Bones",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -24753,8 +24752,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 11815,
-              "name": "Hand of Justice",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -25566,7 +25565,8 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -25575,8 +25575,7 @@
                 "bis": false,
                 "source": "Emperor Dagran Thaurissan",
                 "icon": "inv_jewelry_talisman_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13965,
@@ -27595,7 +27594,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-17T00:17:20.898Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -27677,10 +27676,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 17714,
-          "name": "Bracers of the Stone Princess",
+          "id": 227017,
+          "name": "Bands of The Five Thunders",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1679
         },
         {
           "slot": "HANDS",
@@ -27706,8 +27706,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280065,
-          "name": "Behemoth Bones",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -27730,8 +27730,7 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -27790,6 +27789,76 @@
             {
               "count": 5,
               "text": "Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps."
+            }
+          ]
+        },
+        {
+          "id": 1679,
+          "name": "The Five Thunders",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 227039,
+              "name": "Boots of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227040,
+              "name": "Chest of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227038,
+              "name": "Gloves of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227037,
+              "name": "Helm of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227036,
+              "name": "Legs of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227035,
+              "name": "Shoulders of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227034,
+              "name": "Waist of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227017,
+              "name": "Bands of The Five Thunders",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
+            },
+            {
+              "count": 5,
+              "text": "When struck in melee combat, has a 5% chance of Disarming the attacker for 4 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
         },
@@ -27893,7 +27962,7 @@
         "title": "Enhancement Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-12",
-        "have": 1,
+        "have": 3,
         "alt": 4,
         "total": 16,
         "slots": [
@@ -28038,10 +28107,10 @@
                 "source": "Stratholme/Scholomance"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 17714,
-              "name": "Bracers of the Stone Princess",
+              "id": 227017,
+              "name": "Bands of The Five Thunders",
               "quality": "RARE"
             }
           },
@@ -28220,10 +28289,10 @@
                 "source": "Sold by Pix Xizzix"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 11815,
-              "name": "Hand of Justice",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -28246,10 +28315,10 @@
                 "source": "Sold by Pix Xizzix"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280065,
-              "name": "Behemoth Bones",
+              "id": 11815,
+              "name": "Hand of Justice",
               "quality": "RARE"
             }
           },
@@ -28516,7 +28585,8 @@
                 "bis": true,
                 "source": "T0.5 Questline",
                 "icon": "inv_bracer_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12966,
@@ -28761,7 +28831,8 @@
                 "bis": true,
                 "source": "For The Horde!/General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22321,
@@ -28898,7 +28969,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-16T22:17:21.888Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -28980,11 +29051,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 16697,
-          "name": "Devout Bracers",
+          "id": 226949,
+          "name": "Virtuous Bracers",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 182
+          "setId": 1675
         },
         {
           "slot": "HANDS",
@@ -29061,9 +29132,79 @@
       ],
       "sets": [
         {
+          "id": 1675,
+          "name": "Vestments of the Virtuous",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226967,
+              "name": "Virtuous Boots",
+              "equipped": false
+            },
+            {
+              "id": 226968,
+              "name": "Virtuous Chest",
+              "equipped": false
+            },
+            {
+              "id": 226966,
+              "name": "Virtuous Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226965,
+              "name": "Virtuous Helm",
+              "equipped": false
+            },
+            {
+              "id": 226964,
+              "name": "Virtuous Legs",
+              "equipped": false
+            },
+            {
+              "id": 226963,
+              "name": "Virtuous Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226949,
+              "name": "Virtuous Bracers",
+              "equipped": true
+            },
+            {
+              "id": 226962,
+              "name": "Virtuous Waist",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
+        {
           "id": 182,
           "name": "Vestments of the Devout",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -29079,7 +29220,7 @@
             {
               "id": 16697,
               "name": "Devout Bracers",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16693,
@@ -29136,7 +29277,7 @@
         "title": "Holy Priest",
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-11",
-        "have": 2,
+        "have": 3,
         "alt": 4,
         "total": 17,
         "slots": [
@@ -29289,10 +29430,10 @@
                 "source": "Shadow Hunter Vosh'gajin (Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 16697,
-              "name": "Devout Bracers",
+              "id": 226949,
+              "name": "Virtuous Bracers",
               "quality": "RARE"
             }
           },
@@ -29804,7 +29945,8 @@
                 "bis": true,
                 "source": "An Earnest Proposition (Orgrimmar) Vendor: 25g",
                 "icon": "inv_belt_31",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13958,
@@ -30265,7 +30407,7 @@
       }
     },
     "Ketchup Tom": {
-      "checkedAt": "2026-12-16T06:17:21.494Z",
+      "checkedAt": "2026-12-17T05:17:21.352Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/67/75766595-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/67/75766595-avatar.jpg",
       "talents": [
@@ -35698,6 +35840,58 @@
   },
   "log": [
     {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 280065,
+      "item": "Behemoth Bones",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-17T05:07:55.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 227017,
+      "item": "Bands of The Five Thunders",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "The Five Thunders",
+      "bis": true,
+      "at": "2026-12-17T04:45:19.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 13965,
+      "item": "Blackhand's Breadth",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "bis": true,
+      "at": "2026-12-17T04:45:19.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 272411,
+      "item": "Arcanoweave Cloak",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-17T04:45:00.000Z"
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 226949,
+      "item": "Virtuous Bracers",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Vestments of the Virtuous",
+      "bis": true,
+      "at": "2026-12-17T04:20:56.000Z"
+    },
+    {
       "name": "Fillibuster Picklelord",
       "classId": 9,
       "id": 226912,
@@ -39254,6 +39448,84 @@
       "Dunka Dunka": [
         6,
         2
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ]
+    },
+    "2026-12-17": {
+      "Chieph Beef": [
+        14,
+        10
+      ],
+      "Mully Midrange": [
+        9,
+        6
+      ],
+      "Clo Vis": [
+        15,
+        4
+      ],
+      "Torcula Sinus": [
+        11,
+        6
+      ],
+      "Evil Zebra": [
+        12,
+        10
+      ],
+      "Lia Valentine": [
+        3,
+        2
+      ],
+      "Zet Blade": [
+        7,
+        2
+      ],
+      "Oom Athurman": [
+        9,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        6,
+        4
+      ],
+      "Za Kk": [
+        5,
+        0
+      ],
+      "Turb Low": [
+        0,
+        0
+      ],
+      "Alder Stormhide": [
+        1,
+        0
+      ],
+      "Bloolust Jadebreaker": [
+        10,
+        6
+      ],
+      "Krazykiller Forever": [
+        5,
+        0
+      ],
+      "Mobak Mohunt": [
+        2,
+        0
+      ],
+      "Gar Jon": [
+        7,
+        3
+      ],
+      "Dunka Dunka": [
+        7,
+        3
       ],
       "Ketchup Tom": [
         0,
