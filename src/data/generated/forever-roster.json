@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T02:17:22.786Z",
+  "updatedAt": "2026-12-17T03:17:17.786Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-17T00:05:36.000Z",
+      "lastLogin": "2026-12-17T03:13:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-16T13:14:43.000Z",
+      "lastLogin": "2026-12-17T02:27:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-17T02:13:29.000Z",
+      "lastLogin": "2026-12-17T02:55:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -271,7 +271,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-16T21:59:14.000Z",
+      "lastLogin": "2026-12-17T03:01:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -282,7 +282,7 @@
       "level": 26,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-17T01:23:18.000Z",
+      "lastLogin": "2026-12-17T02:19:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-17T01:17:22.561Z"
@@ -304,7 +304,7 @@
       "level": 56,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-14T03:48:19.000Z",
+      "lastLogin": "2026-12-17T03:17:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-13T00:13:53.112Z"
@@ -541,7 +541,7 @@
       "level": 20,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-16T21:37:01.000Z",
+      "lastLogin": "2026-12-17T02:33:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-16T21:17:22.173Z"
@@ -600,6 +600,100 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-17T03:01:25.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 226912,
+        "name": "Deathmist Mantle",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Deathmist Raiment",
+        "equipped": 6,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T03:01:25.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 226910,
+        "name": "Deathmist Leggings",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Deathmist Raiment",
+        "equipped": 6,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T03:01:25.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 226908,
+        "name": "Deathmist Sandals",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Deathmist Raiment",
+        "equipped": 6,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T03:01:25.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 17045,
+        "name": "Blood of the Martyr",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T02:27:50.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 22274,
+        "name": "Grizzled Pelt",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T02:27:50.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 13965,
+        "name": "Blackhand's Breadth",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-17T01:19:39.000Z",
@@ -2879,104 +2973,6 @@
         "name": "Beastmaster Armor",
         "equipped": 6,
         "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:47:17.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 226886,
-        "name": "Beastmaster's Tunic",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Beastmaster Armor",
-        "equipped": 6,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:47:17.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 226888,
-        "name": "Beastmaster's Belt",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Beastmaster Armor",
-        "equipped": 6,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:47:17.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 13340,
-        "name": "Cape of the Black Baron",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 11,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:40:00.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 16698,
-        "name": "Dreadmist Mask",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Dreadmist Raiment",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:28:56.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 11925,
-        "name": "Ghostshroud",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-09T04:28:56.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 14503,
-        "name": "Death's Clutch",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
       }
     }
   ],
