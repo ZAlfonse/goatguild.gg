@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T03:17:17.786Z",
+  "updatedAt": "2026-12-17T04:17:22.608Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T00:57:23.271Z",
@@ -2866,7 +2866,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-17T02:17:22.786Z",
+      "checkedAt": "2026-12-17T04:17:22.608Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3012,15 +3012,15 @@
           "name": "Quel'Serrar",
           "quality": "EPIC",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
-          "id": 1168,
-          "name": "Skullflame Shield",
-          "quality": "EPIC",
+          "id": 12602,
+          "name": "Draconian Deflector",
+          "quality": "RARE",
           "inv": "SHIELD",
-          "enchant": "Thorium Spike (20-30)"
+          "enchant": "Stamina +9"
         },
         {
           "slot": "RANGED",
@@ -3038,8 +3038,8 @@
         },
         {
           "slot": "AMMO",
-          "id": 11630,
-          "name": "Rockshard Pellets",
+          "id": 13377,
+          "name": "Miniature Cannon Balls",
           "quality": "RARE",
           "inv": "AMMO"
         }
@@ -3122,7 +3122,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
         "have": 4,
-        "alt": 10,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -3534,11 +3534,11 @@
                 "source": "Avalanchion"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 1168,
-              "name": "Skullflame Shield",
-              "quality": "EPIC"
+              "id": 12602,
+              "name": "Draconian Deflector",
+              "quality": "RARE"
             }
           },
           {
@@ -4499,7 +4499,8 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -21052,7 +21053,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-16T23:17:22.579Z",
+      "checkedAt": "2026-12-17T04:17:22.608Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21060,7 +21061,7 @@
           "active": true,
           "trees": {
             "Balance": 36,
-            "Restoration": 9
+            "Restoration": 10
           }
         },
         {
@@ -21081,8 +21082,8 @@
         },
         {
           "slot": "NECK",
-          "id": 10829,
-          "name": "Dragon's Eye",
+          "id": 270126,
+          "name": "Conqueror's Pendant",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -21123,8 +21124,8 @@
         },
         {
           "slot": "WRIST",
-          "id": 11766,
-          "name": "Flameweave Cuffs of the Owl",
+          "id": 11962,
+          "name": "Manacle Cuffs",
           "quality": "RARE",
           "inv": "WRIST"
         },
@@ -21137,9 +21138,9 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 12055,
-          "name": "Stardust Band",
-          "quality": "UNCOMMON",
+          "id": 11934,
+          "name": "Emperor's Seal of the Physician",
+          "quality": "RARE",
           "inv": "FINGER"
         },
         {
@@ -21165,9 +21166,9 @@
         },
         {
           "slot": "BACK",
-          "id": 11812,
-          "name": "Cape of the Fire Salamander",
-          "quality": "RARE",
+          "id": 12110,
+          "name": "Raincaster Drape",
+          "quality": "UNCOMMON",
           "inv": "CLOAK"
         },
         {
@@ -21242,8 +21243,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10829,
-              "name": "Dragon's Eye",
+              "id": 270126,
+              "name": "Conqueror's Pendant",
               "quality": "RARE"
             }
           },
@@ -21294,9 +21295,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11812,
-              "name": "Cape of the Fire Salamander",
-              "quality": "RARE"
+              "id": 12110,
+              "name": "Raincaster Drape",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -21346,8 +21347,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11766,
-              "name": "Flameweave Cuffs of the Owl",
+              "id": 11962,
+              "name": "Manacle Cuffs",
               "quality": "RARE"
             }
           },
@@ -21476,9 +21477,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12055,
-              "name": "Stardust Band",
-              "quality": "UNCOMMON"
+              "id": 11934,
+              "name": "Emperor's Seal of the Physician",
+              "quality": "RARE"
             }
           },
           {
@@ -22465,7 +22466,7 @@
           "list": "druid/restoration",
           "title": "Restoration Druid",
           "have": 0,
-          "alt": 2,
+          "alt": 1,
           "total": 16
         }
       }
@@ -34839,6 +34840,11 @@
       "icon": "inv_bracer_16",
       "quality": "RARE"
     },
+    "270126": {
+      "ilvl": 58,
+      "icon": "inv_jewelry_necklace_03",
+      "quality": "RARE"
+    },
     "270225": {
       "ilvl": 51,
       "icon": "inv_qiraj_jewelglyphed",
@@ -39186,7 +39192,7 @@
         6
       ],
       "Clo Vis": [
-        14,
+        15,
         4
       ],
       "Torcula Sinus": [
