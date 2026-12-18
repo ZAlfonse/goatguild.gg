@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-18T04:17:27.734Z",
+  "updatedAt": "2026-12-18T05:17:26.468Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-17T05:17:21.352Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -47,8 +47,8 @@
         },
         {
           "slot": "SHIRT",
-          "id": 221316,
-          "name": "Premo's Poise-Demanding Uniform",
+          "id": 270334,
+          "name": "Sweat-Stained Shirt",
           "quality": "COMMON",
           "inv": "BODY"
         },
@@ -105,8 +105,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 276396,
-          "name": "Ezra's Seal of Authenticity",
+          "id": 11669,
+          "name": "Naglering",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -243,7 +243,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-11",
         "have": 10,
-        "alt": 4,
+        "alt": 5,
         "total": 16,
         "slots": [
           {
@@ -499,10 +499,10 @@
                 "source": "Frostwolf Clan (Exalted) / Stormpike Guard (Exalted)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 276396,
-              "name": "Ezra's Seal of Authenticity",
+              "id": 11669,
+              "name": "Naglering",
               "quality": "RARE"
             }
           },
@@ -988,7 +988,8 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19325,
@@ -1182,7 +1183,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-17T22:17:22.810Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1348,9 +1349,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 11284,
-          "name": "Accurate Slugs",
-          "quality": "COMMON",
+          "id": 11630,
+          "name": "Rockshard Pellets",
+          "quality": "RARE",
           "inv": "AMMO"
         }
       ],
@@ -4581,7 +4582,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-17T05:17:21.352Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -4719,7 +4720,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Revelation, Greater Flame"
+          "enchant": "Revelation, Accuracy"
         },
         {
           "slot": "RANGED",
@@ -6477,7 +6478,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-18T00:17:20.262Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -6610,11 +6611,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13368,
-          "name": "Bonescraper",
-          "quality": "RARE",
-          "inv": "WEAPON",
-          "enchant": "Crusader"
+          "id": 12590,
+          "name": "Felstriker",
+          "quality": "EPIC",
+          "inv": "WEAPON"
         },
         {
           "slot": "OFF_HAND",
@@ -6758,8 +6758,8 @@
         "title": "Assassination Rogue",
         "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
         "updated": "2026-12-01",
-        "have": 12,
-        "alt": 2,
+        "have": 13,
+        "alt": 1,
         "total": 17,
         "slots": [
           {
@@ -7105,11 +7105,11 @@
                 "source": "Baron Rivendare (Stratholme)"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 13368,
-              "name": "Bonescraper",
-              "quality": "RARE"
+              "id": 12590,
+              "name": "Felstriker",
+              "quality": "EPIC"
             }
           },
           {
@@ -7720,7 +7720,8 @@
                 "bis": true,
                 "source": "Warchief Rend Blackhand (Blackrock Spire)",
                 "icon": "inv_weapon_shortblade_25",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 14555,
@@ -7747,8 +7748,7 @@
                 "bis": false,
                 "source": "Baron Rivendare (Stratholme)",
                 "icon": "inv_weapon_shortblade_12",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 19324,
@@ -20510,14 +20510,14 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-17T20:17:35.074Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 9,
+            "Elemental Combat": 10,
             "Enhancement": 34,
             "Restoration": 5
           }
@@ -20525,8 +20525,8 @@
         {
           "active": false,
           "trees": {
-            "Enhancement": 36,
-            "Restoration": 8
+            "Enhancement": 37,
+            "Restoration": 11
           }
         }
       ],
@@ -20569,11 +20569,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 10329,
-          "name": "Scarlet Belt",
+          "id": 16680,
+          "name": "Beaststalker's Belt",
           "quality": "RARE",
           "inv": "WAIST",
-          "setId": 163
+          "setId": 186
         },
         {
           "slot": "LEGS",
@@ -20606,15 +20606,15 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11118,
-          "name": "Archaedic Stone of Power",
+          "id": 275044,
+          "name": "Bloodsport Band",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 275044,
-          "name": "Bloodsport Band",
+          "id": 11118,
+          "name": "Archaedic Stone of Power",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -20644,7 +20644,8 @@
           "id": 17766,
           "name": "Princess Theradras' Scepter",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 3"
         },
         {
           "slot": "RANGED",
@@ -20658,13 +20659,13 @@
         {
           "id": 163,
           "name": "Chain of the Scarlet Crusade",
-          "equipped": 2,
+          "equipped": 1,
           "total": 6,
           "pieces": [
             {
               "id": 10329,
               "name": "Scarlet Belt",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 10332,
@@ -20712,6 +20713,76 @@
             {
               "count": 6,
               "text": "Taking damage while at or below 20% health grants you a shield, absorbing 480 damage for 10 sec. This effect can only trigger once every 4 min."
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "name": "Beaststalker Armor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16680,
+              "name": "Beaststalker's Belt",
+              "equipped": true
+            },
+            {
+              "id": 16675,
+              "name": "Beaststalker's Boots",
+              "equipped": false
+            },
+            {
+              "id": 16681,
+              "name": "Beaststalker's Bindings",
+              "equipped": false
+            },
+            {
+              "id": 16677,
+              "name": "Beaststalker's Cap",
+              "equipped": false
+            },
+            {
+              "id": 16674,
+              "name": "Beaststalker's Tunic",
+              "equipped": false
+            },
+            {
+              "id": 16678,
+              "name": "Beaststalker's Pants",
+              "equipped": false
+            },
+            {
+              "id": 16679,
+              "name": "Beaststalker's Mantle",
+              "equipped": false
+            },
+            {
+              "id": 16676,
+              "name": "Beaststalker's Gloves",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+30 Attack Power."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
             }
           ]
         },
@@ -20976,8 +21047,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10329,
-              "name": "Scarlet Belt",
+              "id": 16680,
+              "name": "Beaststalker's Belt",
               "quality": "RARE"
             }
           },
@@ -21054,8 +21125,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11118,
-              "name": "Archaedic Stone of Power",
+              "id": 275044,
+              "name": "Bloodsport Band",
               "quality": "RARE"
             }
           },
@@ -21080,8 +21151,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 275044,
-              "name": "Bloodsport Band",
+              "id": 11118,
+              "name": "Archaedic Stone of Power",
               "quality": "RARE"
             }
           },
@@ -21771,7 +21842,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-18T01:17:26.699Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21779,7 +21850,7 @@
           "active": true,
           "trees": {
             "Balance": 36,
-            "Restoration": 10
+            "Restoration": 12
           }
         },
         {
@@ -21828,17 +21899,19 @@
         },
         {
           "slot": "LEGS",
-          "id": 11823,
-          "name": "Luminary Kilt",
-          "quality": "RARE",
-          "inv": "LEGS"
+          "id": 252486,
+          "name": "Ironfeather Leggings",
+          "quality": "EPIC",
+          "inv": "LEGS",
+          "enchant": "Spell Power +6 and Armor +40"
         },
         {
           "slot": "FEET",
-          "id": 10106,
-          "name": "Wanderer's Boots of the Gorilla",
-          "quality": "UNCOMMON",
-          "inv": "FEET"
+          "id": 18322,
+          "name": "Waterspout Boots",
+          "quality": "RARE",
+          "inv": "FEET",
+          "enchant": "Spell Power +6 and Armor +40"
         },
         {
           "slot": "WRIST",
@@ -21849,9 +21922,9 @@
         },
         {
           "slot": "HANDS",
-          "id": 10140,
-          "name": "High Councillor's Gloves of the Sorcerer",
-          "quality": "UNCOMMON",
+          "id": 18309,
+          "name": "Gloves of Restoration",
+          "quality": "RARE",
           "inv": "HAND"
         },
         {
@@ -21910,8 +21983,8 @@
         "title": "Balance Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/bis-gear",
         "updated": "2026-12-11",
-        "have": 0,
-        "alt": 1,
+        "have": 1,
+        "alt": 2,
         "total": 16,
         "slots": [
           {
@@ -22091,9 +22164,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10140,
-              "name": "High Councillor's Gloves of the Sorcerer",
-              "quality": "UNCOMMON"
+              "id": 18309,
+              "name": "Gloves of Restoration",
+              "quality": "RARE"
             }
           },
           {
@@ -22141,11 +22214,11 @@
                 "source": "Highlord Omokk in Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 11823,
-              "name": "Luminary Kilt",
-              "quality": "RARE"
+              "id": 252486,
+              "name": "Ironfeather Leggings",
+              "quality": "EPIC"
             }
           },
           {
@@ -22167,11 +22240,11 @@
                 "source": "BoE world drop"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 10106,
-              "name": "Wanderer's Boots of the Gorilla",
-              "quality": "UNCOMMON"
+              "id": 18322,
+              "name": "Waterspout Boots",
+              "quality": "RARE"
             }
           },
           {
@@ -22782,7 +22855,8 @@
                 "bis": true,
                 "source": "Leatherworking: Ironfeather Leggings",
                 "icon": "inv_pants_leather_26",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278414,
@@ -22869,7 +22943,8 @@
                 "bis": false,
                 "source": "Hydrospawn in Dire Maul",
                 "icon": "inv_boots_08",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11822,
@@ -23184,13 +23259,13 @@
           "list": "druid/restoration",
           "title": "Restoration Druid",
           "have": 0,
-          "alt": 2,
+          "alt": 3,
           "total": 16
         }
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-17T06:17:26.692Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -23229,9 +23304,9 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 279904,
-          "name": "Crystalline Pauldrons",
-          "quality": "RARE",
+          "id": 278607,
+          "name": "Auroral Epaulets",
+          "quality": "EPIC",
           "inv": "SHOULDER"
         },
         {
@@ -23274,10 +23349,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 13211,
-          "name": "Slashclaw Bracers",
+          "id": 16671,
+          "name": "Bindings of Elements",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 187
         },
         {
           "slot": "HANDS",
@@ -23309,8 +23385,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19812,
-          "name": "Rune of the Dawn",
+          "id": 272438,
+          "name": "Weakness Analyzer",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -23323,10 +23399,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 287034,
-          "name": "Grove Subjugator's Blade",
-          "quality": "RARE",
-          "inv": "WEAPON"
+          "id": 278668,
+          "name": "The Tangleclaw",
+          "quality": "EPIC",
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Revelation"
         },
         {
           "slot": "OFF_HAND",
@@ -23347,7 +23424,7 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -23363,7 +23440,7 @@
             {
               "id": 16671,
               "name": "Bindings of Elements",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16667,
@@ -23420,8 +23497,8 @@
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-11",
-        "have": 6,
-        "alt": 4,
+        "have": 7,
+        "alt": 3,
         "total": 17,
         "slots": [
           {
@@ -23497,9 +23574,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 279904,
-              "name": "Crystalline Pauldrons",
-              "quality": "RARE"
+              "id": 278607,
+              "name": "Auroral Epaulets",
+              "quality": "EPIC"
             }
           },
           {
@@ -23575,8 +23652,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13211,
-              "name": "Slashclaw Bracers",
+              "id": 16671,
+              "name": "Bindings of Elements",
               "quality": "RARE"
             }
           },
@@ -23764,9 +23841,9 @@
           },
           {
             "label": "Trinket",
-            "id": 278304,
-            "name": "Prism of Duality",
-            "source": null,
+            "id": 272438,
+            "name": "Weakness Analyzer",
+            "source": "Pix Xizzix 125 Tarnished Undermine Real",
             "alternatives": [
               {
                 "name": "Briarwood Reed",
@@ -23781,10 +23858,10 @@
                 "source": "Mother Smolderweb Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19812,
-              "name": "Rune of the Dawn",
+              "id": 272438,
+              "name": "Weakness Analyzer",
               "quality": "RARE"
             }
           },
@@ -23807,11 +23884,11 @@
                 "source": "Darkmaster Gandling Scholomance"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 287034,
-              "name": "Grove Subjugator's Blade",
-              "quality": "RARE"
+              "id": 278668,
+              "name": "The Tangleclaw",
+              "quality": "EPIC"
             }
           },
           {
@@ -24639,7 +24716,8 @@
                 "bis": true,
                 "source": "Pix Xizzix 125 Tarnished Undermine Real",
                 "icon": "inv_misc_blizzcon09_graphicscard",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18471,
@@ -24793,8 +24871,7 @@
                 "bis": false,
                 "source": "Multiple Enemies Azshara, Blackmaw Hold",
                 "icon": "inv_weapon_shortblade_25",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 271928,
@@ -28314,7 +28391,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-17T19:17:21.206Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -29690,7 +29767,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-18T01:17:26.699Z",
+      "checkedAt": "2026-12-18T05:17:26.468Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -34243,6 +34320,11 @@
       "icon": "inv_helmet_04",
       "quality": "RARE"
     },
+    "16671": {
+      "ilvl": 57,
+      "icon": "inv_bracer_02",
+      "quality": "RARE"
+    },
     "16673": {
       "ilvl": 58,
       "icon": "inv_belt_16",
@@ -34506,6 +34588,11 @@
     "18301": {
       "ilvl": 58,
       "icon": "inv_wand_06",
+      "quality": "RARE"
+    },
+    "18309": {
+      "ilvl": 59,
+      "icon": "inv_gauntlets_20",
       "quality": "RARE"
     },
     "18316": {
@@ -36243,6 +36330,11 @@
       "icon": "inv_belt_07",
       "quality": "EPIC"
     },
+    "278668": {
+      "ilvl": 70,
+      "icon": "inv_misc_monsterclaw_03",
+      "quality": "EPIC"
+    },
     "278920": {
       "ilvl": 65,
       "icon": "inv_pants_04",
@@ -36615,6 +36707,84 @@
     }
   },
   "log": [
+    {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 12590,
+      "item": "Felstriker",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "bis": true,
+      "at": "2026-12-18T04:50:55.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 16680,
+      "item": "Beaststalker's Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Beaststalker Armor",
+      "at": "2026-12-18T04:37:19.000Z"
+    },
+    {
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "id": 252486,
+      "item": "Ironfeather Leggings",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "bis": true,
+      "at": "2026-12-18T04:35:23.000Z"
+    },
+    {
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "id": 18322,
+      "item": "Waterspout Boots",
+      "quality": "RARE",
+      "slot": "FEET",
+      "listed": true,
+      "at": "2026-12-18T04:35:23.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 278607,
+      "item": "Auroral Epaulets",
+      "quality": "EPIC",
+      "slot": "SHOULDER",
+      "at": "2026-12-18T04:33:50.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 16671,
+      "item": "Bindings of Elements",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "The Elements",
+      "at": "2026-12-18T04:33:50.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 272438,
+      "item": "Weakness Analyzer",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "bis": true,
+      "at": "2026-12-18T04:33:50.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 278668,
+      "item": "The Tangleclaw",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "at": "2026-12-18T04:33:50.000Z"
+    },
     {
       "name": "Clo Vis",
       "classId": 1,
@@ -40378,6 +40548,84 @@
       "Bloolust Jadebreaker": [
         10,
         6
+      ],
+      "Krazykiller Forever": [
+        5,
+        0
+      ],
+      "Mobak Mohunt": [
+        1,
+        0
+      ],
+      "Gar Jon": [
+        7,
+        3
+      ],
+      "Dunka Dunka": [
+        7,
+        3
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ]
+    },
+    "2026-12-18": {
+      "Chieph Beef": [
+        15,
+        10
+      ],
+      "Mully Midrange": [
+        9,
+        6
+      ],
+      "Clo Vis": [
+        14,
+        5
+      ],
+      "Torcula Sinus": [
+        11,
+        6
+      ],
+      "Evil Zebra": [
+        14,
+        13
+      ],
+      "Lia Valentine": [
+        3,
+        2
+      ],
+      "Zet Blade": [
+        7,
+        2
+      ],
+      "Oom Athurman": [
+        13,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        7,
+        5
+      ],
+      "Za Kk": [
+        5,
+        0
+      ],
+      "Turb Low": [
+        1,
+        0
+      ],
+      "Alder Stormhide": [
+        3,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        10,
+        7
       ],
       "Krazykiller Forever": [
         5,
