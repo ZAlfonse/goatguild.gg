@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T23:39:58.743Z",
+  "updatedAt": "2026-12-18T00:17:20.262Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -6479,7 +6479,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-17T19:17:21.206Z",
+      "checkedAt": "2026-12-18T00:17:20.262Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -6529,7 +6529,8 @@
           "name": "Stormshroud Armor",
           "quality": "RARE",
           "inv": "CHEST",
-          "setId": 142
+          "setId": 142,
+          "enchant": "All Stats +4"
         },
         {
           "slot": "WAIST",
@@ -6541,18 +6542,20 @@
         },
         {
           "slot": "LEGS",
-          "id": 9624,
-          "name": "Triprunner Dungarees",
+          "id": 226827,
+          "name": "Darkmantle Pants",
           "quality": "RARE",
           "inv": "LEGS",
-          "enchant": "Stamina +4 and Armor +32"
+          "setId": 1676
         },
         {
           "slot": "FEET",
-          "id": 17728,
-          "name": "Albino Crocscale Boots",
-          "quality": "RARE",
-          "inv": "FEET"
+          "id": 226831,
+          "name": "Darkmantle Footpads",
+          "quality": "EPIC",
+          "inv": "FEET",
+          "setId": 1676,
+          "enchant": "Agility +7"
         },
         {
           "slot": "WRIST",
@@ -6560,7 +6563,8 @@
           "name": "Darkmantle Bracers",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1676
+          "setId": 1676,
+          "enchant": "+9 Agility"
         },
         {
           "slot": "HANDS",
@@ -6603,7 +6607,8 @@
           "id": 272414,
           "name": "Howler's Furs",
           "quality": "RARE",
-          "inv": "CLOAK"
+          "inv": "CLOAK",
+          "enchant": "+5 Agility"
         },
         {
           "slot": "MAIN_HAND",
@@ -6611,7 +6616,7 @@
           "name": "Bonescraper",
           "quality": "RARE",
           "inv": "WEAPON",
-          "enchant": "Crusader, Instant Poison VI (140 |4Charge:Charges;)"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
@@ -6619,7 +6624,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader, Deadly Poison IV (106 |4Charge:Charges;)"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -6640,13 +6645,13 @@
         {
           "id": 1676,
           "name": "Darkmantle Armor",
-          "equipped": 2,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
-              "id": 226851,
-              "name": "Darkmantle Boots",
-              "equipped": false
+              "id": 226831,
+              "name": "Darkmantle Footpads",
+              "equipped": true
             },
             {
               "id": 226852,
@@ -6664,9 +6669,9 @@
               "equipped": false
             },
             {
-              "id": 226848,
-              "name": "Darkmantle Legs",
-              "equipped": false
+              "id": 226827,
+              "name": "Darkmantle Pants",
+              "equipped": true
             },
             {
               "id": 226847,
@@ -6755,7 +6760,7 @@
         "title": "Assassination Rogue",
         "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
         "updated": "2026-12-01",
-        "have": 10,
+        "have": 12,
         "alt": 2,
         "total": 17,
         "slots": [
@@ -6962,10 +6967,10 @@
                 "source": "Baron Rivendare (Stratholme)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 9624,
-              "name": "Triprunner Dungarees",
+              "id": 226827,
+              "name": "Darkmantle Pants",
               "quality": "RARE"
             }
           },
@@ -6988,11 +6993,11 @@
                 "source": "Leatherworking"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 17728,
-              "name": "Albino Crocscale Boots",
-              "quality": "RARE"
+              "id": 226831,
+              "name": "Darkmantle Footpads",
+              "quality": "EPIC"
             }
           },
           {
@@ -7534,7 +7539,8 @@
                 "bis": true,
                 "source": "Anthion's Parting Words (Ironforge) / Anthion's Parting Words (Orgrimmar)",
                 "icon": "inv_pants_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 15062,
@@ -7567,7 +7573,8 @@
                 "bis": true,
                 "source": "Anthion's Parting Words (Ironforge) / Anthion's Parting Words (Orgrimmar) Vendor: 50g",
                 "icon": "inv_boots_08",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 12553,
@@ -11059,7 +11066,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-17T19:17:21.206Z",
+      "checkedAt": "2026-12-18T00:17:20.262Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -36593,6 +36600,28 @@
   },
   "log": [
     {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 226827,
+      "item": "Darkmantle Pants",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Darkmantle Armor",
+      "bis": true,
+      "at": "2026-12-17T23:43:00.000Z"
+    },
+    {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 226831,
+      "item": "Darkmantle Footpads",
+      "quality": "EPIC",
+      "slot": "FEET",
+      "set": "Darkmantle Armor",
+      "bis": true,
+      "at": "2026-12-17T23:43:00.000Z"
+    },
+    {
       "name": "Clo Vis",
       "classId": 1,
       "id": 19325,
@@ -40276,8 +40305,8 @@
         6
       ],
       "Evil Zebra": [
-        12,
-        10
+        14,
+        12
       ],
       "Lia Valentine": [
         3,

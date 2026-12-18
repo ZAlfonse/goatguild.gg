@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T23:39:58.743Z",
+  "updatedAt": "2026-12-18T00:17:20.262Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-17T19:03:31.000Z",
+      "lastLogin": "2026-12-17T23:40:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-17T19:00:15.000Z",
+      "lastLogin": "2026-12-17T23:43:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -541,7 +541,7 @@
       "level": 21,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-17T06:06:20.000Z",
+      "lastLogin": "2026-12-17T23:42:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-17T17:17:25.722Z"
@@ -600,6 +600,48 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-17T23:43:00.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 226827,
+        "name": "Darkmantle Pants",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Darkmantle Armor",
+        "equipped": 4,
+        "total": 8
+      },
+      "bis": {
+        "have": 14,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-17T23:43:00.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 226831,
+        "name": "Darkmantle Footpads",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Darkmantle Armor",
+        "equipped": 4,
+        "total": 8
+      },
+      "bis": {
+        "have": 14,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-17T21:43:47.000Z",
@@ -2992,22 +3034,6 @@
       "classId": 9,
       "from": 15,
       "to": 16
-    },
-    {
-      "type": "level",
-      "at": "2026-12-10T06:11:26.000Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 28,
-      "to": 29
-    },
-    {
-      "type": "level",
-      "at": "2026-12-10T06:04:02.000Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 38,
-      "to": 39
     }
   ],
   "explored": [
