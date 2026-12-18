@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:17:34.850Z",
+  "updatedAt": "2026-12-18T21:17:37.870Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-18T05:17:26.468Z",
@@ -16592,7 +16592,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-18T14:17:40.112Z",
+      "checkedAt": "2026-12-18T21:17:37.870Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16615,10 +16615,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 16727,
+          "name": "Lightforge Helm",
+          "quality": "RARE",
+          "inv": "HEAD",
+          "setId": 188
         },
         {
           "slot": "NECK",
@@ -16669,7 +16670,8 @@
           "id": 13527,
           "name": "Lavawalker Greaves",
           "quality": "RARE",
-          "inv": "FEET"
+          "inv": "FEET",
+          "enchant": "Mithril Spurs"
         },
         {
           "slot": "WRIST",
@@ -16681,11 +16683,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -16703,15 +16706,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 22321,
-          "name": "Heart of Wyrmthalak",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -16724,11 +16727,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -16749,7 +16752,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -16775,7 +16778,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -16790,7 +16793,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -16822,7 +16825,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-13",
-        "have": 4,
+        "have": 5,
         "alt": 2,
         "total": 16,
         "slots": [
@@ -16847,9 +16850,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 16727,
+              "name": "Lightforge Helm",
+              "quality": "RARE"
             }
           },
           {
@@ -17003,8 +17006,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -17140,32 +17143,6 @@
           },
           {
             "label": "Trinket",
-            "id": 22321,
-            "name": "Heart of Wyrmthalak",
-            "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
-            "alternatives": [
-              {
-                "name": "Highborne Research Tablet",
-                "source": "Your Final Reward"
-              },
-              {
-                "name": "Smolderweb's Eye",
-                "source": "Mother Smolderweb (Lower Blackrock Spire)"
-              },
-              {
-                "name": "Rune of the Guard Captain",
-                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
-              }
-            ],
-            "status": "bis",
-            "current": {
-              "id": 22321,
-              "name": "Heart of Wyrmthalak",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
             "id": 13965,
             "name": "Blackhand's Breadth",
             "source": "For The Horde! General Drakkisath's Demise",
@@ -17191,6 +17168,32 @@
             }
           },
           {
+            "label": "Trinket",
+            "id": 22321,
+            "name": "Heart of Wyrmthalak",
+            "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
+            "alternatives": [
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward"
+              },
+              {
+                "name": "Smolderweb's Eye",
+                "source": "Mother Smolderweb (Lower Blackrock Spire)"
+              },
+              {
+                "name": "Rune of the Guard Captain",
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 22321,
+              "name": "Heart of Wyrmthalak",
+              "quality": "RARE"
+            }
+          },
+          {
             "label": "Main hand",
             "id": 647,
             "name": "Destiny",
@@ -17209,11 +17212,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -18415,7 +18418,8 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -21838,7 +21842,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-18T16:17:25.462Z",
+      "checkedAt": "2026-12-18T21:17:37.870Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -21846,7 +21850,7 @@
           "active": true,
           "trees": {
             "Balance": 36,
-            "Restoration": 12
+            "Restoration": 13
           }
         },
         {
@@ -42464,8 +42468,8 @@
         1
       ],
       "Ten Zion": [
-        6,
-        4
+        7,
+        5
       ],
       "Za Kk": [
         5,
