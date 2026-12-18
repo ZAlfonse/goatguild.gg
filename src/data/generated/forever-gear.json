@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:02:25.684Z",
+  "updatedAt": "2026-12-18T22:17:27.214Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-18T05:17:26.468Z",
@@ -29767,7 +29767,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-18T05:17:26.468Z",
+      "checkedAt": "2026-12-18T22:17:27.214Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -29775,15 +29775,15 @@
           "active": true,
           "trees": {
             "Discipline": 17,
-            "Holy": 34
+            "Holy": 2,
+            "Shadow Magic": 32
           }
         },
         {
           "active": false,
           "trees": {
             "Discipline": 17,
-            "Holy": 2,
-            "Shadow Magic": 32
+            "Holy": 34
           }
         }
       ],
@@ -29826,16 +29826,15 @@
         },
         {
           "slot": "WAIST",
-          "id": 16696,
-          "name": "Devout Belt",
+          "id": 13956,
+          "name": "Clutch of Andros",
           "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 182
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
-          "id": 18386,
-          "name": "Padre's Trousers",
+          "id": 11929,
+          "name": "Haunting Specter Leggings",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -29861,7 +29860,8 @@
           "name": "Devout Gloves",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 182
+          "setId": 182,
+          "enchant": "Agility +7"
         },
         {
           "slot": "FINGER_1",
@@ -29872,22 +29872,22 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 286428,
-          "name": "Band of Bossman",
+          "id": 12545,
+          "name": "Eye of Orgrimmar",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
-          "id": 19990,
-          "name": "Blessed Prayer Beads",
+          "id": 22268,
+          "name": "Draconic Infused Emblem",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 280074,
-          "name": "Scalding Flamehoof",
+          "id": 13968,
+          "name": "Eye of the Beast",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -29900,23 +29900,22 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 18491,
-          "name": "Lorespinner",
+          "id": 18372,
+          "name": "Blade of the New Moon",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "enchant": "Insight"
+          "inv": "WEAPONMAINHAND"
         },
         {
           "slot": "OFF_HAND",
-          "id": 18523,
-          "name": "Brightly Glowing Stone",
+          "id": 18316,
+          "name": "Obsidian Bauble",
           "quality": "RARE",
           "inv": "HOLDABLE"
         },
         {
           "slot": "RANGED",
-          "id": 22254,
-          "name": "Wand of Eternal Light",
+          "id": 20082,
+          "name": "Woestave",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -30002,13 +30001,13 @@
         {
           "id": 182,
           "name": "Vestments of the Devout",
-          "equipped": 2,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
               "id": 16696,
               "name": "Devout Belt",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16691,
@@ -30075,8 +30074,8 @@
         "title": "Holy Priest",
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-11",
-        "have": 3,
-        "alt": 4,
+        "have": 2,
+        "alt": 2,
         "total": 17,
         "slots": [
           {
@@ -30282,8 +30281,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16696,
-              "name": "Devout Belt",
+              "id": 13956,
+              "name": "Clutch of Andros",
               "quality": "RARE"
             }
           },
@@ -30306,10 +30305,10 @@
                 "source": "Pattern: Mooncloth Leggings (Tailoring)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18386,
-              "name": "Padre's Trousers",
+              "id": 11929,
+              "name": "Haunting Specter Leggings",
               "quality": "RARE"
             }
           },
@@ -30378,8 +30377,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 286428,
-              "name": "Band of Bossman",
+              "id": 12545,
+              "name": "Eye of Orgrimmar",
               "quality": "RARE"
             }
           },
@@ -30404,8 +30403,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19990,
-              "name": "Blessed Prayer Beads",
+              "id": 22268,
+              "name": "Draconic Infused Emblem",
               "quality": "RARE"
             }
           },
@@ -30430,8 +30429,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280074,
-              "name": "Scalding Flamehoof",
+              "id": 13968,
+              "name": "Eye of the Beast",
               "quality": "RARE"
             }
           },
@@ -30454,10 +30453,10 @@
                 "source": "Isalien (Dire Maul)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18491,
-              "name": "Lorespinner",
+              "id": 18372,
+              "name": "Blade of the New Moon",
               "quality": "RARE"
             }
           },
@@ -30478,8 +30477,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 18523,
-              "name": "Brightly Glowing Stone",
+              "id": 18316,
+              "name": "Obsidian Bauble",
               "quality": "RARE"
             }
           },
@@ -30502,10 +30501,10 @@
                 "source": "World Drop"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 22254,
-              "name": "Wand of Eternal Light",
+              "id": 20082,
+              "name": "Woestave",
               "quality": "RARE"
             }
           }
@@ -30897,8 +30896,7 @@
                 "bis": false,
                 "source": "Illyanna Ravenoak (Dire Maul)",
                 "icon": "inv_pants_06",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14137,
@@ -31076,8 +31074,7 @@
                 "bis": false,
                 "source": "Lethtendris's Web (Dire Maul)",
                 "icon": "inv_weapon_shortblade_21",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 276404,
@@ -31161,8 +31158,7 @@
                 "bis": true,
                 "source": "Secret Safe (Blackrock Depths)",
                 "icon": "inv_wand_02",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18761,
@@ -31195,11 +31191,12 @@
           }
         ],
         "setByHand": true,
+        "offTalents": true,
         "offSpec": {
           "list": "priest/shadow",
           "title": "Shadow Priest",
-          "have": 0,
-          "alt": 3,
+          "have": 1,
+          "alt": 7,
           "total": 17
         }
       }
@@ -35880,6 +35877,11 @@
     "13944": {
       "ilvl": 62,
       "icon": "inv_chest_chain_17",
+      "quality": "RARE"
+    },
+    "13956": {
+      "ilvl": 61,
+      "icon": "inv_belt_12",
       "quality": "RARE"
     },
     "13961": {
@@ -42500,8 +42502,8 @@
         3
       ],
       "Dunka Dunka": [
-        7,
-        3
+        4,
+        2
       ],
       "Ketchup Tom": [
         0,
