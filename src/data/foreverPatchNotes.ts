@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_17 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28';
 const HOTFIXES_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27';
 const RAID_ADJ_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302';
 const HOTFIXES_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26';
@@ -36,6 +37,34 @@ const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-d
 
 export const patchBatches: PatchBatch[] = [
   {
+    // Posted the evening of Dec 17 PST.
+    id: 'hotfix-dec-17',
+    title: 'Hotfixes, December 17',
+    date: '2026-12-17',
+    url: HOTFIXES_DEC_17,
+    all: [
+      { kind: 'change', text: 'Barrow Deeps: a ghostly Fallen Warden near the Winterspring entrance teleports dead players to the Mount Hyjal entrance.' },
+      { kind: 'fix', text: "Barrow Deeps: Del'lynar Songwood and Sonya Darkhallow now count toward Conquerer of the Deeps." },
+      { kind: 'change', text: "Hyjal Summit: healing Ala'ro starts the Elder Minderel encounter. The Council of Thorns resets when you leave the Emerald Antechamber, and Anara Chillwind when you leave her encounter space." },
+      { kind: 'nerf', text: "Hyjal Summit: yesterday's change to Nythus's Crushing Brambles damage is reverted, since it didn't work as intended." },
+      { kind: 'buff', text: 'Herb nodes give twice as many herbs on average (not scarce, zone-specific, or quest herbs). High-level herbs, Gromsblood through Black Lotus, have a 1-3% chance to hold a bonus Black Lotus.' },
+      { kind: 'change', text: 'Enemies drop mana potions twice as often, and food somewhat less often. Several cooking recipes sell for 5 silver and are no longer Bind on Pickup, as is Enchant Bracer - Agility.' },
+      { kind: 'fix', text: 'Darkmoon Card: Heroism no longer gets its bonus activation chance in cities and strongholds all the time.' },
+      { kind: 'change', text: 'Venomhide Ravasaur no longer needs Raptor Riding and has a 3-second cast. Red and Green Winter Hats are cosmetic, so every class can wear them. Winter Revelers no longer turn human when slain.' },
+    ],
+    classes: {
+      mage: [
+        { kind: 'fix', spec: 'Arcane', text: 'Arcane Wrath now benefits from the Gnome racial Eureka! and from Arcane Subtlety. Counterspell benefits from Arcane Subtlety.' },
+      ],
+      warlock: [
+        { kind: 'nerf', text: "Rain of Fire's channel no longer benefits from Haste." },
+      ],
+      druid: [
+        { kind: 'nerf', text: 'Leader of the Pack and Moonkin Aura no longer stack with the Camp Chair camping buff.' },
+      ],
+    },
+  },
+  {
     // The Dec 16 raid adjustments, encounter by encounter, posted the evening of Dec 16 PST.
     id: 'hotfix-dec-16',
     title: 'Hotfixes, December 16',
@@ -44,7 +73,7 @@ export const patchBatches: PatchBatch[] = [
     all: [
       { kind: 'nerf', text: "Barrow Deeps: trash has 15% less health and 10% less melee damage. Every encounter loses health and damage, Ravus and Darlissa most (40%). Sonya Darkhallow's Fan of Knives comes 5 seconds later over a smaller area, and Deepening Shadows does half the damage." },
       { kind: 'change', text: 'Barrow Deeps: Crystal Revenants are immune to crowd control. Hungering Felhounds can no longer be Subjugated or Feared, and subjugated Legashi Satyrs deal less damage.' },
-      { kind: 'nerf', text: "Hyjal Summit: trash has 15% less health and 10% less melee damage. Every encounter loses health and damage, The Wild King most (60% less health). Kathris's Fragmented Souls have 80% less health. Anara Chillwind's Lunar Mark hits 3 targets." },
+      { kind: 'nerf', text: "Hyjal Summit: trash has 15% less health and 10% less melee damage. Every encounter loses health and damage, The Wild King 40% of his health (the post first said 60%, a typo corrected on Dec 17). Kathris's Fragmented Souls have 80% less health. Anara Chillwind's Lunar Mark hits 3 targets." },
       { kind: 'change', text: "Hyjal Summit: Lady Starsong's Astral Influence, Starsurge, and Arcane Wrath on the Council of Thorns can no longer be avoided by breaking line of sight." },
       { kind: 'nerf', text: "Onyxia's Lair: Onyxia has 33% less health, and her Lair Guards and Whelps 30% less." },
       { kind: 'change', text: 'Snowballs no longer trigger other effects, except holiday cheer. Hyjal Berries drop from Hyjal Bears and Deadwood Furbolgs.' },

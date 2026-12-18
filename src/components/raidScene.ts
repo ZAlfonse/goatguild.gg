@@ -1,6 +1,6 @@
 // The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase,
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
-// climbs the Hyjal ridge to Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
+// climbs the Hyjal ridge to The Wild King's glade under Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
 // with glowing eyes; a kill puts the eyes out and plants a gold banner. The Barrow Deeps end in Sonya
 // Darkhallow's chamber, the last of the eight Blizzard listed on Dec 16.
 
@@ -177,7 +177,43 @@ const NAMED: [RegExp, string[]][] = [
     '..XX.XX..',
     '.XXX.XXX.',
   ]],
-  [/ravus|darlissa|council/, [ // more than one of them
+  [/council|thorns/, [ // Lady Starsong and a druid in Dire Cat Form, side by side (Dec 16)
+    '.XXX.....',
+    '.EXE.....',
+    '.XXX.....',
+    'XXXXX....',
+    '.XXX.X.X.',
+    '.XXX.XXX.',
+    '.XXX.EXE.',
+    'XXXXXXXXX',
+    'X.X.X.X.X',
+  ]],
+  [/stillwind|tracker/, [ // a tracker with a bow drawn at whoever comes up the ridge: Multi-Shot (Dec 16)
+    '...XXX...',
+    '...EXE...',
+    '...XXX...',
+    '.X..X....',
+    'X.XXXXX..',
+    'X..XXX...',
+    'X..XXX...',
+    '.X.XXX...',
+    '...X.X...',
+    '..XX.XX..',
+  ]],
+  [/nythus/, [ // roots out of every side: Rootbound Agony, Crushing Embrace (Dec 16)
+    '..XXXXX..',
+    '.XXXXXXX.',
+    '.XEXXXEX.',
+    '..XXXXX..',
+    'X..XXX..X',
+    '.X.XXX.X.',
+    '..XXXXX..',
+    '.X.XXX.X.',
+    'X..XXX..X',
+    '.XXX.XXX.',
+    'X..X.X..X',
+  ]],
+  [/ravus|darlissa/, [ // more than one of them
     '.XXX.XXX.',
     '.EXE.EXE.',
     '.XXX.XXX.',
@@ -432,7 +468,9 @@ function sonya(left: number, floor: number) {
 // standing. Bandalar's Treants, the Battalion's Phasic Rend (one of them half out of time), the Mist-Forgotten
 // Horrors around Old Gloomlurker, Moonfire on Elder Minderel with Ala'ro beside him, the Ancient of Decay's
 // Mycosis, Gharalis's Boiling Scream, Anara's Starfall and Singularity, and The Wild King's Dreamfall. From the
-// Dec 15 hotfixes, the Fragmented Souls that drift around Kathris the Haunted. No shapes for Ala'ro, the
+// Dec 15 hotfixes, the Fragmented Souls that drift around Kathris the Haunted. From the Dec 16 hotfixes, the
+// Council of Thorns' treants and Mass Insect Swarm, Tracker Stillwind's Multi-Shot and Serrated Barb, and
+// Nythus's Crushing Brambles and Emerald Lightning. No shapes for Ala'ro, the
 // Horrors, or the Souls beyond a glint: nobody has said what they look like.
 // Out here there's no ceiling; `top` is the top of the boss's own sprite.
 const MOON = '#FFE7A8';
@@ -500,11 +538,72 @@ function hyjalEncounter(name: string, sx: number, floor: number, top: number, ey
       [[{ x: sx, y: Math.max(0, top - 3), w: 1, h: 1, f: SHARD }, { x: sx + 1, y: Math.max(0, top - 4), w: 1, h: 1, f: eye }], 2.6],
     ];
     for (const [px, d] of pieces) anim.push({ px, kind: 'bob', delay: d });
+  } else if (/council|thorns/.test(n)) {
+    // Force of Nature: two small treants at their feet, out of step; Mass Insect Swarm hanging over them
+    for (const [dx, d] of [[9, 0.3], [11, 2.1]]) {
+      anim.push({ px: [{ x: sx + dx, y: floor - 3, w: 1, h: 3, f: sil }, { x: sx + dx - 1, y: floor - 3, w: 1, h: 1, f: sil }, { x: sx + dx, y: floor - 2, w: 1, h: 1, f: eye }], kind: 'bob', delay: d });
+    }
+    anim.push({ px: [{ x: sx + 1, y: Math.max(0, top - 3), w: 1, h: 1, f: '#9C8A3C' }, { x: sx + 3, y: Math.max(0, top - 4), w: 1, h: 1, f: '#9C8A3C' }, { x: sx + 2, y: Math.max(0, top - 2), w: 1, h: 1, f: '#9C8A3C' }], kind: 'pulse', delay: 0.7 });
+  } else if (/stillwind|tracker/.test(n)) {
+    // Multi-Shot: quiet, then three arrows off the bow at once, down the ridge
+    for (const fy of [-3, 0, 3]) {
+      anim.push({ px: [{ x: sx, y: floor - 6, w: 2, h: 1, f: '#c9ccd6' }], kind: 'fan', delay: 0.4, fx: -16, fy });
+    }
+    // a Serrated Barb stuck in the snow in front of him
+    props.push({ x: sx - 2, y: floor - 2, w: 1, h: 2, f: '#3a4470' }, { x: sx - 3, y: floor - 2, w: 1, h: 1, f: '#9aa3c7' });
+  } else if (/nythus/.test(n)) {
+    // Crushing Brambles either side of him, and Emerald Lightning coming down in steps
+    for (const dx of [-1, 11]) {
+      props.push({ x: sx + dx, y: floor - 2, w: 2, h: 2, f: sil }, { x: sx + dx + (dx < 0 ? 0 : 1), y: floor - 3, w: 1, h: 1, f: sil });
+    }
+    const y = Math.max(0, top - 9);
+    anim.push({
+      px: [
+        { x: sx + 10, y, w: 1, h: 3, f: '#3FBF6F' }, { x: sx + 9, y: y + 3, w: 1, h: 2, f: '#3FBF6F' },
+        { x: sx + 10, y: y + 5, w: 1, h: 2, f: '#3FBF6F' }, { x: sx + 9, y: y + 7, w: 1, h: 1, f: '#8CFF4D' },
+      ],
+      kind: 'pulse', delay: 1.2,
+    });
   } else if (/wild king/.test(n)) {
     for (const [dx, d] of [[0, 0], [3, 1.1], [7, 2.0], [10, 0.6], [5, 2.9]]) {
       anim.push({ px: [{ x: sx + dx, y: Math.max(0, top - 8), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });
     }
   }
+  return { props, anim };
+}
+
+// The last of Hyjal, from the Dec 16 hotfixes: The Wild King's glade under Nordrassil. The trunk stands at the
+// back, its lowest boughs close overhead. While he stands, Silken Tombs hang from the boughs and Wild Spirits
+// circle him, one of them swelling now and then (Detonate); his Dreamfall comes down through the leaves.
+const GLADE_W = 34;
+function glade(gx: number, floor: number) {
+  const scenery: Px[] = [
+    // the trunk, with roots stepping out into the snow
+    { x: gx + GLADE_W - 4, y: 0, w: 4, h: floor, f: C.trunk },
+    { x: gx + GLADE_W - 6, y: floor - 2, w: 2, h: 2, f: C.trunk }, { x: gx + GLADE_W, y: floor - 3, w: 3, h: 3, f: C.trunk },
+    // boughs: a band of leaves along the top, hanging lower toward the trunk
+    { x: gx + 2, y: 0, w: GLADE_W + 2, h: 2, f: C.leaf },
+    { x: gx + 6, y: 2, w: GLADE_W - 2, h: 2, f: C.leaf },
+    { x: gx + 16, y: 4, w: GLADE_W - 14, h: 2, f: C.leaf },
+    { x: gx + 6, y: 2, w: 2, h: 1, f: C.snow }, { x: gx + 12, y: 4, w: 3, h: 1, f: C.snow }, { x: gx + 22, y: 6, w: 3, h: 1, f: C.snow },
+  ];
+  return { scenery };
+}
+function wildCourt(gx: number, floor: number) {
+  const props: Px[] = [];
+  const anim: Anim[] = [];
+  const TOMB = '#9aa3c7';
+  // Silken Tombs: a thread from the boughs and a wrapped shape at the end of it
+  for (const [dx, top, len] of [[3, 2, 5], [24, 6, 3]] as const) {
+    props.push({ x: gx + dx + 1, y: top, w: 1, h: len, f: C.tread });
+    props.push({ x: gx + dx, y: top + len, w: 3, h: 5, f: TOMB }, { x: gx + dx, y: top + len + 2, w: 3, h: 1, f: '#6b7394' });
+  }
+  // Wild Spirits, out of step; the middle one swells and fades
+  const SPIRIT = '#BFE3FF';
+  for (const [dx, dy, d] of [[2, 6, 0.2], [19, 9, 1.6]]) {
+    anim.push({ px: [{ x: gx + dx, y: floor - dy, w: 2, h: 2, f: SPIRIT }], kind: 'bob', delay: d });
+  }
+  anim.push({ px: [{ x: gx + 20, y: floor - 5, w: 3, h: 3, f: '#6F9BC4' }, { x: gx + 21, y: floor - 4, w: 1, h: 1, f: SPIRIT }], kind: 'pulse', delay: 0.9 });
   return { props, anim };
 }
 
@@ -706,18 +805,39 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     herd = herdBefore(doorway, { x: cx + 2, floor: f });
     VW = x0 + W;
   } else if (raid.key === 'hyjal-summit') {
-    // An open ridge in the snow, climbing to the World Tree
+    // An open ridge in the snow, climbing to the World Tree. The last boss stands in a glade of his own
+    // under Nordrassil's lowest boughs.
     const n = raid.totalBosses;
+    const gx = x0 + 6 + (n - 1) * SLOT; // the glade's left edge
+    const W = 6 + (n - 1) * SLOT + GLADE_W + 4;
     scenery.push(...ground(x0, 6, GATE_FLOOR, VH, C.snow));
     let f = GATE_FLOOR;
     for (let i = 0; i < n; i++) {
+      const last = i === n - 1;
       const sx = x0 + 6 + i * SLOT;
-      f = GATE_FLOOR - Math.round(1.8 * (i + 1));
+      // The glade is level with the last step of the ridge.
+      f = last && i > 0 ? floors[i - 1] : GATE_FLOOR - Math.round(1.8 * (i + 1));
       slotX.push(sx);
       floors.push(f);
+      const name = slotName(raid, i);
+      const mask = maskFor(name) ?? SPRITES[(i + 1) % SPRITES.length];
+      if (last) {
+        const g = glade(gx, f);
+        scenery.push(...ground(gx, GLADE_W + 4, f, VH, C.snow), ...g.scenery);
+        addBoss(i, mask, gx + 7, f, gx + 18);
+        const b = bosses.at(-1)!;
+        b.hit = { x: gx, y: 5, w: GLADE_W - 6, h: f - 5, f: 'transparent' };
+        const headY = Math.min(...b.body.map(r => r.y));
+        if (name && /wild king/i.test(name) && !b.dead) {
+          const king = hyjalEncounter(name, gx + 6, f, headY, EYE[raid.key]);
+          const court = wildCourt(gx, f);
+          b.props.push(...king.props, ...court.props);
+          b.anim.push(...king.anim, ...court.anim);
+        }
+        continue;
+      }
       scenery.push(...ground(sx, SLOT, f, VH, C.snow));
       if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
-      const mask = maskFor(slotName(raid, i)) ?? SPRITES[(i + 1) % SPRITES.length];
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
       // Snow settled on their heads
       const b = bosses.at(-1)!;
@@ -725,16 +845,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       for (const r of b.body) if (r.y === headY) r.f = C.snow;
       if (b.name && !b.dead) Object.assign(b, hyjalEncounter(b.name, sx, f, headY, EYE[raid.key]));
     }
-    // Nordrassil at the top
-    const tx = x0 + 6 + n * SLOT;
-    scenery.push(...ground(tx, 18, f, VH, C.snow));
-    scenery.push({ x: tx + 7, y: f - 8, w: 2, h: 8, f: C.trunk });
-    scenery.push({ x: tx + 2, y: f - 13, w: 12, h: 5, f: C.leaf });
-    scenery.push({ x: tx + 4, y: f - 16, w: 8, h: 3, f: C.leaf });
-    scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.snow });
-    scenery.push({ x: tx + 4, y: f - 16, w: 2, h: 1, f: C.snow }, { x: tx + 10, y: f - 16, w: 2, h: 1, f: C.snow });
-    scenery.push({ x: tx + 2, y: f - 13, w: 2, h: 1, f: C.snow }, { x: tx + 12, y: f - 13, w: 2, h: 1, f: C.snow });
-    const W = 6 + n * SLOT + 18;
+    const tx = gx + 20; // where the herd ends up, under the tree
     // Falling snow over the whole ridge
     snowClip = { x: x0, y: 0, w: W, h: VH, f: 'none' };
     const r = rand(9);

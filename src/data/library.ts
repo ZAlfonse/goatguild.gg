@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_17: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 17', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28' };
 const HOTFIXES_DEC_16: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27' };
 const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
@@ -208,6 +209,16 @@ export const tomes: Tome[] = [
 
   // ---- All raids ----
   {
+    id: 'raid-bonus-lotus',
+    shelf: 'raids',
+    title: 'Run any high-level herb route for Black Lotus instead of camping spawns',
+    text: 'Since Dec 17, every Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap, Demonsage, and Marefoil node has a 1-3% chance to hold a bonus Black Lotus, and nodes give about twice the herbs. A flask maker covering a busy circuit of those now turns up Lotus as a side effect, so waiting on the Lotus spawn points is no longer the only way to get it.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_17],
+    dated: '2026-12-17',
+    added: '2026-12-18',
+  },
+  {
     id: 'raid-power-infusion-self',
     shelf: 'raids',
     title: 'Give Power Infusion to a caster and shield through the window',
@@ -317,11 +328,12 @@ export const tomes: Tome[] = [
     id: 'bd-entrances',
     shelf: 'barrow-deeps',
     title: 'Gather for Barrow Deeps where the group already is',
-    text: 'It has several entrances, joined up through Mount Hyjal, Winterspring, and Blackmaw Hold. Nobody has to fly to the summit first.',
+    text: 'It has several entrances, joined up through Mount Hyjal, Winterspring, and Blackmaw Hold. Nobody has to fly to the summit first. Since Dec 17, a ghost who reaches the Winterspring side can ask the Fallen Warden near that entrance for a lift to the Mount Hyjal entrance, so after a wipe, check which door is nearer the bodies before running.',
     standing: 'confirmed',
-    sources: [RAID_OVERVIEW],
-    dated: '2026-10-20',
+    sources: [RAID_OVERVIEW, HOTFIXES_DEC_17],
+    dated: '2026-12-17',
     added: '2026-12-06',
+    checked: '2026-12-18',
   },
   {
     id: 'bd-brooch',
@@ -336,14 +348,25 @@ export const tomes: Tome[] = [
 
   // ---- Hyjal Summit ----
   {
+    id: 'hs-minderel-alaro',
+    shelf: 'hyjal-summit',
+    title: "Keep every heal off Ala'ro until the raid is in place",
+    text: "Since Dec 17, healing Ala'ro starts the Elder Minderel encounter. A stray heal-over-time or a heal on the wrong frame is the pull, so healers keep him off their targets until the raid leader calls it.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_17],
+    dated: '2026-12-17',
+    added: '2026-12-18',
+  },
+  {
     id: 'hs-council-starsong',
     shelf: 'hyjal-summit',
     title: 'Stop hiding from Lady Starsong on the Council of Thorns',
-    text: 'Since Dec 16, her Astral Influence, Starsurge, and Arcane Wrath reach players behind cover, so a line-of-sight plan just takes the damage late. Heal through them instead: Starsurge hits 25% less hard and Mass Insect Swarm takes five players (was ten) to make up for it.',
+    text: 'Since Dec 16, her Astral Influence, Starsurge, and Arcane Wrath reach players behind cover, so a line-of-sight plan just takes the damage late. Heal through them instead: Starsurge hits 25% less hard and Mass Insect Swarm takes five players (was ten) to make up for it. Since Dec 17 the council resets if the fight leaves the Emerald Antechamber, so don\'t kite them out of it either.',
     standing: 'confirmed',
-    sources: [HOTFIXES_DEC_16],
-    dated: '2026-12-16',
+    sources: [HOTFIXES_DEC_16, HOTFIXES_DEC_17],
+    dated: '2026-12-17',
     added: '2026-12-17',
+    checked: '2026-12-18',
   },
   {
     id: 'hs-wild-king',
