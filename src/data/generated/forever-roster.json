@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T18:17:28.694Z",
+  "updatedAt": "2026-12-18T19:17:38.170Z",
   "maxLevel": 60,
   "members": [
     {
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 57,
+      "level": 58,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-18T12:56:56.000Z",
+      "lastLogin": "2026-12-18T18:42:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T04:37:19.000Z"
+      "lastLevelUp": "2026-12-18T18:42:17.000Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 57,
+      "level": 58,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-18T15:18:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T04:35:23.000Z"
+      "lastLevelUp": "2026-12-18T19:17:38.170Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-18T04:54:35.000Z",
+      "lastLogin": "2026-12-18T19:02:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-18T15:38:10.000Z",
+      "lastLogin": "2026-12-18T19:14:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-18T04:21:19.000Z",
+      "lastLogin": "2026-12-18T18:29:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-18T03:48:09.000Z",
+      "lastLogin": "2026-12-18T19:09:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -345,13 +345,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 49,
+      "level": 50,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-18T15:51:44.000Z",
+      "lastLogin": "2026-12-18T18:40:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-17T21:17:22.262Z"
+      "lastLevelUp": "2026-12-18T18:40:09.000Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -600,6 +600,39 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-18T19:17:38.170Z",
+      "approx": true,
+      "after": "2026-12-18T18:17:28.694Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 57,
+      "to": 58
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-18T18:55:22.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "achievement": "Explore Eastern Plaguelands"
+    },
+    {
+      "type": "level",
+      "at": "2026-12-18T18:42:17.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 57,
+      "to": 58
+    },
+    {
+      "type": "level",
+      "at": "2026-12-18T18:40:09.000Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 49,
+      "to": 50
+    },
     {
       "type": "level",
       "at": "2026-12-18T15:17:27.645Z",
@@ -3010,57 +3043,6 @@
         "total": 16,
         "gold": true
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T18:50:25.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 226803,
-        "name": "Feralheart Treads",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 6,
-        "total": 8
-      },
-      "bis": {
-        "have": 15,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-10T18:38:00.000Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "achievement": "Novice Spelunker"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-10T18:38:00.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "achievement": "Novice Spelunker"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T17:59:39.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 13285,
-        "name": "The Blackrock Slicer",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 11,
-        "total": 16,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -4243,6 +4225,11 @@
       "name": "Mobak Mohunt",
       "zone": "Moonglade",
       "at": "2026-12-18T01:17:59.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "zone": "Eastern Plaguelands",
+      "at": "2026-12-18T18:55:22.000Z"
     }
   ],
   "history": {
@@ -5630,7 +5617,7 @@
     "2026-12-18": {
       "Za Kk": 55,
       "Chieph Beef": 60,
-      "Turb Low": 57,
+      "Turb Low": 58,
       "Malanyr Malafjar": 23,
       "Mako Blade": 39,
       "Zet Blade": 60,
@@ -5643,7 +5630,7 @@
       "Krazykiller Forever": 60,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 57,
+      "Alder Stormhide": 58,
       "Zari Spiritwalker": 10,
       "Gar Jon": 60,
       "Oom Athurman": 60,
@@ -5659,7 +5646,7 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 43,
-      "Zen Fuzz": 49,
+      "Zen Fuzz": 50,
       "Damelia Shadowbourn": 32,
       "Ten Zion": 60,
       "Anz Zu": 13,

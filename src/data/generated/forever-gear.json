@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T18:17:28.694Z",
+  "updatedAt": "2026-12-18T19:17:38.170Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-18T05:17:26.468Z",
@@ -1183,7 +1183,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-18T05:17:26.468Z",
+      "checkedAt": "2026-12-18T19:17:38.170Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1349,9 +1349,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 11630,
-          "name": "Rockshard Pellets",
-          "quality": "RARE",
+          "id": 11284,
+          "name": "Accurate Slugs",
+          "quality": "COMMON",
           "inv": "AMMO"
         }
       ],
@@ -11064,7 +11064,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-18T16:17:25.462Z",
+      "checkedAt": "2026-12-18T19:17:38.170Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -11200,7 +11200,7 @@
           "name": "Lorespinner",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Insight, Lesser Mana Oil"
+          "enchant": "Insight"
         },
         {
           "slot": "OFF_HAND",
@@ -20507,14 +20507,14 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-18T13:17:26.267Z",
+      "checkedAt": "2026-12-18T19:17:38.170Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 10,
+            "Elemental Combat": 11,
             "Enhancement": 34,
             "Restoration": 5
           }
@@ -20641,7 +20641,8 @@
           "id": 17766,
           "name": "Princess Theradras' Scepter",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 3"
         },
         {
           "slot": "RANGED",
@@ -28387,7 +28388,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-18T05:17:26.468Z",
+      "checkedAt": "2026-12-18T19:17:38.170Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -33203,6 +33204,1788 @@
           "total": 16
         }
       }
+    },
+    "Zen Fuzz": {
+      "checkedAt": "2026-12-18T19:17:38.170Z",
+      "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
+      "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
+      "talents": [
+        {
+          "active": true,
+          "trees": {
+            "Arcane": 8,
+            "Frost": 35
+          }
+        }
+      ],
+      "items": [
+        {
+          "slot": "HEAD",
+          "id": 17715,
+          "name": "Eye of Theradras",
+          "quality": "RARE",
+          "inv": "HEAD"
+        },
+        {
+          "slot": "NECK",
+          "id": 7722,
+          "name": "Triune Amulet",
+          "quality": "RARE",
+          "inv": "NECK"
+        },
+        {
+          "slot": "SHOULDER",
+          "id": 17732,
+          "name": "Rotgrip Mantle",
+          "quality": "RARE",
+          "inv": "SHOULDER"
+        },
+        {
+          "slot": "SHIRT",
+          "id": 6096,
+          "name": "Apprentice's Shirt",
+          "quality": "COMMON",
+          "inv": "BODY"
+        },
+        {
+          "slot": "CHEST",
+          "id": 17775,
+          "name": "Acumen Robes",
+          "quality": "UNCOMMON",
+          "inv": "ROBE"
+        },
+        {
+          "slot": "WAIST",
+          "id": 10771,
+          "name": "Deathmage Sash",
+          "quality": "RARE",
+          "inv": "WAIST"
+        },
+        {
+          "slot": "LEGS",
+          "id": 7062,
+          "name": "Crimson Silk Pantaloons",
+          "quality": "UNCOMMON",
+          "inv": "LEGS"
+        },
+        {
+          "slot": "FEET",
+          "id": 20641,
+          "name": "Southsea Mojo Boots",
+          "quality": "UNCOMMON",
+          "inv": "FEET"
+        },
+        {
+          "slot": "WRIST",
+          "id": 279883,
+          "name": "Mutinous Cuffs",
+          "quality": "UNCOMMON",
+          "inv": "WRIST"
+        },
+        {
+          "slot": "HANDS",
+          "id": 19116,
+          "name": "Greenleaf Handwraps",
+          "quality": "UNCOMMON",
+          "inv": "HAND"
+        },
+        {
+          "slot": "FINGER_1",
+          "id": 17768,
+          "name": "Woodseed Hoop",
+          "quality": "UNCOMMON",
+          "inv": "FINGER"
+        },
+        {
+          "slot": "FINGER_2",
+          "id": 11118,
+          "name": "Archaedic Stone of the Owl",
+          "quality": "RARE",
+          "inv": "FINGER"
+        },
+        {
+          "slot": "TRINKET_1",
+          "id": 276744,
+          "name": "Zarla's Snack Pouch",
+          "quality": "RARE",
+          "inv": "TRINKET"
+        },
+        {
+          "slot": "TRINKET_2",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
+          "inv": "TRINKET"
+        },
+        {
+          "slot": "BACK",
+          "id": 19121,
+          "name": "Deep Woodlands Cloak",
+          "quality": "RARE",
+          "inv": "CLOAK"
+        },
+        {
+          "slot": "MAIN_HAND",
+          "id": 274647,
+          "name": "Farraki Kris",
+          "quality": "RARE",
+          "inv": "WEAPONMAINHAND"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 221344,
+          "name": "Personal Spellbook",
+          "quality": "RARE",
+          "inv": "HOLDABLE"
+        },
+        {
+          "slot": "RANGED",
+          "id": 274425,
+          "name": "White Obsidian Wand",
+          "quality": "RARE",
+          "inv": "RANGEDRIGHT"
+        }
+      ],
+      "sets": [],
+      "bis": {
+        "list": "mage/frost",
+        "title": "Frost Mage",
+        "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
+        "updated": "2026-12-13",
+        "have": 0,
+        "alt": 3,
+        "total": 17,
+        "slots": [
+          {
+            "label": "Head",
+            "id": 280455,
+            "name": "Manaflare Crown",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Crimson Felt Hat",
+                "source": "Magistrate Barthilas - Stratholme"
+              },
+              {
+                "name": "Cowl of Dark Ambition",
+                "source": "Unbound Spirit - Blackmaw Hold"
+              },
+              {
+                "name": "Magister's Crown",
+                "source": "Darkmaster Gandling - Scholomance"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 17715,
+              "name": "Eye of Theradras",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Neck",
+            "id": 278495,
+            "name": "King's Covenant",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Star of Mystaria",
+                "source": "Balnazzar - Stratholme"
+              },
+              {
+                "name": "Arcane Crystal Pendant",
+                "source": "Sunken Temple Mage Quest"
+              },
+              {
+                "name": "Emberfury Talisman",
+                "source": "Pyroguard Emberseer - Blackrock Spire"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 7722,
+              "name": "Triune Amulet",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Shoulders",
+            "id": 280454,
+            "name": "Manaflare Mantle",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Burial Shawl",
+                "source": "All Lower Scholomance Bosses"
+              },
+              {
+                "name": "Soulstealer Mantle",
+                "source": "Ramstein the Gorger - Stratholme"
+              },
+              {
+                "name": "Thuzadin Mantle",
+                "source": "Baron Rivendare - Stratholme"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 17732,
+              "name": "Rotgrip Mantle",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Back",
+            "id": 278539,
+            "name": "Astral Veil",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Spritecaster Cape",
+                "source": "Houndmaster Grebmar - Blackrock Depths"
+              },
+              {
+                "name": "Shroud of the Exile",
+                "source": "In Dreams - Western Plaguelands"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 19121,
+              "name": "Deep Woodlands Cloak",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Chest",
+            "id": 14152,
+            "name": "Robe of the Archmage",
+            "source": "Tailoring - Pattern: Robe of the Archmage",
+            "alternatives": [
+              {
+                "name": "Robes of Dark Summons",
+                "source": "Impaan the Imprisoner - Blackmaw Hold"
+              },
+              {
+                "name": "Alanna's Embrace",
+                "source": "Ras Frostwhisper - Scholomance"
+              },
+              {
+                "name": "Sorcerer's Robes",
+                "source": "Saving the Best for Last & Saving the Best for Last - T0.5 Quest Chain"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 17775,
+              "name": "Acumen Robes",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Wrists",
+            "id": 19595,
+            "name": "Dryad's Wrist Bindings",
+            "source": "Warsong Gulch Exalted Reputation",
+            "alternatives": [
+              {
+                "name": "Sublime Wristguards",
+                "source": "Guard Slip'kik & Guard Mol'dar - Dire Maul"
+              },
+              {
+                "name": "Manacle Cuffs",
+                "source": "The Love Potion - Blackrock Depths"
+              },
+              {
+                "name": "Runecloth Cuffs",
+                "source": "Tailoring BoE"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 279883,
+              "name": "Mutinous Cuffs",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Hands",
+            "id": 280451,
+            "name": "Manaflare Gloves",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Gloves of Spell Mastery",
+                "source": "Tailoring BoE - Pattern: Gloves of Spell Mastery"
+              },
+              {
+                "name": "Hands of Power",
+                "source": "Quartermaster Zigris - Blackrock Spire"
+              },
+              {
+                "name": "Compound Gloves",
+                "source": "Alcaz Prison Trash BoE"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 19116,
+              "name": "Greenleaf Handwraps",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Waist",
+            "id": 278659,
+            "name": "Webwoven Sash",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Ban'thok Sash",
+                "source": "Ok'thor the Breaker Arena - Blackrock Depths"
+              },
+              {
+                "name": "Magician's Cord",
+                "source": "100 Tarnished Undermine Real"
+              },
+              {
+                "name": "Sorcerer's Belt",
+                "source": "Just Compensation & Just Compensation - T0.5 Quest Chain"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 10771,
+              "name": "Deathmage Sash",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Legs",
+            "id": 280453,
+            "name": "Manaflare Pants",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Sentinel's Silk Leggings",
+                "source": "Warsong Gulch Exalted Reputation"
+              },
+              {
+                "name": "Magister's Leggings",
+                "source": "Baron Rivendare - Stratholme"
+              },
+              {
+                "name": "Skyshroud Leggings",
+                "source": "Highlord Omokk - Blackrock Spire"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 7062,
+              "name": "Crimson Silk Pantaloons",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Feet",
+            "id": 280452,
+            "name": "Manaflare Boots",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Kayser's Boots of Precision",
+                "source": "War Master Voone - Blackrock Spire"
+              },
+              {
+                "name": "Dragonrider Boots",
+                "source": "Warchief Rend Blackhand - Blackrock Spire"
+              },
+              {
+                "name": "Omnicast Boots",
+                "source": "Golem Lord Argelmach - Blackrock Depths"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 20641,
+              "name": "Southsea Mojo Boots",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 272406,
+            "name": "Channeler's Ring",
+            "source": "75 Tarnished Undermine Real",
+            "alternatives": [
+              {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
+                "name": "Jereman's Bauble",
+                "source": "Return to Jereman Mount Hyjal Quest"
+              },
+              {
+                "name": "Seal of Rivendare",
+                "source": "Baron Rivendare - Stratholme"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 17768,
+              "name": "Woodseed Hoop",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Ring",
+            "id": 12545,
+            "name": "Eye of Orgrimmar",
+            "source": "The Princess's Surprise The Princess Saved?",
+            "alternatives": [
+              {
+                "name": "Don Mauricio's Band of Domination",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
+                "name": "Jereman's Bauble",
+                "source": "Return to Jereman Mount Hyjal Quest"
+              },
+              {
+                "name": "Seal of Rivendare",
+                "source": "Baron Rivendare - Stratholme"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 11118,
+              "name": "Archaedic Stone of the Owl",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 272438,
+            "name": "Weakness Analyzer",
+            "source": "125 Tarnished Undermine Real",
+            "alternatives": [
+              {
+                "name": "Draconic Infused Emblem",
+                "source": "General Drakkisath - Blackrock Spire"
+              },
+              {
+                "name": "Jewel of the Guard Captain",
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
+              },
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward - Azshara Quest"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 278304,
+            "name": "Prism of Duality",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "Draconic Infused Emblem",
+                "source": "General Drakkisath - Blackrock Spire"
+              },
+              {
+                "name": "Jewel of the Guard Captain",
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
+              },
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward - Azshara Quest"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 276744,
+              "name": "Zarla's Snack Pouch",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Main hand",
+            "id": 22383,
+            "name": "Sageblade",
+            "source": "Blacksmithing BoE",
+            "alternatives": [
+              {
+                "name": "Sageclaw",
+                "source": "Arathi Basin Reputation Exalted"
+              },
+              {
+                "name": "Wit's Edge",
+                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension"
+              },
+              {
+                "name": "Witchblade",
+                "source": "Darkmaster Gandling - Scholomance"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 274647,
+              "name": "Farraki Kris",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Off hand",
+            "id": 19310,
+            "name": "Tome of the Ice Lord",
+            "source": "Alterac Valley Exalted",
+            "alternatives": [
+              {
+                "name": "Therazane's Touch",
+                "source": "Alterac Valley Exalted"
+              },
+              {
+                "name": "Obsidian Bauble",
+                "source": "Pusillin - Dire Maul East"
+              },
+              {
+                "name": "Tome of the Lost",
+                "source": "General Drakkisath - Blackrock Spire"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 221344,
+              "name": "Personal Spellbook",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Ranged",
+            "id": 19108,
+            "name": "Wand of Biting Cold",
+            "source": "Hero of the Stormpike or Hero of the Frostwolf",
+            "alternatives": [
+              {
+                "name": "Bonecreeper Stylus",
+                "source": "Darkmaster Gandling - Scholomance"
+              },
+              {
+                "name": "Oblivion's Touch",
+                "source": "Death Knight Darkreaver - Scholomance"
+              },
+              {
+                "name": "Brilliant Wand",
+                "source": "Enchanters Only"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 274425,
+              "name": "White Obsidian Wand",
+              "quality": "RARE"
+            }
+          }
+        ],
+        "guide": [
+          {
+            "label": "Head",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280455,
+                "name": "Manaflare Crown",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_helm_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226935,
+                "name": "Sorcerer's Crown",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Saving the Best for Last & Saving the Best for Last - T0.5 Quest Chain",
+                "icon": "inv_crown_02",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22267,
+                "name": "Spellweaver's Turban",
+                "rank": "BiS",
+                "bis": true,
+                "source": "General Drakkisath - Blackrock Spire",
+                "icon": "inv_helmet_62",
+                "quality": "RARE"
+              },
+              {
+                "id": 18727,
+                "name": "Crimson Felt Hat",
+                "rank": "Great",
+                "bis": false,
+                "source": "Magistrate Barthilas - Stratholme",
+                "icon": "inv_helmet_51",
+                "quality": "RARE"
+              },
+              {
+                "id": 280072,
+                "name": "Cowl of Dark Ambition",
+                "rank": "Good",
+                "bis": false,
+                "source": "Unbound Spirit - Blackmaw Hold",
+                "icon": "inv_helmet_52",
+                "quality": "RARE"
+              },
+              {
+                "id": 16686,
+                "name": "Magister's Crown",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_crown_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 10033,
+                "name": "Red Mageweave Headband",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_misc_bandana_03",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 270099,
+                "name": "Magister Cowl",
+                "rank": "Option",
+                "bis": false,
+                "source": "Divino-matic Rod - Zul'Farrak",
+                "icon": "inv_helmet_13",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Neck",
+            "slots": 1,
+            "options": [
+              {
+                "id": 278495,
+                "name": "King's Covenant",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_jewelry_amulet_02",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22403,
+                "name": "Nacreous Shell Necklace",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Cannon Master Willey - Stratholme",
+                "icon": "inv_jewelry_necklace_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 12103,
+                "name": "Star of Mystaria",
+                "rank": "Great",
+                "bis": false,
+                "source": "Balnazzar - Stratholme",
+                "icon": "inv_jewelry_talisman_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 20037,
+                "name": "Arcane Crystal Pendant",
+                "rank": "Good",
+                "bis": false,
+                "source": "Sunken Temple Mage Quest",
+                "icon": "inv_misc_gem_topaz_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 12929,
+                "name": "Emberfury Talisman",
+                "rank": "Good",
+                "bis": false,
+                "source": "Pyroguard Emberseer - Blackrock Spire",
+                "icon": "inv_jewelry_necklace_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 22149,
+                "name": "Beads of Ogre Mojo",
+                "rank": "Good",
+                "bis": false,
+                "source": "Falrin's Vendetta - Dire Maul Quest",
+                "icon": "inv_jewelry_amulet_05",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Shoulders",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280454,
+                "name": "Manaflare Mantle",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_shoulder_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226936,
+                "name": "Sorcerer's Mantle",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain",
+                "icon": "inv_shoulder_23",
+                "quality": "RARE"
+              },
+              {
+                "id": 19050,
+                "name": "Mantle of the Timbermaw",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tailoring BoE - Timbermaw Hold Reputation",
+                "icon": "inv_shoulder_19",
+                "quality": "RARE"
+              },
+              {
+                "id": 18681,
+                "name": "Burial Shawl",
+                "rank": "Great",
+                "bis": false,
+                "source": "All Lower Scholomance Bosses",
+                "icon": "inv_shoulder_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 13374,
+                "name": "Soulstealer Mantle",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ramstein the Gorger - Stratholme",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 22412,
+                "name": "Thuzadin Mantle",
+                "rank": "Great",
+                "bis": false,
+                "source": "Baron Rivendare - Stratholme",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 17732,
+                "name": "Rotgrip Mantle",
+                "rank": "Great",
+                "bis": false,
+                "source": "Rotgrip - Maraudon",
+                "icon": "inv_shoulder_05",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
+                "id": 13185,
+                "name": "Sunderseer Mantle",
+                "rank": "Great",
+                "bis": false,
+                "source": "Crystal Fang - Blackrock Spire",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 18720,
+                "name": "Shroud of the Nathrezim",
+                "rank": "Good",
+                "bis": false,
+                "source": "Balnazzar - Stratholme",
+                "icon": "inv_shoulder_23",
+                "quality": "RARE"
+              },
+              {
+                "id": 13867,
+                "name": "Runecloth Shoulders",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_shoulder_21",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 11782,
+                "name": "Boreal Mantle",
+                "rank": "Option",
+                "bis": false,
+                "source": "Warder Stilgiss - Blackrock Depths",
+                "icon": "inv_shoulder_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 16689,
+                "name": "Magister's Mantle",
+                "rank": "Option",
+                "bis": false,
+                "source": "Ras Frostwhisper - Scholomance",
+                "icon": "inv_shoulder_23",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Back",
+            "slots": 1,
+            "options": [
+              {
+                "id": 278539,
+                "name": "Astral Veil",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 272411,
+                "name": "Arcanoweave Cloak",
+                "rank": "BiS",
+                "bis": true,
+                "source": "75 Tarnished Undermine Real",
+                "icon": "inv_misc_cape_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 11623,
+                "name": "Spritecaster Cape",
+                "rank": "Great",
+                "bis": false,
+                "source": "Houndmaster Grebmar - Blackrock Depths",
+                "icon": "inv_misc_cape_20",
+                "quality": "RARE"
+              },
+              {
+                "id": 15421,
+                "name": "Shroud of the Exile",
+                "rank": "Good",
+                "bis": false,
+                "source": "In Dreams - Western Plaguelands",
+                "icon": "inv_misc_cape_07",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Chest",
+            "slots": 1,
+            "options": [
+              {
+                "id": 14152,
+                "name": "Robe of the Archmage",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tailoring - Pattern: Robe of the Archmage",
+                "icon": "inv_chest_cloth_38",
+                "quality": "EPIC"
+              },
+              {
+                "id": 280057,
+                "name": "Robes of Dark Summons",
+                "rank": "Great",
+                "bis": false,
+                "source": "Impaan the Imprisoner - Blackmaw Hold",
+                "icon": "inv_chest_cloth_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 13314,
+                "name": "Alanna's Embrace",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ras Frostwhisper - Scholomance",
+                "icon": "inv_chest_cloth_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22069,
+                "name": "Sorcerer's Robes",
+                "rank": "Good",
+                "bis": false,
+                "source": "Saving the Best for Last & Saving the Best for Last - T0.5 Quest Chain",
+                "icon": "inv_chest_cloth_25",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18385,
+                "name": "Robe of Everlasting Night",
+                "rank": "Good",
+                "bis": false,
+                "source": "Immol'thar - Dire Maul",
+                "icon": "inv_chest_cloth_51",
+                "quality": "RARE"
+              },
+              {
+                "id": 16688,
+                "name": "Magister's Robes",
+                "rank": "Option",
+                "bis": false,
+                "source": "General Drakkisath - Blackrock Spire",
+                "icon": "inv_chest_cloth_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 11924,
+                "name": "Robes of the Royal Crown",
+                "rank": "Option",
+                "bis": false,
+                "source": "Emperor Dagran Thaurissan - Blackrock Depths",
+                "icon": "inv_chest_cloth_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 14340,
+                "name": "Freezing Lich Robes",
+                "rank": "Option",
+                "bis": false,
+                "source": "Ras Frostwhisper - Scholomance",
+                "icon": "inv_chest_cloth_46",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Wrists",
+            "slots": 1,
+            "options": [
+              {
+                "id": 19595,
+                "name": "Dryad's Wrist Bindings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Warsong Gulch Exalted Reputation",
+                "icon": "inv_bracer_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226929,
+                "name": "Sorcerer's Bindings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "An Earnest Proposition & An Earnest Proposition - T0.5 Quest Chain",
+                "icon": "inv_jewelry_ring_23",
+                "quality": "RARE"
+              },
+              {
+                "id": 18497,
+                "name": "Sublime Wristguards",
+                "rank": "Good",
+                "bis": false,
+                "source": "Guard Slip'kik & Guard Mol'dar - Dire Maul",
+                "icon": "inv_bracer_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 11962,
+                "name": "Manacle Cuffs",
+                "rank": "Option",
+                "bis": false,
+                "source": "The Love Potion - Blackrock Depths",
+                "icon": "inv_bracer_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 254123,
+                "name": "Runecloth Cuffs",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_bracer_13",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 16683,
+                "name": "Magister's Bindings",
+                "rank": "Option",
+                "bis": false,
+                "source": "BoE in Blackrock Spire",
+                "icon": "inv_jewelry_ring_23",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Hands",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280451,
+                "name": "Manaflare Gloves",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_glove_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226930,
+                "name": "Sorcerer's Gauntlets",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Just Compensation & Just Compensation - T0.5 Quest Chain",
+                "icon": "inv_gauntlets_17",
+                "quality": "EPIC"
+              },
+              {
+                "id": 14146,
+                "name": "Gloves of Spell Mastery",
+                "rank": "Great",
+                "bis": false,
+                "source": "Tailoring BoE - Pattern: Gloves of Spell Mastery",
+                "icon": "inv_gauntlets_06",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13253,
+                "name": "Hands of Power",
+                "rank": "Good",
+                "bis": false,
+                "source": "Quartermaster Zigris - Blackrock Spire",
+                "icon": "inv_gauntlets_14",
+                "quality": "RARE"
+              },
+              {
+                "id": 287018,
+                "name": "Compound Gloves",
+                "rank": "Option",
+                "bis": false,
+                "source": "Alcaz Prison Trash BoE",
+                "icon": "inv_gauntlets_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 13863,
+                "name": "Runecloth Gloves",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_gauntlets_25",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 16684,
+                "name": "Magister's Gloves",
+                "rank": "Option",
+                "bis": false,
+                "source": "Scholomance Trash BoE",
+                "icon": "inv_gauntlets_17",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Waist",
+            "slots": 1,
+            "options": [
+              {
+                "id": 278659,
+                "name": "Webwoven Sash",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_belt_07",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18405,
+                "name": "Belt of the Archmage",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Tailoring BoE Pattern: Belt of the Archmage",
+                "icon": "inv_belt_31",
+                "quality": "EPIC"
+              },
+              {
+                "id": 11662,
+                "name": "Ban'thok Sash",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ok'thor the Breaker Arena - Blackrock Depths",
+                "icon": "inv_belt_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 272393,
+                "name": "Magician's Cord",
+                "rank": "Great",
+                "bis": false,
+                "source": "100 Tarnished Undermine Real",
+                "icon": "inv_belt_43a",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226934,
+                "name": "Sorcerer's Belt",
+                "rank": "Good",
+                "bis": false,
+                "source": "Just Compensation & Just Compensation - T0.5 Quest Chain",
+                "icon": "inv_belt_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 19094,
+                "name": "Stormpike Cloth Girdle",
+                "rank": "Good",
+                "bis": false,
+                "source": "Alterac Valley Honored Reputation",
+                "icon": "inv_belt_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 16685,
+                "name": "Magister's Belt",
+                "rank": "Option",
+                "bis": false,
+                "source": "Dungeon Trash BoE",
+                "icon": "inv_belt_08",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Legs",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280453,
+                "name": "Manaflare Pants",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_pant_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226933,
+                "name": "Sorcerer's Leggings",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain",
+                "icon": "inv_pants_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 22752,
+                "ids": [
+                  22752,
+                  22747
+                ],
+                "name": "Sentinel's Silk Leggings",
+                "rank": "Great",
+                "bis": false,
+                "source": "Warsong Gulch Exalted Reputation",
+                "icon": "inv_pants_cloth_05",
+                "quality": "EPIC"
+              },
+              {
+                "id": 16687,
+                "name": "Magister's Leggings",
+                "rank": "Great",
+                "bis": false,
+                "source": "Baron Rivendare - Stratholme",
+                "icon": "inv_pants_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 13170,
+                "name": "Skyshroud Leggings",
+                "rank": "Good",
+                "bis": false,
+                "source": "Highlord Omokk - Blackrock Spire",
+                "icon": "inv_pants_13",
+                "quality": "RARE"
+              },
+              {
+                "id": 280025,
+                "name": "Leggings of Curation",
+                "rank": "Good",
+                "bis": false,
+                "source": "Nanaya - The Shaper's Terrace",
+                "icon": "inv_pants_cloth_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 270127,
+                "name": "Incanter's Pantaloons",
+                "rank": "Option",
+                "bis": false,
+                "source": "Pusillin and the Elder Azj'Tordin - Dire Maul Quest",
+                "icon": "inv_pants_10",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 10009,
+                "name": "Red Mageweave Pants",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_pants_06",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 13865,
+                "name": "Runecloth Pants",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_pants_09",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Feet",
+            "slots": 1,
+            "options": [
+              {
+                "id": 280452,
+                "name": "Manaflare Boots",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "inv_boot_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 226931,
+                "name": "Sorcerer's Sandals",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain",
+                "icon": "inv_boots_02",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22231,
+                "name": "Kayser's Boots of Precision",
+                "rank": "Great",
+                "bis": false,
+                "source": "War Master Voone - Blackrock Spire",
+                "icon": "inv_boots_cloth_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 18102,
+                "name": "Dragonrider Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Warchief Rend Blackhand - Blackrock Spire",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 11822,
+                "name": "Omnicast Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Golem Lord Argelmach - Blackrock Depths",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 16682,
+                "name": "Magister's Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "Hearthsinger Forresten - Stratholme",
+                "icon": "inv_boots_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 22311,
+                "name": "Ironweave Boots",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Beast - Blackrock Spire",
+                "icon": "inv_boots_cloth_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 18307,
+                "name": "Riptide Shoes",
+                "rank": "Option",
+                "bis": false,
+                "source": "Hydrospawn - Dire Maul",
+                "icon": "inv_boots_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 254129,
+                "name": "Ghostweave Boots",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tailoring BoE",
+                "icon": "inv_boots_cloth_17",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Ring",
+            "slots": 2,
+            "options": [
+              {
+                "id": 272406,
+                "name": "Channeler's Ring",
+                "rank": "BiS",
+                "bis": true,
+                "source": "75 Tarnished Undermine Real",
+                "icon": "inv_jewelry_ring_24",
+                "quality": "RARE"
+              },
+              {
+                "id": 12545,
+                "name": "Eye of Orgrimmar",
+                "rank": "BiS",
+                "bis": true,
+                "source": "The Princess's Surprise The Princess Saved?",
+                "icon": "inv_jewelry_ring_05",
+                "quality": "RARE"
+              },
+              {
+                "id": 22339,
+                "name": "Rune Band of Wizardry",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Lord Valthalak - Blackrock Spire",
+                "icon": "inv_jewelry_ring_35",
+                "quality": "RARE"
+              },
+              {
+                "id": 22433,
+                "name": "Don Mauricio's Band of Domination",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 275738,
+                "name": "Jereman's Bauble",
+                "rank": "Great",
+                "bis": false,
+                "source": "Return to Jereman Mount Hyjal Quest",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 13345,
+                "name": "Seal of Rivendare",
+                "rank": "Great",
+                "bis": false,
+                "source": "Baron Rivendare - Stratholme",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 13001,
+                "name": "Maiden's Circle",
+                "rank": "Good",
+                "bis": false,
+                "source": "World BoE",
+                "icon": "inv_jewelry_ring_12",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Trinket",
+            "slots": 2,
+            "options": [
+              {
+                "id": 272438,
+                "name": "Weakness Analyzer",
+                "rank": "BiS",
+                "bis": true,
+                "source": "125 Tarnished Undermine Real",
+                "icon": "inv_misc_blizzcon09_graphicscard",
+                "quality": "RARE"
+              },
+              {
+                "id": 278304,
+                "name": "Prism of Duality",
+                "rank": "BiS",
+                "bis": true,
+                "source": null,
+                "icon": "ability_druid_eclipse",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13968,
+                "name": "Eye of the Beast",
+                "rank": "BiS",
+                "bis": true,
+                "source": "For The Horde! General Drakkisath's Demise",
+                "icon": "inv_jewelry_talisman_08",
+                "quality": "RARE"
+              },
+              {
+                "id": 22268,
+                "name": "Draconic Infused Emblem",
+                "rank": "Great",
+                "bis": false,
+                "source": "General Drakkisath - Blackrock Spire",
+                "icon": "inv_jewelry_talisman_09",
+                "quality": "RARE"
+              },
+              {
+                "id": 270225,
+                "ids": [
+                  270225,
+                  270276
+                ],
+                "name": "Jewel of the Guard Captain",
+                "rank": "Great",
+                "bis": false,
+                "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak",
+                "icon": "inv_qiraj_jewelglyphed",
+                "quality": "UNCOMMON",
+                "worn": true
+              },
+              {
+                "id": 260205,
+                "name": "Highborne Research Tablet",
+                "rank": "Great",
+                "bis": false,
+                "source": "Your Final Reward - Azshara Quest",
+                "icon": "inv_misc_stonetablet_10",
+                "quality": "UNCOMMON"
+              },
+              {
+                "id": 13213,
+                "name": "Smolderweb's Eye",
+                "rank": "Great",
+                "bis": false,
+                "source": "Mother Smolderweb - Blackrock Spire",
+                "icon": "inv_misc_gem_pearl_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 12930,
+                "name": "Briarwood Reed",
+                "rank": "Good",
+                "bis": false,
+                "source": "Jed Runewatcher - Blackrock Spire",
+                "icon": "inv_misc_root_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 18468,
+                "name": "Royal Seal of Eldre'Thalas",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Arcanist's Cookbook",
+                "icon": "inv_jewelry_talisman_10",
+                "quality": "RARE"
+              },
+              {
+                "id": 219345,
+                "name": "Infernal Lasso",
+                "rank": "Good",
+                "bis": false,
+                "source": "Brought to Heel",
+                "icon": "spell_nature_slow",
+                "quality": "RARE"
+              },
+              {
+                "id": 274615,
+                "name": "Heart of the Primeval",
+                "rank": "Option",
+                "bis": false,
+                "source": "Primeval Elemental - The Drowned City",
+                "icon": "inv_elemental_primal_water",
+                "quality": "RARE"
+              },
+              {
+                "id": 19812,
+                "name": "Rune of the Dawn",
+                "rank": "BiS against Undead",
+                "bis": false,
+                "source": "The Active Agent - Stratholme Quest",
+                "icon": "inv_misc_rune_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 269741,
+                "name": "Scented Runewood Brooch",
+                "rank": "BiS against Furbolgs",
+                "bis": false,
+                "source": "Open Season",
+                "icon": "trade_archaeology_carved-wildhammer-gryphon-figurine",
+                "quality": "UNCOMMON"
+              }
+            ]
+          },
+          {
+            "label": "Main hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 22383,
+                "name": "Sageblade",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Blacksmithing BoE",
+                "icon": "inv_sword_51",
+                "quality": "EPIC"
+              },
+              {
+                "id": 944,
+                "name": "Elemental Mage Staff",
+                "rank": "BiS",
+                "bis": true,
+                "source": "BOE World Drop",
+                "icon": "inv_staff_07",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20070,
+                "ids": [
+                  20070,
+                  20214
+                ],
+                "name": "Sageclaw",
+                "rank": "Great",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_sword_13",
+                "quality": "EPIC"
+              },
+              {
+                "id": 276632,
+                "name": "Wit's Edge",
+                "rank": "Good",
+                "bis": false,
+                "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension",
+                "icon": "inv_sword_11",
+                "quality": "RARE"
+              },
+              {
+                "id": 13964,
+                "name": "Witchblade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 271928,
+                "ids": [
+                  271928,
+                  272083
+                ],
+                "name": "Clever Expeditionary's Spellblade",
+                "rank": "Option",
+                "bis": false,
+                "source": "Darkspear Islands Reputation Revered",
+                "icon": "inv_weapon_shortblade_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 20220,
+                "ids": [
+                  20220,
+                  20069
+                ],
+                "name": "Ironbark Staff",
+                "rank": "Great",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_wand_04",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13937,
+                "name": "Headmaster's Charge",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_jewelry_talisman_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22335,
+                "name": "Lord Valthalak's Staff of Command",
+                "rank": "Great",
+                "bis": false,
+                "source": "Lord Valthalak - Blackrock Spire",
+                "icon": "inv_staff_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 18534,
+                "name": "Rod of the Ogre Magi",
+                "rank": "Great",
+                "bis": false,
+                "source": "Dire Maul North Tribute Chest",
+                "icon": "inv_staff_32",
+                "quality": "RARE"
+              },
+              {
+                "id": 280023,
+                "name": "Nanaya's Control Spire",
+                "rank": "Great",
+                "bis": false,
+                "source": "Nanaya - The Shaper's Terrace",
+                "icon": "inv_jewelry_talisman_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 19101,
+                "ids": [
+                  19101,
+                  19102
+                ],
+                "name": "Whiteout Staff",
+                "rank": "Good",
+                "bis": false,
+                "source": "Alterac Valley Reputation Revered",
+                "icon": "inv_staff_30",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
+            "label": "Off hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 19310,
+                "name": "Tome of the Ice Lord",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Alterac Valley Exalted",
+                "icon": "inv_misc_book_11",
+                "quality": "EPIC"
+              },
+              {
+                "id": 19315,
+                "name": "Therazane's Touch",
+                "rank": "Great",
+                "bis": false,
+                "source": "Alterac Valley Exalted",
+                "icon": "inv_misc_branch_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18316,
+                "name": "Obsidian Bauble",
+                "rank": "Great",
+                "bis": false,
+                "source": "Pusillin - Dire Maul East",
+                "icon": "inv_misc_orb_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 22253,
+                "name": "Tome of the Lost",
+                "rank": "Good",
+                "bis": false,
+                "source": "General Drakkisath - Blackrock Spire",
+                "icon": "inv_misc_book_06",
+                "quality": "RARE"
+              },
+              {
+                "id": 221344,
+                "name": "Personal Spellbook",
+                "rank": "Option",
+                "bis": false,
+                "source": "A Lesson in Literacy Mage Class Quest",
+                "icon": "inv_misc_book_11",
+                "quality": "RARE",
+                "worn": true
+              }
+            ]
+          },
+          {
+            "label": "Ranged",
+            "slots": 1,
+            "options": [
+              {
+                "id": 19108,
+                "name": "Wand of Biting Cold",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Hero of the Stormpike or Hero of the Frostwolf",
+                "icon": "inv_wand_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 13938,
+                "name": "Bonecreeper Stylus",
+                "rank": "Great",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_misc_bone_taurenskull_01",
+                "quality": "RARE"
+              },
+              {
+                "id": 18761,
+                "name": "Oblivion's Touch",
+                "rank": "Great",
+                "bis": false,
+                "source": "Death Knight Darkreaver - Scholomance",
+                "icon": "inv_wand_12",
+                "quality": "RARE"
+              },
+              {
+                "id": 249385,
+                "name": "Brilliant Wand",
+                "rank": "Great",
+                "bis": false,
+                "source": "Enchanters Only",
+                "icon": "inv_wand_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 22408,
+                "name": "Ritssyn's Wand of Bad Mojo",
+                "rank": "Good",
+                "bis": false,
+                "source": "Baron Rivendare - Stratholme",
+                "icon": "inv_wand_07",
+                "quality": "RARE"
+              },
+              {
+                "id": 275837,
+                "name": "Felflick's Fire Flicker",
+                "rank": "Good",
+                "bis": false,
+                "source": "A Revenge Now Bitter - Mount Hyjal Quest",
+                "icon": "inv_wand_11",
+                "quality": "UNCOMMON"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "items": {
@@ -33314,6 +35097,11 @@
     "7060": {
       "ilvl": 38,
       "icon": "inv_shoulder_27",
+      "quality": "UNCOMMON"
+    },
+    "7062": {
+      "ilvl": 39,
+      "icon": "inv_pants_06",
       "quality": "UNCOMMON"
     },
     "7480": {
@@ -34506,6 +36294,11 @@
       "icon": "inv_bracer_14",
       "quality": "RARE"
     },
+    "17715": {
+      "ilvl": 54,
+      "icon": "inv_crown_01",
+      "quality": "RARE"
+    },
     "17717": {
       "ilvl": 53,
       "icon": "inv_weapon_rifle_05",
@@ -34541,6 +36334,11 @@
       "icon": "inv_hammer_10",
       "quality": "RARE"
     },
+    "17768": {
+      "ilvl": 49,
+      "icon": "inv_jewelry_ring_18",
+      "quality": "UNCOMMON"
+    },
     "17770": {
       "ilvl": 49,
       "icon": "inv_gauntlets_30",
@@ -34549,6 +36347,11 @@
     "17774": {
       "ilvl": 48,
       "icon": "inv_jewelry_talisman_08",
+      "quality": "UNCOMMON"
+    },
+    "17775": {
+      "ilvl": 49,
+      "icon": "inv_chest_cloth_49",
       "quality": "UNCOMMON"
     },
     "17778": {
@@ -34836,6 +36639,11 @@
       "icon": "inv_wand_01",
       "quality": "RARE"
     },
+    "19116": {
+      "ilvl": 50,
+      "icon": "inv_gauntlets_16",
+      "quality": "UNCOMMON"
+    },
     "19119": {
       "ilvl": 50,
       "icon": "inv_gauntlets_08",
@@ -35020,6 +36828,11 @@
       "ilvl": 52,
       "icon": "inv_staff_goldfeathered_01",
       "quality": "RARE"
+    },
+    "20641": {
+      "ilvl": 45,
+      "icon": "inv_boots_05",
+      "quality": "UNCOMMON"
     },
     "21278": {
       "ilvl": 62,
@@ -35230,6 +37043,11 @@
       "ilvl": 55,
       "icon": "inv_shirt_black_01",
       "quality": "COMMON"
+    },
+    "221344": {
+      "ilvl": 55,
+      "icon": "inv_misc_book_11",
+      "quality": "RARE"
     },
     "226772": {
       "ilvl": 65,
@@ -36031,6 +37849,11 @@
       "icon": "inv_belt_18",
       "quality": "RARE"
     },
+    "274425": {
+      "ilvl": 44,
+      "icon": "inv_wand_07",
+      "quality": "RARE"
+    },
     "274615": {
       "ilvl": 40,
       "icon": "inv_elemental_primal_water",
@@ -36044,6 +37867,11 @@
     "274645": {
       "ilvl": 48,
       "icon": "inv_misc_cape_07",
+      "quality": "RARE"
+    },
+    "274647": {
+      "ilvl": 47,
+      "icon": "inv_weapon_shortblade_15",
       "quality": "RARE"
     },
     "274721": {
@@ -36703,6 +38531,39 @@
     }
   },
   "log": [
+    {
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "id": 17732,
+      "item": "Rotgrip Mantle",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "listed": true,
+      "at": "2026-12-18T19:17:38.170Z",
+      "baseline": true
+    },
+    {
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "id": 270225,
+      "item": "Jewel of the Guard Captain",
+      "quality": "UNCOMMON",
+      "slot": "TRINKET_2",
+      "listed": true,
+      "at": "2026-12-18T19:17:38.170Z",
+      "baseline": true
+    },
+    {
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "id": 221344,
+      "item": "Personal Spellbook",
+      "quality": "RARE",
+      "slot": "OFF_HAND",
+      "listed": true,
+      "at": "2026-12-18T19:17:38.170Z",
+      "baseline": true
+    },
     {
       "name": "Evil Zebra",
       "classId": 4,
@@ -40641,6 +42502,10 @@
       ],
       "Ketchup Tom": [
         0,
+        0
+      ],
+      "Zen Fuzz": [
+        3,
         0
       ]
     }
