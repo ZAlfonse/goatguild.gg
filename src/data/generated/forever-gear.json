@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T03:17:37.698Z",
+  "updatedAt": "2026-12-18T04:17:27.734Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-17T05:17:21.352Z",
@@ -2864,7 +2864,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-17T22:17:22.810Z",
+      "checkedAt": "2026-12-18T04:17:27.734Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -2934,11 +2934,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 226868,
-          "name": "Legguards of Heroism",
-          "quality": "RARE",
+          "id": 278920,
+          "name": "Talusguard Legplates",
+          "quality": "EPIC",
           "inv": "LEGS",
-          "setId": 1778,
           "enchant": "Defense +4 and Stamina +10"
         },
         {
@@ -3010,7 +3009,7 @@
           "name": "Quel'Serrar",
           "quality": "EPIC",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -3046,7 +3045,7 @@
         {
           "id": 1778,
           "name": "Battlegear of Heroism",
-          "equipped": 7,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
@@ -3070,9 +3069,9 @@
               "equipped": false
             },
             {
-              "id": 226868,
-              "name": "Legguards of Heroism",
-              "equipped": true
+              "id": 226876,
+              "name": "Legs of Heroism",
+              "equipped": false
             },
             {
               "id": 226867,
@@ -3120,7 +3119,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-11-29",
         "have": 5,
-        "alt": 10,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -3350,11 +3349,11 @@
                 "source": "Nanaya"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 226868,
-              "name": "Legguards of Heroism",
-              "quality": "RARE"
+              "id": 278920,
+              "name": "Talusguard Legplates",
+              "quality": "EPIC"
             }
           },
           {
@@ -4066,8 +4065,7 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_pants_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 280024,
@@ -11066,7 +11064,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-18T01:17:26.699Z",
+      "checkedAt": "2026-12-18T04:17:27.734Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -11089,9 +11087,9 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 260212,
-          "name": "Bad Hat",
-          "quality": "RARE",
+          "id": 278929,
+          "name": "Moonmist Mask",
+          "quality": "EPIC",
           "inv": "HEAD"
         },
         {
@@ -11099,7 +11097,8 @@
           "id": 18723,
           "name": "Animated Chain Necklace",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "Healing Spells +11, Damage Spells +4"
         },
         {
           "slot": "SHOULDER",
@@ -11200,14 +11199,16 @@
           "id": 18491,
           "name": "Lorespinner",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Insight, Lesser Mana Oil"
         },
         {
           "slot": "OFF_HAND",
           "id": 19312,
           "name": "Lei of the Lifegiver",
           "quality": "EPIC",
-          "inv": "HOLDABLE"
+          "inv": "HOLDABLE",
+          "enchant": "+6 Intellect and +5 Spirit"
         },
         {
           "slot": "RANGED",
@@ -11330,9 +11331,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 260212,
-              "name": "Bad Hat",
-              "quality": "RARE"
+              "id": 278929,
+              "name": "Moonmist Mask",
+              "quality": "EPIC"
             }
           },
           {
@@ -11804,7 +11805,8 @@
                 "bis": false,
                 "source": "Well of Sorrow (The Barrow Deeps)",
                 "icon": "inv_helm_leather_skybornec60_b_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 260212,
@@ -11813,8 +11815,7 @@
                 "bis": false,
                 "source": "Deadliest Catch / Deadliest Catch",
                 "icon": "inv_helmet_50",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14140,
@@ -16591,7 +16592,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-17T21:17:22.262Z",
+      "checkedAt": "2026-12-18T04:17:27.734Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -16614,10 +16615,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 16727,
+          "name": "Lightforge Helm",
+          "quality": "RARE",
+          "inv": "HEAD",
+          "setId": 188
         },
         {
           "slot": "NECK",
@@ -16680,11 +16682,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -16709,8 +16712,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -16723,10 +16726,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "RANGED",
@@ -16747,7 +16751,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -16773,7 +16777,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -16788,7 +16792,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -16820,7 +16824,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-13",
-        "have": 3,
+        "have": 5,
         "alt": 2,
         "total": 16,
         "slots": [
@@ -16845,9 +16849,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 16727,
+              "name": "Lightforge Helm",
+              "quality": "RARE"
             }
           },
           {
@@ -17001,8 +17005,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -17181,10 +17185,10 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -17207,11 +17211,11 @@
                 "source": "Warchief Rend Blackhand (Upper Blackrock Spire)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -18308,7 +18312,8 @@
                 "bis": true,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272438,
@@ -18412,7 +18417,8 @@
                 "bis": true,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -18640,7 +18646,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-16T04:17:23.165Z",
+      "checkedAt": "2026-12-18T04:17:27.734Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -36237,6 +36243,16 @@
       "icon": "inv_belt_07",
       "quality": "EPIC"
     },
+    "278920": {
+      "ilvl": 65,
+      "icon": "inv_pants_04",
+      "quality": "EPIC"
+    },
+    "278929": {
+      "ilvl": 68,
+      "icon": "inv_helm_leather_skybornec60_b_01",
+      "quality": "EPIC"
+    },
     "278930": {
       "ilvl": 65,
       "icon": "inv_boots_cloth_12",
@@ -36599,6 +36615,25 @@
     }
   },
   "log": [
+    {
+      "name": "Clo Vis",
+      "classId": 1,
+      "id": 278920,
+      "item": "Talusguard Legplates",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "at": "2026-12-18T04:16:15.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 278929,
+      "item": "Moonmist Mask",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-18T04:10:43.000Z"
+    },
     {
       "name": "Evil Zebra",
       "classId": 4,
@@ -40297,7 +40332,7 @@
         6
       ],
       "Clo Vis": [
-        15,
+        14,
         5
       ],
       "Torcula Sinus": [
@@ -40325,8 +40360,8 @@
         1
       ],
       "Ten Zion": [
-        5,
-        3
+        7,
+        5
       ],
       "Za Kk": [
         5,
