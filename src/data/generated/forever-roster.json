@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T14:17:40.112Z",
+  "updatedAt": "2026-12-18T15:17:27.645Z",
   "maxLevel": 60,
   "members": [
     {
@@ -304,7 +304,7 @@
       "level": 58,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-18T02:53:52.000Z",
+      "lastLogin": "2026-12-18T15:13:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-18T05:17:26.468Z"
@@ -334,13 +334,13 @@
     {
       "name": "Hilla Kelkin",
       "slug": "hilla-kelkin",
-      "level": 42,
+      "level": 43,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-12-18T06:06:22.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-17T17:17:25.722Z"
+      "lastLevelUp": "2026-12-18T15:17:27.645Z"
     },
     {
       "name": "Zen Fuzz",
@@ -600,6 +600,16 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-18T15:17:27.645Z",
+      "approx": true,
+      "after": "2026-12-18T14:17:40.112Z",
+      "name": "Hilla Kelkin",
+      "classId": 7,
+      "from": 42,
+      "to": 43
+    },
     {
       "type": "level",
       "at": "2026-12-18T05:17:26.468Z",
@@ -3051,16 +3061,6 @@
         "total": 16,
         "gold": true
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-10T16:17:55.829Z",
-      "approx": true,
-      "after": "2026-12-10T15:17:22.619Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 19,
-      "to": 20
     }
   ],
   "explored": [
@@ -5658,7 +5658,7 @@
       "Mobak Mohunt": 58,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
-      "Hilla Kelkin": 42,
+      "Hilla Kelkin": 43,
       "Zen Fuzz": 49,
       "Damelia Shadowbourn": 32,
       "Ten Zion": 60,
