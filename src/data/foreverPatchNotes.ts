@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27';
 const RAID_ADJ_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302';
 const HOTFIXES_DEC_15 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26';
 const HOTFIXES_DEC_14 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25';
@@ -34,6 +35,27 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    // The Dec 16 raid adjustments, encounter by encounter, posted the evening of Dec 16 PST.
+    id: 'hotfix-dec-16',
+    title: 'Hotfixes, December 16',
+    date: '2026-12-16',
+    url: HOTFIXES_DEC_16,
+    all: [
+      { kind: 'nerf', text: "Barrow Deeps: trash has 15% less health and 10% less melee damage. Every encounter loses health and damage, Ravus and Darlissa most (40%). Sonya Darkhallow's Fan of Knives comes 5 seconds later over a smaller area, and Deepening Shadows does half the damage." },
+      { kind: 'change', text: 'Barrow Deeps: Crystal Revenants are immune to crowd control. Hungering Felhounds can no longer be Subjugated or Feared, and subjugated Legashi Satyrs deal less damage.' },
+      { kind: 'nerf', text: "Hyjal Summit: trash has 15% less health and 10% less melee damage. Every encounter loses health and damage, The Wild King most (60% less health). Kathris's Fragmented Souls have 80% less health. Anara Chillwind's Lunar Mark hits 3 targets." },
+      { kind: 'change', text: "Hyjal Summit: Lady Starsong's Astral Influence, Starsurge, and Arcane Wrath on the Council of Thorns can no longer be avoided by breaking line of sight." },
+      { kind: 'nerf', text: "Onyxia's Lair: Onyxia has 33% less health, and her Lair Guards and Whelps 30% less." },
+      { kind: 'change', text: 'Snowballs no longer trigger other effects, except holiday cheer. Hyjal Berries drop from Hyjal Bears and Deadwood Furbolgs.' },
+      { kind: 'fix', text: 'Western Plaguelands: several fixes to "In Dreams", including when Taelan and Tirion despawn.' },
+    ],
+    classes: {
+      warrior: [
+        { kind: 'fix', spec: 'Fury', text: 'The Enrage talent now gives the right damage increase after being critically hit.' },
+      ],
+    },
+  },
   {
     // Posted the evening of Dec 15 PST, for the next day.
     id: 'raid-adj-dec-16',

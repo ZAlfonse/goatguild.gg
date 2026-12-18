@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_16: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27' };
 const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
 const HOTFIXES_DEC_11: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 11', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24' };
@@ -335,6 +336,16 @@ export const tomes: Tome[] = [
 
   // ---- Hyjal Summit ----
   {
+    id: 'hs-council-starsong',
+    shelf: 'hyjal-summit',
+    title: 'Stop hiding from Lady Starsong on the Council of Thorns',
+    text: 'Since Dec 16, her Astral Influence, Starsurge, and Arcane Wrath reach players behind cover, so a line-of-sight plan just takes the damage late. Heal through them instead: Starsurge hits 25% less hard and Mass Insect Swarm takes five players (was ten) to make up for it.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_16],
+    dated: '2026-12-16',
+    added: '2026-12-17',
+  },
+  {
     id: 'hs-wild-king',
     shelf: 'hyjal-summit',
     title: 'Bring fear immunity and big heals for The Wild King',
@@ -348,12 +359,12 @@ export const tomes: Tome[] = [
     id: 'hs-anara',
     shelf: 'hyjal-summit',
     title: 'Spread out for Anara Chillwind',
-    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Since Dec 10, Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it, or it follows you. Lunar Mark took six players on opening night, five after Dec 11, and four since Dec 15, on a longer cooldown and for less damage. Plan four spread spots, not six. Starfall and Singularity can be resisted since Dec 11.',
+    text: 'Umbral Mark leaves a black hole wherever it comes off. Singularity is a 2 second cast that opens a gravity well for 15 seconds, and anyone pulled in dies. Starfall marks the ground and fixes its spot when the cast ends, landing half a second later: move once the cast bar finishes, not during it. Since Dec 16, Lunar Mark takes three players, and Lunar and Umbral Expulsion reach 10 yards (was 20), so plan three spread spots, each about half as far apart as before.',
     standing: 'datamined',
-    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11, HOTFIXES_DEC_15],
-    dated: '2026-12-15',
+    sources: [WFR_HS, RAID_ADJ_DEC_10, HOTFIXES_DEC_11, HOTFIXES_DEC_15, HOTFIXES_DEC_16],
+    dated: '2026-12-16',
     added: SEEDED,
-    checked: '2026-12-16',
+    checked: '2026-12-17',
   },
   {
     id: 'hs-windows',
