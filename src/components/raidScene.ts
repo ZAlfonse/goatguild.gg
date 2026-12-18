@@ -2,7 +2,8 @@
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
 // climbs the Hyjal ridge to Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
 // with glowing eyes; a kill puts the eyes out and plants a gold banner. The Barrow Deeps end in Sonya
-// Darkhallow's chamber, the last of the eight Blizzard listed on Dec 16.
+// Darkhallow's chamber, the last of the eight Blizzard listed on Dec 16; the Hyjal ridge ends in The Wild
+// King's hollow among Nordrassil's roots, the last of the thirteen.
 
 import type { ForeverRaid } from '../data/foreverRaids';
 
@@ -177,7 +178,7 @@ const NAMED: [RegExp, string[]][] = [
     '..XX.XX..',
     '.XXX.XXX.',
   ]],
-  [/ravus|darlissa|council/, [ // more than one of them
+  [/ravus|darlissa/, [ // more than one of them
     '.XXX.XXX.',
     '.EXE.EXE.',
     '.XXX.XXX.',
@@ -285,6 +286,40 @@ const NAMED: [RegExp, string[]][] = [
     'X.XXXXX.X',
     '..XX.XX..',
     '.XXX.XXX.',
+  ]],
+  [/council|starsong/, [ // a druid in cat form (Rake, Maul) and Lady Starsong behind it (Starsurge), Dec 16
+    '.....XXX.',
+    '....XEXEX',
+    '.....XXX.',
+    '....XXXXX',
+    'X.X.XXXXX',
+    'XEX..XXX.',
+    'XXXXX.XXX',
+    '.XXX.XXXX',
+    '.X.X.XXXX',
+  ]],
+  [/stillwind|tracker/, [ // a hooded archer, bow raised toward the way in: Multi-Shot, Serrated Barb (Dec 16)
+    '.X..XXX.',
+    'X..XXXXX',
+    'X..XEXEX',
+    'XXXXXXX.',
+    'X..XXXX.',
+    'X..XXXX.',
+    '.X.XXXX.',
+    '...X..X.',
+    '..XX..XX',
+  ]],
+  [/nythus/, [ // bound up in roots and brambles: Rootbound Agony, Crushing Brambles (Dec 16)
+    '..XXX..',
+    '.XEXEX.',
+    '..XXX..',
+    'X.XXX.X',
+    '.XXXXX.',
+    '..XXX..',
+    'X.XXX.X',
+    '.XXXXX.',
+    'XX.X.XX',
+    'X..X..X',
   ]],
   [/wild king/, [ // antlers
     'X.X...X.X',
@@ -500,12 +535,118 @@ function hyjalEncounter(name: string, sx: number, floor: number, top: number, ey
       [[{ x: sx, y: Math.max(0, top - 3), w: 1, h: 1, f: SHARD }, { x: sx + 1, y: Math.max(0, top - 4), w: 1, h: 1, f: eye }], 2.6],
     ];
     for (const [px, d] of pieces) anim.push({ px, kind: 'bob', delay: d });
+  } else if (/council|starsong/.test(n)) {
+    // Hurricane over them, turning, and a Mass Insect Swarm at the cat's back
+    const y = Math.max(0, top - 7);
+    anim.push({
+      px: [
+        { x: sx + 4, y, w: 6, h: 1, f: '#3a4470' }, { x: sx + 5, y: y + 1, w: 4, h: 1, f: '#3a4470' },
+        { x: sx + 6, y: y + 2, w: 3, h: 1, f: '#3a4470' }, { x: sx + 6, y: y + 3, w: 1, h: 1, f: '#3a4470' },
+      ],
+      kind: 'pulse', delay: 0.2,
+    });
+    for (const [dx, dy, d] of [[0, 6, 0], [2, 8, 1.2], [1, 10, 2.3]]) {
+      anim.push({ px: [{ x: sx + dx, y: Math.max(0, floor - dy), w: 1, h: 1, f: '#4a3a5c' }], kind: 'bob', delay: d });
+    }
+  } else if (/stillwind|tracker/.test(n)) {
+    // Serrated Barbs stuck in the snow on the way up (five of them since Dec 16), and now and then a
+    // Multi-Shot, three arrows off the bow toward whoever is coming
+    for (const dx of [-8, -6, -3, -1, 1]) {
+      props.push({ x: sx + dx, y: floor - 2, w: 1, h: 2, f: '#5b4636' }, { x: sx + dx, y: floor - 3, w: 1, h: 1, f: '#c9ccd6' });
+    }
+    const hx = sx + 1;
+    const hy = floor - 7;
+    for (const [fx, fy] of [[-16, -3], [-18, 0], [-16, 3]]) {
+      anim.push({ px: [{ x: hx, y: hy, w: 2, h: 1, f: '#c9ccd6' }], kind: 'fan', delay: 2, fx, fy });
+    }
+  } else if (/nythus/.test(n)) {
+    // Crushing Brambles on either side, and Emerald Lightning coming down in steps
+    const BRAMBLE = '#1d3328';
+    for (const bx of [sx - 1, sx + 10]) {
+      props.push({ x: bx, y: floor - 2, w: 2, h: 2, f: BRAMBLE }, { x: bx - 1, y: floor - 3, w: 1, h: 1, f: BRAMBLE }, { x: bx + 2, y: floor - 4, w: 1, h: 2, f: BRAMBLE });
+    }
+    const y = Math.max(0, top - 10);
+    anim.push({
+      px: [
+        { x: sx + 9, y, w: 1, h: 3, f: '#3FBF7F' }, { x: sx + 8, y: y + 3, w: 1, h: 3, f: '#3FBF7F' },
+        { x: sx + 9, y: y + 6, w: 1, h: 3, f: '#3FBF7F' },
+      ],
+      kind: 'pulse', delay: 0.9,
+    });
   } else if (/wild king/.test(n)) {
     for (const [dx, d] of [[0, 0], [3, 1.1], [7, 2.0], [10, 0.6], [5, 2.9]]) {
       anim.push({ px: [{ x: sx + dx, y: Math.max(0, top - 8), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });
     }
   }
   return { props, anim };
+}
+
+// The Emerald Antechamber (Dec 17 hotfixes), the Council of Thorns' room: an arch of green around their slot.
+function antechamber(sx: number, floor: number): Px[] {
+  const G = '#24402f';
+  const HI = '#2f5a3e';
+  return [
+    { x: sx, y: floor - 16, w: 1, h: 16, f: G }, { x: sx + 11, y: floor - 16, w: 1, h: 16, f: G },
+    { x: sx + 1, y: floor - 17, w: 10, h: 1, f: G }, { x: sx + 3, y: floor - 18, w: 6, h: 1, f: G },
+    { x: sx + 1, y: floor - 16, w: 1, h: 1, f: G }, { x: sx + 10, y: floor - 16, w: 1, h: 1, f: G },
+    { x: sx + 3, y: floor - 18, w: 6, h: 1, f: HI },
+  ];
+}
+
+// The last on Blizzard's list, The Wild King, has a hollow of his own down among Nordrassil's roots: the
+// ridge steps down into it, the roots arch over, and he stands at double size. While he stands, two Wild
+// Spirits hang beside him (they Detonate), a Silken Tomb hangs off a root, and Dreamfall comes down through
+// the roots. From the Dec 15 to Dec 17 hotfixes.
+const HOLLOW_W = 46;
+const HOLLOW_FLOOR = 40;
+const SPIRIT = ['.X.', 'XEX', '.X.'];
+function hollow(hx: number, ridge: number) {
+  const f = HOLLOW_FLOOR;
+  const scenery: Px[] = [
+    // the dark under the canopy, a touch lighter than the king
+    { x: hx + 3, y: 5, w: HOLLOW_W - 5, h: f - 5, f: '#161d3a' },
+    { x: hx + 9, y: 9, w: HOLLOW_W - 18, h: f - 9, f: '#1a2244' },
+    // steps down from the ridge
+    ...ground(hx, 3, ridge, VH, C.snow), ...ground(hx + 3, 3, ridge + 6, VH, C.snow), ...ground(hx + 6, 3, ridge + 12, VH),
+    ...ground(hx + 9, HOLLOW_W - 9, f, VH, '#24402f'),
+    // the trunk on the far side, and the canopy over everything
+    { x: hx + HOLLOW_W - 9, y: 0, w: 8, h: f, f: C.trunk },
+    { x: hx + 4, y: 0, w: HOLLOW_W - 2, h: 5, f: C.leaf },
+    { x: hx + 10, y: 5, w: HOLLOW_W - 14, h: 2, f: C.leaf },
+    { x: hx + 4, y: 0, w: 6, h: 1, f: C.snow }, { x: hx + 16, y: 0, w: 10, h: 1, f: C.snow },
+    // roots arching over the hollow, in steps, with ends hanging down
+    { x: hx + 12, y: 9, w: HOLLOW_W - 21, h: 2, f: C.trunk },
+    { x: hx + 8, y: 11, w: 5, h: 2, f: C.trunk },
+    { x: hx + 6, y: 13, w: 3, h: 4, f: C.trunk },
+    { x: hx + 20, y: 11, w: 1, h: 3, f: C.trunk }, { x: hx + 29, y: 11, w: 1, h: 2, f: C.trunk },
+    { x: hx + HOLLOW_W - 11, y: f - 3, w: 3, h: 3, f: C.trunk }, { x: hx + HOLLOW_W - 1, y: f - 2, w: 2, h: 2, f: C.trunk },
+  ];
+  return { scenery, floor: f, end: hx + HOLLOW_W };
+}
+function wildKing(left: number, floor: number, top: number, eye: string) {
+  const anim: Anim[] = [];
+  const spirit = (x: number, y: number) => {
+    const px: Px[] = [];
+    SPIRIT.forEach((row, r) => [...row].forEach((c, k) => {
+      if (c !== '.') px.push({ x: x + k, y: y + r, w: 1, h: 1, f: c === 'E' ? eye : '#3a4470' });
+    }));
+    return px;
+  };
+  anim.push({ px: spirit(left - 5, floor - 10), kind: 'bob', delay: 0.4 });
+  anim.push({ px: spirit(left + 19, floor - 17), kind: 'pulse', delay: 1.6 });
+  // A Silken Tomb, wrapped, on a thread from the low root
+  anim.push({
+    px: [
+      { x: left - 4, y: 13, w: 1, h: 3, f: '#3a4470' },
+      { x: left - 5, y: 16, w: 3, h: 5, f: '#c9ccd6' },
+      { x: left - 5, y: 17, w: 3, h: 1, f: '#9aa3c7' }, { x: left - 5, y: 19, w: 3, h: 1, f: '#9aa3c7' },
+    ],
+    kind: 'bob', delay: 2.1,
+  });
+  for (const [dx, d] of [[-2, 0], [4, 1.1], [10, 2.0], [16, 0.6], [22, 2.9], [7, 3.4]]) {
+    anim.push({ px: [{ x: left + dx, y: Math.max(12, top - 2), w: 1, h: 1, f: eye }], kind: 'flurry', delay: d });
+  }
+  return anim;
 }
 
 function sprite(mask: string[], left: number, floor: number, dead: boolean, eye: string, sil: string, k = 1) {
@@ -706,18 +847,40 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     herd = herdBefore(doorway, { x: cx + 2, floor: f });
     VW = x0 + W;
   } else if (raid.key === 'hyjal-summit') {
-    // An open ridge in the snow, climbing to the World Tree
+    // An open ridge in the snow, climbing toward the World Tree. The last boss on Blizzard's list waits in a
+    // hollow among Nordrassil's roots.
     const n = raid.totalBosses;
     scenery.push(...ground(x0, 6, GATE_FLOOR, VH, C.snow));
     let f = GATE_FLOOR;
+    const hx = x0 + 6 + (n - 1) * SLOT; // the hollow's left edge
     for (let i = 0; i < n; i++) {
       const sx = x0 + 6 + i * SLOT;
+      const name = slotName(raid, i);
+      const mask = maskFor(name) ?? SPRITES[(i + 1) % SPRITES.length];
+      if (i === n - 1) {
+        const room = hollow(hx, f);
+        scenery.push(...room.scenery);
+        f = room.floor;
+        slotX.push(sx);
+        floors.push(f);
+        const left = hx + 14;
+        const k = mask[0].length * 2 <= 20 ? 2 : 1;
+        addBoss(i, mask, left, f, hx + 10, k);
+        const b = bosses.at(-1)!;
+        b.hit = { x: hx + 6, y: 8, w: HOLLOW_W - 6, h: f - 8, f: 'transparent' };
+        if (b.name && !b.dead) {
+          const top = Math.min(...b.body.map(r => r.y));
+          if (/wild king/i.test(b.name)) b.anim.push(...wildKing(left, f, top, EYE[raid.key]));
+          else Object.assign(b, hyjalEncounter(b.name, left, f, top, EYE[raid.key]));
+        }
+        continue;
+      }
       f = GATE_FLOOR - Math.round(1.8 * (i + 1));
       slotX.push(sx);
       floors.push(f);
       scenery.push(...ground(sx, SLOT, f, VH, C.snow));
       if (i % 3 === 1) scenery.push({ x: sx + 4, y: f + 5, w: 3, h: 1, f: C.speck });
-      const mask = maskFor(slotName(raid, i)) ?? SPRITES[(i + 1) % SPRITES.length];
+      if (name && /council|starsong/i.test(name)) scenery.push(...antechamber(sx, f));
       addBoss(i, mask, sx + Math.floor((SLOT - mask[0].length) / 2) - 1, f, sx + SLOT - 3);
       // Snow settled on their heads
       const b = bosses.at(-1)!;
@@ -725,23 +888,15 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       for (const r of b.body) if (r.y === headY) r.f = C.snow;
       if (b.name && !b.dead) Object.assign(b, hyjalEncounter(b.name, sx, f, headY, EYE[raid.key]));
     }
-    // Nordrassil at the top
-    const tx = x0 + 6 + n * SLOT;
-    scenery.push(...ground(tx, 18, f, VH, C.snow));
-    scenery.push({ x: tx + 7, y: f - 8, w: 2, h: 8, f: C.trunk });
-    scenery.push({ x: tx + 2, y: f - 13, w: 12, h: 5, f: C.leaf });
-    scenery.push({ x: tx + 4, y: f - 16, w: 8, h: 3, f: C.leaf });
-    scenery.push({ x: tx + 6, y: f - 17, w: 4, h: 1, f: C.snow });
-    scenery.push({ x: tx + 4, y: f - 16, w: 2, h: 1, f: C.snow }, { x: tx + 10, y: f - 16, w: 2, h: 1, f: C.snow });
-    scenery.push({ x: tx + 2, y: f - 13, w: 2, h: 1, f: C.snow }, { x: tx + 12, y: f - 13, w: 2, h: 1, f: C.snow });
-    const W = 6 + n * SLOT + 18;
-    // Falling snow over the whole ridge
-    snowClip = { x: x0, y: 0, w: W, h: VH, f: 'none' };
+    const W = 6 + (n - 1) * SLOT + HOLLOW_W + 2;
+    scenery.push(...ground(hx + HOLLOW_W, 2, f, VH, '#24402f'));
+    // Falling snow over the ridge; the canopy keeps it out of the hollow
+    snowClip = { x: x0, y: 0, w: hx - x0 + 6, h: VH, f: 'none' };
     const r = rand(9);
     for (let k = 0; k < 46; k++) {
-      snow.push({ x: x0 + Math.floor(r() * W), y: Math.floor(r() * VH), dur: 5 + Math.round(r() * 40) / 10, delay: -Math.round(r() * 90) / 10, drift: Math.round(r() * 6) - 3 });
+      snow.push({ x: x0 + Math.floor(r() * (hx - x0 + 6)), y: Math.floor(r() * VH), dur: 5 + Math.round(r() * 40) / 10, delay: -Math.round(r() * 90) / 10, drift: Math.round(r() * 6) - 3 });
     }
-    herd = herdBefore(doorway, { x: tx, floor: f });
+    herd = herdBefore(doorway, { x: hx + 10, floor: f });
     VW = x0 + W;
   } else {
     // A tunnel from the gate, stepping down through the rock to her chamber. Her glow spills up the

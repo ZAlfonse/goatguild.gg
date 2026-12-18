@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_17: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 17', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28' };
 const HOTFIXES_DEC_16: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27' };
 const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
@@ -335,6 +336,26 @@ export const tomes: Tome[] = [
   },
 
   // ---- Hyjal Summit ----
+  {
+    id: 'hs-minderel-alaro',
+    shelf: 'hyjal-summit',
+    title: "Keep heals off Ala'ro until the Elder Minderel pull",
+    text: "Since Dec 17, healing Ala'ro starts the encounter. Healers hold everything, group heals included, until the call. Otherwise the fight starts with half the raid still buffing.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_17],
+    dated: '2026-12-17',
+    added: '2026-12-18',
+  },
+  {
+    id: 'hs-room-resets',
+    shelf: 'hyjal-summit',
+    title: 'Leave the Emerald Antechamber to reset a lost Council pull',
+    text: 'Since Dec 17 the Council of Thorns resets once the raid leaves the Emerald Antechamber, and Anara Chillwind resets outside her encounter space. On a pull that is going wrong, run out instead of dying in place. It also means neither fight can be dragged out of its room.',
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_17],
+    dated: '2026-12-17',
+    added: '2026-12-18',
+  },
   {
     id: 'hs-council-starsong',
     shelf: 'hyjal-summit',
