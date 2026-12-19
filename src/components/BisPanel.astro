@@ -1,5 +1,5 @@
 ---
-// A goat's road to pre-raid best in slot: the list for their active spec, scored slot by slot against
+// A goat's road to best in slot: the list for their active spec, scored slot by slot against
 // what they wear, the count over time, and where each missing piece comes from. Lists come from
 // Wowhead's BiS guides via the sync (generated/forever-bis.json), scored in update-site-data.mjs.
 import BisGuide from './BisGuide.astro';
@@ -19,11 +19,11 @@ const order = { bis: 0, alt: 1, missing: 2 } as const;
 const cells = [...bis.slots].sort((a, b) => order[a.status] - order[b.status]);
 const on = bis.have + bis.alt;
 
-// Every slot has several right answers: anything the guide lists counts; its top-ranked picks are gold
+// Every slot has several right answers: anything the guide lists counts; its raid BiS picks are gold
 const topPicks = (n: number) => `${n} ${n === 1 ? 'top pick' : 'top picks'}`;
 const summary =
   bis.have === bis.total
-    ? `Every slot on a top pick, all ${bis.total}. Raids are next.`
+    ? `Every slot on a top pick, all ${bis.total}. Nothing left to roll on.`
     : on === bis.total
       ? `Every slot filled from the list, ${topPicks(bis.have)}.`
       : `${on} of ${bis.total} slots filled from the list, ${topPicks(bis.have)} among them.`;
@@ -40,13 +40,13 @@ const build = active ? Object.values(active.trees).join('/') : null;
 
 <div class="panel p-5 reveal">
   <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-    <h2 class="section-title text-xl">Pre-raid BiS</h2>
+    <h2 class="section-title text-xl">Best in slot</h2>
     <span class="text-sm text-gray-400">{bis.title}</span>
   </div>
   <p class="text-gray-200 mb-4">{summary}</p>
 
   <p class="text-sm text-gray-400 mb-4 max-w-2xl">
-    No slot has just one answer. The guide lists several items for each, all of which count. Gold marks the ones it ranks highest, and there's often more than one of those too.
+    No slot has just one answer. The guide lists several items for each, raid drops and the old pre-raid picks alike, and all of them count. Gold marks its raid BiS, and there's sometimes more than one of those too.
   </p>
 
   <!-- One cell per slot: a top pick (gold), another listed option (class color), or open -->
@@ -94,7 +94,7 @@ const build = active ? Object.values(active.trees).join('/') : null;
   <BisGuide bis={bis} hex={hex} />
 
   <p class="text-xs text-gray-500 mt-5">
-    The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.offTalents ? 'set by hand to the inactive talent spec' : bis.setByHand ? "set by hand, since talents don't say which build" : 'picked from active talents'}{build && <> ({build})</>}. Items it ranks BiS show as top picks; everything else it lists counts as an option.
+    The {bis.title} guide on <a href={bis.url} target="_blank" rel="noopener" class="underline hover:text-gray-300">Wowhead</a>{bis.updated && <>, updated {fmtDay(bis.updated)}</>}, {bis.offTalents ? 'set by hand to the inactive talent spec' : bis.setByHand ? "set by hand, since talents don't say which build" : 'picked from active talents'}{build && <> ({build})</>}. Its raid BiS shows as top picks; everything else it lists, pre-raid BiS included, counts as an option.
     {bis.offSpec && <> Off-spec, {bis.offSpec.title}: <span class="tabular-nums">{bis.offSpec.have + bis.offSpec.alt}</span> of <span class="tabular-nums">{bis.offSpec.total}</span>.</>}
     {bis.list.startsWith('hunter/') && ' Ammo and quivers aren\'t tracked.'}
   </p>

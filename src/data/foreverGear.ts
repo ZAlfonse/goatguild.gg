@@ -25,7 +25,7 @@ export interface GearSet {
   bonuses: { count: number; text: string }[];
 }
 
-/** One slot of a pre-raid BiS list, scored against what the goat wears. */
+/** One slot of a BiS list, scored against what the goat wears. */
 export interface BisSlot {
   label: string; // the slot group: Head, Ring, Trinket, Main hand, Off hand, Ranged...
   id: number;

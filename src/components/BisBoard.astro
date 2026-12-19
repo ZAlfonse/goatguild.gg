@@ -1,6 +1,7 @@
 ---
-// "The pre-raid list": every goat at the level cap and how much of their spec's pre-raid BiS list
-// they wear, one cell per slot. From forever-gear.json (scored by the sync) via foreverGear.ts.
+// "The BiS list": every goat at the level cap and how much of their spec's BiS list they wear, one
+// cell per slot. Gold is raid BiS; the guide's pre-raid picks still count as listed options.
+// From forever-gear.json (scored by the sync) via foreverGear.ts.
 import GoatName from './GoatName.astro';
 import { herdBis, bisCellStyle } from '../data/foreverGear';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
@@ -23,11 +24,11 @@ const totalGold = rows.reduce((s, x) => s + x.bis.have, 0);
 
 {rows.length > 0 && (
   <div class="panel p-5 reveal">
-    <h2 class="section-title text-lg mb-1">The pre-raid list</h2>
+    <h2 class="section-title text-lg mb-1">The BiS list</h2>
     <p class="text-sm text-gray-400 mb-4">
       {totalOn === 0
         ? 'Nobody at the cap wears anything from their list yet. The list is long and the herd is patient.'
-        : <>Slots filled from each goat's BiS list, by spec. <span class="tabular-nums text-gray-200">{totalOn}</span> so far, <span class="tabular-nums text-goat-gold">{totalGold}</span> of them top picks.</>}
+        : <>Slots filled from each goat's BiS list, by spec. <span class="tabular-nums text-gray-200">{totalOn}</span> so far, <span class="tabular-nums text-goat-gold">{totalGold}</span> of them raid BiS.</>}
     </p>
     <ul class="space-y-3">
       {rows.map(x => (
@@ -50,6 +51,6 @@ const totalGold = rows.reduce((s, x) => s + x.bis.have, 0);
         </li>
       ))}
     </ul>
-    <p class="text-xs text-gray-500 mt-4">Each slot has several listed options and any of them counts. Gold marks the guide's top picks. Lists from Wowhead's BiS guides.</p>
+    <p class="text-xs text-gray-500 mt-4">Each slot has several listed options, pre-raid pieces included, and any of them counts. Gold marks the guide's raid BiS. Lists from Wowhead's BiS guides.</p>
   </div>
 )}

@@ -485,7 +485,7 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
       </ul>
       {atCap.some(g => g.bis) && (
         <p class="text-xs text-gray-500 mb-5">
-          Gold is pre-raid BiS, class color is a listed alternative. Lists from Wowhead.
+          Gold is raid BiS, class color is a listed alternative. Lists from Wowhead.
           {atCap.every(g => !g.bis || onList(g.bis) < 1) && ' Nobody is finished, which is what raids are for.'}
         </p>
       )}

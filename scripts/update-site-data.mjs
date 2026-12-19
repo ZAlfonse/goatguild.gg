@@ -5,7 +5,7 @@
 //   2. Blizzard blue-post tracker   -> blue-posts.json (filtered, deduped)
 //   3. WoW: Forever roster levels   -> forever-roster.json, plus a news post when someone hits max level
 //      and gear for goats at 50+ -> forever-gear.json (item levels and icons from Wowhead)
-//   4. Pre-raid BiS lists per spec    -> forever-bis.json (weekly, from Wowhead's BiS guides)
+//   4. BiS lists per spec             -> forever-bis.json (weekly, from Wowhead's BiS guides)
 //      (only runs when BLIZZARD_CLIENT_ID / BLIZZARD_CLIENT_SECRET are set)
 //
 // Each source is independent: if one fails, the others still update and the old JSON is kept.
@@ -35,7 +35,7 @@ const FOREVER = {
   guild: process.env.FOREVER_GUILD_SLUG || 'goat-guild',
   namespace: process.env.FOREVER_NAMESPACE || 'profile-forever-us',
   maxLevel: Number(process.env.FOREVER_MAX_LEVEL || 60),
-  // Gear and pre-raid BiS are read from this level up. Only goats at maxLevel count for the herd-wide
+  // Gear and BiS are read from this level up. Only goats at maxLevel count for the herd-wide
   // gear views and the raid team; the rest just get it on their own page.
   gearMinLevel: Number(process.env.FOREVER_GEAR_MIN_LEVEL || 50),
 };
@@ -771,7 +771,7 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel, g
   if (wowheadFailures) console.warn(`  ${wowheadFailures} Wowhead lookup(s) failed`);
 }
 
-// ---------- 3c. Pre-raid BiS lists ----------
+// ---------- 3c. BiS lists ----------
 //
 // Per-spec BiS guides from Wowhead (one page per spec). The guide text ships in the page as Wowhead
 // markup inside WH.markup.printHtml("..."), with names for every item, NPC, quest, zone and so on in
@@ -780,6 +780,12 @@ async function updateGear({ api, members, fresh, newPosts, now, day, maxLevel, g
 // Some guides also open with a summary table, one row per slot ("Ring 1", "Main Hand"...); where it
 // exists its row is the first pick for that slot. Refreshed at most weekly into forever-bis.json; a
 // page that fails or parses badly keeps its previous copy. bisFor() scores a goat's gear against it.
+//
+// Since the raids opened (Dec 9) the guides lead with raid BiS and keep their old pre-raid lists in tabs
+// of their own ("Pre-Raid BiS", "Budget Pre-Raid", "Pre-raid Realistic"...). Raid BiS comes from the
+// summary table or Wowhead gear planner outside those tabs; many guides only updated that and left the
+// per-slot tables on pre-raid picks. So where the guide has a raid summary, its items are the only BiS
+// for the slot. Everything else listed, pre-raid tabs included, still counts toward the list as an option.
 
 const BIS_SOURCE = 'https://www.wowhead.com/forever/guide/classes';
 const BIS_SPECS = {
@@ -795,7 +801,8 @@ const BIS_SPECS = {
 };
 // Guides whose slot sections have a tab per build: each named tab becomes its own list
 // (hunter/survival/full-melee). Other guides use tabs for other things (mage "General DPS" vs "Target
-// or Zone specific", elemental raid vs pre-raid per slot); those stay one list, every tab read together.
+// or Zone specific"); those stay one list, every tab read together. Pre-raid tabs are the exception
+// (see above): their items are always options, never picks.
 const BIS_BUILDS = { 'hunter/survival': ['Full Melee', 'Melee Weaving'] };
 const bisUrl = (cls, spec) =>
   spec.startsWith('feral-') ? `${BIS_SOURCE}/${cls}/feral/bis-gear-${spec.slice(6)}` : `${BIS_SOURCE}/${cls}/${spec}/bis-gear`;
@@ -826,14 +833,58 @@ const BIS_GROUPS = [
   ['Main hand', /^(?!ranged).*weapon|^main hand/, ['MAIN_HAND']], ['Off hand', /^off ?hand|^shield/, ['OFF_HAND']],
   ['Ranged', /^ranged|^wand|^idol|^libram|^relic|^totem/, ['RANGED']],
 ];
+const PRE_RAID_TAB = /pre.?(raid|bis)|budget|low effort|approachable|realistic/i;
+// Gear planner embeds ([gear-planner=class/race/hash]) are decoded by Wowhead; items come back with an
+// inventory type, which says the slot group. One-handers fill the off hand too when nothing else does.
+const PLANNER_ITEMS = 'https://www.wowhead.com/forever/gear-planner/embed-items?build=';
+const INV_GROUP = {
+  1: 'Head', 2: 'Neck', 3: 'Shoulders', 16: 'Back', 5: 'Chest', 20: 'Chest', 9: 'Wrists', 10: 'Hands', 6: 'Waist',
+  7: 'Legs', 8: 'Feet', 11: 'Ring', 12: 'Trinket', 13: 'Main hand', 17: 'Main hand', 21: 'Main hand',
+  14: 'Off hand', 22: 'Off hand', 23: 'Off hand', 15: 'Ranged', 25: 'Ranged', 26: 'Ranged', 28: 'Ranged',
+};
+
+/** Tab regions of guide markup, nested tabs included: [{ name, start, end }] (end is past the [/tab]). */
+function tabRegions(markup) {
+  const out = [];
+  const stack = [];
+  for (const m of markup.matchAll(/\[tab name=(?:"([^"]*)"|([^\s\]]*))[^\]]*\]|\[\/tab\]/g)) {
+    if (m[0] !== '[/tab]') stack.push({ name: m[1] ?? m[2], start: m.index });
+    else if (stack.length) out.push({ ...stack.pop(), end: m.index + m[0].length });
+  }
+  return out;
+}
+
+/** The markup with pre-raid tabs blanked out (raid), or with everything else blanked (pre-raid). Lengths
+ *  and positions stay the same, so sections cut at the same headings line up in both. */
+function splitPreRaid(markup) {
+  const pre = tabRegions(markup).filter((t) => PRE_RAID_TAB.test(t.name));
+  const inPre = (i) => pre.some((t) => i >= t.start && i < t.end);
+  let raid = '';
+  let preOnly = '';
+  for (let i = 0; i < markup.length; i++) {
+    const c = markup[i];
+    const keep = c === '\n' ? c : ' ';
+    if (inPre(i)) { raid += keep; preOnly += c; } else { raid += c; preOnly += keep; }
+  }
+  return { raid, pre: preOnly };
+}
+
+const guideMarkup = (html) =>
+  [...html.matchAll(/WH\.markup\.printHtml\(("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1])).sort((a, b) => b.length - a.length)[0] ?? '';
+
+/** Every gear planner build in the guide, for updateBisLists() to decode before parsing. */
+function guidePlanners(html) {
+  return [...new Set([...guideMarkup(html).matchAll(/\[gear-planner=([^\]\s]+)\]/g)].map((m) => m[1]))];
+}
+
 const groupFor = (heading) => BIS_GROUPS.find(([, re]) => re.test(heading.toLowerCase().trim())) ?? null;
 // Gatherer type ids for the markup tags that name things
 const GATHERER = { npc: 1, object: 2, item: 3, quest: 5, spell: 6, zone: 7, faction: 8, currency: 17 };
 const SKILL = { 164: 'Blacksmithing', 165: 'Leatherworking', 171: 'Alchemy', 197: 'Tailoring', 202: 'Engineering', 333: 'Enchanting' };
 
-function parseWowheadGuide(html, buildNames = []) {
-  const blocks = [...html.matchAll(/WH\.markup\.printHtml\(("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]));
-  const markup = blocks.sort((a, b) => b.length - a.length)[0] ?? '';
+function parseWowheadGuide(html, buildNames = [], planners = {}) {
+  const markup = guideMarkup(html);
+  const split = splitPreRaid(markup);
   const data = {};
   for (const m of html.matchAll(/WH\.Gatherer\.addData\((\d+), \d+, (\{.*?\})\);/g)) {
     try { Object.assign((data[m[1]] ??= {}), JSON.parse(m[2])); } catch { /* not every call is plain JSON */ }
@@ -919,67 +970,125 @@ function parseWowheadGuide(html, buildNames = []) {
   // the guide is skipped with a warning; with none found the guide is read as one list.
   const tabsOf = (chunk) => [...chunk.matchAll(/\[tab name="([^"]*)"\]([\s\S]*?)\[\/tab\]/g)].map((m) => [m[1], m[2]]);
   const heads = [...markup.matchAll(/\[h3 toc="([^"]*)"\]/g)];
-  const chunks = heads.map((h, i) => [groupFor(h[1]), markup.slice(h.index, heads[i + 1]?.index ?? markup.length)])
-    .filter(([g]) => g);
+  // Each slot section as [group, raid part, pre-raid part]
+  const chunks = heads.map((h, i) => {
+    const end = heads[i + 1]?.index ?? markup.length;
+    return [groupFor(h[1]), split.raid.slice(h.index, end), split.pre.slice(h.index, end)];
+  }).filter(([g]) => g);
   const tabNames = new Set(chunks.flatMap(([, c]) => tabsOf(c).map(([name]) => name)));
   const builds = buildNames.filter((name) => tabNames.has(name) || console.warn(`  no "${name}" tab in the guide`));
   const groupsFor = (build) => {
     const pick = (chunk) => (build ? tabsOf(chunk).find(([name]) => name === build)?.[1] ?? chunk : chunk);
-    // The summary table comes from the gear planner tab of the same name, when there is one
-    const planner = build ? tabsOf(markup).find(([name]) => name === build)?.[1] : null;
-    return readGroups(chunks.map(([g, c]) => [g, pick(c)]), planner ?? markup);
+    // The summary comes from the gear planner tab of the same name, when there is one
+    const planner = build ? tabsOf(split.raid).find(([name]) => name === build)?.[1] : null;
+    // The pre-raid set: tabs named for the build ("Full Melee Pre-BiS") when there are any, else all of them
+    const preTabs = tabRegions(markup).filter((t) => PRE_RAID_TAB.test(t.name));
+    const own = build ? preTabs.filter((t) => t.name.startsWith(build)) : [];
+    const preFrom = (own.length ? own : preTabs).map((t) => markup.slice(t.start, t.end)).join('\n');
+    return readGroups(chunks.map(([g, c, pre]) => [g, pick(c), pre]), planner ?? split.raid, preFrom);
   };
   const updated = /"dateModified":"(\d{4}-\d{2}-\d{2})/.exec(html)?.[1] ?? null;
   return builds.length
     ? { updated, builds: builds.map((name) => ({ name, groups: groupsFor(name) })) }
     : { updated, groups: groupsFor(null) };
 
-  function readGroups(sections, summaryFrom) {
+  function readGroups(sections, summaryFrom, preFrom) {
     // The summary table: the first one whose rows are named after slots
     const SUMMARY = {
       head: 'Head', neck: 'Neck', shoulders: 'Shoulders', back: 'Back', chest: 'Chest', wrist: 'Wrists', wrists: 'Wrists',
       hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', 'ring 1': 'Ring', 'ring 2': 'Ring', 'trinket 1': 'Trinket',
       'trinket 2': 'Trinket', 'main hand': 'Main hand', 'off hand': 'Off hand', ranged: 'Ranged',
     };
-    const summary = {};
-    for (const t of summaryFrom.matchAll(/\[table[\s\S]*?\[\/table\]/g)) {
-      const rows = rowsOf(t[0]).filter((c) => SUMMARY[text(c[0]).toLowerCase()]);
-      if (rows.length < 10) continue;
-      for (const cells of rows) {
-        const label = SUMMARY[text(cells[0]).toLowerCase()];
-        const id = Number(/\[item=(\d+)/.exec(cells[1])?.[1]);
-        if (id) (summary[label] ??= []).push(id);
+    // The raid set: every gear planner outside the pre-raid tabs (a guide can have several builds:
+    // "Shieldsworn Offensive", "Shockprot Offensive"). Guides without one use their summary tables.
+    // Those also give the source for planner items no slot section lists. Enchant tables also name
+    // slots but stop around 10 rows.
+    const summarySource = {};
+    const plannerItems = {}; // id -> Wowhead's item data, for planner items the guide text doesn't name
+    const readSummary = (from) => {
+      const fromTables = {};
+      const fromPlanners = {};
+      const add = (into, label, id) => { if (!into[label]?.includes(id)) (into[label] ??= []).push(id); };
+      for (const t of from.matchAll(/\[table[\s\S]*?\[\/table\]/g)) {
+        const rows = rowsOf(t[0]).filter((c) => SUMMARY[text(c[0]).toLowerCase()]);
+        if (rows.length < 12) continue;
+        for (const cells of rows) {
+          const id = Number(/\[item=(\d+)/.exec(cells[1])?.[1]);
+          if (!id) continue;
+          add(fromTables, SUMMARY[text(cells[0]).toLowerCase()], id);
+          summarySource[id] ??= source(cells[2] ?? '');
+        }
       }
-      break;
-    }
+      const builds = [...from.matchAll(/\[gear-planner=([^\]\s]+)\]/g)].map((m) => m[1]).filter((b) => planners[b]?.length);
+      for (const build of builds) {
+        const items = planners[build];
+        const offHand = items.some((i) => INV_GROUP[i.inventoryType] === 'Off hand');
+        for (const i of items) {
+          const labels = [INV_GROUP[i.inventoryType], ...(i.inventoryType === 13 && !offHand ? ['Off hand'] : [])].filter(Boolean);
+          for (const label of labels) add(fromPlanners, label, i.id);
+          plannerItems[i.id] = i;
+        }
+      }
+      return { tables: fromTables, planners: fromPlanners, hasPlanner: builds.length > 0 };
+    };
+    const raid = readSummary(summaryFrom);
+    const preRaid = readSummary(preFrom);
+    const summary = raid.hasPlanner ? raid.planners : raid.tables;
+    const itemInfo = (id) => {
+      const g = item(id);
+      if (g) return { name: g.name_enus, icon: g.icon ?? null, quality: WOWHEAD_QUALITY[g.quality] ?? null, twoHand: g.jsonequip?.slotbak === 17 };
+      const p = plannerItems[id];
+      if (p) return { name: p.name, icon: p.icon ?? null, quality: WOWHEAD_QUALITY[p.quality] ?? null, twoHand: p.inventoryType === 17 };
+      return { name: `Item ${id}`, icon: null, quality: null, twoHand: false };
+    };
 
     // Slot sections
     const groups = {};
-    sections.forEach(([g, chunk]) => {
+    sections.forEach(([g, chunk, pre]) => {
       const [label, , slots] = g;
       const entry = (groups[label] ??= { label, slots, picks: [], alternatives: [] });
-      for (const cells of rankedRows(chunk)) {
+      const rows = [...rankedRows(chunk).map((r) => [r, false]), ...rankedRows(pre).map((r) => [r, true])];
+      for (const [cells, preRaid] of rows) {
         for (const { bis, opt } of optionsOf(cells)) {
           if ([...entry.picks, ...entry.alternatives].some((o) => o.ids.join() === opt.ids.join())) continue;
-          (bis ? entry.picks : entry.alternatives).push(opt);
+          if (preRaid && bis) opt.rank = 'Pre-raid BiS';
+          (bis && !preRaid ? entry.picks : entry.alternatives).push(opt);
         }
       }
     });
-    // Summary rows lead the picks for their slot (pulled up from the alternatives if ranked lower there)
+    // Summary items are the slot's BiS (pulled up from the alternatives if ranked lower there). The slot
+    // section's other "BiS" rows become options: pre-raid ones if the section has none of the summary's
+    // picks (it wasn't updated for the raids), otherwise an alternative BiS.
     for (const [label, ids] of Object.entries(summary)) {
       const g = groups[label];
       if (!g) continue;
-      for (const id of [...ids].reverse()) {
-        const all = [...g.picks, ...g.alternatives];
-        const opt = all.find((o) => o.ids.includes(id)) ?? {
-          ids: [id], name: item(id)?.name_enus ?? `Item ${id}`, source: null, rank: 'BiS',
-          icon: item(id)?.icon ?? null, quality: WOWHEAD_QUALITY[item(id)?.quality] ?? null,
-          ...(item(id)?.jsonequip?.slotbak === 17 ? { twoHand: true } : {}),
-        };
-        // The summary table's pick is BiS whatever its row in the slot section said
-        if (!g.picks.includes(opt)) opt.rank = 'BiS';
-        g.picks = [opt, ...g.picks.filter((o) => o !== opt)];
-        g.alternatives = g.alternatives.filter((o) => o !== opt);
+      const stale = !g.picks.some((o) => o.ids.some((id) => ids.includes(id)));
+      const chosen = ids.map((id) => {
+        const opt = [...g.picks, ...g.alternatives].find((o) => o.ids.includes(id));
+        if (opt) {
+          if (!g.picks.includes(opt)) opt.rank = 'BiS';
+          return opt;
+        }
+        const info = itemInfo(id);
+        const elsewhere = Object.values(groups).flatMap((x) => [...x.picks, ...x.alternatives]).find((o) => o.ids.includes(id));
+        return { ids: [id], name: info.name, source: summarySource[id] ?? elsewhere?.source ?? null, rank: 'BiS', icon: info.icon, quality: info.quality, ...(info.twoHand ? { twoHand: true } : {}) };
+      }).filter((o, i, all) => all.indexOf(o) === i);
+      const demoted = g.picks.filter((o) => !chosen.includes(o));
+      for (const o of demoted) if (/^bis$/i.test(o.rank ?? 'BiS')) o.rank = stale ? 'Pre-raid BiS' : 'Alternative BiS';
+      g.picks = chosen;
+      g.alternatives = [...demoted, ...g.alternatives.filter((o) => !chosen.includes(o))];
+    }
+    // The pre-raid sets (planners and tables) stay on the list as options
+    for (const from of [preRaid.planners, preRaid.tables]) {
+      for (const [label, ids] of Object.entries(from)) {
+        const g = groups[label];
+        if (!g) continue;
+        for (const id of ids) {
+          if ([...g.picks, ...g.alternatives].some((o) => o.ids.includes(id))) continue;
+          const info = itemInfo(id);
+          const elsewhere = Object.values(groups).flatMap((x) => [...x.picks, ...x.alternatives]).find((o) => o.ids.includes(id));
+          g.alternatives.push({ ids: [id], name: info.name, source: summarySource[id] ?? elsewhere?.source ?? null, rank: 'Pre-raid BiS', icon: info.icon, quality: info.quality, ...(info.twoHand ? { twoHand: true } : {}) });
+        }
       }
     }
     return BIS_GROUPS.map(([label]) => groups[label]).filter((g) => g && (g.picks.length || g.alternatives.length));
@@ -1001,7 +1110,15 @@ async function updateBisLists() {
     for (const spec of specs) {
       const url = bisUrl(cls, spec);
       try {
-        const { updated, groups, builds } = parseWowheadGuide(await getText(url), BIS_BUILDS[`${cls}/${spec}`]);
+        const html = await getText(url);
+        const planners = {};
+        for (const build of guidePlanners(html)) {
+          await new Promise((r) => setTimeout(r, 1000));
+          const res = await getJson(PLANNER_ITEMS + encodeURIComponent(build));
+          if (!res?.decoded) throw new Error(`gear planner ${build} didn't decode`);
+          planners[build] = Object.values(res.items ?? {});
+        }
+        const { updated, groups, builds } = parseWowheadGuide(html, BIS_BUILDS[`${cls}/${spec}`], planners);
         const title = `${titleCase(spec)} ${titleCase(cls)}`;
         // A guide with builds becomes one list per build: hunter/survival/full-melee and so on
         const found = builds
@@ -1134,7 +1251,7 @@ const failed = [];
 for (const [label, fn] of [
   ['Raider.io progression', () => updateRaider(newPosts)],
   ['Blue posts', updateBluePosts],
-  ['Pre-raid BiS lists', updateBisLists],
+  ['BiS lists', updateBisLists],
   ['WoW: Forever roster', () => updateForever(newPosts)],
 ]) {
   console.log(`${label}:`);

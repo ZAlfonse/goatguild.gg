@@ -196,8 +196,10 @@ guildie who visited yesterday notice something new today? If not, do more.
 - `src/data/generated/forever-raids.json`: WoW: Forever raid kills, once raids open on Dec 9 (may
   not exist). Per raid, every boss a goat has killed: its name, the guild's first kill, and who has it.
 - `src/data/generated/forever-bis.json`: per-spec BiS lists parsed from Wowhead's WoW: Forever BiS
-  guides, refreshed weekly. Each slot has `picks` (items the guide ranks BiS; any of them counts) and
-  ranked `alternatives`. Credit Wowhead when the site shows them. A guide with build tabs (Survival
+  guides, refreshed weekly. Since the raids opened these are raid BiS lists: each slot has `picks`
+  (the guide's raid BiS, from its raid gear planner or summary table) and ranked `alternatives`, which
+  include the guide's old pre-raid picks (rank "Pre-raid BiS"). Any listed item counts toward a goat's
+  list; only picks are gold. Credit Wowhead when the site shows them. A guide with build tabs (Survival
   hunter: Full Melee, Melee Weaving) gives one list per build, `hunter/survival/full-melee` and so on.
   Which feral druids use the tank list, which build a goat follows, and goats gearing for their
   inactive spec are set by hand in `BIS_ROLE` in
