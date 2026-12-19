@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:17:26.851Z",
+  "updatedAt": "2026-12-19T06:17:36.575Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-18T23:17:25.960Z",
@@ -1628,7 +1628,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-19T05:17:26.851Z",
+      "checkedAt": "2026-12-19T06:17:36.575Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -13107,7 +13107,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-19T05:17:26.851Z",
+      "checkedAt": "2026-12-19T06:17:36.575Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -22947,14 +22947,14 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-18T20:17:34.850Z",
+      "checkedAt": "2026-12-19T06:17:36.575Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 11,
+            "Elemental Combat": 12,
             "Enhancement": 34,
             "Restoration": 5
           }
@@ -22970,8 +22970,8 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 9479,
-          "name": "Embrace of the Lycan",
+          "id": 18421,
+          "name": "Backwood Helm",
           "quality": "RARE",
           "inv": "HEAD"
         },
@@ -23029,10 +23029,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 17714,
-          "name": "Bracers of the Stone Princess",
+          "id": 227017,
+          "name": "Bands of The Five Thunders",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1679
         },
         {
           "slot": "HANDS",
@@ -23043,8 +23044,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 275044,
-          "name": "Bloodsport Band",
+          "id": 18302,
+          "name": "Band of Vigor",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -23078,10 +23079,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 17766,
-          "name": "Princess Theradras' Scepter",
+          "id": 13167,
+          "name": "Fist of Omokk",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 3"
         },
         {
           "slot": "RANGED",
@@ -23223,6 +23225,76 @@
           ]
         },
         {
+          "id": 1679,
+          "name": "The Five Thunders",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 227039,
+              "name": "Boots of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227040,
+              "name": "Chest of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227038,
+              "name": "Gloves of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227037,
+              "name": "Helm of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227036,
+              "name": "Legs of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227035,
+              "name": "Shoulders of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227034,
+              "name": "Waist of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227017,
+              "name": "Bands of The Five Thunders",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
+            },
+            {
+              "count": 5,
+              "text": "When struck in melee combat, has a 5% chance of Disarming the attacker for 4 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
+        {
           "id": 1,
           "name": "The Gladiator",
           "equipped": 1,
@@ -23285,7 +23357,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 0,
-        "alt": 0,
+        "alt": 1,
         "total": 16,
         "slots": [
           {
@@ -23309,8 +23381,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 9479,
-              "name": "Embrace of the Lycan",
+              "id": 18421,
+              "name": "Backwood Helm",
               "quality": "RARE"
             }
           },
@@ -23437,10 +23509,10 @@
                 "source": "Lady Starsong"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 17714,
-              "name": "Bracers of the Stone Princess",
+              "id": 227017,
+              "name": "Bands of The Five Thunders",
               "quality": "RARE"
             }
           },
@@ -23569,8 +23641,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 275044,
-              "name": "Bloodsport Band",
+              "id": 18302,
+              "name": "Band of Vigor",
               "quality": "RARE"
             }
           },
@@ -23673,8 +23745,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17766,
-              "name": "Princess Theradras' Scepter",
+              "id": 13167,
+              "name": "Fist of Omokk",
               "quality": "RARE"
             }
           },
@@ -23940,7 +24012,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_bracer_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278542,
@@ -40329,6 +40402,11 @@
       "icon": "inv_shoulder_23",
       "quality": "RARE"
     },
+    "13167": {
+      "ilvl": 60,
+      "icon": "inv_hammer_04",
+      "quality": "RARE"
+    },
     "13168": {
       "ilvl": 60,
       "icon": "inv_chest_plate13",
@@ -41002,6 +41080,11 @@
     "18301": {
       "ilvl": 58,
       "icon": "inv_wand_06",
+      "quality": "RARE"
+    },
+    "18302": {
+      "ilvl": 58,
+      "icon": "inv_jewelry_ring_20",
       "quality": "RARE"
     },
     "18309": {
@@ -43586,6 +43669,17 @@
     }
   },
   "log": [
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 227017,
+      "item": "Bands of The Five Thunders",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "The Five Thunders",
+      "listed": true,
+      "at": "2026-12-19T06:14:34.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
@@ -47620,7 +47714,7 @@
         0
       ],
       "Turb Low": [
-        0,
+        1,
         0
       ],
       "Alder Stormhide": [
