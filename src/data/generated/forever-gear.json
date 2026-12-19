@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:17:31.721Z",
+  "updatedAt": "2026-12-19T05:17:26.851Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-18T23:17:25.960Z",
@@ -1628,7 +1628,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-18T23:17:25.960Z",
+      "checkedAt": "2026-12-19T05:17:26.851Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -5921,7 +5921,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-18T05:17:26.468Z",
+      "checkedAt": "2026-12-19T05:17:26.851Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -6059,7 +6059,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Revelation, Accuracy"
+          "enchant": "+65 Spell Power, Accuracy"
         },
         {
           "slot": "RANGED",
@@ -8087,7 +8087,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-19T03:17:27.408Z",
+      "checkedAt": "2026-12-19T05:17:26.851Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -8223,7 +8223,8 @@
           "id": 12590,
           "name": "Felstriker",
           "quality": "EPIC",
-          "inv": "WEAPON"
+          "inv": "WEAPON",
+          "enchant": "Crusader, Instant Poison VI (233 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -8231,7 +8232,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Deadly Poison IV (229 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -13106,7 +13107,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-18T19:17:38.170Z",
+      "checkedAt": "2026-12-19T05:17:26.851Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -13210,8 +13211,8 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 18103,
-          "name": "Band of Rumination",
+          "id": 22334,
+          "name": "Band of Mending",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -13349,7 +13350,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 13,
+        "alt": 14,
         "total": 17,
         "slots": [
           {
@@ -13657,10 +13658,10 @@
                 "source": "Sothos and Jarien (Stratholme Live)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18103,
-              "name": "Band of Rumination",
+              "id": 22334,
+              "name": "Band of Mending",
               "quality": "RARE"
             }
           },
@@ -14749,7 +14750,8 @@
                 "bis": false,
                 "source": "Sothos and Jarien (Stratholme Live)",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280213,
@@ -37767,7 +37769,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-18T19:17:38.170Z",
+      "checkedAt": "2026-12-19T05:17:26.851Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -37810,9 +37812,9 @@
         },
         {
           "slot": "CHEST",
-          "id": 17775,
-          "name": "Acumen Robes",
-          "quality": "UNCOMMON",
+          "id": 276745,
+          "name": "Beastbond Robe",
+          "quality": "RARE",
           "inv": "ROBE"
         },
         {
@@ -37824,8 +37826,8 @@
         },
         {
           "slot": "LEGS",
-          "id": 7062,
-          "name": "Crimson Silk Pantaloons",
+          "id": 279826,
+          "name": "Marshdweller's Pants",
           "quality": "UNCOMMON",
           "inv": "LEGS"
         },
@@ -37901,8 +37903,8 @@
         },
         {
           "slot": "RANGED",
-          "id": 274425,
-          "name": "White Obsidian Wand",
+          "id": 276735,
+          "name": "Tidesong Wand",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         }
@@ -38042,9 +38044,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17775,
-              "name": "Acumen Robes",
-              "quality": "UNCOMMON"
+              "id": 276745,
+              "name": "Beastbond Robe",
+              "quality": "RARE"
             }
           },
           {
@@ -38146,8 +38148,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 7062,
-              "name": "Crimson Silk Pantaloons",
+              "id": 279826,
+              "name": "Marshdweller's Pants",
               "quality": "UNCOMMON"
             }
           },
@@ -38354,8 +38356,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274425,
-              "name": "White Obsidian Wand",
+              "id": 276735,
+              "name": "Tidesong Wand",
               "quality": "RARE"
             }
           }
@@ -43585,6 +43587,16 @@
   },
   "log": [
     {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 22334,
+      "item": "Band of Mending",
+      "quality": "RARE",
+      "slot": "FINGER_2",
+      "listed": true,
+      "at": "2026-12-19T04:23:57.000Z"
+    },
+    {
       "name": "Zen Fuzz",
       "classId": 8,
       "id": 17732,
@@ -47511,6 +47523,88 @@
       ],
       "Oom Athurman": [
         13,
+        0
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        7,
+        1
+      ],
+      "Za Kk": [
+        5,
+        0
+      ],
+      "Turb Low": [
+        0,
+        0
+      ],
+      "Alder Stormhide": [
+        2,
+        0
+      ],
+      "Bloolust Jadebreaker": [
+        12,
+        2
+      ],
+      "Krazykiller Forever": [
+        5,
+        0
+      ],
+      "Mobak Mohunt": [
+        1,
+        0
+      ],
+      "Gar Jon": [
+        3,
+        0
+      ],
+      "Dunka Dunka": [
+        4,
+        0
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        3,
+        0
+      ]
+    },
+    "2026-12-19": {
+      "Chieph Beef": [
+        13,
+        1
+      ],
+      "Mully Midrange": [
+        10,
+        1
+      ],
+      "Clo Vis": [
+        16,
+        3
+      ],
+      "Torcula Sinus": [
+        12,
+        0
+      ],
+      "Evil Zebra": [
+        14,
+        13
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        14,
         0
       ],
       "Fillibuster Picklelord": [
