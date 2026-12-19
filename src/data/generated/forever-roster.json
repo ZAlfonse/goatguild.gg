@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T14:17:23.661Z",
+  "updatedAt": "2026-12-19T15:17:22.270Z",
   "maxLevel": 60,
   "members": [
     {
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 59,
+      "level": 60,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-19T06:25:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-19T03:17:27.408Z"
+      "lastLevelUp": "2026-12-19T15:17:22.270Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-19T06:08:08.000Z",
+      "lastLogin": "2026-12-19T15:03:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -591,12 +591,12 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 1,
+      "level": 2,
       "classId": 8,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-16",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-19T15:17:22.270Z"
     },
     {
       "name": "Mully Moose",
@@ -610,6 +610,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-19T15:17:22.270Z",
+      "approx": true,
+      "after": "2026-12-19T14:17:23.661Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T15:17:22.270Z",
+      "approx": true,
+      "after": "2026-12-19T14:17:23.661Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 1,
+      "to": 2
+    },
     {
       "type": "level",
       "at": "2026-12-19T07:17:25.546Z",
@@ -3002,31 +3022,6 @@
       "classId": 7,
       "from": 57,
       "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-12-11T00:15:17.892Z",
-      "approx": true,
-      "after": "2026-12-10T23:17:22.286Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 49,
-      "to": 50
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T22:24:59.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 13252,
-        "name": "Cloudrunner Girdle",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 16
-      }
     }
   ],
   "explored": [
@@ -5696,7 +5691,7 @@
       "Krazykiller Forever": 60,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 59,
+      "Alder Stormhide": 60,
       "Zari Spiritwalker": 10,
       "Gar Jon": 60,
       "Oom Athurman": 60,
@@ -5735,7 +5730,7 @@
       "Chieph Damage": 10,
       "Maya Hopf": 25,
       "Zen Undead": 5,
-      "Gar Garblinks": 1,
+      "Gar Garblinks": 2,
       "Mully Moose": 6
     }
   }
