@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T20:17:27.710Z",
+  "updatedAt": "2026-12-19T21:17:23.262Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -3428,7 +3428,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-19T20:17:27.710Z",
+      "checkedAt": "2026-12-19T21:17:23.262Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -8069,7 +8069,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-19T05:17:26.851Z",
+      "checkedAt": "2026-12-19T21:17:23.262Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -8206,7 +8206,7 @@
           "name": "Felstriker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Crusader, Instant Poison VI (233 |4Charge:Charges;)"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
@@ -8214,7 +8214,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader, Deadly Poison IV (229 |4Charge:Charges;)"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -22928,7 +22928,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-19T06:17:36.575Z",
+      "checkedAt": "2026-12-19T21:17:23.262Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -22951,9 +22951,9 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 18421,
-          "name": "Backwood Helm",
-          "quality": "RARE",
+          "id": 252605,
+          "name": "Black Dragonscale Helm",
+          "quality": "EPIC",
           "inv": "HEAD"
         },
         {
@@ -22987,11 +22987,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 16680,
-          "name": "Beaststalker's Belt",
+          "id": 227018,
+          "name": "Girdle of The Five Thunders",
           "quality": "RARE",
           "inv": "WAIST",
-          "setId": 186
+          "setId": 1679
         },
         {
           "slot": "LEGS",
@@ -23018,10 +23018,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 17736,
-          "name": "Rockgrip Gauntlets",
-          "quality": "RARE",
-          "inv": "HAND"
+          "id": 227022,
+          "name": "Fists of The Five Thunders",
+          "quality": "EPIC",
+          "inv": "HAND",
+          "setId": 1679
         },
         {
           "slot": "FINGER_1",
@@ -23046,8 +23047,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 11122,
-          "name": "Carrot on a Stick",
+          "id": 269741,
+          "name": "Scented Runewood Brooch",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -23064,13 +23065,13 @@
           "name": "Fist of Omokk",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
-          "enchant": "Windfury 3"
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
-          "id": 263412,
-          "name": "Totem of Charged Flames",
-          "quality": "UNCOMMON",
+          "id": 272432,
+          "name": "Totem of the Maelstrom",
+          "quality": "RARE",
           "inv": "RELIC"
         }
       ],
@@ -23136,79 +23137,9 @@
           ]
         },
         {
-          "id": 186,
-          "name": "Beaststalker Armor",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16680,
-              "name": "Beaststalker's Belt",
-              "equipped": true
-            },
-            {
-              "id": 16675,
-              "name": "Beaststalker's Boots",
-              "equipped": false
-            },
-            {
-              "id": 16681,
-              "name": "Beaststalker's Bindings",
-              "equipped": false
-            },
-            {
-              "id": 16677,
-              "name": "Beaststalker's Cap",
-              "equipped": false
-            },
-            {
-              "id": 16674,
-              "name": "Beaststalker's Tunic",
-              "equipped": false
-            },
-            {
-              "id": 16678,
-              "name": "Beaststalker's Pants",
-              "equipped": false
-            },
-            {
-              "id": 16679,
-              "name": "Beaststalker's Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16676,
-              "name": "Beaststalker's Gloves",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "+30 Attack Power."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
-            }
-          ]
-        },
-        {
           "id": 1679,
           "name": "The Five Thunders",
-          "equipped": 1,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -23222,9 +23153,9 @@
               "equipped": false
             },
             {
-              "id": 227038,
-              "name": "Gloves of The Five Thunders",
-              "equipped": false
+              "id": 227022,
+              "name": "Fists of The Five Thunders",
+              "equipped": true
             },
             {
               "id": 227037,
@@ -23242,9 +23173,9 @@
               "equipped": false
             },
             {
-              "id": 227034,
-              "name": "Waist of The Five Thunders",
-              "equipped": false
+              "id": 227018,
+              "name": "Girdle of The Five Thunders",
+              "equipped": true
             },
             {
               "id": 227017,
@@ -23337,8 +23268,8 @@
         "title": "Enhancement Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
-        "have": 0,
-        "alt": 1,
+        "have": 1,
+        "alt": 3,
         "total": 16,
         "slots": [
           {
@@ -23360,11 +23291,11 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18421,
-              "name": "Backwood Helm",
-              "quality": "RARE"
+              "id": 252605,
+              "name": "Black Dragonscale Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -23518,9 +23449,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17736,
-              "name": "Rockgrip Gauntlets",
-              "quality": "RARE"
+              "id": 227022,
+              "name": "Fists of The Five Thunders",
+              "quality": "EPIC"
             }
           },
           {
@@ -23542,10 +23473,10 @@
                 "source": "Chillhowl"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16680,
-              "name": "Beaststalker's Belt",
+              "id": 227018,
+              "name": "Girdle of The Five Thunders",
               "quality": "RARE"
             }
           },
@@ -23700,8 +23631,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
+              "id": 269741,
+              "name": "Scented Runewood Brooch",
               "quality": "UNCOMMON"
             }
           },
@@ -23750,11 +23681,11 @@
                 "source": "Gharalis the Abyssal"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 263412,
-              "name": "Totem of Charged Flames",
-              "quality": "UNCOMMON"
+              "id": 272432,
+              "name": "Totem of the Maelstrom",
+              "quality": "RARE"
             }
           }
         ],
@@ -23779,7 +23710,8 @@
                 "bis": false,
                 "source": "Crafted by Leatherworking",
                 "icon": "inv_helmet_09",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280957,
@@ -24078,7 +24010,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_16",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 279497,
@@ -24356,7 +24289,8 @@
                 "bis": true,
                 "source": "Sold by Pix Xizzix",
                 "icon": "spell_shaman_stormtotem",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 23199,
@@ -42340,6 +42274,11 @@
       "icon": "inv_helmet_04",
       "quality": "EPIC"
     },
+    "227022": {
+      "ilvl": 55,
+      "icon": "inv_gauntlets_11",
+      "quality": "EPIC"
+    },
     "227024": {
       "ilvl": 60,
       "icon": "inv_chest_chain_11",
@@ -43857,6 +43796,47 @@
     }
   },
   "log": [
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 252605,
+      "item": "Black Dragonscale Helm",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-19T21:08:44.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 227018,
+      "item": "Girdle of The Five Thunders",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "The Five Thunders",
+      "listed": true,
+      "at": "2026-12-19T21:08:44.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 227022,
+      "item": "Fists of The Five Thunders",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "The Five Thunders",
+      "at": "2026-12-19T21:08:44.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 272432,
+      "item": "Totem of the Maelstrom",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "bis": true,
+      "at": "2026-12-19T21:08:44.000Z"
+    },
     {
       "name": "Alder Stormhide",
       "classId": 11,
@@ -47985,8 +47965,8 @@
         0
       ],
       "Turb Low": [
-        1,
-        0
+        4,
+        1
       ],
       "Alder Stormhide": [
         6,

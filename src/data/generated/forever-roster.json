@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T20:17:27.710Z",
+  "updatedAt": "2026-12-19T21:17:23.262Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-19T06:14:34.000Z",
+      "lastLogin": "2026-12-19T21:08:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -183,7 +183,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-19T20:06:56.000Z",
+      "lastLogin": "2026-12-19T20:34:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-19T20:01:24.000Z",
+      "lastLogin": "2026-12-19T21:16:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-19T04:29:46.000Z",
+      "lastLogin": "2026-12-19T20:17:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -610,6 +610,80 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-19T21:08:44.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 4,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-19T21:08:44.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 227018,
+        "name": "Girdle of The Five Thunders",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Five Thunders",
+        "equipped": 3,
+        "total": 8
+      },
+      "bis": {
+        "have": 4,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-19T21:08:44.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 227022,
+        "name": "Fists of The Five Thunders",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "The Five Thunders",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-19T21:08:44.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 272432,
+        "name": "Totem of the Maelstrom",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-19T20:33:00.000Z",
+      "name": "Zari Spiritwalker",
+      "classId": 5,
+      "achievement": "Journeyman Enchanter"
+    },
     {
       "type": "gear",
       "at": "2026-12-19T20:07:24.000Z",
@@ -2969,82 +3043,6 @@
       "bis": {
         "have": 8,
         "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T06:17:40.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 12602,
-        "name": "Draconian Deflector",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 17,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T05:07:36.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "item": {
-        "id": 13964,
-        "name": "Witchblade",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T05:07:36.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "item": {
-        "id": 22253,
-        "name": "Tome of the Lost",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T04:56:03.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 14538,
-        "name": "Deadwalker Mantle",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T04:56:03.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 226907,
-        "name": "Deathmist Bracers",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Deathmist Raiment",
-        "equipped": 1,
-        "total": 8
       }
     }
   ],
