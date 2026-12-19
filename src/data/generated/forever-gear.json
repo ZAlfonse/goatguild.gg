@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:17:26.852Z",
+  "updatedAt": "2026-12-19T20:17:27.710Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -3428,7 +3428,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-19T07:17:25.546Z",
+      "checkedAt": "2026-12-19T20:17:27.710Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3577,11 +3577,11 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 12602,
-          "name": "Draconian Deflector",
-          "quality": "RARE",
+          "id": 1168,
+          "name": "Skullflame Shield",
+          "quality": "EPIC",
           "inv": "SHIELD",
-          "enchant": "Stamina +9"
+          "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
@@ -3683,7 +3683,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 3,
-        "alt": 14,
+        "alt": 13,
         "total": 17,
         "slots": [
           {
@@ -4095,11 +4095,11 @@
                 "source": "Amethrax - The Barrow Deeps"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12602,
-              "name": "Draconian Deflector",
-              "quality": "RARE"
+              "id": 1168,
+              "name": "Skullflame Shield",
+              "quality": "EPIC"
             }
           },
           {
@@ -5773,8 +5773,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -13090,7 +13089,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-19T19:17:26.852Z",
+      "checkedAt": "2026-12-19T20:17:27.710Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -24392,7 +24391,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-19T16:17:22.100Z",
+      "checkedAt": "2026-12-19T20:17:27.710Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -24442,10 +24441,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 11807,
-          "name": "Sash of the Burning Heart",
+          "id": 226772,
+          "name": "Feralheart Sash",
           "quality": "RARE",
-          "inv": "WAIST"
+          "inv": "WAIST",
+          "setId": 1667
         },
         {
           "slot": "LEGS",
@@ -24474,11 +24474,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 18309,
-          "name": "Gloves of Restoration",
-          "quality": "RARE",
+          "id": 226777,
+          "name": "Feralheart Hands",
+          "quality": "EPIC",
           "inv": "HAND",
-          "enchant": "Lotus Claw"
+          "setId": 1667
         },
         {
           "slot": "FINGER_1",
@@ -24531,9 +24531,9 @@
         },
         {
           "slot": "RANGED",
-          "id": 263411,
-          "name": "Idol of Shifting Tides",
-          "quality": "UNCOMMON",
+          "id": 272430,
+          "name": "Swarming Idol",
+          "quality": "RARE",
           "inv": "RELIC"
         }
       ],
@@ -24541,7 +24541,7 @@
         {
           "id": 1667,
           "name": "Feralheart Raiment",
-          "equipped": 1,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -24555,9 +24555,9 @@
               "equipped": false
             },
             {
-              "id": 226820,
-              "name": "Feralheart Gloves",
-              "equipped": false
+              "id": 226777,
+              "name": "Feralheart Hands",
+              "equipped": true
             },
             {
               "id": 226819,
@@ -24575,9 +24575,9 @@
               "equipped": false
             },
             {
-              "id": 226816,
-              "name": "Feralheart Waist",
-              "equipped": false
+              "id": 226772,
+              "name": "Feralheart Sash",
+              "equipped": true
             },
             {
               "id": 226775,
@@ -24618,8 +24618,8 @@
         "title": "Balance Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/bis-gear",
         "updated": "2026-12-17",
-        "have": 0,
-        "alt": 3,
+        "have": 1,
+        "alt": 5,
         "total": 17,
         "slots": [
           {
@@ -24797,11 +24797,11 @@
                 "source": "Ancient of Decay in Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18309,
-              "name": "Gloves of Restoration",
-              "quality": "RARE"
+              "id": 226777,
+              "name": "Feralheart Hands",
+              "quality": "EPIC"
             }
           },
           {
@@ -24823,10 +24823,10 @@
                 "source": "The League of Arathor or The Defilers Honored"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11807,
-              "name": "Sash of the Burning Heart",
+              "id": 226772,
+              "name": "Feralheart Sash",
               "quality": "RARE"
             }
           },
@@ -25057,11 +25057,11 @@
                 "source": "Enchanting"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 263411,
-              "name": "Idol of Shifting Tides",
-              "quality": "UNCOMMON"
+              "id": 272430,
+              "name": "Swarming Idol",
+              "quality": "RARE"
             }
           }
         ],
@@ -25483,7 +25483,8 @@
                 "bis": false,
                 "source": "Deliana (Alliance) or Mokvar (Horde)",
                 "icon": "inv_gauntlets_17",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               }
             ]
           },
@@ -25538,7 +25539,8 @@
                 "bis": false,
                 "source": "Deliana (Alliance) or Mokvar (Horde)",
                 "icon": "inv_belt_15",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278272,
@@ -26025,7 +26027,8 @@
                 "bis": true,
                 "source": "Pix Xizzix in Stranglethorn Vale",
                 "icon": "trade_archaeology_insect-in-amber",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278460,
@@ -26061,13 +26064,13 @@
           "list": "druid/restoration",
           "title": "Restoration Druid",
           "have": 0,
-          "alt": 2,
+          "alt": 1,
           "total": 17
         }
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-19T07:17:25.546Z",
+      "checkedAt": "2026-12-19T20:17:27.710Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -26082,7 +26085,7 @@
         {
           "active": false,
           "trees": {
-            "Enhancement": 7,
+            "Enhancement": 10,
             "Restoration": 41
           }
         }
@@ -43855,6 +43858,38 @@
   },
   "log": [
     {
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "id": 226772,
+      "item": "Feralheart Sash",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Feralheart Raiment",
+      "listed": true,
+      "at": "2026-12-19T20:07:24.000Z"
+    },
+    {
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "id": 226777,
+      "item": "Feralheart Hands",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Feralheart Raiment",
+      "listed": true,
+      "at": "2026-12-19T20:07:24.000Z"
+    },
+    {
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "id": 272430,
+      "item": "Swarming Idol",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "bis": true,
+      "at": "2026-12-19T20:07:24.000Z"
+    },
+    {
       "name": "Oom Athurman",
       "classId": 11,
       "id": 276072,
@@ -47914,7 +47949,7 @@
         1
       ],
       "Clo Vis": [
-        17,
+        16,
         3
       ],
       "Torcula Sinus": [
@@ -47954,8 +47989,8 @@
         0
       ],
       "Alder Stormhide": [
-        3,
-        0
+        6,
+        1
       ],
       "Bloolust Jadebreaker": [
         12,
