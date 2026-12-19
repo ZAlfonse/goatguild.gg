@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T16:17:22.100Z",
+  "updatedAt": "2026-12-19T17:17:23.832Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -18799,7 +18799,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-19T11:17:27.456Z",
+      "checkedAt": "2026-12-19T17:17:23.832Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18822,11 +18822,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16727,
-          "name": "Lightforge Helm",
-          "quality": "RARE",
-          "inv": "HEAD",
-          "setId": 188
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -18837,10 +18836,11 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 13166,
-          "name": "Slamshot Shoulders",
+          "id": 16729,
+          "name": "Lightforge Spaulders",
           "quality": "RARE",
-          "inv": "SHOULDER"
+          "inv": "SHOULDER",
+          "setId": 188
         },
         {
           "slot": "SHIRT",
@@ -18890,12 +18890,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 16724,
-          "name": "Lightforge Gauntlets",
+          "id": 13071,
+          "name": "Plated Fist of Hakoo",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 188,
-          "enchant": "Holy Damage +20"
+          "enchant": "Fishing +2"
         },
         {
           "slot": "FINGER_1",
@@ -18934,11 +18933,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 647,
-          "name": "Destiny",
-          "quality": "EPIC",
-          "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -18959,7 +18957,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 5,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
@@ -18985,7 +18983,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16728,
@@ -18995,12 +18993,12 @@
             {
               "id": 16729,
               "name": "Lightforge Spaulders",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -19057,9 +19055,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16727,
-              "name": "Lightforge Helm",
-              "quality": "RARE"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -19107,10 +19105,10 @@
                 "source": "Exalted with Theramore Expeditionary Force Exalted with Darkspear Raiders"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13166,
-              "name": "Slamshot Shoulders",
+              "id": 16729,
+              "name": "Lightforge Spaulders",
               "quality": "RARE"
             }
           },
@@ -19213,8 +19211,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16724,
-              "name": "Lightforge Gauntlets",
+              "id": 13071,
+              "name": "Plated Fist of Hakoo",
               "quality": "RARE"
             }
           },
@@ -19419,11 +19417,11 @@
                 "source": "World Drop - BoE"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 647,
-              "name": "Destiny",
-              "quality": "EPIC"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -19735,7 +19733,8 @@
                 "bis": false,
                 "source": "The Beast (Lower Blackrock Spire)",
                 "icon": "inv_shoulder_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12082,
@@ -20814,8 +20813,7 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 9418,
@@ -37988,7 +37986,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-19T05:17:26.851Z",
+      "checkedAt": "2026-12-19T17:17:23.832Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -41058,6 +41056,11 @@
       "icon": "inv_helmet_08",
       "quality": "RARE"
     },
+    "16729": {
+      "ilvl": 60,
+      "icon": "inv_shoulder_10",
+      "quality": "RARE"
+    },
     "16733": {
       "ilvl": 60,
       "icon": "inv_shoulder_30",
@@ -43835,6 +43838,17 @@
     }
   },
   "log": [
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 16729,
+      "item": "Lightforge Spaulders",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Lightforge Armor",
+      "listed": true,
+      "at": "2026-12-19T16:50:50.000Z"
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T16:17:22.100Z",
+  "updatedAt": "2026-12-19T17:17:23.832Z",
   "maxLevel": 60,
   "members": [
     {
@@ -348,7 +348,7 @@
       "level": 50,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-19T04:24:14.000Z",
+      "lastLogin": "2026-12-19T17:04:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-18T18:40:09.000Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-19T10:30:09.000Z",
+      "lastLogin": "2026-12-19T16:50:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -610,6 +610,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-19T16:50:50.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 16729,
+        "name": "Lightforge Spaulders",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Lightforge Armor",
+        "equipped": 4,
+        "total": 8
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-19T15:38:00.000Z",
@@ -3002,22 +3022,6 @@
         "name": "Battlegear of Heroism",
         "equipped": 2,
         "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T00:59:46.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 14624,
-        "name": "Deathbone Chestplate",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Deathbone Guardian",
-        "equipped": 1,
-        "total": 5
       }
     }
   ],
