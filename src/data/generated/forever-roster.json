@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-19T02:17:27.534Z",
+  "updatedAt": "2026-12-19T03:17:27.408Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 56,
+      "level": 57,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-18T22:23:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T22:23:40.000Z"
+      "lastLevelUp": "2026-12-19T03:17:27.408Z"
     },
     {
       "name": "Chieph Beef",
@@ -169,13 +169,13 @@
     {
       "name": "Alder Stormhide",
       "slug": "alder-stormhide",
-      "level": 58,
+      "level": 59,
       "classId": 11,
       "rank": 4,
       "lastLogin": "2026-12-18T21:07:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T19:17:38.170Z"
+      "lastLevelUp": "2026-12-19T03:17:27.408Z"
     },
     {
       "name": "Zari Spiritwalker",
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 26,
+      "level": 27,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-18T22:07:06.000Z",
+      "lastLogin": "2026-12-19T02:41:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-17T01:17:22.561Z"
+      "lastLevelUp": "2026-12-19T02:41:35.000Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -326,7 +326,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-18T04:50:55.000Z",
+      "lastLogin": "2026-12-19T02:33:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -600,6 +600,34 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-19T03:17:27.408Z",
+      "approx": true,
+      "after": "2026-12-19T02:17:27.534Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 56,
+      "to": 57
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T03:17:27.408Z",
+      "approx": true,
+      "after": "2026-12-19T02:17:27.534Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T02:41:35.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 26,
+      "to": 27
+    },
     {
       "type": "level",
       "at": "2026-12-18T23:17:25.960Z",
@@ -2987,38 +3015,6 @@
       "name": "Oom Athurman",
       "classId": 11,
       "achievement": "Explorer"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-10T22:21:00.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Explorer"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T21:03:06.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 272406,
-        "name": "Channeler's Ring",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 11,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-10T20:17:21.240Z",
-      "approx": true,
-      "after": "2026-12-10T19:17:19.433Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 10,
-      "to": 11
     }
   ],
   "explored": [
@@ -5601,7 +5597,7 @@
       "Gar Garblinks": 1
     },
     "2026-12-18": {
-      "Za Kk": 56,
+      "Za Kk": 57,
       "Chieph Beef": 60,
       "Turb Low": 58,
       "Malanyr Malafjar": 23,
@@ -5616,7 +5612,7 @@
       "Krazykiller Forever": 60,
       "De Bank": 1,
       "Pryme Priest": 21,
-      "Alder Stormhide": 58,
+      "Alder Stormhide": 59,
       "Zari Spiritwalker": 10,
       "Gar Jon": 60,
       "Oom Athurman": 60,
@@ -5626,7 +5622,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 26,
+      "Tommy Masala": 27,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 59,
       "Blump Trickel": 28,
