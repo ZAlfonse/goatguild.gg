@@ -66,6 +66,7 @@ const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
 const HOTFIXES_DEC_17: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 17', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28' };
+const HOTFIXES_DEC_18: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 18', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/29' };
 const HOTFIXES_DEC_16: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27' };
 const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
 const HOTFIXES_DEC_14: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 14', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25' };
@@ -208,6 +209,16 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
+  {
+    id: 'raid-camp-weak-blessing',
+    shelf: 'raids',
+    title: 'Cancel a weaker Blessing to get the camp buff back',
+    text: "Since Dec 18, a camping buff that overlaps a similar class buff stays on at zero instead of vanishing, and comes back when that buff expires or is cancelled. Blizzard says the class buff wins at any rank, so a low-rank Blessing of Wisdom zeroes a Mana Well that was worth more. Right-click the weaker one off and the camp buff returns without rebuilding the camp.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_18],
+    dated: '2026-12-18',
+    added: '2026-12-19',
+  },
   {
     id: 'raid-bonus-lotus',
     shelf: 'raids',
