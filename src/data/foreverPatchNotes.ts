@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_18 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/29';
 const HOTFIXES_DEC_17 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28';
 const HOTFIXES_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27';
 const RAID_ADJ_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302';
@@ -36,6 +37,30 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    // Posted the evening of Dec 18 PST, in the same thread as Dec 17.
+    id: 'hotfix-dec-18',
+    title: 'Hotfixes, December 18',
+    date: '2026-12-18',
+    url: HOTFIXES_DEC_18,
+    all: [
+      { kind: 'change', text: 'Camping buffs are no longer lost to a similar buff. The camping buff drops to 0 while the other buff is active, at any rank, and returns when it expires or is cancelled.' },
+      { kind: 'fix', text: 'Barrow Deeps: players no longer get stuck in combat in the Seat of the Raven after Sonya Darkhallow, and the Cache of the Wardens is no longer locked on spawn and can be looted by everyone in the encounter.' },
+      { kind: 'fix', text: 'Creature-specific Attack Power set bonuses now also apply to Ranged Attack Power.' },
+      { kind: 'fix', text: 'Blackmaw Hold: the quest item for "The Reliquary of Tyr" can be looted by several players in a party. Maraudon: Shadowshard Fragments drop for everyone in the group. Player spells no longer misbehave in Gadgetzan. The Winter Wonderform works again.' },
+    ],
+    classes: {
+      warrior: [
+        { kind: 'fix', text: 'Iron Will now reduces the duration of fears and stuns as intended.' },
+      ],
+      paladin: [
+        { kind: 'fix', text: 'Paladins who missed apprentice riding after their level 40 class quest can train it free from Lord Grayson Shadowbreaker (Stormwind Cathedral) or Danitha Morr (Bandarion Keep, Forsaken Paladins).' },
+      ],
+      warlock: [
+        { kind: 'fix', text: 'Warlocks who missed apprentice riding after their level 40 class quest can train it free from Ursula Deline (the Slaughtered Lamb, Stormwind) or Zevrost (Cleft of Shadow, Orgrimmar).' },
+      ],
+    },
+  },
   {
     // Posted the evening of Dec 17 PST.
     id: 'hotfix-dec-17',

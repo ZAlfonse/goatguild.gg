@@ -23,10 +23,13 @@ interface Props {
   flag?: boolean;
   /** A cairn on the goat's peak: one stone per color, bottom row first (one per goat at the level cap) */
   cairn?: string[];
+  /** Winter Veil: a winter hat on the goat and a small lit tree on its ridge. On by default while the holiday runs. */
+  winter?: boolean;
   class?: string;
 }
+import { isWinterVeil } from '../data/seasons';
 
-const { artHeight = 180, goatAt = 0.83, moonAt = 0.79, moonHigh = 0.2, seed = 7, snow = false, flag = false, cairn = [], class: className = '' } = Astro.props;
+const { artHeight = 180, goatAt = 0.83, moonAt = 0.79, moonHigh = 0.2, seed = 7, snow = false, flag = false, cairn = [], winter = isWinterVeil(), class: className = '' } = Astro.props;
 
 const W = 320;
 const H = artHeight;
@@ -152,9 +155,11 @@ const cairnStones = cairnRows.flatMap((count, r) => {
     c: cairn[stoneIndex++],
   }));
 });
-// Widen the flat summit so the cairn has level ground
-const flatFrom = cairnWidth && facingLeft ? cairnLeft - 1 : goatX - 8;
-const flatTo = cairnWidth && !facingLeft ? cairnLeft + cairnWidth : goatX + 8;
+// Winter Veil tree (drawn below): on the summit just past the flag, under its banner
+const treeX = goatX + (facingLeft ? 10 : -16); // left edge, 7 wide
+// Widen the flat summit so the cairn, and the tree, have level ground
+const flatFrom = Math.min(cairnWidth && facingLeft ? cairnLeft - 1 : goatX - 8, winter && !facingLeft ? treeX - 1 : goatX);
+const flatTo = Math.max(cairnWidth && !facingLeft ? cairnLeft + cairnWidth : goatX + 8, winter && facingLeft ? treeX + 7 : goatX);
 const near = ridge({
   peaks: 5,
   top: [H * 0.74, H * 0.84],
@@ -190,6 +195,35 @@ goatSprite.forEach((row, y) => {
   });
 });
 const eye = { x: goatLeft + (facingLeft ? goatW - 1 - 11 : 11), y: goatTop + 4 };
+
+// --- Winter Veil: a red winter hat between the horns, its tip flopping forward, and a small tree on
+// the ridge behind the goat's tail with a gold star and a few lights. Sprite columns as for the goat. ---
+const hatRows: [number, number, number, string][] = [ // [row, from, to, color], rows above the goat's own
+  [-1, 12, 12, '#a8323a'], [-1, 13, 13, '#e8ecff'],
+  [0, 11, 12, '#a8323a'],
+  [1, 10, 12, '#a8323a'],
+  [2, 9, 12, '#e8ecff'],
+];
+const hat = winter
+  ? hatRows.flatMap(([row, from, to, c]) => Array.from({ length: to - from + 1 }, (_, i) => ({
+      x: goatLeft + (facingLeft ? goatW - 1 - (from + i) : from + i), y: goatTop + row, c,
+    })))
+  : [];
+const treeSprite = [
+  '...X...',
+  '..XXX..',
+  '.XXXXX.',
+  '..XXX..',
+  '.XXXXX.',
+  'XXXXXXX',
+  '...X...',
+];
+const treeTop = goatGround - treeSprite.length;
+let treePath = '';
+treeSprite.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') treePath += `M${treeX + x} ${treeTop + y}h1v1h-1z`; }));
+// Lights in the logo's colors, lit in turn
+const treeLights = [[2, 2, '#FFC20E'], [4, 4, '#FFA3B1'], [1, 5, '#FFE7A8'], [5, 5, '#FFC20E'], [3, 3, '#FFA3B1']]
+  .map(([x, y, c], i) => ({ x: treeX + (x as number), y: treeTop + (y as number), c: c as string, delay: i * 0.7 }));
 
 // --- Summit flag: a pole behind the goat's tail with a stepped gold banner, two frames ---
 const flagX = goatX + (facingLeft ? 7 : -8);
@@ -284,6 +318,14 @@ const svgProps = {
       <path d={toPath(near)} fill="#0b0e1c" transform="translate(0 1)" />
       <path d={goatPath} fill="#0b0e1c" />
       <rect x={eye.x} y={eye.y} width="1" height="1" fill="#FFC20E" />
+      {winter && (
+        <g>
+          {hat.map(h => <rect x={h.x} y={h.y} width="1" height="1" fill={h.c} />)}
+          <path d={treePath} fill="#0b0e1c" />
+          <rect x={treeX + 3} y={treeTop - 1} width="1" height="1" fill="#FFC20E" />
+          {treeLights.map(l => <rect x={l.x} y={l.y} width="1" height="1" fill={l.c} class="tree-light" style={`animation-delay:${l.delay}s`} />)}
+        </g>
+      )}
       {cairnStones.map(st => (
         <g>
           <rect x={st.x} y={st.y} width={STONE_W} height={STONE_H} fill={st.c} opacity="0.95" />
@@ -350,7 +392,11 @@ const svgProps = {
   .flag-frame-1 { animation: flag-b 1.6s steps(1) infinite; }
   @keyframes flag-a { 0% { opacity: 1; } 50% { opacity: 0; } }
   @keyframes flag-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+  /* Winter Veil lights on the ridge tree, each lit in turn */
+  .tree-light { animation: tree-light 3.5s steps(1) infinite; }
+  @keyframes tree-light { 0% { opacity: 1; } 40% { opacity: 0.25; } 70% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
+    .tree-light { animation: none; }
     .sparkle, .cloud-drift svg, .flag-frame-0 { animation: none; }
     .snowfall { animation: none !important; }
     .flag-frame-1 { animation: none; opacity: 0; }

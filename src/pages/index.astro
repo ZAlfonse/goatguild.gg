@@ -10,6 +10,7 @@ import SummitWatch from '../components/SummitWatch.astro';
 import HerdPasture from '../components/HerdPasture.astro';
 import RopeTeams from '../components/RopeTeams.astro';
 import ParallaxSky from '../components/ParallaxSky.astro';
+import { isWinterVeil } from '../data/seasons';
 import BisSummit from '../components/BisSummit.astro';
 import ModuleTabs from '../components/ModuleTabs.astro';
 import RaidGate from '../components/RaidGate.astro';
@@ -40,6 +41,7 @@ const retailNews = allNews.filter(n => !n.pinned && newsGame(n) === 'retail').sl
 
 // WoW: Forever raids unlock Dec 9, 3:00 pm PST; the hero badge points at the countdown until then
 const raidsSoon = Date.now() < Date.parse('2026-12-09T23:00:00Z');
+const winterVeil = isWinterVeil();
 
 const nextRaidFormatted = new Date(guild.nextRaidDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 // Don't advertise a raid date that has already passed
@@ -141,6 +143,9 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         Now playing: {guild.nowPlaying}
         {raidsSoon && (
           <a href="#raids" class="hidden sm:inline ml-1 pl-3 border-l-2 border-midnight-500 text-goat-gold hover:text-goat-moon">Raids open Dec 9</a>
+        )}
+        {winterVeil && !raidsSoon && (
+          <span class="hidden sm:inline ml-1 pl-3 border-l-2 border-midnight-500 text-goat-snout">Winter Veil. Any class can wear the hat</span>
         )}
       </div>
       <img src="/images/pixel goat big.png" alt="" class="w-24 h-24 md:w-28 md:h-28 mx-auto mb-5 pixelated goat-bob" />

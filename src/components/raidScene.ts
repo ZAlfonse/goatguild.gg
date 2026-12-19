@@ -430,6 +430,19 @@ const AVATAR = [
   'XXXXXXXX',
 ];
 const CHAMBER_W = 34;
+const RAVEN = [
+  'XX...X...XX',
+  '.XXX.X.XXX.',
+  '...XXXXX...',
+  '....XXX....',
+  '.....X.....',
+];
+// The Cache of the Wardens (Dec 18 hotfixes): left by the brazier once she's down.
+const cache = (x: number, floor: number): Px[] => [
+  { x, y: floor - 3, w: 5, h: 3, f: C.post },
+  { x, y: floor - 4, w: 5, h: 1, f: C.goldDark },
+  { x: x + 2, y: floor - 2, w: 1, h: 1, f: C.gold },
+];
 function chamber(cx: number, floor: number, eye: string) {
   const scenery: Px[] = [
     // a vaulted ceiling, stepping up to the middle, and a doorway post on the way in
@@ -441,6 +454,10 @@ function chamber(cx: number, floor: number, eye: string) {
     // two braziers by the walls
     { x: cx + 5, y: floor - 4, w: 1, h: 4, f: C.tread }, { x: cx + 4, y: floor - 5, w: 3, h: 1, f: C.treadHi },
     { x: cx + CHAMBER_W - 6, y: floor - 4, w: 1, h: 4, f: C.tread }, { x: cx + CHAMBER_W - 7, y: floor - 5, w: 3, h: 1, f: C.treadHi },
+    // The Seat of the Raven (named in the Dec 18 hotfixes): a raven, wings open, cut into the vault
+    ...RAVEN.flatMap((row, y) => [...row].flatMap((c, x) => c === 'X'
+      ? [{ x: cx + Math.floor((CHAMBER_W - row.length) / 2) + x, y: 1 + y, w: 1, h: 1, f: C.treadHi }] : [])),
+    { x: cx + Math.floor(CHAMBER_W / 2) - 1, y: 1, w: 1, h: 1, f: eye }, // its eye, in the raid's color
   ];
   const flames: Anim[] = [cx + 5, cx + CHAMBER_W - 6].map((x, k) => ({
     px: [{ x, y: floor - 7, w: 1, h: 2, f: eye }, { x: x - 1, y: floor - 6, w: 3, h: 1, f: '#6F9BC4' }],
@@ -785,6 +802,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
         b.hit = { x: cx, y: 18, w: CHAMBER_W, h: f - 18, f: 'transparent' };
         b.label = { x: b.label!.x, y: f + 7 };
         b.anim.push(...room.flames);
+        if (b.dead) scenery.push(...cache(cx + 7, f));
         if (her) {
           b.props.push(...her.behind, ...her.blades);
           b.anim.push(her.avatarEyes, ...her.knives);

@@ -128,7 +128,9 @@ const bossLabel = (b: Boss) => {
   const which = raid.totalBosses === 1 ? raid.name : b.name ? `${b.name}, ${raid.name}` : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}. Not named yet`;
   // The last name on a complete list stands in a chamber of its own (raidScene.ts).
   const last = raid.totalBosses > 1 && raid.named.length === raid.totalBosses && b.name === raid.named.at(-1) ? ' Last on Blizzard\'s list.' : '';
-  return open ? `${which}.${last} ${b.frontier ? 'Next up.' : 'Still standing.'}` : `${which}. Behind the gate until Dec 9.`;
+  // Her room, by the name the Dec 18 hotfixes gave it.
+  const room = b.name && /sonya|darkhallow/i.test(b.name) ? ' In the Seat of the Raven.' : '';
+  return open ? `${which}.${last}${room} ${b.frontier ? 'Next up.' : 'Still standing.'}` : `${which}. Behind the gate until Dec 9.`;
 };
 // Under the scene: who is in each numbered slot of the raid on show.
 const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
