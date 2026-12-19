@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:17:36.575Z",
+  "updatedAt": "2026-12-19T07:17:25.546Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-18T22:38:44.000Z",
+      "lastLogin": "2026-12-19T06:45:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 58,
+      "level": 59,
       "classId": 7,
       "rank": 4,
       "lastLogin": "2026-12-19T06:14:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T18:42:17.000Z"
+      "lastLevelUp": "2026-12-19T07:17:25.546Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-18T23:51:10.000Z",
+      "lastLogin": "2026-12-19T06:42:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -172,7 +172,7 @@
       "level": 59,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-18T21:07:12.000Z",
+      "lastLogin": "2026-12-19T06:25:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T03:17:27.408Z"
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-18T23:33:25.000Z",
+      "lastLogin": "2026-12-19T06:47:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-18T04:16:15.000Z",
+      "lastLogin": "2026-12-19T06:58:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -279,13 +279,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 27,
+      "level": 28,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-19T05:08:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-19T02:41:35.000Z"
+      "lastLevelUp": "2026-12-19T07:17:25.546Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 23,
+      "level": 25,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-19T05:42:37.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-15T04:04:32.000Z"
+      "lastLevelUp": "2026-12-19T07:17:25.546Z"
     },
     {
       "name": "Zen Undead",
@@ -597,9 +597,69 @@
       "lastLogin": null,
       "firstSeen": "2026-12-16",
       "lastLevelUp": null
+    },
+    {
+      "name": "Mully Moose",
+      "slug": "mully-moose",
+      "level": 6,
+      "classId": 11,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-19",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-19T07:17:25.546Z",
+      "approx": true,
+      "after": "2026-12-19T06:17:36.575Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T07:17:25.546Z",
+      "approx": true,
+      "after": "2026-12-19T06:17:36.575Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 27,
+      "to": 28
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T07:17:25.546Z",
+      "approx": true,
+      "after": "2026-12-19T06:17:36.575Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 23,
+      "to": 25
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-19T07:17:25.546Z",
+      "approx": true,
+      "after": "2026-12-19T06:17:36.575Z",
+      "name": "Mully Moose",
+      "classId": 11,
+      "level": 6
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-19T06:45:27.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 279485,
+        "name": "Gloves of Unbound Thought",
+        "quality": "EPIC"
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-19T04:23:57.000Z",
@@ -2967,62 +3027,6 @@
         "have": 7,
         "total": 16
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T22:24:59.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 226788,
-        "name": "Feralheart Bands",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 7,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-10T22:24:59.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 19106,
-        "name": "Ice Barbed Spear",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 16
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-10T22:21:27.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Explore Kalimdor"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-10T22:21:27.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Explore Azeroth"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-10T22:21:27.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "achievement": "Explore Tanaris"
     }
   ],
   "explored": [
@@ -4217,6 +4221,11 @@
       "at": "2026-12-18T22:52:30.000Z"
     },
     {
+      "name": "Alder Stormhide",
+      "zone": "Mount Hyjal",
+      "at": "2026-12-19T00:18:22.000Z"
+    },
+    {
       "name": "Damelia Shadowbourn",
       "zone": "Thousand Needles",
       "at": "2026-12-19T01:20:25.000Z"
@@ -4225,6 +4234,11 @@
       "name": "Mobak Mohunt",
       "zone": "Mount Hyjal",
       "at": "2026-12-19T02:42:45.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "zone": "Darkshore",
+      "at": "2026-12-19T05:42:57.000Z"
     }
   ],
   "history": {
@@ -5669,7 +5683,7 @@
     "2026-12-19": {
       "Za Kk": 57,
       "Chieph Beef": 60,
-      "Turb Low": 58,
+      "Turb Low": 59,
       "Malanyr Malafjar": 23,
       "Mako Blade": 39,
       "Zet Blade": 60,
@@ -5692,7 +5706,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 27,
+      "Tommy Masala": 28,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 59,
       "Blump Trickel": 28,
@@ -5719,9 +5733,10 @@
       "Mully Mindbend": 21,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 23,
+      "Maya Hopf": 25,
       "Zen Undead": 5,
-      "Gar Garblinks": 1
+      "Gar Garblinks": 1,
+      "Mully Moose": 6
     }
   }
 }
