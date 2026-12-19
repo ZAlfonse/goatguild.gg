@@ -65,6 +65,7 @@ const WFR_HS: Source = { label: 'wowforeverraid: Hyjal abilities', url: 'https:/
 const OUTPUTLAG_BD: Source = { label: 'Output Lag: the Barrow Deeps door', url: 'https://outputlag.com/news/wow-forevers-barrow-deeps-hides-its-last-three-bosses-behind-a-watchers-reputation-grind-and-onyxia-returns-unchanged/' };
 
 const RAID_ADJ_DEC_10: Source = { label: 'Blizzard: raid adjustments, Dec 10', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356' };
+const HOTFIXES_DEC_18: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 18', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/29' };
 const HOTFIXES_DEC_17: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 17', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28' };
 const HOTFIXES_DEC_16: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27' };
 const HOTFIXES_DEC_15: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 15', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26' };
@@ -208,6 +209,16 @@ export const tomes: Tome[] = [
   },
 
   // ---- All raids ----
+  {
+    id: 'raid-wisdom-mana-well',
+    shelf: 'raids',
+    title: 'Cancel a low-rank Blessing of Wisdom to get the Mana Well back',
+    text: "Since Dec 18, a Blessing of Wisdom no longer wipes a Mana Well camping buff. It switches the well off until the blessing ends, and Blizzard says any rank does it, even a weaker one. A caster blessed by a low-level Paladin is trading the better buff for the worse one: compare the two, and cancel the blessing if the well gave more.",
+    standing: 'confirmed',
+    sources: [HOTFIXES_DEC_18],
+    dated: '2026-12-18',
+    added: '2026-12-19',
+  },
   {
     id: 'raid-bonus-lotus',
     shelf: 'raids',
@@ -372,11 +383,12 @@ export const tomes: Tome[] = [
     id: 'hs-wild-king',
     shelf: 'hyjal-summit',
     title: 'Bring fear immunity and big heals for The Wild King',
-    text: 'Dreadful Screech fears everyone within 30 yards, and Dire Laceration halves healing taken for 20 seconds. Wild Form is a 15 second cast that changes the fight.',
+    text: "Dreadful Screech fears everyone within 30 yards, and Dire Laceration halves healing taken for 20 seconds. Wild Form is a 15 second cast that changes the fight. Iron Will didn't shorten fears at all until the Dec 18 fix; it now takes 15% off each Screech for a Warrior with all 3 points, so a Warrior tank who skipped the talent should look at it again before this fight.",
     standing: 'datamined',
-    sources: [WFR_HS],
-    dated: '2026-11-30',
+    sources: [WFR_HS, HOTFIXES_DEC_15, HOTFIXES_DEC_18],
+    dated: '2026-12-18',
     added: SEEDED,
+    checked: '2026-12-19',
   },
   {
     id: 'hs-anara',

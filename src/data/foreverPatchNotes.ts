@@ -23,6 +23,7 @@ export interface PatchBatch {
   classes: Partial<Record<string, PatchNote[]>>;
 }
 
+const HOTFIXES_DEC_18 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/29';
 const HOTFIXES_DEC_17 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28';
 const HOTFIXES_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27';
 const RAID_ADJ_DEC_16 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302';
@@ -36,6 +37,25 @@ const HOTFIXES_DEC_7 = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotf
 const HOTFIXES = 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040';
 
 export const patchBatches: PatchBatch[] = [
+  {
+    // Posted under the Dec 17 thread on the evening of Dec 18 PST.
+    id: 'hotfix-dec-18',
+    title: 'Hotfixes, December 18',
+    date: '2026-12-18',
+    url: HOTFIXES_DEC_18,
+    all: [
+      { kind: 'change', text: 'Camping buffs are no longer removed by a similar buff. The camping buff gives nothing while the other buff is up and comes back when it ends. Any rank of Blessing of Wisdom suppresses a Mana Well this way, even a weaker one.' },
+      { kind: 'fix', text: 'Barrow Deeps: Sonya Darkhallow no longer leaves players stuck in combat in the Seat of the Raven, and the Cache of the Wardens can be looted by everyone in the encounter.' },
+      { kind: 'fix', text: 'Blackmaw Hold: the quest item for "The Reliquary of Tyr" can be looted by several party members. Maraudon: Shadowshard Fragments drop for the whole group.' },
+      { kind: 'fix', text: 'Creature-specific Attack Power set bonuses now also raise Ranged Attack Power. Player spells no longer misbehave in Gadgetzan. The Winter Wonderform works again.' },
+      { kind: 'fix', text: 'Paladins and Warlocks who missed apprentice riding after their level 40 class quest can get it free from Danitha Morr, Lord Grayson Shadowbreaker, Zevrost, or Ursula Deline.' },
+    ],
+    classes: {
+      warrior: [
+        { kind: 'fix', spec: 'Protection', text: 'Iron Will now reduces the duration of Fear and Stun effects.' },
+      ],
+    },
+  },
   {
     // Posted the evening of Dec 17 PST.
     id: 'hotfix-dec-17',
