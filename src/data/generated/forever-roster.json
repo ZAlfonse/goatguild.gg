@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:17:22.270Z",
+  "updatedAt": "2026-12-19T16:17:22.100Z",
   "maxLevel": 60,
   "members": [
     {
@@ -172,7 +172,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-19T06:25:26.000Z",
+      "lastLogin": "2026-12-19T15:50:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -541,7 +541,7 @@
       "level": 21,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-17T23:42:05.000Z",
+      "lastLogin": "2026-12-19T15:41:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-17T17:17:25.722Z"
@@ -610,6 +610,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-19T15:38:00.000Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "achievement": "Journeyman Enchanter"
+    },
     {
       "type": "level",
       "at": "2026-12-19T15:17:22.270Z",
@@ -3012,16 +3019,6 @@
         "equipped": 1,
         "total": 5
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-11T00:15:17.892Z",
-      "approx": true,
-      "after": "2026-12-10T23:17:22.286Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "from": 57,
-      "to": 58
     }
   ],
   "explored": [
