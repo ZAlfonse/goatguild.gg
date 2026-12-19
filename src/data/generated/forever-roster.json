@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T18:33:14.557Z",
+  "updatedAt": "2026-12-19T19:17:26.852Z",
   "maxLevel": 60,
   "members": [
     {
@@ -27,13 +27,13 @@
     {
       "name": "Turb Low",
       "slug": "turb-low",
-      "level": 59,
+      "level": 60,
       "classId": 7,
       "rank": 4,
       "lastLogin": "2026-12-19T06:14:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-19T07:17:25.546Z"
+      "lastLevelUp": "2026-12-19T19:17:26.852Z"
     },
     {
       "name": "Malanyr Malafjar",
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-19T05:50:40.000Z",
+      "lastLogin": "2026-12-19T19:17:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -301,13 +301,13 @@
     {
       "name": "Mobak Mohunt",
       "slug": "mobak-mohunt",
-      "level": 59,
+      "level": 60,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-19T03:52:29.000Z",
+      "lastLogin": "2026-12-19T19:15:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T23:17:25.960Z"
+      "lastLevelUp": "2026-12-19T19:15:41.000Z"
     },
     {
       "name": "Blump Trickel",
@@ -538,13 +538,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 21,
+      "level": 22,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-19T15:41:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-17T17:17:25.722Z"
+      "lastLevelUp": "2026-12-19T19:17:26.852Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -601,15 +601,68 @@
     {
       "name": "Mully Moose",
       "slug": "mully-moose",
-      "level": 6,
+      "level": 9,
       "classId": 11,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-19",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-19T19:17:26.852Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-19T19:17:26.852Z",
+      "approx": true,
+      "after": "2026-12-19T18:33:14.557Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T19:17:26.852Z",
+      "approx": true,
+      "after": "2026-12-19T18:33:14.557Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 21,
+      "to": 22
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T19:17:26.852Z",
+      "approx": true,
+      "after": "2026-12-19T18:33:14.557Z",
+      "name": "Mully Moose",
+      "classId": 11,
+      "from": 6,
+      "to": 9
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-19T19:17:11.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 276072,
+        "name": "Soulwoven Drape",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 15,
+        "total": 17
+      }
+    },
+    {
+      "type": "level",
+      "at": "2026-12-19T19:15:41.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "from": 59,
+      "to": 60
+    },
     {
       "type": "gear",
       "at": "2026-12-19T18:01:20.000Z",
@@ -2967,61 +3020,6 @@
       "classId": 5,
       "from": 11,
       "to": 12
-    },
-    {
-      "type": "level",
-      "at": "2026-12-11T03:44:49.000Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 42,
-      "to": 43
-    },
-    {
-      "type": "level",
-      "at": "2026-12-11T03:42:33.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 53,
-      "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-11T03:17:31.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 50,
-      "to": 51
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T02:35:00.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 13944,
-        "name": "Tombstone Breastplate",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-11T02:35:00.000Z",
-      "name": "Zet Blade",
-      "classId": 1,
-      "item": {
-        "id": 226864,
-        "name": "Belt of Heroism",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Battlegear of Heroism",
-        "equipped": 2,
-        "total": 8
-      }
     }
   ],
   "explored": [
@@ -5678,7 +5676,7 @@
     "2026-12-19": {
       "Za Kk": 57,
       "Chieph Beef": 60,
-      "Turb Low": 59,
+      "Turb Low": 60,
       "Malanyr Malafjar": 23,
       "Mako Blade": 39,
       "Zet Blade": 60,
@@ -5703,7 +5701,7 @@
       "Fillibuster Picklelord": 60,
       "Tommy Masala": 28,
       "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 59,
+      "Mobak Mohunt": 60,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 43,
@@ -5725,13 +5723,13 @@
       "Ketchup Tom": 51,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 21,
+      "Mully Mindbend": 22,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 25,
       "Zen Undead": 5,
       "Gar Garblinks": 2,
-      "Mully Moose": 6
+      "Mully Moose": 9
     }
   }
 }

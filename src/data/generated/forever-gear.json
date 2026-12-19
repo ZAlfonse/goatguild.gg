@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T18:33:14.557Z",
+  "updatedAt": "2026-12-19T19:17:26.852Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -13090,7 +13090,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-19T06:17:36.575Z",
+      "checkedAt": "2026-12-19T19:17:26.852Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -13215,8 +13215,8 @@
         },
         {
           "slot": "BACK",
-          "id": 12608,
-          "name": "Butcher's Apron",
+          "id": 276072,
+          "name": "Soulwoven Drape",
           "quality": "RARE",
           "inv": "CLOAK"
         },
@@ -13333,7 +13333,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 14,
+        "alt": 15,
         "total": 17,
         "slots": [
           {
@@ -13433,10 +13433,10 @@
                 "source": "Archivist Galford (Stratholme Live)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12608,
-              "name": "Butcher's Apron",
+              "id": 276072,
+              "name": "Soulwoven Drape",
               "quality": "RARE"
             }
           },
@@ -14071,7 +14071,8 @@
                 "bis": false,
                 "source": "Vectus (Scholomance)",
                 "icon": "inv_misc_cape_20",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18350,
@@ -30687,7 +30688,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-19T04:17:31.721Z",
+      "checkedAt": "2026-12-19T19:17:26.852Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -42826,6 +42827,11 @@
       "icon": "inv_jewelry_ring_11",
       "quality": "EPIC"
     },
+    "276072": {
+      "ilvl": 61,
+      "icon": "inv_misc_cape_20",
+      "quality": "RARE"
+    },
     "276336": {
       "ilvl": 60,
       "icon": "inv_misc_orb_05",
@@ -43848,6 +43854,16 @@
     }
   },
   "log": [
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 276072,
+      "item": "Soulwoven Drape",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-19T19:17:11.000Z"
+    },
     {
       "name": "Krazykiller Forever",
       "classId": 1,
@@ -47918,7 +47934,7 @@
         0
       ],
       "Oom Athurman": [
-        14,
+        15,
         0
       ],
       "Fillibuster Picklelord": [
