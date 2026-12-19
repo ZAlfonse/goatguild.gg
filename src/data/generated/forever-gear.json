@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T17:17:23.832Z",
+  "updatedAt": "2026-12-19T18:17:25.274Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -28323,7 +28323,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-19T04:17:31.721Z",
+      "checkedAt": "2026-12-19T18:17:25.274Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28353,8 +28353,8 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 20517,
-          "name": "Razorsteel Shoulders",
+          "id": 13955,
+          "name": "Stoneform Shoulders",
           "quality": "RARE",
           "inv": "SHOULDER"
         },
@@ -28451,15 +28451,15 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 279831,
-          "name": "Fatebound Buckler",
+          "id": 12602,
+          "name": "Draconian Deflector",
           "quality": "RARE",
           "inv": "SHIELD"
         },
         {
           "slot": "RANGED",
-          "id": 17687,
-          "name": "Master Hunter's Rifle",
+          "id": 15325,
+          "name": "Sharpshooter Harquebus of the Champion",
           "quality": "UNCOMMON",
           "inv": "RANGEDRIGHT"
         },
@@ -28559,10 +28559,10 @@
                 "source": "Exalted with Theramore Expeditionary Force"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 20517,
-              "name": "Razorsteel Shoulders",
+              "id": 13955,
+              "name": "Stoneform Shoulders",
               "quality": "RARE"
             }
           },
@@ -28897,10 +28897,10 @@
                 "source": "Amethrax - The Barrow Deeps"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 279831,
-              "name": "Fatebound Buckler",
+              "id": 12602,
+              "name": "Draconian Deflector",
               "quality": "RARE"
             }
           },
@@ -28925,8 +28925,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17687,
-              "name": "Master Hunter's Rifle",
+              "id": 15325,
+              "name": "Sharpshooter Harquebus of the Champion",
               "quality": "UNCOMMON"
             }
           }
@@ -29225,8 +29225,7 @@
                 "bis": false,
                 "source": "Voodoo Feathers",
                 "icon": "inv_shoulder_16",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 272637,
@@ -30565,7 +30564,8 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -40696,6 +40696,11 @@
       "icon": "inv_chest_chain_17",
       "quality": "RARE"
     },
+    "13955": {
+      "ilvl": 61,
+      "icon": "inv_shoulder_25",
+      "quality": "RARE"
+    },
     "13956": {
       "ilvl": 61,
       "icon": "inv_belt_12",
@@ -40864,6 +40869,11 @@
     "15281": {
       "ilvl": 57,
       "icon": "inv_staff_10",
+      "quality": "UNCOMMON"
+    },
+    "15325": {
+      "ilvl": 60,
+      "icon": "inv_weapon_rifle_06",
       "quality": "UNCOMMON"
     },
     "15411": {
@@ -43838,6 +43848,16 @@
     }
   },
   "log": [
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 12602,
+      "item": "Draconian Deflector",
+      "quality": "RARE",
+      "slot": "OFF_HAND",
+      "listed": true,
+      "at": "2026-12-19T18:01:20.000Z"
+    },
     {
       "name": "Ten Zion",
       "classId": 2,
