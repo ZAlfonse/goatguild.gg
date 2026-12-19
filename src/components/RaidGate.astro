@@ -123,7 +123,8 @@ const bossLabel = (b: Boss) => {
   const boss = raid.bosses[b.index];
   if (boss) {
     const k = boss.killers.length;
-    return `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}. ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
+    const who = boss.manual ? ' Reported by the guild.' : ` ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
+    return `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}.${who}`;
   }
   const which = raid.totalBosses === 1 ? raid.name : b.name ? `${b.name}, ${raid.name}` : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}. Not named yet`;
   // The last name on a complete list stands in a chamber of its own (raidScene.ts).

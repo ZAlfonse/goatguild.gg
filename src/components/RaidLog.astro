@@ -7,7 +7,7 @@ import GoatName from './GoatName.astro';
 import { foreverRoster, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 import { RAID_HUE } from './raidScene';
-import { foreverRaids, bossesTotal, raidsUpdatedAt, RAIDS_OPEN, lockoutOf, lockoutStart, lockoutEnd } from '../data/foreverRaids';
+import { foreverRaids, hasManualKills, bossesTotal, raidsUpdatedAt, RAIDS_OPEN, lockoutOf, lockoutStart, lockoutEnd } from '../data/foreverRaids';
 
 const open = Date.now() >= Date.parse(RAIDS_OPEN);
 
@@ -63,8 +63,14 @@ const headline = kills.length === 0
       ? 'Nothing in the log yet. The bosses have the evening to themselves, for now.'
       : `Nothing in the log yet. Day ${dayOf} of lockout ${current}, and the bosses are still waiting.`)
   : [
-      `${kills.length} ${kills.length === 1 ? 'boss' : 'bosses'} down, ${tally.length} ${tally.length === 1 ? 'goat' : 'goats'} with a kill.`,
-      `The latest is ${kills[0].boss.name}, in ${kills[0].raid.name}.`,
+      // Hand-entered kills have no goats, so a goat count would undercount.
+      hasManualKills
+        ? `${kills.length} ${kills.length === 1 ? 'boss' : 'bosses'} down.`
+        : `${kills.length} ${kills.length === 1 ? 'boss' : 'bosses'} down, ${tally.length} ${tally.length === 1 ? 'goat' : 'goats'} with a kill.`,
+      // Hand-entered kills share a day and have no time, so name the raid and day, not one boss.
+      kills[0].boss.manual
+        ? `The latest kills were in ${kills[0].raid.name}, ${pt(kills[0].at, { weekday: 'long', month: 'short', day: 'numeric' })}.`
+        : `The latest is ${kills[0].boss.name}, in ${kills[0].raid.name}.`,
     ].join(' ');
 ---
 
@@ -137,7 +143,9 @@ const headline = kills.length === 0
                         ))}
                       </span>
                       <span class="text-[11px] text-gray-500 tabular-nums shrink-0">
-                        {`First ${timeLabel(x.at)} · ${x.goats.length} ${x.goats.length === 1 ? 'goat' : 'goats'}`}
+                        {x.boss.manual
+                          ? `First ${pt(x.at, { weekday: 'short', month: 'short', day: 'numeric' })} · reported by the guild`
+                          : `First ${timeLabel(x.at)} · ${x.goats.length} ${x.goats.length === 1 ? 'goat' : 'goats'}`}
                       </span>
                     </div>
                   </li>
@@ -165,7 +173,10 @@ const headline = kills.length === 0
           {tally.length > top.length && (
             <p class="text-xs text-gray-500 mt-2">And {tally.length - top.length} more with at least one.</p>
           )}
-          {most > 0 && top.filter(g => g.n === most).length === tally.length && tally.length > 1 && (
+          {hasManualKills && (
+            <p class="text-xs text-gray-500 mt-2">Blizzard's data doesn't include Barrow Deeps kills yet, so they aren't counted here.</p>
+          )}
+          {!hasManualKills && most > 0 && top.filter(g => g.n === most).length === tally.length && tally.length > 1 && (
             <p class="text-xs text-gray-500 mt-2">Everyone with a kill has the same kills. Very orderly.</p>
           )}
         </div>

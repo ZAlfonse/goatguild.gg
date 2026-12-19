@@ -22,6 +22,8 @@ export interface RaidBoss {
   id: number | null;
   firstKill: string; // ISO, the guild's first
   killers: RaidKiller[];
+  // Entered by hand (MANUAL_KILLS): the day is known, the time and the goats aren't.
+  manual?: boolean;
 }
 export interface ForeverRaid {
   key: 'barrow-deeps' | 'hyjal-summit' | 'onyxias-lair';
@@ -114,7 +116,33 @@ interface RaidsFile {
 const files = import.meta.glob<RaidsFile>('./generated/forever-raids.json', { eager: true, import: 'default' });
 const file = Object.values(files)[0] ?? null;
 
+// Kills Blizzard's API doesn't report. As of Dec 19, 2026 Forever records Onyxia in the boss-kill statistics
+// but nothing from Barrow Deeps (no statistic, achievement, or encounter, for any goat at the cap), so those
+// kills are entered here from what the guild reports. A synced kill of the same boss replaces the entry.
+// firstKill is noon Pacific on the day, so it lands on the right Pacific date; the time isn't shown.
+const MANUAL_KILLS: Partial<Record<ForeverRaid['key'], { name: string; day: string }[]>> = {
+  'barrow-deeps': [
+    // Reported by the guild Dec 19 as "last Thursday". In Blizzard's Dec 16 order, not the kill order.
+    { name: 'Chillhowl', day: '2026-12-17' },
+    { name: 'Khalith the Dreadspinner', day: '2026-12-17' },
+    { name: 'Amethrax', day: '2026-12-17' },
+    { name: 'Elder Tangleclaw', day: '2026-12-17' },
+    { name: 'Well of Sorrow', day: '2026-12-17' },
+  ],
+};
+const noonPT = (day: string) => `${day}T20:00:00.000Z`;
+
+const bossesFor = (key: ForeverRaid['key']): RaidBoss[] => {
+  const synced = file?.raids?.[key]?.bosses ?? [];
+  const manual = (MANUAL_KILLS[key] ?? [])
+    .filter(m => !synced.some(b => b.name === m.name))
+    .map(m => ({ name: m.name, id: null, firstKill: noonPT(m.day), killers: [], manual: true }));
+  // First-kill order; a stable sort keeps the hand-entered ones in the order listed.
+  return [...synced, ...manual].sort((a, b) => Date.parse(a.firstKill) - Date.parse(b.firstKill));
+};
+
 export const raidsUpdatedAt = file?.updatedAt ?? null;
-export const foreverRaids: ForeverRaid[] = RAIDS.map(r => ({ ...r, bosses: file?.raids?.[r.key]?.bosses ?? [] }));
+export const foreverRaids: ForeverRaid[] = RAIDS.map(r => ({ ...r, bosses: bossesFor(r.key) }));
+export const hasManualKills = foreverRaids.some(r => r.bosses.some(b => b.manual));
 export const bossesDown = foreverRaids.reduce((n, r) => n + Math.min(r.bosses.length, r.totalBosses), 0);
 export const bossesTotal = foreverRaids.reduce((n, r) => n + r.totalBosses, 0);

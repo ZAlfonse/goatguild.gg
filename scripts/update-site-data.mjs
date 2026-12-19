@@ -475,8 +475,6 @@ const raidKey = (name) => {
   return k in FOREVER_RAIDS ? k : null;
 };
 
-const BARROW_HINT = /barrow|chillhowl|tangleclaw|dreadspinner|well of sorrow|amethrax|songwood|ravus|darlissa|darkhallow/i;
-
 async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
   if (now < FOREVER_RAIDS_OPEN) return;
   const prev = await readJson('forever-raids.json', null);
@@ -489,7 +487,6 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
   const read = new Set(); // goats whose encounters loaded this sync
   let failures = 0;
   let sampled = false;
-  let bdLogged = false;
   await mapLimit(atCap, 4, async (m) => {
     try {
       const path = `/profile/wow/character/${encodeURIComponent(m.slug)}`;
@@ -497,14 +494,7 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
       read.add(m.name);
       // "Boss Kills" statistics: "<boss> kills (<instance>)"
       const statList = (c) => [...(c.statistics ?? []), ...(c.sub_categories ?? []).flatMap(statList)];
-      const allStats = (stats.categories ?? []).flatMap(statList);
-      // Barrow Deeps kills don't match the pattern below; log what Forever calls them, once per sync.
-      const bd = allStats.filter((st) => BARROW_HINT.test(st.name ?? '') && st.quantity > 0);
-      if (bd.length && !bdLogged) {
-        bdLogged = true;
-        console.log(`  barrow deeps stats for ${m.name}:`, JSON.stringify(bd.map((st) => [st.name, st.quantity])));
-      }
-      for (const st of allStats) {
+      for (const st of (stats.categories ?? []).flatMap(statList)) {
         const hit = /^(.+?) kills \((.+)\)$/i.exec(st.name ?? '');
         const raid = hit && raidKey(hit[2]);
         if (!raid || !(st.quantity > 0)) continue;
@@ -545,7 +535,6 @@ async function updateRaids({ api, members, newPosts, now, day, maxLevel }) {
     }
   });
   if (failures) console.warn(`  ${failures} raid encounter list(s) failed to load`);
-  if (!bdLogged) console.log(`  barrow deeps stats: none found across ${read.size} goat(s)`);
 
   // Fold kills into the bosses. A goat read this sync gets fresh counts; anyone else (a failed fetch,
   // or a goat who has since left) keeps what was on file, since the kill still happened.
