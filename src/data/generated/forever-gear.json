@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T21:17:26.765Z",
+  "updatedAt": "2026-12-20T22:17:26.695Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -8068,7 +8068,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-20T04:17:27.369Z",
+      "checkedAt": "2026-12-20T22:17:26.695Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -8205,7 +8205,7 @@
           "name": "Felstriker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Instant Poison VI (223 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -8213,7 +8213,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Deadly Poison IV (192 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -21114,7 +21114,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-20T21:17:26.765Z",
+      "checkedAt": "2026-12-20T22:17:26.695Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -21122,7 +21122,7 @@
           "active": true,
           "trees": {
             "Arcane": 3,
-            "Frost": 47
+            "Frost": 48
           }
         }
       ],
@@ -23003,7 +23003,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-20T21:17:26.765Z",
+      "checkedAt": "2026-12-20T22:17:26.695Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -23113,8 +23113,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11122,
-          "name": "Carrot on a Stick",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -23134,17 +23134,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 12621,
-          "name": "Demonfork",
+          "id": 13285,
+          "name": "The Blackrock Slicer",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 13205,
-          "name": "Rhombeard Protector",
-          "quality": "RARE",
-          "inv": "SHIELD"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -23594,8 +23588,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
@@ -23620,8 +23614,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12621,
-              "name": "Demonfork",
+              "id": 13285,
+              "name": "The Blackrock Slicer",
               "quality": "RARE"
             }
           },
@@ -32426,7 +32420,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-20T06:17:24.537Z",
+      "checkedAt": "2026-12-20T22:17:26.695Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -32564,8 +32558,7 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -32573,13 +32566,6 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
-        },
-        {
-          "slot": "TABARD",
-          "id": 5976,
-          "name": "Guild Tabard",
-          "quality": "COMMON",
-          "inv": "TABARD"
         }
       ],
       "sets": [
