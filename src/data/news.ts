@@ -2,10 +2,11 @@
 // Hand-written posts live here. Boss kills and level-60 dings are added automatically
 // to generated/auto-news.json by the daily job, and merged in `allNews` below.
 import autoNews from './generated/auto-news.json';
-import { RAIDS_OPEN, FIRST_RESET } from './foreverRaids';
+import { RAIDS_OPEN, FIRST_RESET, lockoutOf } from './foreverRaids';
 
 const raidsOpen = Date.now() >= Date.parse(RAIDS_OPEN);
 const firstReset = Date.now() >= FIRST_RESET;
+const lockout = lockoutOf(Date.now());
 export interface NewsPost {
   id: string;
   title: string;
@@ -27,6 +28,24 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // The first Barrow Deeps kills, entered by hand in MANUAL_KILLS (foreverRaids.ts): reported by the guild on
+  // Dec 19 as Thursday, Dec 17. The kill sync has no record of them, so who was there isn't known. Pinned
+  // for the rest of lockout 2 (to Dec 22, 7:00 am PST).
+  {
+    id: 'forever-barrow-deeps-five',
+    title: 'Five down in Barrow Deeps',
+    date: '2026-12-17',
+    author: 'Billidan Stormrage',
+    category: 'raid',
+    summary: "On Thursday, Dec 17, the herd killed five of the eight Barrow Deeps bosses: Chillhowl, Khalith the Dreadspinner, Amethrax, Elder Tangleclaw, and the Well of Sorrow. These are the first kills outside Onyxia's Lair. The guild reported them on Dec 19. The kill sync hasn't picked them up, so the site doesn't know who was there or what order they fell in. Ravus and Darlissa are next on Blizzard's list, then Del'lynar Songwood and Sonya Darkhallow in the Seat of the Raven. Seventeen goats are at the cap now, three short of filling Hyjal Summit on their own.",
+    pinned: lockout === 2,
+    game: 'forever',
+    stats: [
+      { value: '5 of 8', label: 'Barrow Deeps' },
+      { value: '6 of 22', label: 'bosses down' },
+      { value: '17 of 20', label: 'Hyjal seats at 60' },
+    ],
+  },
   // Lockout 1 recap: only shown once the first reset has passed (Dec 15, 7:00 am PST). Facts from
   // generated/forever-raids.json and the roster as of Dec 15.
   ...(firstReset ? [{
@@ -36,7 +55,7 @@ export const news: NewsPost[] = [
     author: 'Billidan Stormrage',
     category: 'raid' as const,
     summary: "The first lockout ended Tuesday, Dec 15, at 7:00 am PST. The herd's one kill was Onyxia: Torcula Sinus on the evening of Dec 10, then Clo Vis on Dec 12. Barrow Deeps and Hyjal Summit kept all 21 of their bosses. Bloolust Jadebreaker, Gar Jon, and Dunka Dunka reached 60 during the week, so lockout 2 starts with 13 goats at the cap, a full Barrow Deeps group and three to spare. Krazykiller Forever is at 59.",
-    pinned: true,
+    // Unpinned Dec 20: Barrow Deeps has kills now, and the post above has the pin.
     game: 'forever' as const,
     stats: [
       { value: '1 of 22', label: 'bosses down' },

@@ -369,7 +369,9 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
                 <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
               ))}.
-              {raid.named.length === raid.totalBosses
+              {raid.bosses.some(b => b.manual) && raid.named.length === raid.totalBosses
+                ? ' Kills come first. The ones reported by the guild keep the Dec 16 list\'s order, since nobody wrote down which fell first. The earlier posts agree with that order, but none says it is the way in.'
+                : raid.named.length === raid.totalBosses
                 ? ' Kills come first, in the order the herd got them. The rest follow the Dec 16 list. The earlier posts agree with its order, but none says it is the way in.'
                 : ' Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.'}
             </p>
