@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T03:17:26.278Z",
+  "updatedAt": "2026-12-20T04:17:27.369Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -8069,7 +8069,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-19T21:17:23.262Z",
+      "checkedAt": "2026-12-20T04:17:27.369Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -24329,7 +24329,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-19T23:17:23.841Z",
+      "checkedAt": "2026-12-20T04:17:27.369Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -24427,8 +24427,8 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 276734,
-          "name": "Wrex's Pinky Ring",
+          "id": 13283,
+          "name": "Magus Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -24867,8 +24867,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276734,
-              "name": "Wrex's Pinky Ring",
+              "id": 13283,
+              "name": "Magus Ring",
               "quality": "RARE"
             }
           },
@@ -40591,6 +40591,11 @@
     "13282": {
       "ilvl": 59,
       "icon": "inv_boots_05",
+      "quality": "RARE"
+    },
+    "13283": {
+      "ilvl": 59,
+      "icon": "spell_holy_innerfire",
       "quality": "RARE"
     },
     "13285": {
