@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:17:26.736Z",
+  "updatedAt": "2026-12-20T02:17:26.073Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -28266,7 +28266,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-19T23:17:23.841Z",
+      "checkedAt": "2026-12-20T02:17:26.073Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28324,8 +28324,8 @@
         },
         {
           "slot": "LEGS",
-          "id": 17711,
-          "name": "Elemental Rockridge Leggings",
+          "id": 12935,
+          "name": "Warmaster Legguards",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -28686,8 +28686,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17711,
-              "name": "Elemental Rockridge Leggings",
+              "id": 12935,
+              "name": "Warmaster Legguards",
               "quality": "RARE"
             }
           },
@@ -40455,6 +40455,11 @@
     "12930": {
       "ilvl": 60,
       "icon": "inv_misc_root_02",
+      "quality": "RARE"
+    },
+    "12935": {
+      "ilvl": 63,
+      "icon": "inv_pants_04",
       "quality": "RARE"
     },
     "12936": {
