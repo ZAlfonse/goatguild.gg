@@ -1,0 +1,53 @@
+---
+// "By source": the same guide regrouped by where each item comes from, so a night in Stratholme or a
+// week of Hyjal can be checked against the list in one place. Raids first, then dungeons and zones,
+// then quests, crafting, reputation, PvP, vendors and world drops; biggest first within each. The
+// sorting is in data/bisSources.ts.
+import BisIconStrip from './BisIconStrip.astro';
+import BisItemList from './BisItemList.astro';
+import type { BisProgress } from '../data/foreverGear';
+import { guideBySource, sectionOf, type SourceSection } from '../data/bisSources';
+
+interface Props {
+  bis: BisProgress;
+  hex: string; // class color
+}
+
+const { bis, hex } = Astro.props;
+const groups = guideBySource(bis.guide ?? []);
+const SECTIONS: { key: SourceSection; title: string }[] = [
+  { key: 'raids', title: 'Raids' },
+  { key: 'places', title: 'Dungeons and zones' },
+  { key: 'rest', title: 'Everything else' },
+];
+const sections = SECTIONS.map(s => ({ ...s, groups: groups.filter(g => sectionOf(g.kind) === s.key) })).filter(s => s.groups.length);
+const topPicks = (n: number) => `${n} ${n === 1 ? 'top pick' : 'top picks'}`;
+---
+
+<div class="space-y-4">
+  {sections.map(s => (
+    <section>
+      <h4 class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1.5">{s.title}</h4>
+      <div class="space-y-1">
+        {s.groups.map(g => (
+          <details class="bis-row panel-inset">
+            <summary class="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[11rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-3 py-2 cursor-pointer select-none">
+              <span class="min-w-0">
+                <span class="block truncate text-sm text-gray-200">{g.name}</span>
+                <span class="block text-[11px] leading-snug text-gray-500">
+                  <span class="tabular-nums">{g.items.length}</span> listed{g.top > 0 && <>, <span class="text-goat-gold/90">{topPicks(g.top)}</span></>}{g.worn > 0 && <>, <span class="text-gray-300">wearing <span class="tabular-nums">{g.worn}</span></span></>}
+                </span>
+              </span>
+              <BisIconStrip options={g.items} label={`${g.items.length} listed from ${g.name}`} max={10} class="sm:justify-end" />
+              <span class="bis-row-chevron hidden sm:block text-gray-500" aria-hidden="true">+</span>
+            </summary>
+            <BisItemList items={g.items.map(i => ({ ...i, note: [i.slots.join(', '), i.detail].filter(Boolean).join(' · ') }))} hex={hex} />
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+<p class="text-xs text-gray-500 mt-3">
+  Open a source for its items, with the slot and boss. Grouped from each item's source in the guide; a boss named without a place goes where the other Wowhead guides put it.
+</p>

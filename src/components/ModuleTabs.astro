@@ -6,12 +6,13 @@
 // A tab with `src` instead of a slot is fetched from that page the first time it opens: its
 // [data-fragment] element is inserted, with any stylesheets and scripts the page needs.
 // variant 'cards' draws big tab buttons with a line of detail and a small pixel icon, for when the
-// tabs switch the main view rather than a side module.
+// tabs switch the main view rather than a side module. variant 'window' frames the panels in a small
+// window with the tabs along its top edge, and an optional `aside` slot (a legend) at the right of them.
 type Tab = { id: string; label: string; src?: string; note?: string; icon?: 'mountain' | 'tower' };
 interface Props {
   label: string;
   tabs: Tab[];
-  variant?: 'line' | 'cards';
+  variant?: 'line' | 'cards' | 'window';
 }
 
 const { label, tabs, variant = 'line' } = Astro.props;
@@ -21,6 +22,7 @@ const ICONS = {
   mountain: 'M4 1h1v1h1v2h1v2h1v2h1v1H0V8h1V6h1V4h1V2h1z',
   tower: 'M2 0h1v1h1V0h1v1h1V0h1v2H6v7H3V2H2z',
 };
+const aside = variant === 'window' && Astro.slots.has('aside') ? await Astro.slots.render('aside') : null;
 for (const t of tabs) {
   if (t.src) { panels.push({ ...t, html: '' }); continue; }
   if (!Astro.slots.has(t.id)) continue;
@@ -30,8 +32,9 @@ for (const t of tabs) {
 ---
 
 {panels.length > 0 && (
-  <div data-module-tabs>
-    <div role="tablist" aria-label={label} class={variant === 'cards' ? 'grid grid-cols-2 sm:flex gap-2 mb-4' : 'flex flex-wrap gap-x-1 gap-y-2 mb-4 border-b-2 border-midnight-600'}>
+  <div data-module-tabs class={variant === 'window' ? 'module-window panel' : undefined}>
+    <div class={variant === 'window' ? 'module-window-bar flex flex-wrap items-end justify-between gap-x-4 px-2 pt-2 border-b-2 border-midnight-600' : 'contents'}>
+    <div role="tablist" aria-label={label} class={variant === 'cards' ? 'grid grid-cols-2 sm:flex gap-2 mb-4' : variant === 'window' ? 'flex gap-1 -mb-[2px]' : 'flex flex-wrap gap-x-1 gap-y-2 mb-4 border-b-2 border-midnight-600'}>
       {panels.map((p, i) => (
         <button
           type="button"
@@ -40,7 +43,7 @@ for (const t of tabs) {
           aria-controls={p.id}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class={variant === 'cards' ? 'module-card' : 'module-tab'}
+          class={variant === 'cards' ? 'module-card' : variant === 'window' ? 'module-wtab' : 'module-tab'}
         >
           {variant === 'cards' ? (
             <>
@@ -58,8 +61,10 @@ for (const t of tabs) {
         </button>
       ))}
     </div>
+    {aside && <div class="py-2 px-1"><Fragment set:html={aside} /></div>}
+    </div>
     {panels.map((p, i) => (
-      <div role="tabpanel" id={p.id} aria-labelledby={`tab-${p.id}`} hidden={i !== 0} data-src={p.src} class="scroll-mt-24">
+      <div role="tabpanel" id={p.id} aria-labelledby={`tab-${p.id}`} hidden={i !== 0} data-src={p.src} class={variant === 'window' ? 'scroll-mt-24 p-3' : 'scroll-mt-24'}>
         {p.src ? null : i === 0 ? <Fragment set:html={p.html} /> : <template set:html={p.html} />}
       </div>
     ))}
@@ -75,6 +80,21 @@ for (const t of tabs) {
     @apply text-goat-gold border-goat-gold;
   }
   .module-tab:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 2px; }
+
+  /* A window inside a panel: same fill, a darker strip of tabs along the top. The open tab takes the
+     window's fill and covers the strip's bottom line, so it reads as joined to what it shows. */
+  .module-window { --edge: theme('colors.midnight.600'); }
+  .module-window-bar { @apply bg-midnight-800/80; }
+  .module-wtab {
+    @apply font-pixel text-[11px] uppercase tracking-wider text-gray-400 px-3 py-2 border-2 border-b-0
+      border-transparent transition-colors hover:text-gray-100;
+  }
+  .module-wtab[aria-selected='true'] {
+    @apply text-goat-gold border-midnight-600;
+    background: var(--panel);
+    box-shadow: 0 2px 0 0 var(--panel);
+  }
+  .module-wtab:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: -4px; }
 
   .module-card {
     @apply text-left px-4 py-3 bg-midnight-800/80 text-gray-300 transition-colors sm:min-w-[220px];

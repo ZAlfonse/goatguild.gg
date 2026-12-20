@@ -1,0 +1,38 @@
+---
+// The opened row of a BiS guide: one line per item with the guide's rank, the icon, the name, and a
+// note underneath (where it drops, in the slot view; which slot and which boss, in the source view).
+// What the goat wears is marked in its class color.
+import { iconUrl, qualityHex, wowheadItem } from '../data/foreverGear';
+
+interface Props {
+  items: {
+    id: number;
+    name: string;
+    icon: string | null;
+    quality: string | null;
+    rank: string | null;
+    bis: boolean;
+    worn?: boolean;
+    note: string | null;
+  }[];
+  hex: string; // class color
+}
+
+const { items, hex } = Astro.props;
+---
+
+<ol class="px-3 pb-3 pt-1 space-y-1">
+  {items.map(o => (
+    <li class={`flex items-center gap-3 px-2 py-1 ${o.worn ? 'bg-midnight-700/60' : ''}`} style={o.worn ? `box-shadow: inset 2px 0 0 ${hex}` : undefined}>
+      <span class={`w-24 shrink-0 text-[11px] leading-tight ${o.bis ? 'text-goat-gold' : 'text-gray-500'}`}>{o.rank ?? 'Listed'}</span>
+      <a href={wowheadItem(o.id)} target="_blank" rel="noopener" class="shrink-0">
+        <img src={iconUrl(o.icon)} alt="" width="20" height="20" loading="lazy" class="w-5 h-5 border" style={`border-color: ${qualityHex(o.quality)}`} />
+      </a>
+      <span class="min-w-0 flex-1">
+        <a href={wowheadItem(o.id)} target="_blank" rel="noopener" class="text-sm hover:underline" style={`color: ${qualityHex(o.quality)}`}>{o.name}</a>
+        {o.worn && <span class="ml-2 text-[11px] text-gray-300">wearing</span>}
+        {o.note && <span class="block truncate text-xs text-gray-500">{o.note}</span>}
+      </span>
+    </li>
+  ))}
+</ol>

@@ -196,6 +196,8 @@ function bisJourney(name: string) {
 export const onList = (b: BisProgress) => (b.have + b.alt) / b.total;
 /** True BiS is gold; listed alternatives take the class color. */
 export const BIS_GOLD = '#FFC20E';
+/** White for what's worn: class colors like druid orange sit too close to the gold of top picks. */
+export const BIS_WORN = '#f3f4f6';
 export const bisCellStyle = (status: BisSlot['status'], hex: string) =>
   // a light top edge keeps gold apart from yellow-ish class colors (rogue, druid)
   status === 'bis' ? `background: ${BIS_GOLD}; box-shadow: inset 0 2px 0 #FFE7A8` : status === 'alt' ? `background: ${hex}` : 'background: #202846';
