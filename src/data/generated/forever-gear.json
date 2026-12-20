@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T02:17:26.073Z",
+  "updatedAt": "2026-12-20T03:17:26.278Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -1610,7 +1610,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-19T22:13:04.780Z",
+      "checkedAt": "2026-12-20T03:17:26.278Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -28266,7 +28266,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-20T02:17:26.073Z",
+      "checkedAt": "2026-12-20T03:17:26.278Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -37957,14 +37957,14 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-19T17:17:23.832Z",
+      "checkedAt": "2026-12-20T03:17:26.278Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 8,
+            "Arcane": 9,
             "Frost": 35
           }
         }
@@ -37972,15 +37972,15 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 17715,
-          "name": "Eye of Theradras",
+          "id": 10751,
+          "name": "Gemburst Circlet",
           "quality": "RARE",
           "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 7722,
-          "name": "Triune Amulet",
+          "id": 20037,
+          "name": "Arcane Crystal Pendant",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -38077,8 +38077,8 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 274647,
-          "name": "Farraki Kris",
+          "id": 20035,
+          "name": "Glacial Spike",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND"
         },
@@ -38104,7 +38104,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-15",
         "have": 0,
-        "alt": 3,
+        "alt": 4,
         "total": 17,
         "slots": [
           {
@@ -38128,8 +38128,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17715,
-              "name": "Eye of Theradras",
+              "id": 10751,
+              "name": "Gemburst Circlet",
               "quality": "RARE"
             }
           },
@@ -38152,10 +38152,10 @@
                 "source": "Sunken Temple Mage Quest"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 7722,
-              "name": "Triune Amulet",
+              "id": 20037,
+              "name": "Arcane Crystal Pendant",
               "quality": "RARE"
             }
           },
@@ -38492,8 +38492,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274647,
-              "name": "Farraki Kris",
+              "id": 20035,
+              "name": "Glacial Spike",
               "quality": "RARE"
             }
           },
@@ -38667,7 +38667,8 @@
                 "bis": false,
                 "source": "Sunken Temple Mage Quest",
                 "icon": "inv_misc_gem_topaz_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12929,
@@ -40050,6 +40051,11 @@
     "10749": {
       "ilvl": 54,
       "icon": "inv_helmet_22",
+      "quality": "RARE"
+    },
+    "10751": {
+      "ilvl": 54,
+      "icon": "inv_crown_01",
       "quality": "RARE"
     },
     "10771": {
@@ -41585,6 +41591,11 @@
     "19992": {
       "ilvl": 52,
       "icon": "inv_misc_bone_07",
+      "quality": "RARE"
+    },
+    "20035": {
+      "ilvl": 52,
+      "icon": "inv_weapon_shortblade_06",
       "quality": "RARE"
     },
     "20037": {
@@ -43834,6 +43845,16 @@
     }
   },
   "log": [
+    {
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "id": 20037,
+      "item": "Arcane Crystal Pendant",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-20T02:59:29.000Z"
+    },
     {
       "name": "Alder Stormhide",
       "classId": 11,
@@ -48076,7 +48097,7 @@
         0
       ],
       "Zen Fuzz": [
-        3,
+        4,
         0
       ]
     }
