@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:17:26.171Z",
+  "updatedAt": "2026-12-20T18:17:21.831Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -3428,7 +3428,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-20T16:17:34.485Z",
+      "checkedAt": "2026-12-20T18:17:21.831Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3573,7 +3573,7 @@
           "name": "Quel'Serrar",
           "quality": "EPIC",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -23005,23 +23005,23 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-20T14:17:24.540Z",
+      "checkedAt": "2026-12-20T18:17:21.831Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Enhancement": 40,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         },
         {
           "active": false,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Enhancement": 40,
+            "Restoration": 11
           }
         }
       ],
@@ -23115,8 +23115,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11122,
-          "name": "Carrot on a Stick",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -23140,7 +23140,7 @@
           "name": "The Blackrock Slicer",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
-          "enchant": "Windfury 3"
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -23590,8 +23590,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
