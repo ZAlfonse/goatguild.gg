@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T06:25:02.405Z",
+  "updatedAt": "2026-12-20T07:17:26.232Z",
   "maxLevel": 60,
   "members": [
     {
@@ -356,13 +356,13 @@
     {
       "name": "Damelia Shadowbourn",
       "slug": "damelia-shadowbourn",
-      "level": 32,
+      "level": 33,
       "classId": 5,
       "rank": 5,
       "lastLogin": "2026-12-20T04:29:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-17T05:17:21.352Z"
+      "lastLevelUp": "2026-12-20T07:17:26.232Z"
     },
     {
       "name": "Ten Zion",
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 25,
+      "level": 26,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-20T05:00:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-19T07:17:25.546Z"
+      "lastLevelUp": "2026-12-20T07:17:26.232Z"
     },
     {
       "name": "Zen Undead",
@@ -611,6 +611,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-20T07:17:26.232Z",
+      "approx": true,
+      "after": "2026-12-20T06:25:02.405Z",
+      "name": "Damelia Shadowbourn",
+      "classId": 5,
+      "from": 32,
+      "to": 33
+    },
+    {
+      "type": "level",
+      "at": "2026-12-20T07:17:26.232Z",
+      "approx": true,
+      "after": "2026-12-20T06:25:02.405Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 25,
+      "to": 26
+    },
     {
       "type": "gear",
       "at": "2026-12-20T06:14:24.000Z",
@@ -3073,26 +3093,6 @@
       "classId": 5,
       "from": 14,
       "to": 16
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T04:17:20.989Z",
-      "approx": true,
-      "after": "2026-12-12T03:17:20.493Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 55,
-      "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T04:17:20.989Z",
-      "approx": true,
-      "after": "2026-12-12T03:17:20.493Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 43,
-      "to": 44
     }
   ],
   "explored": [
@@ -5857,7 +5857,7 @@
       "Evil Zebra": 60,
       "Hilla Kelkin": 43,
       "Zen Fuzz": 51,
-      "Damelia Shadowbourn": 32,
+      "Damelia Shadowbourn": 33,
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
@@ -5877,7 +5877,7 @@
       "Mully Mindbend": 22,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 25,
+      "Maya Hopf": 26,
       "Zen Undead": 5,
       "Gar Garblinks": 2,
       "Mully Moose": 10
