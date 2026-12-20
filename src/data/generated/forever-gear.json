@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T07:17:26.232Z",
+  "updatedAt": "2026-12-20T08:17:27.630Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -28151,7 +28151,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-20T03:17:26.278Z",
+      "checkedAt": "2026-12-20T08:17:27.630Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28174,8 +28174,8 @@
         },
         {
           "slot": "NECK",
-          "id": 12059,
-          "name": "Conqueror's Medallion",
+          "id": 16309,
+          "name": "Drakefire Amulet",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -28251,9 +28251,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280065,
-          "name": "Behemoth Bones",
-          "quality": "RARE",
+          "id": 11122,
+          "name": "Carrot on a Stick",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -28339,7 +28339,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 7,
+        "alt": 6,
         "total": 17,
         "slots": [
           {
@@ -28389,8 +28389,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12059,
-              "name": "Conqueror's Medallion",
+              "id": 16309,
+              "name": "Drakefire Amulet",
               "quality": "RARE"
             }
           },
@@ -28675,8 +28675,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280065,
-              "name": "Behemoth Bones",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -28699,11 +28699,11 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
-              "quality": "RARE"
+              "id": 11122,
+              "name": "Carrot on a Stick",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -30081,8 +30081,7 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11815,
@@ -48144,7 +48143,7 @@
         2
       ],
       "Krazykiller Forever": [
-        7,
+        6,
         0
       ],
       "Mobak Mohunt": [
