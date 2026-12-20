@@ -12,6 +12,7 @@ import GearPanel from '../../components/GearPanel.astro';
 import BisPanel from '../../components/BisPanel.astro';
 import PatchNotesPanel from '../../components/PatchNotesPanel.astro';
 import DungeonSetPanel from '../../components/DungeonSetPanel.astro';
+import StarToggle from '../../components/StarToggle.astro';
 import { ds2Progress } from '../../data/dungeonSet2';
 import { activeSpec } from '../../data/foreverPatchNotes';
 import { gearFor } from '../../data/foreverGear';
@@ -132,6 +133,7 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
         <span class="text-gray-500"> · </span>
         {tied && 'tied '}<span class="tabular-nums">{ordinal(standing)}</span> of <span class="tabular-nums">{r.total}</span> on the roster
       </p>
+      <StarToggle name={name} class="mt-4" />
     </div>
   </ParallaxSky>
 

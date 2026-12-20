@@ -1,0 +1,152 @@
+---
+// The goats this browser has starred (see starred.ts), as named stars in the home page hero's sky, each
+// a link to its goat's page in the goat's class color. Nothing renders until something is starred.
+// Goes inside ParallaxSky's slot. Stars are placed in the sky around the goat logo, nearest first:
+// below the header, above the title, clear of anything marked data-sky-avoid (the badge, the logo,
+// the moon). A goat whose name doesn't fit anywhere gets an unlabeled star; past that, nothing.
+import { foreverRoster, classKey, goatHref } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+
+const goats = Object.fromEntries((foreverRoster?.members ?? []).map(m => [
+  m.name,
+  { href: goatHref(m), color: CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6' },
+]));
+---
+
+<nav class="starred-sky absolute inset-0 pointer-events-none text-left" aria-label="Your starred goats" data-starred-sky data-goats={JSON.stringify(goats)} hidden></nav>
+
+<style is:global>
+  .starred-star {
+    @apply absolute flex items-center gap-1.5 pointer-events-auto;
+    color: var(--c);
+  }
+  .starred-star svg { flex: none; }
+  .starred-star .starred-name {
+    @apply font-body text-sm font-medium leading-tight;
+    text-shadow: 0 1px 0 #070915, 0 0 6px #070915;
+  }
+  .starred-star:hover .starred-name { @apply underline decoration-2 underline-offset-4; }
+  .starred-star:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 3px; }
+  .starred-star.is-narrow .starred-name { max-width: 6.5rem; }
+  /* The star's tips blink out and back, slowly, each star at its own time */
+  .starred-tips { animation: starred-twinkle 4.5s steps(1) infinite; }
+  @keyframes starred-twinkle { 0%, 70%, 100% { opacity: 1; } 78%, 92% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) { .starred-tips { animation: none; } }
+</style>
+
+<script>
+  import { onStarredChange, starredNames } from './starred';
+
+  type Goat = { href: string; color: string };
+  type Box = { x: number; y: number; w: number; h: number };
+
+  const nav = document.querySelector<HTMLElement>('[data-starred-sky]');
+  if (nav) {
+    const goats: Record<string, Goat> = JSON.parse(nav.dataset.goats ?? '{}');
+    const SVG = 'http://www.w3.org/2000/svg';
+    // 7x7 star: tips in the class color, a pale core
+    const star = (color: string, delay: number) => {
+      const svg = document.createElementNS(SVG, 'svg');
+      svg.setAttribute('viewBox', '0 0 7 7');
+      svg.setAttribute('width', '21');
+      svg.setAttribute('height', '21');
+      svg.setAttribute('shape-rendering', 'crispEdges');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML =
+        `<g class="starred-tips" style="animation-delay:${delay}s"><rect x="3" y="0" width="1" height="2" fill="${color}"/><rect x="3" y="5" width="1" height="2" fill="${color}"/>` +
+        `<rect x="0" y="3" width="2" height="1" fill="${color}"/><rect x="5" y="3" width="2" height="1" fill="${color}"/></g>` +
+        `<rect x="2" y="2" width="3" height="3" fill="${color}"/><rect x="3" y="2" width="1" height="3" fill="#FFE7A8"/><rect x="2" y="3" width="3" height="1" fill="#FFE7A8"/>`;
+      return svg;
+    };
+    // The same name lands in the same spot on every visit
+    const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 17);
+
+    // Page position without the parallax layer's own offset, so a scrolled page still lays out the same
+    const rectOf = (el: Element): Box => {
+      const r = el.getBoundingClientRect();
+      const layer = el.closest<HTMLElement>('[data-depth]');
+      const t = layer ? getComputedStyle(layer).transform : 'none';
+      const m = t && t !== 'none' ? new DOMMatrix(t) : null;
+      return { x: r.left - (m?.m41 ?? 0), y: r.top - (m?.m42 ?? 0), w: r.width, h: r.height };
+    };
+    const hits = (a: Box, b: Box, gap: number) =>
+      a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
+
+    const render = () => {
+      const names = starredNames().filter(n => goats[n]);
+      nav.replaceChildren();
+      nav.hidden = names.length === 0;
+      if (!names.length) return;
+
+      const origin = rectOf(nav);
+      const local = (b: Box): Box => ({ ...b, x: b.x - origin.x, y: b.y - origin.y });
+      const W = origin.w;
+      const center = document.querySelector('[data-sky-center]');
+      const floor = document.querySelector('[data-sky-floor]');
+      if (!center || !floor) return;
+      const logo = local(rectOf(center));
+      const top = (document.querySelector('header')?.offsetHeight ?? 64) + 10;
+      const bottom = local(rectOf(floor)).y - 4;
+      const avoid = [...document.querySelectorAll('[data-sky-avoid]')].map(el => local(rectOf(el)));
+      const cx = logo.x + logo.w / 2;
+      const cy = logo.y + logo.h / 2;
+      const placed: Box[] = [];
+
+      // Try spots on a 12px grid, nearest the logo first, nudged per name so the herd doesn't line up
+      const spot = (w: number, h: number, name: string): Box | null => {
+        const seed = hash(name);
+        const tries: (Box & { score: number })[] = [];
+        for (let y = top; y + h <= bottom; y += 12) {
+          for (let x = 12; x + w <= W - 12; x += 12) {
+            const dx = x + w / 2 - cx, dy = (y + h / 2 - cy) * 1.6;
+            const jitter = ((seed ^ (x * 73856093) ^ (y * 19349663)) >>> 0) % 40;
+            tries.push({ x, y, w, h, score: Math.hypot(dx, dy) + jitter });
+          }
+        }
+        tries.sort((a, b) => a.score - b.score);
+        return tries.find(b => !avoid.some(a => hits(a, b, 14)) && !placed.some(p => hits(p, b, 10))) ?? null;
+      };
+
+      names.forEach((name, i) => {
+        const g = goats[name];
+        const a = document.createElement('a');
+        a.href = g.href;
+        a.className = 'starred-star';
+        a.style.setProperty('--c', g.color);
+        a.style.visibility = 'hidden';
+        const label = document.createElement('span');
+        label.className = 'starred-name';
+        label.textContent = name;
+        a.append(star(g.color, (hash(name) % 45) / 10), label);
+        nav.append(a);
+        // Full name on one line, then wrapped narrow, then the star alone
+        let box: Box | null = null;
+        for (const mode of ['wide', 'narrow', 'bare'] as const) {
+          a.classList.toggle('is-narrow', mode === 'narrow');
+          label.hidden = mode === 'bare';
+          box = spot(a.offsetWidth, a.offsetHeight, name);
+          if (box) {
+            if (mode === 'bare') { a.title = name; a.setAttribute('aria-label', name); }
+            break;
+          }
+        }
+        if (!box) { a.remove(); return; }
+        placed.push(box);
+        a.style.left = `${box.x}px`;
+        a.style.top = `${box.y}px`;
+        a.style.visibility = '';
+      });
+    };
+
+    let queued = false;
+    const relayout = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; render(); });
+    };
+    onStarredChange(relayout);
+    window.addEventListener('resize', relayout);
+    // Fonts change label widths
+    document.fonts?.ready.then(relayout);
+  }
+</script>

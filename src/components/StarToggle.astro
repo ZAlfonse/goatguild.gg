@@ -1,0 +1,72 @@
+---
+// Star a goat from its own page: a starred goat shows as a star in the home page hero's sky
+// (StarredSky.astro). Saved in this browser only (starred.ts). Hidden without JavaScript, since it
+// does nothing then.
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: cls = '' } = Astro.props;
+---
+
+<div class={`star-toggle-row items-center justify-center gap-x-3 gap-y-1 flex-wrap ${cls}`} data-star-row hidden>
+  <button
+    type="button"
+    class="star-toggle panel inline-flex items-center gap-2 font-pixel text-[10px] uppercase tracking-wider px-3 py-2"
+    data-star-toggle
+    data-name={name}
+    aria-pressed="false"
+    title="Starred goats show in the sky on the home page. Saved in this browser only."
+  >
+    <svg viewBox="0 0 7 7" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="3" y="0" width="1" height="7" fill="currentColor" />
+      <rect x="0" y="3" width="7" height="1" fill="currentColor" />
+      <rect x="2" y="2" width="3" height="3" fill="currentColor" />
+      <rect x="3" y="2" width="1" height="3" class="star-core" />
+      <rect x="2" y="3" width="3" height="1" class="star-core" />
+    </svg>
+    <span data-star-label>Star this goat</span>
+  </button>
+  <span class="text-xs text-gray-400" data-star-note hidden>In your sky on the <a href="/" class="underline hover:text-gray-200">home page</a>. This browser only.</span>
+</div>
+
+<style>
+  .star-toggle-row:not([hidden]) { display: flex; }
+  .star-toggle {
+    --panel: rgb(11 14 28 / 0.7);
+    @apply text-gray-400 transition-colors hover:text-gray-100;
+  }
+  .star-toggle .star-core { fill: transparent; }
+  .star-toggle[aria-pressed='true'] {
+    --edge: theme('colors.goat.gold-dark');
+    @apply text-goat-gold;
+  }
+  .star-toggle[aria-pressed='true'] .star-core { fill: #FFE7A8; }
+  .star-toggle:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 4px; }
+</style>
+
+<script>
+  import { onStarredChange, setStarred, starredNames } from './starred';
+
+  document.querySelectorAll<HTMLElement>('[data-star-row]').forEach(row => {
+    const button = row.querySelector<HTMLButtonElement>('[data-star-toggle]')!;
+    const label = row.querySelector<HTMLElement>('[data-star-label]')!;
+    const note = row.querySelector<HTMLElement>('[data-star-note]')!;
+    const name = button.dataset.name!;
+    let justStarred = false;
+    const sync = () => {
+      const on = starredNames().includes(name);
+      button.setAttribute('aria-pressed', String(on));
+      label.textContent = on ? 'Starred' : 'Star this goat';
+      // The note answers "where did it go?", so it shows once starring, not on every visit
+      note.hidden = !(on && justStarred);
+    };
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      justStarred = on;
+      setStarred(name, on);
+    });
+    row.hidden = false;
+    onStarredChange(sync);
+  });
+</script>

@@ -274,7 +274,7 @@ const svgProps = {
           <rect x={sp.x - 1} y={sp.y} width="3" height="1" />
         </g>
       ))}
-      <path d={discRows(moonR + 6)} fill="#FFE7A8" opacity="0.06" />
+      <path d={discRows(moonR + 6)} fill="#FFE7A8" opacity="0.06" data-sky-avoid />
       <path d={discRows(moonR + 3)} fill="#FFE7A8" opacity="0.1" />
       <path d={discRows(moonR)} fill="#FFE7A8" />
       {craters.map(c => <path d={(() => { let d = ''; for (let dy = -c.r; dy <= c.r; dy++) { const h = Math.floor(Math.sqrt(c.r * c.r - dy * dy) + 0.3); d += `M${c.x - h} ${c.y + dy}h${h * 2 + 1}v1h${-(h * 2 + 1)}z`; } return d; })()} fill="#E9C77A" />)}
