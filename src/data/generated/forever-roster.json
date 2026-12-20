@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T04:17:27.369Z",
+  "updatedAt": "2026-12-20T05:17:27.255Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 58,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-20T00:14:18.000Z",
+      "lastLogin": "2026-12-20T05:10:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-20T03:17:26.278Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-19T19:51:25.000Z",
+      "lastLogin": "2026-12-20T04:47:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-20T02:58:50.000Z",
+      "lastLogin": "2026-12-20T04:44:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -359,7 +359,7 @@
       "level": 32,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-20T01:00:38.000Z",
+      "lastLogin": "2026-12-20T04:29:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-17T05:17:21.352Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-20T00:39:08.000Z",
+      "lastLogin": "2026-12-20T05:15:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -433,7 +433,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-18T22:08:10.000Z",
+      "lastLogin": "2026-12-20T05:09:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -573,7 +573,7 @@
       "level": 25,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-19T05:42:37.000Z",
+      "lastLogin": "2026-12-20T05:00:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-19T07:17:25.546Z"
@@ -611,6 +611,68 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-20T05:09:20.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 13960,
+        "name": "Heart of the Fiend",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T05:09:20.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 272439,
+        "name": "Serenity Field",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T05:09:20.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 15805,
+        "name": "Penelope's Rose",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T04:47:21.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 272439,
+        "name": "Serenity Field",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 16,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-20T03:17:26.278Z",
@@ -3012,46 +3074,6 @@
       "classId": 7,
       "from": 58,
       "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T00:17:19.632Z",
-      "approx": true,
-      "after": "2026-12-11T23:17:17.095Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 54,
-      "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T00:17:19.632Z",
-      "approx": true,
-      "after": "2026-12-11T23:17:17.095Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 53,
-      "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T00:17:19.632Z",
-      "approx": true,
-      "after": "2026-12-11T23:17:17.095Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 53,
-      "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T00:17:19.632Z",
-      "approx": true,
-      "after": "2026-12-11T23:17:17.095Z",
-      "name": "Chieph Damage",
-      "classId": 8,
-      "from": 9,
-      "to": 10
     }
   ],
   "explored": [
@@ -5726,6 +5748,64 @@
       "Gar Garblinks": 1
     },
     "2026-12-19": {
+      "Za Kk": 58,
+      "Chieph Beef": 60,
+      "Turb Low": 60,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 39,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 60,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 60,
+      "De Bank": 1,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 60,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 60,
+      "Oom Athurman": 60,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 30,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 60,
+      "Tommy Masala": 28,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 60,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 43,
+      "Zen Fuzz": 51,
+      "Damelia Shadowbourn": 32,
+      "Ten Zion": 60,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 60,
+      "Vateau Dubois": 3,
+      "Lunch Mcbox": 32,
+      "Jeaph Redeemed": 15,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 20,
+      "Ketchup Tom": 51,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Mully Mindbend": 22,
+      "Harvey Birdshaman": 6,
+      "Chieph Damage": 10,
+      "Maya Hopf": 25,
+      "Zen Undead": 5,
+      "Gar Garblinks": 2,
+      "Mully Moose": 10
+    },
+    "2026-12-20": {
       "Za Kk": 58,
       "Chieph Beef": 60,
       "Turb Low": 60,

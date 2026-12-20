@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T04:17:27.369Z",
+  "updatedAt": "2026-12-20T05:17:27.255Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -1610,7 +1610,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-20T03:17:26.278Z",
+      "checkedAt": "2026-12-20T05:17:27.255Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -13089,7 +13089,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-19T20:17:27.710Z",
+      "checkedAt": "2026-12-20T05:17:27.255Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -13207,9 +13207,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 272439,
+          "name": "Serenity Field",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -13331,7 +13331,7 @@
         "title": "Restoration Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-18",
-        "have": 0,
+        "have": 1,
         "alt": 15,
         "total": 17,
         "slots": [
@@ -13649,6 +13649,32 @@
           },
           {
             "label": "Trinket",
+            "id": 272439,
+            "name": "Serenity Field",
+            "source": "Pix Xizzix (125 )",
+            "alternatives": [
+              {
+                "name": "Burst of Knowledge",
+                "source": "Ambassador Flamelash (Blackrock Depths)"
+              },
+              {
+                "name": "Royal Seal of Eldre'Thalas",
+                "source": "The Emerald Dream..."
+              },
+              {
+                "name": "Mindtap Talisman",
+                "source": "Magister Kalendris (Dire Maul West)"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 272439,
+              "name": "Serenity Field",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
             "id": 19288,
             "name": "Darkmoon Card: Blue Dragon",
             "source": "Darkmoon Beast Deck",
@@ -13671,32 +13697,6 @@
               "id": 11819,
               "name": "Second Wind",
               "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
-            "id": 272439,
-            "name": "Serenity Field",
-            "source": "Pix Xizzix (125 )",
-            "alternatives": [
-              {
-                "name": "Burst of Knowledge",
-                "source": "Ambassador Flamelash (Blackrock Depths)"
-              },
-              {
-                "name": "Royal Seal of Eldre'Thalas",
-                "source": "The Emerald Dream..."
-              },
-              {
-                "name": "Mindtap Talisman",
-                "source": "Magister Kalendris (Dire Maul West)"
-              }
-            ],
-            "status": "missing",
-            "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
             }
           },
           {
@@ -14840,7 +14840,8 @@
                 "bis": true,
                 "source": "Pix Xizzix (125 )",
                 "icon": "inv_misc_enggizmos_36",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11832,
@@ -18799,7 +18800,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-20T01:02:27.097Z",
+      "checkedAt": "2026-12-20T05:17:27.255Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18830,8 +18831,8 @@
         },
         {
           "slot": "NECK",
-          "id": 12929,
-          "name": "Emberfury Talisman",
+          "id": 16309,
+          "name": "Drakefire Amulet",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -18914,8 +18915,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -19034,7 +19035,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 7,
+        "alt": 5,
         "total": 16,
         "slots": [
           {
@@ -19082,10 +19083,10 @@
                 "source": "1200 Tickets - Amulet of the Darkmoon"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12929,
-              "name": "Emberfury Talisman",
+              "id": 16309,
+              "name": "Drakefire Amulet",
               "quality": "RARE"
             }
           },
@@ -19394,10 +19395,10 @@
                 "source": "Sold by Pix Xizzix for 125x Tarnished Undermine Real"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -19639,8 +19640,7 @@
                 "bis": false,
                 "source": "Pyroguard Emberseer (Upper Blackrock Spire)",
                 "icon": "inv_jewelry_necklace_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18317,
@@ -20711,8 +20711,7 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 272438,
@@ -21045,14 +21044,14 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-20T00:17:43.196Z",
+      "checkedAt": "2026-12-20T05:17:27.255Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 2,
+            "Arcane": 3,
             "Frost": 46
           }
         }
@@ -21060,10 +21059,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 10041,
-          "name": "Dreamweave Circlet",
+          "id": 16686,
+          "name": "Magister's Crown",
           "quality": "RARE",
-          "inv": "HEAD"
+          "inv": "HEAD",
+          "setId": 181
         },
         {
           "slot": "NECK",
@@ -21182,9 +21182,9 @@
         },
         {
           "slot": "RANGED",
-          "id": 276735,
-          "name": "Tidesong Wand",
-          "quality": "RARE",
+          "id": 275837,
+          "name": "Felflick's Fire Flicker",
+          "quality": "UNCOMMON",
           "inv": "RANGEDRIGHT"
         },
         {
@@ -21199,7 +21199,7 @@
         {
           "id": 181,
           "name": "Magister's Regalia",
-          "equipped": 3,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
@@ -21215,7 +21215,7 @@
             {
               "id": 16686,
               "name": "Magister's Crown",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16684,
@@ -21273,7 +21273,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-15",
         "have": 0,
-        "alt": 5,
+        "alt": 7,
         "total": 17,
         "slots": [
           {
@@ -21295,10 +21295,10 @@
                 "source": "Magistrate Barthilas - Stratholme"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 10041,
-              "name": "Dreamweave Circlet",
+              "id": 16686,
+              "name": "Magister's Crown",
               "quality": "RARE"
             }
           },
@@ -21711,11 +21711,11 @@
                 "source": "Death Knight Darkreaver - Scholomance"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 276735,
-              "name": "Tidesong Wand",
-              "quality": "RARE"
+              "id": 275837,
+              "name": "Felflick's Fire Flicker",
+              "quality": "UNCOMMON"
             }
           }
         ],
@@ -21776,7 +21776,8 @@
                 "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
                 "icon": "inv_crown_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 10033,
@@ -22924,7 +22925,8 @@
                 "bis": false,
                 "source": "A Revenge Now Bitter - Mount Hyjal Quest",
                 "icon": "inv_wand_11",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               }
             ]
           }
@@ -33957,7 +33959,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-18T22:17:27.214Z",
+      "checkedAt": "2026-12-20T05:17:27.255Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -33965,15 +33967,15 @@
           "active": true,
           "trees": {
             "Discipline": 17,
-            "Holy": 2,
-            "Shadow Magic": 32
+            "Holy": 34
           }
         },
         {
           "active": false,
           "trees": {
             "Discipline": 17,
-            "Holy": 34
+            "Holy": 2,
+            "Shadow Magic": 32
           }
         }
       ],
@@ -33987,15 +33989,15 @@
         },
         {
           "slot": "NECK",
-          "id": 279833,
-          "name": "Courier's Clasp",
+          "id": 13960,
+          "name": "Heart of the Fiend",
           "quality": "RARE",
           "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
-          "id": 18681,
-          "name": "Burial Shawl",
+          "id": 18720,
+          "name": "Shroud of the Nathrezim",
           "quality": "RARE",
           "inv": "SHOULDER"
         },
@@ -34016,15 +34018,16 @@
         },
         {
           "slot": "WAIST",
-          "id": 13956,
-          "name": "Clutch of Andros",
+          "id": 16696,
+          "name": "Devout Belt",
           "quality": "RARE",
-          "inv": "WAIST"
+          "inv": "WAIST",
+          "setId": 182
         },
         {
           "slot": "LEGS",
-          "id": 11929,
-          "name": "Haunting Specter Leggings",
+          "id": 18386,
+          "name": "Padre's Trousers",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -34055,29 +34058,29 @@
         },
         {
           "slot": "FINGER_1",
+          "id": 286428,
+          "name": "Band of Bossman",
+          "quality": "RARE",
+          "inv": "FINGER"
+        },
+        {
+          "slot": "FINGER_2",
           "id": 13178,
           "name": "Rosewine Circle",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
-          "slot": "FINGER_2",
-          "id": 12545,
-          "name": "Eye of Orgrimmar",
-          "quality": "RARE",
-          "inv": "FINGER"
-        },
-        {
           "slot": "TRINKET_1",
-          "id": 22268,
-          "name": "Draconic Infused Emblem",
+          "id": 272439,
+          "name": "Serenity Field",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13968,
-          "name": "Eye of the Beast",
+          "id": 19990,
+          "name": "Blessed Prayer Beads",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -34090,22 +34093,23 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 18372,
-          "name": "Blade of the New Moon",
+          "id": 18491,
+          "name": "Lorespinner",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Insight"
         },
         {
           "slot": "OFF_HAND",
-          "id": 18316,
-          "name": "Obsidian Bauble",
+          "id": 15805,
+          "name": "Penelope's Rose",
           "quality": "RARE",
           "inv": "HOLDABLE"
         },
         {
           "slot": "RANGED",
-          "id": 20082,
-          "name": "Woestave",
+          "id": 22254,
+          "name": "Wand of Eternal Light",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -34191,13 +34195,13 @@
         {
           "id": 182,
           "name": "Vestments of the Devout",
-          "equipped": 1,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
               "id": 16696,
               "name": "Devout Belt",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16691,
@@ -34264,8 +34268,8 @@
         "title": "Holy Priest",
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
-        "have": 0,
-        "alt": 4,
+        "have": 1,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -34313,10 +34317,10 @@
                 "source": "Ramstein the Gorger (Stratholme)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 279833,
-              "name": "Courier's Clasp",
+              "id": 13960,
+              "name": "Heart of the Fiend",
               "quality": "RARE"
             }
           },
@@ -34341,8 +34345,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 18681,
-              "name": "Burial Shawl",
+              "id": 18720,
+              "name": "Shroud of the Nathrezim",
               "quality": "RARE"
             }
           },
@@ -34471,8 +34475,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13956,
-              "name": "Clutch of Andros",
+              "id": 16696,
+              "name": "Devout Belt",
               "quality": "RARE"
             }
           },
@@ -34495,10 +34499,10 @@
                 "source": "T0.5 Questline (50g)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11929,
-              "name": "Haunting Specter Leggings",
+              "id": 18386,
+              "name": "Padre's Trousers",
               "quality": "RARE"
             }
           },
@@ -34575,8 +34579,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12545,
-              "name": "Eye of Orgrimmar",
+              "id": 286428,
+              "name": "Band of Bossman",
               "quality": "RARE"
             }
           },
@@ -34599,10 +34603,10 @@
                 "source": "Golem Lord Argelmach (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 22268,
-              "name": "Draconic Infused Emblem",
+              "id": 272439,
+              "name": "Serenity Field",
               "quality": "RARE"
             }
           },
@@ -34627,8 +34631,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13968,
-              "name": "Eye of the Beast",
+              "id": 19990,
+              "name": "Blessed Prayer Beads",
               "quality": "RARE"
             }
           },
@@ -34651,10 +34655,10 @@
                 "source": "Balnazzar (Stratholme)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18372,
-              "name": "Blade of the New Moon",
+              "id": 18491,
+              "name": "Lorespinner",
               "quality": "RARE"
             }
           },
@@ -34677,10 +34681,10 @@
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 18316,
-              "name": "Obsidian Bauble",
+              "id": 15805,
+              "name": "Penelope's Rose",
               "quality": "RARE"
             }
           },
@@ -34703,10 +34707,10 @@
                 "source": "Secret Safe (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 20082,
-              "name": "Woestave",
+              "id": 22254,
+              "name": "Wand of Eternal Light",
               "quality": "RARE"
             }
           }
@@ -34855,7 +34859,8 @@
                 "bis": false,
                 "source": "Kirtonos the Herald (Scholomance)",
                 "icon": "inv_misc_orb_03",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -35314,7 +35319,8 @@
                 "bis": false,
                 "source": "Illyanna Ravenoak (Dire Maul)",
                 "icon": "inv_pants_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 14137,
@@ -35522,7 +35528,8 @@
                 "bis": false,
                 "source": "Pix Xizzix (Stranglethorn Vale): 125 currency",
                 "icon": "inv_misc_enggizmos_36",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11819,
@@ -35582,7 +35589,8 @@
                 "bis": false,
                 "source": "Lethtendris's Web (Dire Maul)",
                 "icon": "inv_weapon_shortblade_21",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 276404,
@@ -35651,7 +35659,8 @@
                 "bis": true,
                 "source": "Kirtonos the Herald (Scholomance)",
                 "icon": "inv_misc_flower_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278405,
@@ -35720,7 +35729,8 @@
                 "bis": false,
                 "source": "Secret Safe (Blackrock Depths)",
                 "icon": "inv_wand_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18761,
@@ -35753,12 +35763,11 @@
           }
         ],
         "setByHand": true,
-        "offTalents": true,
         "offSpec": {
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 8,
+          "alt": 3,
           "total": 17
         }
       }
@@ -40693,6 +40702,11 @@
       "icon": "inv_belt_12",
       "quality": "RARE"
     },
+    "13960": {
+      "ilvl": 61,
+      "icon": "inv_misc_orb_03",
+      "quality": "RARE"
+    },
     "13961": {
       "ilvl": 60,
       "icon": "inv_shoulder_24",
@@ -40923,6 +40937,11 @@
       "icon": "inv_jewelry_ring_19",
       "quality": "RARE"
     },
+    "16309": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_talisman_11",
+      "quality": "RARE"
+    },
     "16667": {
       "ilvl": 62,
       "icon": "inv_helmet_04",
@@ -40971,6 +40990,11 @@
     "16685": {
       "ilvl": 58,
       "icon": "inv_belt_08",
+      "quality": "RARE"
+    },
+    "16686": {
+      "ilvl": 62,
+      "icon": "inv_crown_02",
       "quality": "RARE"
     },
     "16687": {
@@ -41406,6 +41430,11 @@
     "18691": {
       "ilvl": 61,
       "icon": "inv_jewelry_necklace_06",
+      "quality": "RARE"
+    },
+    "18720": {
+      "ilvl": 63,
+      "icon": "inv_shoulder_23",
       "quality": "RARE"
     },
     "18723": {
@@ -43850,6 +43879,67 @@
     }
   },
   "log": [
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 16686,
+      "item": "Magister's Crown",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "set": "Magister's Regalia",
+      "listed": true,
+      "at": "2026-12-20T05:10:24.000Z"
+    },
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 275837,
+      "item": "Felflick's Fire Flicker",
+      "quality": "UNCOMMON",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-20T05:10:24.000Z"
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 13960,
+      "item": "Heart of the Fiend",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-20T05:09:20.000Z"
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 272439,
+      "item": "Serenity Field",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-20T05:09:20.000Z"
+    },
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 15805,
+      "item": "Penelope's Rose",
+      "quality": "RARE",
+      "slot": "OFF_HAND",
+      "bis": true,
+      "at": "2026-12-20T05:09:20.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 272439,
+      "item": "Serenity Field",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "bis": true,
+      "at": "2026-12-20T04:47:21.000Z"
+    },
     {
       "name": "Zen Fuzz",
       "classId": 8,
@@ -48096,6 +48186,88 @@
       "Dunka Dunka": [
         4,
         0
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        4,
+        0
+      ]
+    },
+    "2026-12-20": {
+      "Chieph Beef": [
+        0,
+        0
+      ],
+      "Mully Midrange": [
+        10,
+        1
+      ],
+      "Clo Vis": [
+        16,
+        3
+      ],
+      "Torcula Sinus": [
+        12,
+        0
+      ],
+      "Evil Zebra": [
+        14,
+        13
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        16,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        6,
+        1
+      ],
+      "Za Kk": [
+        7,
+        0
+      ],
+      "Turb Low": [
+        4,
+        1
+      ],
+      "Alder Stormhide": [
+        7,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        12,
+        2
+      ],
+      "Krazykiller Forever": [
+        7,
+        0
+      ],
+      "Mobak Mohunt": [
+        1,
+        0
+      ],
+      "Gar Jon": [
+        3,
+        0
+      ],
+      "Dunka Dunka": [
+        10,
+        1
       ],
       "Ketchup Tom": [
         0,
