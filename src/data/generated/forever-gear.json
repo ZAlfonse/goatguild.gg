@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:17:34.485Z",
+  "updatedAt": "2026-12-20T17:17:26.171Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -1610,23 +1610,23 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-20T05:17:27.255Z",
+      "checkedAt": "2026-12-20T17:17:26.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Beast Mastery": 16,
-            "Marksmanship": 10,
-            "Survival": 25
+            "Beast Mastery": 22,
+            "Survival": 29
           }
         },
         {
           "active": false,
           "trees": {
-            "Beast Mastery": 22,
-            "Survival": 29
+            "Beast Mastery": 16,
+            "Marksmanship": 10,
+            "Survival": 25
           }
         }
       ],
@@ -13089,7 +13089,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-20T16:17:34.485Z",
+      "checkedAt": "2026-12-20T17:17:26.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -13156,8 +13156,8 @@
         },
         {
           "slot": "LEGS",
-          "id": 18390,
-          "name": "Tanglemoss Leggings",
+          "id": 18386,
+          "name": "Padre's Trousers",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -13564,8 +13564,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 18390,
-              "name": "Tanglemoss Leggings",
+              "id": 18386,
+              "name": "Padre's Trousers",
               "quality": "RARE"
             }
           },
@@ -14544,7 +14544,8 @@
                 "bis": false,
                 "source": "Illyanna Ravenoak (Dire Maul West)",
                 "icon": "inv_pants_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11841,
@@ -14562,8 +14563,7 @@
                 "bis": false,
                 "source": "Tendris Warpwood (Dire Maul West)",
                 "icon": "inv_pants_14",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -18800,7 +18800,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-20T05:17:27.255Z",
+      "checkedAt": "2026-12-20T17:17:26.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18884,11 +18884,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 16722,
-          "name": "Lightforge Bracers",
+          "id": 226970,
+          "name": "Soulforge Bracers",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 188
+          "setId": 1673
         },
         {
           "slot": "HANDS",
@@ -18959,9 +18959,79 @@
       ],
       "sets": [
         {
+          "id": 1673,
+          "name": "Soulforge Armor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226999,
+              "name": "Soulforge Boots",
+              "equipped": false
+            },
+            {
+              "id": 227000,
+              "name": "Soulforge Chest",
+              "equipped": false
+            },
+            {
+              "id": 226998,
+              "name": "Soulforge Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226997,
+              "name": "Soulforge Helm",
+              "equipped": false
+            },
+            {
+              "id": 226996,
+              "name": "Soulforge Legs",
+              "equipped": false
+            },
+            {
+              "id": 226995,
+              "name": "Soulforge Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226994,
+              "name": "Soulforge Waist",
+              "equipped": false
+            },
+            {
+              "id": 226970,
+              "name": "Soulforge Bracers",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
+            },
+            {
+              "count": 5,
+              "text": "When struck by a harmful spell, has a 7% chance of Silencing the caster for 3 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
+        {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 6,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -18977,7 +19047,7 @@
             {
               "id": 16722,
               "name": "Lightforge Bracers",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16726,
@@ -19035,7 +19105,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 5,
+        "alt": 6,
         "total": 16,
         "slots": [
           {
@@ -19187,10 +19257,10 @@
                 "source": "Exalted with Silverwing Sentinels Exalted with Warsong Outriders"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16722,
-              "name": "Lightforge Bracers",
+              "id": 226970,
+              "name": "Soulforge Bracers",
               "quality": "RARE"
             }
           },
@@ -20057,7 +20127,8 @@
                 "bis": false,
                 "source": "An Earnest Proposition An Earnest Proposition",
                 "icon": "inv_bracer_14",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19578,
@@ -37805,7 +37876,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-20T03:17:26.278Z",
+      "checkedAt": "2026-12-20T17:17:26.171Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -43739,6 +43810,27 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 226970,
+      "item": "Soulforge Bracers",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Soulforge Armor",
+      "listed": true,
+      "at": "2026-12-20T17:15:09.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 18386,
+      "item": "Padre's Trousers",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-20T17:13:11.000Z"
+    },
+    {
       "name": "Gar Jon",
       "classId": 7,
       "id": 16667,
@@ -48123,7 +48215,7 @@
         1
       ],
       "Ten Zion": [
-        6,
+        7,
         1
       ],
       "Za Kk": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:17:34.485Z",
+  "updatedAt": "2026-12-20T17:17:26.171Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-20T15:31:59.000Z",
+      "lastLogin": "2026-12-20T17:13:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-20T04:44:20.000Z",
+      "lastLogin": "2026-12-20T16:58:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -348,7 +348,7 @@
       "level": 51,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-20T02:59:29.000Z",
+      "lastLogin": "2026-12-20T16:37:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-20T02:59:29.000Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-20T05:15:48.000Z",
+      "lastLogin": "2026-12-20T17:15:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -611,6 +611,41 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-20T17:15:09.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 226970,
+        "name": "Soulforge Bracers",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Soulforge Armor",
+        "equipped": 1,
+        "total": 8
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T17:13:11.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 18386,
+        "name": "Padre's Trousers",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 16,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-20T07:17:26.232Z",
@@ -3073,26 +3108,6 @@
       "classId": 5,
       "from": 55,
       "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T08:14:26.344Z",
-      "approx": true,
-      "after": "2026-12-12T07:17:18.363Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "from": 14,
-      "to": 15
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T08:14:26.344Z",
-      "approx": true,
-      "after": "2026-12-12T07:17:18.363Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 14,
-      "to": 16
     }
   ],
   "explored": [
