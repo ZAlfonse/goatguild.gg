@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:26:36.815Z",
+  "updatedAt": "2026-12-20T19:17:27.805Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -24285,7 +24285,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-20T04:17:27.369Z",
+      "checkedAt": "2026-12-20T19:17:27.805Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -24376,15 +24376,15 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 12038,
-          "name": "Lagrave's Seal",
-          "quality": "UNCOMMON",
+          "id": 17045,
+          "name": "Blood of the Martyr",
+          "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 13283,
-          "name": "Magus Ring",
+          "id": 13345,
+          "name": "Seal of Rivendare",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -24404,24 +24404,17 @@
         },
         {
           "slot": "BACK",
-          "id": 12110,
-          "name": "Raincaster Drape",
-          "quality": "UNCOMMON",
+          "id": 13376,
+          "name": "Royal Tribunal Cloak",
+          "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 281586,
-          "name": "Elderwild Construction Hammer",
+          "id": 276397,
+          "name": "Hand of the Zealous",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 276336,
-          "name": "Yashiro's Spirit Bead",
-          "quality": "UNCOMMON",
-          "inv": "HOLDABLE"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -24514,7 +24507,7 @@
         "updated": "2026-12-17",
         "have": 1,
         "alt": 6,
-        "total": 17,
+        "total": 16,
         "slots": [
           {
             "label": "Head",
@@ -24615,9 +24608,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12110,
-              "name": "Raincaster Drape",
-              "quality": "UNCOMMON"
+              "id": 13376,
+              "name": "Royal Tribunal Cloak",
+              "quality": "RARE"
             }
           },
           {
@@ -24797,9 +24790,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12038,
-              "name": "Lagrave's Seal",
-              "quality": "UNCOMMON"
+              "id": 17045,
+              "name": "Blood of the Martyr",
+              "quality": "RARE"
             }
           },
           {
@@ -24823,8 +24816,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13283,
-              "name": "Magus Ring",
+              "id": 13345,
+              "name": "Seal of Rivendare",
               "quality": "RARE"
             }
           },
@@ -24901,35 +24894,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 281586,
-              "name": "Elderwild Construction Hammer",
+              "id": 276397,
+              "name": "Hand of the Zealous",
               "quality": "RARE"
-            }
-          },
-          {
-            "label": "Off hand",
-            "id": 17067,
-            "name": "Ancient Cornerstone Grimoire",
-            "source": "Onyxia in Onyxia's Lair",
-            "alternatives": [
-              {
-                "name": "Therazane's Touch",
-                "source": "Gaelden Hammersmith (Alliance) or Grunnda Wolfheart (Horde) in Alterac Valley"
-              },
-              {
-                "name": "Obsidian Bauble",
-                "source": "Pusillin in Dire Maul"
-              },
-              {
-                "name": "Spirit of Aquementas",
-                "source": "It's Dangerous to Go Alone"
-              }
-            ],
-            "status": "missing",
-            "current": {
-              "id": 276336,
-              "name": "Yashiro's Spirit Bead",
-              "quality": "UNCOMMON"
             }
           },
           {
@@ -25861,57 +25828,6 @@
             ]
           },
           {
-            "label": "Off hand",
-            "slots": 1,
-            "options": [
-              {
-                "id": 17067,
-                "name": "Ancient Cornerstone Grimoire",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Onyxia in Onyxia's Lair",
-                "icon": "inv_misc_book_07",
-                "quality": "EPIC"
-              },
-              {
-                "id": 19315,
-                "name": "Therazane's Touch",
-                "rank": "Pre-BiS",
-                "bis": false,
-                "source": "Gaelden Hammersmith (Alliance) or Grunnda Wolfheart (Horde) in Alterac Valley",
-                "icon": "inv_misc_branch_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 18316,
-                "name": "Obsidian Bauble",
-                "rank": "Good Alternative",
-                "bis": false,
-                "source": "Pusillin in Dire Maul",
-                "icon": "inv_misc_orb_04",
-                "quality": "RARE"
-              },
-              {
-                "id": 11904,
-                "name": "Spirit of Aquementas",
-                "rank": "Good Alternative",
-                "bis": false,
-                "source": "It's Dangerous to Go Alone",
-                "icon": "inv_ore_arcanite_02",
-                "quality": "RARE"
-              },
-              {
-                "id": 22253,
-                "name": "Tome of the Lost",
-                "rank": "Good Alternative",
-                "bis": false,
-                "source": "General Drakkisath in Blackrock Spire",
-                "icon": "inv_misc_book_06",
-                "quality": "RARE"
-              }
-            ]
-          },
-          {
             "label": "Ranged",
             "slots": 1,
             "options": [
@@ -25960,7 +25876,7 @@
           "title": "Restoration Druid",
           "have": 0,
           "alt": 1,
-          "total": 17
+          "total": 16
         }
       }
     },
@@ -28222,7 +28138,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-20T08:17:27.630Z",
+      "checkedAt": "2026-12-20T19:17:27.805Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28245,15 +28161,15 @@
         },
         {
           "slot": "NECK",
-          "id": 16309,
-          "name": "Drakefire Amulet",
+          "id": 275736,
+          "name": "Horn of Ve'han",
           "quality": "RARE",
           "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
-          "id": 13955,
-          "name": "Stoneform Shoulders",
+          "id": 20517,
+          "name": "Razorsteel Shoulders",
           "quality": "RARE",
           "inv": "SHOULDER"
         },
@@ -28322,9 +28238,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11122,
-          "name": "Carrot on a Stick",
-          "quality": "UNCOMMON",
+          "id": 280065,
+          "name": "Behemoth Bones",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -28347,7 +28263,8 @@
           "name": "Dal'Rend's Sacred Charge",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "setId": 41
+          "setId": 41,
+          "enchant": "Sharpened +6"
         },
         {
           "slot": "OFF_HAND",
@@ -28410,7 +28327,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 6,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -28458,10 +28375,10 @@
                 "source": "Falrin's Vendetta"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16309,
-              "name": "Drakefire Amulet",
+              "id": 275736,
+              "name": "Horn of Ve'han",
               "quality": "RARE"
             }
           },
@@ -28484,10 +28401,10 @@
                 "source": "Exalted with Theramore Expeditionary Force"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13955,
-              "name": "Stoneform Shoulders",
+              "id": 20517,
+              "name": "Razorsteel Shoulders",
               "quality": "RARE"
             }
           },
@@ -28746,8 +28663,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -28770,11 +28687,11 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
-              "quality": "UNCOMMON"
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
             }
           },
           {
@@ -29036,7 +28953,8 @@
                 "bis": false,
                 "source": "Work Well Done",
                 "icon": "inv_misc_horn_03",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 17044,
@@ -29150,7 +29068,8 @@
                 "bis": false,
                 "source": "Voodoo Feathers",
                 "icon": "inv_shoulder_16",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272637,
@@ -30152,7 +30071,8 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -40560,6 +40480,11 @@
       "icon": "inv_misc_cape_20",
       "quality": "RARE"
     },
+    "13345": {
+      "ilvl": 63,
+      "icon": "inv_jewelry_ring_16",
+      "quality": "RARE"
+    },
     "13346": {
       "ilvl": 63,
       "icon": "inv_chest_cloth_08",
@@ -40578,6 +40503,11 @@
     "13368": {
       "ilvl": 62,
       "icon": "inv_weapon_shortblade_12",
+      "quality": "RARE"
+    },
+    "13376": {
+      "ilvl": 59,
+      "icon": "inv_misc_cape_14",
       "quality": "RARE"
     },
     "13377": {
@@ -42825,6 +42755,11 @@
       "icon": "inv_jewelry_ring_21",
       "quality": "RARE"
     },
+    "276397": {
+      "ilvl": 60,
+      "icon": "inv_mace_14",
+      "quality": "RARE"
+    },
     "276732": {
       "ilvl": 52,
       "icon": "inv_mace_04",
@@ -43842,6 +43777,16 @@
     }
   },
   "log": [
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 275736,
+      "item": "Horn of Ve'han",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-20T18:41:45.000Z"
+    },
     {
       "name": "Mobak Mohunt",
       "classId": 3,
@@ -48310,7 +48255,7 @@
         2
       ],
       "Krazykiller Forever": [
-        6,
+        9,
         0
       ],
       "Mobak Mohunt": [
