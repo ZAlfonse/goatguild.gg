@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:17:21.831Z",
+  "updatedAt": "2026-12-20T18:26:36.815Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -30613,7 +30613,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-19T19:17:26.852Z",
+      "checkedAt": "2026-12-20T18:26:36.815Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -30635,8 +30635,8 @@
         },
         {
           "slot": "NECK",
-          "id": 19159,
-          "name": "Woven Ivy Necklace",
+          "id": 17044,
+          "name": "Will of the Martyr",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -30671,10 +30671,11 @@
         },
         {
           "slot": "LEGS",
-          "id": 13130,
-          "name": "Windrunner Legguards",
+          "id": 15062,
+          "name": "Devilsaur Leggings",
           "quality": "RARE",
-          "inv": "LEGS"
+          "inv": "LEGS",
+          "setId": 143
         },
         {
           "slot": "FEET",
@@ -30693,15 +30694,16 @@
         },
         {
           "slot": "HANDS",
-          "id": 10777,
-          "name": "Arachnid Gloves of the Falcon",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
-          "inv": "HAND"
+          "inv": "HAND",
+          "setId": 143
         },
         {
           "slot": "FINGER_1",
-          "id": 276734,
-          "name": "Wrex's Pinky Ring",
+          "id": 280015,
+          "name": "Venomvessel Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -30735,22 +30737,15 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 280085,
-          "name": "Tunnelweb Pincer",
+          "id": 279910,
+          "name": "Beastslayer's Trident",
           "quality": "RARE",
-          "inv": "WEAPON"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 279474,
-          "name": "Dustwallow Dirk",
-          "quality": "RARE",
-          "inv": "WEAPON"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
-          "id": 17717,
-          "name": "Megashot Rifle",
+          "id": 19107,
+          "name": "Bloodseeker",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -30890,6 +30885,30 @@
               "text": "Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps."
             }
           ]
+        },
+        {
+          "id": 143,
+          "name": "Devilsaur Armor",
+          "equipped": 2,
+          "total": 2,
+          "pieces": [
+            {
+              "id": 15062,
+              "name": "Devilsaur Leggings",
+              "equipped": true
+            },
+            {
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Improves your chance to hit by 2.0%."
+            }
+          ]
         }
       ],
       "bis": {
@@ -30898,7 +30917,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 1,
+        "alt": 5,
         "total": 16,
         "slots": [
           {
@@ -30948,8 +30967,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19159,
-              "name": "Woven Ivy Necklace",
+              "id": 17044,
+              "name": "Will of the Martyr",
               "quality": "RARE"
             }
           },
@@ -31076,10 +31095,10 @@
                 "source": "Unfinished Gordok Business (Dire Maul) Unfinished Gordok Business (Dire Maul)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 10777,
-              "name": "Arachnid Gloves of the Falcon",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -31128,10 +31147,10 @@
                 "source": "Lord Vyletongue (Maraudon)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13130,
-              "name": "Windrunner Legguards",
+              "id": 15062,
+              "name": "Devilsaur Leggings",
               "quality": "RARE"
             }
           },
@@ -31182,8 +31201,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276734,
-              "name": "Wrex's Pinky Ring",
+              "id": 280015,
+              "name": "Venomvessel Ring",
               "quality": "RARE"
             }
           },
@@ -31284,10 +31303,10 @@
                 "source": "Drop"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280085,
-              "name": "Tunnelweb Pincer",
+              "id": 279910,
+              "name": "Beastslayer's Trident",
               "quality": "RARE"
             }
           },
@@ -31310,10 +31329,10 @@
                 "source": "Drop"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 17717,
-              "name": "Megashot Rifle",
+              "id": 19107,
+              "name": "Bloodseeker",
               "quality": "RARE"
             }
           }
@@ -31799,7 +31818,8 @@
                 "bis": false,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18349,
@@ -31964,7 +31984,8 @@
                 "bis": false,
                 "source": "Devilsaur Leggings (Leatherworking)",
                 "icon": "inv_pants_wolf",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18736,
@@ -32348,7 +32369,8 @@
                 "bis": false,
                 "source": "Mapping the Way Forward (Alliance) The Dark Crystal (Horde)",
                 "icon": "",
-                "quality": null
+                "quality": null,
+                "worn": true
               },
               {
                 "id": 274419,
@@ -32417,7 +32439,8 @@
                 "bis": false,
                 "source": "Quest (Alterac Valley)",
                 "icon": "inv_weapon_crossbow_07",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13023,
@@ -41042,6 +41065,11 @@
       "icon": "inv_weapon_bow_04",
       "quality": "RARE"
     },
+    "17044": {
+      "ilvl": 61,
+      "icon": "inv_jewelry_talisman_07",
+      "quality": "RARE"
+    },
     "17045": {
       "ilvl": 61,
       "icon": "inv_jewelry_ring_25",
@@ -43362,6 +43390,11 @@
       "icon": "inv_boots_05",
       "quality": "RARE"
     },
+    "279910": {
+      "ilvl": 62,
+      "icon": "inv_spear_04",
+      "quality": "RARE"
+    },
     "280010": {
       "ilvl": 63,
       "icon": "inv_bracer_14",
@@ -43809,6 +43842,48 @@
     }
   },
   "log": [
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 15062,
+      "item": "Devilsaur Leggings",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Devilsaur Armor",
+      "listed": true,
+      "at": "2026-12-20T18:22:14.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 15063,
+      "item": "Devilsaur Gauntlets",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Devilsaur Armor",
+      "listed": true,
+      "at": "2026-12-20T18:22:14.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 279910,
+      "item": "Beastslayer's Trident",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-20T18:22:14.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 19107,
+      "item": "Bloodseeker",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-20T18:22:14.000Z"
+    },
     {
       "name": "Ten Zion",
       "classId": 2,
@@ -48239,7 +48314,7 @@
         0
       ],
       "Mobak Mohunt": [
-        1,
+        5,
         0
       ],
       "Gar Jon": [

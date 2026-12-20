@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:17:21.831Z",
+  "updatedAt": "2026-12-20T18:26:36.815Z",
   "maxLevel": 60,
   "members": [
     {
@@ -282,7 +282,7 @@
       "level": 28,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-20T15:45:34.000Z",
+      "lastLogin": "2026-12-20T18:23:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T07:17:25.546Z"
@@ -304,7 +304,7 @@
       "level": 60,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-19T19:15:41.000Z",
+      "lastLogin": "2026-12-20T18:22:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:15:41.000Z"
@@ -611,6 +611,76 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-20T18:22:14.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 15062,
+        "name": "Devilsaur Leggings",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Devilsaur Armor",
+        "equipped": 2,
+        "total": 2
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T18:22:14.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 15063,
+        "name": "Devilsaur Gauntlets",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Devilsaur Armor",
+        "equipped": 2,
+        "total": 2
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T18:22:14.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 279910,
+        "name": "Beastslayer's Trident",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T18:22:14.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 19107,
+        "name": "Bloodseeker",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-20T17:15:09.000Z",
@@ -3071,43 +3141,6 @@
       "classId": 7,
       "from": 59,
       "to": 60
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-12T10:20:00.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "achievement": "Master Shaman"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T08:14:26.344Z",
-      "approx": true,
-      "after": "2026-12-12T07:17:18.363Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 56,
-      "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T08:14:26.344Z",
-      "approx": true,
-      "after": "2026-12-12T07:17:18.363Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 54,
-      "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T08:14:26.344Z",
-      "approx": true,
-      "after": "2026-12-12T07:17:18.363Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [
