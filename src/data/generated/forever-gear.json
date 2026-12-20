@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T05:17:27.255Z",
+  "updatedAt": "2026-12-20T06:17:24.537Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -22934,23 +22934,23 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-19T21:17:23.262Z",
+      "checkedAt": "2026-12-20T06:17:24.537Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Enhancement": 40,
+            "Restoration": 11
           }
         },
         {
           "active": false,
           "trees": {
-            "Enhancement": 37,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         }
       ],
@@ -22971,11 +22971,10 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 277117,
-          "name": "Savage Gladiator Shoulders",
+          "id": 13257,
+          "name": "Demonic Runed Spaulders",
           "quality": "RARE",
-          "inv": "SHOULDER",
-          "setId": 1
+          "inv": "SHOULDER"
         },
         {
           "slot": "SHIRT",
@@ -23001,11 +23000,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 10330,
-          "name": "Scarlet Leggings",
+          "id": 12964,
+          "name": "Tristam Legguards",
           "quality": "RARE",
-          "inv": "LEGS",
-          "setId": 163
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
@@ -23053,9 +23051,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 269741,
-          "name": "Scented Runewood Brooch",
-          "quality": "UNCOMMON",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -23067,11 +23065,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13167,
-          "name": "Fist of Omokk",
+          "id": 13285,
+          "name": "The Blackrock Slicer",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "enchant": "Windfury 3"
         },
         {
           "slot": "RANGED",
@@ -23082,66 +23080,6 @@
         }
       ],
       "sets": [
-        {
-          "id": 163,
-          "name": "Chain of the Scarlet Crusade",
-          "equipped": 1,
-          "total": 6,
-          "pieces": [
-            {
-              "id": 10329,
-              "name": "Scarlet Belt",
-              "equipped": false
-            },
-            {
-              "id": 10332,
-              "name": "Scarlet Boots",
-              "equipped": false
-            },
-            {
-              "id": 10328,
-              "name": "Scarlet Chestpiece",
-              "equipped": false
-            },
-            {
-              "id": 10331,
-              "name": "Scarlet Gauntlets",
-              "equipped": false
-            },
-            {
-              "id": 10330,
-              "name": "Scarlet Leggings",
-              "equipped": true
-            },
-            {
-              "id": 10333,
-              "name": "Scarlet Wristguards",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+10 Shadow Resistance."
-            },
-            {
-              "count": 3,
-              "text": "+30 Attack Power against Undead."
-            },
-            {
-              "count": 4,
-              "text": "Taking damage has a 15% chance to grant Enraging Light for 10 sec, causing your melee attacks to deal 20 Holy damage. Deals 3 times as much damage to Undead."
-            },
-            {
-              "count": 5,
-              "text": "Improves your chance to hit by 1.0%."
-            },
-            {
-              "count": 6,
-              "text": "Taking damage while at or below 20% health grants you a shield, absorbing 480 damage for 10 sec. This effect can only trigger once every 4 min."
-            }
-          ]
-        },
         {
           "id": 1679,
           "name": "The Five Thunders",
@@ -23211,62 +23149,6 @@
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
-        },
-        {
-          "id": 1,
-          "name": "The Gladiator",
-          "equipped": 1,
-          "total": 6,
-          "pieces": [
-            {
-              "id": 11729,
-              "name": "Savage Gladiator Helm",
-              "equipped": false
-            },
-            {
-              "id": 11726,
-              "name": "Savage Gladiator Chain",
-              "equipped": false
-            },
-            {
-              "id": 11728,
-              "name": "Savage Gladiator Leggings",
-              "equipped": false
-            },
-            {
-              "id": 11731,
-              "name": "Savage Gladiator Greaves",
-              "equipped": false
-            },
-            {
-              "id": 11730,
-              "name": "Savage Gladiator Grips",
-              "equipped": false
-            },
-            {
-              "id": 277117,
-              "name": "Savage Gladiator Shoulders",
-              "equipped": true
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "Reduces the hit chance of Fear effects against you by 8%."
-            },
-            {
-              "count": 3,
-              "text": "+20 Attack Power."
-            },
-            {
-              "count": 4,
-              "text": "Chance on hit to gain 5% attack speed for 10 sec. Attacks while no allies are within 20 yds are 2 times as likely to activate this effect."
-            },
-            {
-              "count": 5,
-              "text": "Improves your chance to get a critical strike by 1.0%."
-            }
-          ]
         }
       ],
       "bis": {
@@ -23275,7 +23157,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 3,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -23351,8 +23233,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 277117,
-              "name": "Savage Gladiator Shoulders",
+              "id": 13257,
+              "name": "Demonic Runed Spaulders",
               "quality": "RARE"
             }
           },
@@ -23507,8 +23389,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10330,
-              "name": "Scarlet Leggings",
+              "id": 12964,
+              "name": "Tristam Legguards",
               "quality": "RARE"
             }
           },
@@ -23609,18 +23491,18 @@
                 "source": "Sold by Pix Xizzix"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
             }
           },
           {
             "label": "Trinket",
-            "id": 13965,
-            "name": "Blackhand's Breadth",
-            "source": "General Drakkisath's Demise/For The Horde!",
+            "id": 19289,
+            "name": "Darkmoon Card: Maelstrom",
+            "source": "Darkmoon Elementals Deck",
             "alternatives": [
               {
                 "name": "Blackhand's Breadth",
@@ -23637,8 +23519,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 269741,
-              "name": "Scented Runewood Brooch",
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
@@ -23663,8 +23545,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13167,
-              "name": "Fist of Omokk",
+              "id": 13285,
+              "name": "The Blackrock Slicer",
               "quality": "RARE"
             }
           },
@@ -24202,7 +24084,8 @@
                 "bis": false,
                 "source": "General Drakkisath's Demise/For The Horde!",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19289,
@@ -32526,7 +32409,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-19T07:17:25.546Z",
+      "checkedAt": "2026-12-20T06:17:24.537Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -32549,10 +32432,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 280058,
-          "name": "Impish Chain Hood",
+          "id": 16667,
+          "name": "Coif of Elements",
           "quality": "RARE",
-          "inv": "HEAD"
+          "inv": "HEAD",
+          "setId": 187
         },
         {
           "slot": "NECK",
@@ -32563,11 +32447,10 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 276741,
-          "name": "Defias Enforcer's Shoulderpads",
+          "id": 275737,
+          "name": "Hermit's Pauldron",
           "quality": "RARE",
-          "inv": "SHOULDER",
-          "setId": 2136
+          "inv": "SHOULDER"
         },
         {
           "slot": "SHIRT",
@@ -32578,10 +32461,11 @@
         },
         {
           "slot": "CHEST",
-          "id": 276739,
-          "name": "Cutthroat Chestguard",
+          "id": 16666,
+          "name": "Vest of Elements",
           "quality": "RARE",
-          "inv": "CHEST"
+          "inv": "CHEST",
+          "setId": 187
         },
         {
           "slot": "WAIST",
@@ -32672,60 +32556,16 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON",
+          "inv": "TABARD"
         }
       ],
       "sets": [
-        {
-          "id": 2136,
-          "name": "Defias Enforcer's Garb",
-          "equipped": 1,
-          "total": 5,
-          "pieces": [
-            {
-              "id": 287019,
-              "name": "Defias Enforcer's Mask",
-              "equipped": false
-            },
-            {
-              "id": 276741,
-              "name": "Defias Enforcer's Shoulderpads",
-              "equipped": true
-            },
-            {
-              "id": 287020,
-              "name": "Defias Enforcer's Chest",
-              "equipped": false
-            },
-            {
-              "id": 276746,
-              "name": "Defias Enforcer's Legguards",
-              "equipped": false
-            },
-            {
-              "id": 287021,
-              "name": "Defias Enforcer's Prowlers",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+10 Fire Resistance."
-            },
-            {
-              "count": 3,
-              "text": "+15 Stamina."
-            },
-            {
-              "count": 4,
-              "text": "Increased Swords +1."
-            },
-            {
-              "count": 5,
-              "text": "Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps."
-            }
-          ]
-        },
         {
           "id": 1679,
           "name": "The Five Thunders",
@@ -32799,7 +32639,7 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 1,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -32820,7 +32660,7 @@
             {
               "id": 16667,
               "name": "Coif of Elements",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16672,
@@ -32840,7 +32680,7 @@
             {
               "id": 16666,
               "name": "Vest of Elements",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -32921,8 +32761,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280058,
-              "name": "Impish Chain Hood",
+              "id": 16667,
+              "name": "Coif of Elements",
               "quality": "RARE"
             }
           },
@@ -32973,8 +32813,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276741,
-              "name": "Defias Enforcer's Shoulderpads",
+              "id": 275737,
+              "name": "Hermit's Pauldron",
               "quality": "RARE"
             }
           },
@@ -33025,8 +32865,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276739,
-              "name": "Cutthroat Chestguard",
+              "id": 16666,
+              "name": "Vest of Elements",
               "quality": "RARE"
             }
           },
@@ -40492,6 +40332,11 @@
       "icon": "inv_sword_43",
       "quality": "RARE"
     },
+    "12964": {
+      "ilvl": 63,
+      "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
     "12965": {
       "ilvl": 63,
       "icon": "inv_pants_06",
@@ -40590,6 +40435,11 @@
     "13252": {
       "ilvl": 60,
       "icon": "inv_belt_10",
+      "quality": "RARE"
+    },
+    "13257": {
+      "ilvl": 59,
+      "icon": "inv_shoulder_07",
       "quality": "RARE"
     },
     "13258": {
@@ -40940,6 +40790,11 @@
     "16309": {
       "ilvl": 63,
       "icon": "inv_jewelry_talisman_11",
+      "quality": "RARE"
+    },
+    "16666": {
+      "ilvl": 63,
+      "icon": "inv_chest_chain_11",
       "quality": "RARE"
     },
     "16667": {
@@ -42822,6 +42677,11 @@
       "icon": "inv_misc_horn_03",
       "quality": "RARE"
     },
+    "275737": {
+      "ilvl": 61,
+      "icon": "inv_shoulder_11",
+      "quality": "RARE"
+    },
     "275738": {
       "ilvl": 61,
       "icon": "inv_jewelry_ring_16",
@@ -43879,6 +43739,36 @@
     }
   },
   "log": [
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 16667,
+      "item": "Coif of Elements",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "set": "The Elements",
+      "at": "2026-12-20T06:14:24.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 16666,
+      "item": "Vest of Elements",
+      "quality": "RARE",
+      "slot": "CHEST",
+      "set": "The Elements",
+      "at": "2026-12-20T06:14:24.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 13965,
+      "item": "Blackhand's Breadth",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "listed": true,
+      "at": "2026-12-20T05:57:10.000Z"
+    },
     {
       "name": "Za Kk",
       "classId": 8,
@@ -48242,7 +48132,7 @@
         0
       ],
       "Turb Low": [
-        4,
+        5,
         1
       ],
       "Alder Stormhide": [

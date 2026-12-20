@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T05:17:27.255Z",
+  "updatedAt": "2026-12-20T06:17:24.537Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-19T21:08:44.000Z",
+      "lastLogin": "2026-12-20T05:57:10.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -194,7 +194,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-19T06:47:53.000Z",
+      "lastLogin": "2026-12-20T06:14:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -611,6 +611,53 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-20T06:14:24.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 16667,
+        "name": "Coif of Elements",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Elements",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T06:14:24.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 16666,
+        "name": "Vest of Elements",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Elements",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-20T05:57:10.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 13965,
+        "name": "Blackhand's Breadth",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-20T05:09:20.000Z",
@@ -3046,34 +3093,6 @@
       "classId": 8,
       "from": 43,
       "to": 44
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T04:17:20.989Z",
-      "approx": true,
-      "after": "2026-12-12T03:17:20.493Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 29,
-      "to": 30
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T04:17:20.989Z",
-      "approx": true,
-      "after": "2026-12-12T03:17:20.493Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 54,
-      "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T03:37:57.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "from": 58,
-      "to": 59
     }
   ],
   "explored": [
