@@ -1,0 +1,89 @@
+---
+// Who does what: every goat at the WoW: Forever level cap, sorted into tanks, healers, and damage by the
+// spec their BiS list follows (active talents, or the role set by hand in BIS_ROLE in update-site-data.mjs).
+// One column per role with a small pixel icon, a row of seats in class colors, and the names in arrival
+// order. Built from generated/forever-gear.json (foreverGear.ts). Renders nothing until someone has a list.
+import GoatName from './GoatName.astro';
+import { herdRoles, type Role } from '../data/foreverGear';
+import { foreverRoster, classKey } from '../data/foreverRoster';
+import { CLASS_HEX } from '../data/classSprites';
+
+interface Props { class?: string }
+const { class: extra = '' } = Astro.props;
+
+const classIdOf = (name: string) => foreverRoster?.members.find(m => m.name === name)?.classId ?? null;
+const hexOf = (name: string) => CLASS_HEX[classKey(classIdOf(name)) ?? ''] ?? '#c9ccd6';
+
+const roles = herdRoles();
+const total = roles.reduce((s, r) => s + r.goats.length, 0);
+const count = (r: (typeof roles)[number]) => r.goats.length;
+const LABEL: Record<Role, [string, string]> = { tank: ['tank', 'tanks'], healer: ['healer', 'healers'], damage: ['damage', 'damage'] };
+const HEAD: Record<Role, string> = { tank: 'Tanks', healer: 'Healers', damage: 'Damage' };
+const word = (r: (typeof roles)[number]) => `${count(r)} ${LABEL[r.role][count(r) === 1 ? 0 : 1]}`;
+
+const [tanks, healers, damage] = roles;
+const shortest = Math.min(...roles.map(count));
+const headline = [
+  `${word(tanks)}, ${word(healers)}, ${word(damage)}.`,
+  // One dry line, only when the data earns it.
+  count(healers) === 0 ? 'Nobody heals. Bring bandages.'
+    : count(healers) === shortest ? 'Healers are the short column.'
+    : '',
+].filter(Boolean).join(' ');
+
+// The guide titles read "Protection Warrior", "Feral Tank Druid"; drop the class word, the color says it.
+const specOf = (title: string) => title.replace(/\b(Warrior|Paladin|Hunter|Rogue|Priest|Shaman|Mage|Warlock|Druid)\b/gi, '').replace(/\s+/g, ' ').replace(/\( /g, '(').trim() || title;
+
+// 9x9 pixel icons, gold on the night: a shield, a cross, a sword.
+const ICON: Record<Role, [number, number, number, number][]> = {
+  tank: [[1, 0, 7, 1], [0, 1, 9, 4], [1, 5, 7, 2], [2, 7, 5, 1], [3, 8, 3, 1]],
+  healer: [[3, 0, 3, 9], [0, 3, 9, 3]],
+  damage: [[7, 0, 2, 1], [6, 1, 2, 1], [5, 2, 2, 1], [4, 3, 2, 1], [3, 4, 2, 1], [1, 4, 1, 1], [2, 5, 2, 1], [1, 6, 2, 1], [0, 7, 2, 2], [3, 6, 1, 1], [4, 5, 1, 1]],
+};
+const INNER: Record<Role, [number, number, number, number][]> = {
+  tank: [[4, 1, 1, 6], [2, 3, 5, 1]],
+  healer: [[4, 1, 1, 7], [1, 4, 7, 1]],
+  damage: [],
+};
+---
+
+{total > 0 && (
+  <div class={`panel p-5 md:p-6 ${extra}`} id="roles">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+      <h3 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon">Who does what at 60</h3>
+      <p class="text-sm text-gray-400">{headline}</p>
+    </div>
+    <div class="grid sm:grid-cols-3 items-start gap-3">
+      {roles.map(r => (
+        <div class="panel panel-inset p-4">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+              {ICON[r.role].map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} fill="#FFC20E" />)}
+              {INNER[r.role].map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} fill="#B5850A" />)}
+            </svg>
+            <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-400 flex-1">{HEAD[r.role]}</span>
+            <span class="font-semibold tabular-nums text-2xl text-goat-gold leading-none">{count(r)}</span>
+          </div>
+          <div class="flex flex-wrap gap-[2px] mb-3 min-h-[6px]" aria-hidden="true">
+            {r.goats.map(g => <span class="inline-block w-1.5 h-1.5" style={`background: ${hexOf(g.name)}`} title={g.name}></span>)}
+          </div>
+          {r.goats.length === 0 ? (
+            <p class="text-xs text-gray-500">Nobody, so far.</p>
+          ) : (
+            <ul class="text-sm space-y-1">
+              {r.goats.map(g => (
+                <li class="flex items-baseline justify-between gap-3">
+                  <GoatName name={g.name} classId={classIdOf(g.name)} class="font-medium truncate" />
+                  <span class="text-[11px] text-gray-500 shrink-0">{specOf(g.title)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+    <p class="text-[11px] text-gray-500 mt-3">
+      Read from the spec each goat's Wowhead BiS list follows: active talents, or set by hand where talents don't settle it. Only goats at 60 count.
+    </p>
+  </div>
+)}

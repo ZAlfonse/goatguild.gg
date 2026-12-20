@@ -212,3 +212,19 @@ export const foreverGear = file;
 
 /** Every notable piece the herd has put on, newest first (BiS, listed, set pieces, epics). */
 export const gearLog = (): GearLogEntry[] => (file?.log ?? []).filter(e => atCap(e.name));
+
+export type Role = 'tank' | 'healer' | 'damage';
+/** The role a BiS list is for. Lists are "class/spec[/build]"; the tank and healer specs are named here. */
+export const roleOf = (list: string): Role =>
+  /^(warrior|paladin)\/protection|^druid\/feral-tank/.test(list) ? 'tank'
+  : /\/restoration|^priest\/(holy|discipline)|^paladin\/holy/.test(list) ? 'healer'
+  : 'damage';
+
+/** Everyone at the cap with a BiS list, by the role that list is for, in arrival order within each role. */
+export function herdRoles() {
+  const order = new Map((foreverRoster?.summit ?? []).map((s, i) => [s.name, i]));
+  const goats = herdBis()
+    .map(({ name, bis }) => ({ name, title: bis.title, role: roleOf(bis.list) }))
+    .sort((a, b) => (order.get(a.name) ?? 99) - (order.get(b.name) ?? 99));
+  return (['tank', 'healer', 'damage'] as Role[]).map(role => ({ role, goats: goats.filter(g => g.role === role) }));
+}

@@ -8,6 +8,7 @@
 // today's step before the opening, then the step before the next boss standing in the raid on show.
 import GoatName from './GoatName.astro';
 import RaidLog from './RaidLog.astro';
+import RoleCall from './RoleCall.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
@@ -508,6 +509,7 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
       )}
     </div>
   </div>
+  <RoleCall class="mt-6" />
   <RaidLog />
 </section>
 

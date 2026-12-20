@@ -27,6 +27,23 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // First Barrow Deeps kills, from MANUAL_KILLS in foreverRaids.ts (reported by the guild Dec 19). The sync
+  // hasn't picked them up, so who was there isn't known. Bosses listed in Blizzard's Dec 16 order.
+  {
+    id: 'forever-barrow-deeps-five',
+    title: 'Barrow Deeps: five down',
+    date: '2026-12-17',
+    author: 'Billidan Stormrage',
+    category: 'raid',
+    summary: "On Thursday, Dec 17, the herd took five bosses out of Barrow Deeps: Chillhowl, Khalith the Dreadspinner, Amethrax, Elder Tangleclaw, and the Well of Sorrow. They're the guild's first kills there. The news came by word of mouth, so the raid log has the day but not who was in the group. Ravus and Darlissa, Del'lynar Songwood, and Sonya Darkhallow are still standing. Lockout 2 resets Tuesday, Dec 22, at 7:00 am PST.",
+    pinned: true,
+    game: 'forever',
+    stats: [
+      { value: '5 of 8', label: 'Barrow Deeps' },
+      { value: '6 of 22', label: 'bosses down' },
+      { value: '17', label: 'goats at 60' },
+    ],
+  },
   // Lockout 1 recap: only shown once the first reset has passed (Dec 15, 7:00 am PST). Facts from
   // generated/forever-raids.json and the roster as of Dec 15.
   ...(firstReset ? [{
@@ -36,7 +53,6 @@ export const news: NewsPost[] = [
     author: 'Billidan Stormrage',
     category: 'raid' as const,
     summary: "The first lockout ended Tuesday, Dec 15, at 7:00 am PST. The herd's one kill was Onyxia: Torcula Sinus on the evening of Dec 10, then Clo Vis on Dec 12. Barrow Deeps and Hyjal Summit kept all 21 of their bosses. Bloolust Jadebreaker, Gar Jon, and Dunka Dunka reached 60 during the week, so lockout 2 starts with 13 goats at the cap, a full Barrow Deeps group and three to spare. Krazykiller Forever is at 59.",
-    pinned: true,
     game: 'forever' as const,
     stats: [
       { value: '1 of 22', label: 'bosses down' },
