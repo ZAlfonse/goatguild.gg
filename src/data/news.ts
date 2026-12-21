@@ -37,13 +37,13 @@ export const news: NewsPost[] = [
     date: '2026-12-17',
     author: 'Billidan Stormrage',
     category: 'raid',
-    summary: "On Thursday, Dec 17, the herd killed five of the eight Barrow Deeps bosses: Chillhowl, Khalith the Dreadspinner, Amethrax, Elder Tangleclaw, and the Well of Sorrow. These are the first kills outside Onyxia's Lair. The guild reported them on Dec 19. The kill sync hasn't picked them up, so the site doesn't know who was there or what order they fell in. Ravus and Darlissa are next on Blizzard's list, then Del'lynar Songwood and Sonya Darkhallow in the Seat of the Raven. Seventeen goats are at the cap now, three short of filling Hyjal Summit on their own.",
+    summary: "On Thursday, Dec 17, the herd killed five of the eight Barrow Deeps bosses: Chillhowl, Khalith the Dreadspinner, Amethrax, Elder Tangleclaw, and the Well of Sorrow. These are the first kills outside Onyxia's Lair. The guild reported them on Dec 19. The kill sync hasn't picked them up, so the site doesn't know who was there or what order they fell in. Ravus and Darlissa are next on Blizzard's list, then Del'lynar Songwood and Sonya Darkhallow in the Seat of the Raven. Nineteen goats are at the cap now (as of Dec 20), one short of filling Hyjal Summit on their own.",
     pinned: lockout === 2,
     game: 'forever',
     stats: [
       { value: '5 of 8', label: 'Barrow Deeps' },
       { value: '6 of 22', label: 'bosses down' },
-      { value: '17 of 20', label: 'Hyjal seats at 60' },
+      { value: '19 of 20', label: 'Hyjal seats at 60' },
     ],
   },
   // Lockout 1 recap: only shown once the first reset has passed (Dec 15, 7:00 am PST). Facts from

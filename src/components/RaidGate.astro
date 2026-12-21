@@ -183,9 +183,28 @@ const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
-const unseen = herdExtra - atGate.length;
+// Anyone past those sits at the camp before the gate (raidScene.ts), around the fire, closest seats first.
+// Scene x of the sprite's left edge, dy from the camp floor; flipped goats face left, toward the fire.
+const CAMP_SPOTS = [
+  { x: 15, dy: 0, flip: false },
+  { x: 30, dy: 0, flip: true },
+  { x: 7, dy: -1, flip: false },
+  { x: 38, dy: -1, flip: true },
+  { x: 11, dy: -3, flip: false },
+  { x: 34, dy: -3, flip: true },
+  { x: 22, dy: -5, flip: false },
+  { x: 1, dy: -2, flip: false },
+];
+const atCamp = atCap.slice(HERD_MAX + GATE_SPOTS.length, HERD_MAX + GATE_SPOTS.length + CAMP_SPOTS.length)
+  .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...CAMP_SPOTS[k] }))
+  .sort((a, b) => a.dy - b.dy);
+const campTransform = (g: (typeof atCamp)[number]) => {
+  const top = scene.camp!.floor + g.dy - SPRITE_H * HERD_K;
+  return g.flip ? `translate(${g.x + SPRITE_PX_W} ${top}) scale(${-HERD_K} ${HERD_K})` : `translate(${g.x} ${top}) scale(${HERD_K})`;
+};
+const herdClasses = [...new Set([...herd, ...atGate, ...atCamp].map(g => g.cls))];
+// Goats on the gate and at camp have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length - atCamp.length;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
@@ -237,6 +256,27 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               </g>
             </g>
           ))}
+
+          <!-- The camp before the gate, for the goats past the first twelve -->
+          {scene.camp && atCamp.length > 0 && (
+            <g data-camp>
+              {atCamp.map(g => (
+                <g>
+                  <title>{`${g.name}, at camp by the gate`}</title>
+                  <g transform={campTransform(g)}>
+                    <use href={`#raid-goat-${g.cls}`} />
+                  </g>
+                </g>
+              ))}
+              <g class="raid-fire">
+                {scene.camp.fire.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              </g>
+              {scene.camp.embers.map(q => (
+                <rect x={q.x} y={q.y} width="1" height="1" fill="#FF7A1A" class="raid-ember"
+                  style={`--drift: ${q.drift}px; animation-duration: ${q.dur}s; animation-delay: ${q.delay}s`} />
+              ))}
+            </g>
+          )}
 
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
           <g transform={`translate(0 ${scene.GATE_DY})`}>
