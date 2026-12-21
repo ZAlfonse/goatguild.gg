@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-21T00:17:26.100Z",
+  "updatedAt": "2026-12-21T01:17:24.630Z",
   "maxLevel": 60,
   "members": [
     {
       "name": "Za Kk",
       "slug": "za-kk",
-      "level": 59,
+      "level": 60,
       "classId": 8,
       "rank": 1,
       "lastLogin": "2026-12-20T22:06:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-20T20:55:27.000Z"
+      "lastLevelUp": "2026-12-21T01:17:24.630Z"
     },
     {
       "name": "Chieph Beef",
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 26,
+      "level": 27,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-21T00:02:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-20T07:17:26.232Z"
+      "lastLevelUp": "2026-12-21T01:17:24.630Z"
     },
     {
       "name": "Zen Undead",
@@ -608,9 +608,49 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
       "lastLevelUp": "2026-12-19T22:28:20.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "slug": "obzedatt-azz",
+      "level": 60,
+      "classId": 9,
+      "rank": 5,
+      "lastLogin": "2026-12-20T14:34:10.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-20",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-21T01:17:24.630Z",
+      "approx": true,
+      "after": "2026-12-21T00:17:26.100Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "from": 59,
+      "to": 60
+    },
+    {
+      "type": "level",
+      "at": "2026-12-21T01:17:24.630Z",
+      "approx": true,
+      "after": "2026-12-21T00:17:26.100Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 26,
+      "to": 27
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-21T01:17:24.630Z",
+      "approx": true,
+      "after": "2026-12-21T00:17:26.100Z",
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "level": 60
+    },
     {
       "type": "gear",
       "at": "2026-12-20T23:11:55.000Z",
@@ -3096,32 +3136,6 @@
       "name": "Ten Zion",
       "classId": 2,
       "achievement": "Expert Enchanter"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-13T00:04:00.000Z",
-      "name": "Ten Zien",
-      "classId": 8,
-      "achievement": "Expert Enchanter"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-12T20:17:21.198Z",
-      "approx": true,
-      "after": "2026-12-12T19:17:20.023Z",
-      "name": "Ten Zien",
-      "classId": 8,
-      "from": 18,
-      "to": 20
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-12T20:17:21.198Z",
-      "approx": true,
-      "after": "2026-12-12T19:17:20.023Z",
-      "name": "Vateau Dubois",
-      "classId": 2,
-      "level": 3
     }
   ],
   "explored": [
@@ -5864,7 +5878,7 @@
       "Mully Moose": 10
     },
     "2026-12-20": {
-      "Za Kk": 59,
+      "Za Kk": 60,
       "Chieph Beef": 60,
       "Turb Low": 60,
       "Malanyr Malafjar": 23,
@@ -5916,10 +5930,11 @@
       "Mully Mindbend": 22,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 26,
+      "Maya Hopf": 27,
       "Zen Undead": 5,
       "Gar Garblinks": 2,
-      "Mully Moose": 10
+      "Mully Moose": 10,
+      "Obzedatt Azz": 60
     }
   }
 }
