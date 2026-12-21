@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T08:17:27.609Z",
+  "updatedAt": "2026-12-21T08:59:29.044Z",
   "maxLevel": 60,
   "members": [
     {
@@ -348,7 +348,7 @@
       "level": 52,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-21T06:24:58.000Z",
+      "lastLogin": "2026-12-21T08:52:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T05:17:28.217Z"
@@ -570,13 +570,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 27,
+      "level": 28,
       "classId": 9,
       "rank": 5,
       "lastLogin": "2026-12-21T06:34:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-21T01:17:24.630Z"
+      "lastLevelUp": "2026-12-21T08:59:29.044Z"
     },
     {
       "name": "Zen Undead",
@@ -619,9 +619,38 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
+    },
+    {
+      "name": "Mully Maelstrom",
+      "slug": "mully-maelstrom",
+      "level": 7,
+      "classId": 7,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-21",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-21T08:59:29.044Z",
+      "approx": true,
+      "after": "2026-12-21T08:17:27.609Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 27,
+      "to": 28
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-21T08:59:29.044Z",
+      "approx": true,
+      "after": "2026-12-21T08:17:27.609Z",
+      "name": "Mully Maelstrom",
+      "classId": 7,
+      "level": 7
+    },
     {
       "type": "gear",
       "at": "2026-12-21T05:46:26.000Z",
@@ -3170,32 +3199,6 @@
       "classId": 2,
       "from": 45,
       "to": 46
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T08:17:19.559Z",
-      "approx": true,
-      "after": "2026-12-13T07:17:23.973Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 17,
-      "to": 18
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-13T05:43:39.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 18392,
-        "name": "Distracting Dagger",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 17,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -6099,11 +6102,12 @@
       "Mully Mindbend": 23,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 27,
+      "Maya Hopf": 28,
       "Zen Undead": 5,
       "Gar Garblinks": 2,
       "Mully Moose": 11,
-      "Obzedatt Azz": 60
+      "Obzedatt Azz": 60,
+      "Mully Maelstrom": 7
     }
   }
 }
