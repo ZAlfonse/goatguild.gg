@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:17:28.341Z",
+  "updatedAt": "2026-12-21T21:17:21.668Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-21T05:17:42.000Z",
+      "lastLogin": "2026-12-21T20:32:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -293,7 +293,7 @@
       "level": 28,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-21T19:23:57.000Z",
+      "lastLogin": "2026-12-21T21:05:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T07:17:25.546Z"
@@ -444,7 +444,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-21T16:24:31.000Z",
+      "lastLogin": "2026-12-21T21:01:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -632,6 +632,68 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-21T20:32:20.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 226801,
+        "name": "Feralheart Faceguard",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 8,
+        "total": 8
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-21T20:32:20.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 226804,
+        "name": "Feralheart Armor",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 8,
+        "total": 8
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-21T20:32:20.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 272415,
+        "name": "Stalwart Cloak",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-21T20:20:00.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "achievement": "Lord Valthalak Laid to Rest"
+    },
     {
       "type": "gear",
       "at": "2026-12-21T20:00:46.000Z",
@@ -3164,46 +3226,6 @@
         "total": 16,
         "gold": true
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T08:17:19.559Z",
-      "approx": true,
-      "after": "2026-12-13T07:17:23.973Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 52,
-      "to": 53
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T08:17:19.559Z",
-      "approx": true,
-      "after": "2026-12-13T07:17:23.973Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 20,
-      "to": 21
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T08:17:19.559Z",
-      "approx": true,
-      "after": "2026-12-13T07:17:23.973Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 39,
-      "to": 40
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T08:17:19.559Z",
-      "approx": true,
-      "after": "2026-12-13T07:17:23.973Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 45,
-      "to": 46
     }
   ],
   "explored": [

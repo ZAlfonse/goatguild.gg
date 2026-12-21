@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-21T20:17:28.341Z",
+  "updatedAt": "2026-12-21T21:17:21.668Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-21T06:17:32.174Z",
+      "checkedAt": "2026-12-21T21:17:21.668Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -25,10 +25,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 13404,
-          "name": "Mask of the Unforgiven",
-          "quality": "RARE",
-          "inv": "HEAD"
+          "id": 226801,
+          "name": "Feralheart Faceguard",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "setId": 1667
         },
         {
           "slot": "NECK",
@@ -54,11 +55,11 @@
         },
         {
           "slot": "CHEST",
-          "id": 13378,
-          "name": "Songbird Blouse",
-          "quality": "RARE",
+          "id": 226804,
+          "name": "Feralheart Armor",
+          "quality": "EPIC",
           "inv": "CHEST",
-          "enchant": "Stamina +8"
+          "setId": 1667
         },
         {
           "slot": "WAIST",
@@ -105,8 +106,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 275968,
+          "name": "Initiate's Signet of Ferocity",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -126,15 +127,15 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13209,
-          "name": "Seal of the Dawn",
-          "quality": "RARE",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
           "slot": "BACK",
-          "id": 272414,
-          "name": "Howler's Furs",
+          "id": 272415,
+          "name": "Stalwart Cloak",
           "quality": "RARE",
           "inv": "CLOAK"
         },
@@ -165,7 +166,7 @@
         {
           "id": 1667,
           "name": "Feralheart Raiment",
-          "equipped": 6,
+          "equipped": 8,
           "total": 8,
           "pieces": [
             {
@@ -174,9 +175,9 @@
               "equipped": true
             },
             {
-              "id": 226822,
-              "name": "Feralheart Chest",
-              "equipped": false
+              "id": 226804,
+              "name": "Feralheart Armor",
+              "equipped": true
             },
             {
               "id": 226802,
@@ -184,9 +185,9 @@
               "equipped": true
             },
             {
-              "id": 226819,
-              "name": "Feralheart Helm",
-              "equipped": false
+              "id": 226801,
+              "name": "Feralheart Faceguard",
+              "equipped": true
             },
             {
               "id": 226799,
@@ -267,9 +268,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13404,
-              "name": "Mask of the Unforgiven",
-              "quality": "RARE"
+              "id": 226801,
+              "name": "Feralheart Faceguard",
+              "quality": "EPIC"
             }
           },
           {
@@ -343,10 +344,10 @@
                 "source": "75 Tarnished Undermine Real"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 272414,
-              "name": "Howler's Furs",
+              "id": 272415,
+              "name": "Stalwart Cloak",
               "quality": "RARE"
             }
           },
@@ -371,9 +372,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13378,
-              "name": "Songbird Blouse",
-              "quality": "RARE"
+              "id": 226804,
+              "name": "Feralheart Armor",
+              "quality": "EPIC"
             }
           },
           {
@@ -527,8 +528,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 12544,
+              "name": "Thrall's Resolve",
               "quality": "RARE"
             }
           },
@@ -551,10 +552,10 @@
                 "source": "The Watchers (Exalted)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12544,
-              "name": "Thrall's Resolve",
+              "id": 275968,
+              "name": "Initiate's Signet of Ferocity",
               "quality": "RARE"
             }
           },
@@ -605,9 +606,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
-              "quality": "RARE"
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -698,7 +699,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_helmet_27",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 252485,
@@ -716,8 +718,7 @@
                 "bis": false,
                 "source": "The Unforgiven / Stratholme",
                 "icon": "inv_misc_bandana_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -881,7 +882,8 @@
                 "bis": false,
                 "source": "75 Tarnished Undermine Real",
                 "icon": "inv_misc_cape_16",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18413,
@@ -932,7 +934,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_chest_plate06",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 12757,
@@ -950,8 +953,7 @@
                 "bis": false,
                 "source": "Hearthsinger Forresten / Stratholme",
                 "icon": "inv_chest_cloth_38",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -1326,8 +1328,7 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach / Blackrock Depths",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13373,
@@ -1446,7 +1447,8 @@
                 "bis": false,
                 "source": "Saving Sharpbeak / Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_coin_09",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               },
               {
                 "id": 10455,
@@ -1500,8 +1502,7 @@
                 "bis": false,
                 "source": "The Active Agent",
                 "icon": "inv_misc_armorkit_18",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11815,
@@ -33743,7 +33744,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-21T17:17:26.908Z",
+      "checkedAt": "2026-12-21T21:17:21.668Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -33798,7 +33799,7 @@
           "name": "Robes of the Exalted",
           "quality": "RARE",
           "inv": "ROBE",
-          "enchant": "All Stats +2"
+          "enchant": "All Stats +3"
         },
         {
           "slot": "WAIST",
@@ -33821,7 +33822,7 @@
           "name": "Naturopathy Footpads",
           "quality": "RARE",
           "inv": "FEET",
-          "enchant": "Agility +4"
+          "enchant": "Speed Increase"
         },
         {
           "slot": "WRIST",
@@ -47290,6 +47291,38 @@
     }
   },
   "log": [
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 226801,
+      "item": "Feralheart Faceguard",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "set": "Feralheart Raiment",
+      "listed": true,
+      "at": "2026-12-21T20:32:20.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 226804,
+      "item": "Feralheart Armor",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "set": "Feralheart Raiment",
+      "listed": true,
+      "at": "2026-12-21T20:32:20.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 272415,
+      "item": "Stalwart Cloak",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-21T20:32:20.000Z"
+    },
     {
       "name": "Za Kk",
       "classId": 8,
