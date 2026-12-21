@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T02:17:33.804Z",
+  "updatedAt": "2026-12-21T03:17:21.859Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-20T21:49:22.000Z",
+      "lastLogin": "2026-12-21T03:11:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -238,7 +238,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-20T22:55:20.000Z",
+      "lastLogin": "2026-12-21T02:22:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-21T01:44:54.000Z",
+      "lastLogin": "2026-12-21T02:54:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -370,7 +370,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-20T22:20:12.000Z",
+      "lastLogin": "2026-12-21T03:05:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -622,6 +622,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-21T03:05:15.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 12640,
+        "name": "Lionheart Helm",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-21T02:03:55.000Z",
@@ -3134,16 +3149,6 @@
         "have": 12,
         "total": 16
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T00:13:53.112Z",
-      "approx": true,
-      "after": "2026-12-12T23:17:22.605Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [

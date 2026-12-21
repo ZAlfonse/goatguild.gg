@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T02:17:33.804Z",
+  "updatedAt": "2026-12-21T03:17:21.859Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -1610,7 +1610,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-20T23:17:23.434Z",
+      "checkedAt": "2026-12-21T03:17:21.859Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -18799,7 +18799,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-20T22:27:17.371Z",
+      "checkedAt": "2026-12-21T03:17:21.859Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18822,16 +18822,15 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16727,
-          "name": "Lightforge Helm",
-          "quality": "RARE",
-          "inv": "HEAD",
-          "setId": 188
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 16309,
-          "name": "Drakefire Amulet",
+          "id": 12929,
+          "name": "Emberfury Talisman",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -18914,8 +18913,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -19030,7 +19029,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 5,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
@@ -19071,7 +19070,7 @@
             {
               "id": 16727,
               "name": "Lightforge Helm",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -19104,7 +19103,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 6,
+        "alt": 9,
         "total": 16,
         "slots": [
           {
@@ -19126,11 +19125,11 @@
                 "source": "Saving the Best for Last Saving the Best for Last"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16727,
-              "name": "Lightforge Helm",
-              "quality": "RARE"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -19152,10 +19151,10 @@
                 "source": "1200 Tickets - Amulet of the Darkmoon"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16309,
-              "name": "Drakefire Amulet",
+              "id": 12929,
+              "name": "Emberfury Talisman",
               "quality": "RARE"
             }
           },
@@ -19464,10 +19463,10 @@
                 "source": "Sold by Pix Xizzix for 125x Tarnished Undermine Real"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -19541,7 +19540,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 250599,
@@ -19709,7 +19709,8 @@
                 "bis": false,
                 "source": "Pyroguard Emberseer (Upper Blackrock Spire)",
                 "icon": "inv_jewelry_necklace_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18317,
@@ -20781,7 +20782,8 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272438,
@@ -23003,7 +23005,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-20T22:17:26.695Z",
+      "checkedAt": "2026-12-21T03:17:21.859Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -23113,8 +23115,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
+          "id": 11122,
+          "name": "Carrot on a Stick",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -23588,8 +23590,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
+              "id": 11122,
+              "name": "Carrot on a Stick",
               "quality": "UNCOMMON"
             }
           },
@@ -47294,6 +47296,16 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 12640,
+      "item": "Lionheart Helm",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-21T03:05:15.000Z"
+    },
+    {
       "name": "Obzedatt Azz",
       "classId": 9,
       "id": 22408,
@@ -51966,7 +51978,7 @@
         1
       ],
       "Ten Zion": [
-        7,
+        10,
         1
       ],
       "Za Kk": [
