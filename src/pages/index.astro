@@ -137,7 +137,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
 
 
   <!-- Hero: WoW: Forever is the guild's current focus -->
-  <ParallaxSky snow flag cairn={cairn} class="min-h-[max(620px,78svh)] md:min-h-0 md:h-[92svh] md:max-h-[880px] -mt-[67px]">
+  <ParallaxSky snow flag cairn={cairn} class="min-h-[max(620px,78svh)] md:min-h-[min(92svh,880px)] -mt-[67px]">
     <!-- Goats starred on their own pages, as stars around the logo (this browser only) -->
     <StarredSky />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 lg:pt-36 pb-10 text-center">
@@ -161,7 +161,8 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
       </p>
 
       {summitGoats.length > 0 && (
-        <div class={`inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 bg-midnight-900/70 px-4 py-2.5 ${showNextUp ? 'mb-3' : 'mb-8'} panel text-sm`} style="--panel: rgb(11 14 28 / 0.7)">
+        <!-- Kept to the middle of the sky so a long roll call wraps instead of covering the summit art -->
+        <div class={`inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-w-2xl bg-midnight-900/70 px-4 py-2.5 ${showNextUp ? 'mb-3' : 'mb-8'} panel text-sm`} style="--panel: rgb(11 14 28 / 0.7)">
           <span class="inline-flex items-center gap-2 font-pixel text-[10px] uppercase tracking-wider text-goat-moon">
             <svg viewBox="0 0 7 9" width="14" height="18" shape-rendering="crispEdges" aria-hidden="true">
               <rect x="0" y="0" width="1" height="9" fill="#9C5A3C" />
