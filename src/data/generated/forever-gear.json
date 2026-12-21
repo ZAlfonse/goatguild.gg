@@ -1,46 +1,46 @@
 {
-  "updatedAt": "2026-12-21T05:17:28.217Z",
+  "updatedAt": "2026-12-21T06:17:32.174Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-19T07:17:25.546Z",
+      "checkedAt": "2026-12-21T06:17:32.174Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Balance": 38,
-            "Restoration": 13
+            "Balance": 9,
+            "Feral Combat": 37,
+            "Restoration": 5
           }
         },
         {
           "active": false,
           "trees": {
-            "Balance": 9,
-            "Feral Combat": 37,
-            "Restoration": 5
+            "Balance": 38,
+            "Restoration": 13
           }
         }
       ],
       "items": [
         {
           "slot": "HEAD",
-          "id": 18727,
-          "name": "Crimson Felt Hat",
+          "id": 13404,
+          "name": "Mask of the Unforgiven",
           "quality": "RARE",
           "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 12103,
-          "name": "Star of Mystaria",
+          "id": 275736,
+          "name": "Horn of Ve'han",
           "quality": "RARE",
           "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
-          "id": 226778,
-          "name": "Feralheart Spaulders",
+          "id": 226798,
+          "name": "Feralheart Pauldrons",
           "quality": "RARE",
           "inv": "SHOULDER",
           "setId": 1667
@@ -54,96 +54,102 @@
         },
         {
           "slot": "CHEST",
-          "id": 22409,
-          "name": "Tunic of the Crescent Moon",
+          "id": 13378,
+          "name": "Songbird Blouse",
           "quality": "RARE",
-          "inv": "CHEST"
+          "inv": "CHEST",
+          "enchant": "Stamina +8"
         },
         {
           "slot": "WAIST",
-          "id": 226772,
-          "name": "Feralheart Sash",
+          "id": 226797,
+          "name": "Feralheart Waistguard",
           "quality": "RARE",
           "inv": "WAIST",
           "setId": 1667
         },
         {
           "slot": "LEGS",
-          "id": 252486,
-          "name": "Ironfeather Leggings",
-          "quality": "EPIC",
+          "id": 226799,
+          "name": "Feralheart Legguards",
+          "quality": "RARE",
           "inv": "LEGS",
-          "enchant": "Spell Power +6 and Armor +40"
+          "setId": 1667,
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "FEET",
-          "id": 226774,
-          "name": "Feralheart Galoshes",
+          "id": 226803,
+          "name": "Feralheart Treads",
           "quality": "EPIC",
           "inv": "FEET",
-          "setId": 1667
+          "setId": 1667,
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "WRIST",
-          "id": 226775,
-          "name": "Feralheart Wraps",
+          "id": 226796,
+          "name": "Feralheart Wristguards",
           "quality": "RARE",
           "inv": "WRIST",
           "setId": 1667
         },
         {
           "slot": "HANDS",
-          "id": 279485,
-          "name": "Gloves of Unbound Thought",
+          "id": 226802,
+          "name": "Feralheart Grips",
           "quality": "EPIC",
-          "inv": "HAND"
+          "inv": "HAND",
+          "setId": 1667,
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "FINGER_1",
-          "id": 272406,
-          "name": "Channeler's Ring",
+          "id": 11669,
+          "name": "Naglering",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 275738,
-          "name": "Jereman's Bauble",
+          "id": 12544,
+          "name": "Thrall's Resolve",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
-          "id": 13968,
-          "name": "Eye of the Beast",
+          "id": 272437,
+          "name": "Adaptive Combat Assistant",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13213,
-          "name": "Smolderweb's Eye",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "BACK",
-          "id": 272411,
-          "name": "Arcanoweave Cloak",
+          "id": 272414,
+          "name": "Howler's Furs",
           "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 280023,
-          "name": "Nanaya's Control Spire",
+          "id": 280059,
+          "name": "Tuskblade Halberd",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
-          "id": 272430,
-          "name": "Swarming Idol",
+          "id": 23198,
+          "name": "Idol of Brutality",
           "quality": "RARE",
           "inv": "RELIC"
         },
@@ -159,12 +165,12 @@
         {
           "id": 1667,
           "name": "Feralheart Raiment",
-          "equipped": 4,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
-              "id": 226774,
-              "name": "Feralheart Galoshes",
+              "id": 226803,
+              "name": "Feralheart Treads",
               "equipped": true
             },
             {
@@ -173,9 +179,9 @@
               "equipped": false
             },
             {
-              "id": 226820,
-              "name": "Feralheart Gloves",
-              "equipped": false
+              "id": 226802,
+              "name": "Feralheart Grips",
+              "equipped": true
             },
             {
               "id": 226819,
@@ -183,23 +189,23 @@
               "equipped": false
             },
             {
-              "id": 226818,
-              "name": "Feralheart Legs",
-              "equipped": false
-            },
-            {
-              "id": 226778,
-              "name": "Feralheart Spaulders",
+              "id": 226799,
+              "name": "Feralheart Legguards",
               "equipped": true
             },
             {
-              "id": 226772,
-              "name": "Feralheart Sash",
+              "id": 226798,
+              "name": "Feralheart Pauldrons",
               "equipped": true
             },
             {
-              "id": 226775,
-              "name": "Feralheart Wraps",
+              "id": 226797,
+              "name": "Feralheart Waistguard",
+              "equipped": true
+            },
+            {
+              "id": 226796,
+              "name": "Feralheart Wristguards",
               "equipped": true
             }
           ],
@@ -236,8 +242,8 @@
         "title": "Feral Tank Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-18",
-        "have": 0,
-        "alt": 0,
+        "have": 1,
+        "alt": 13,
         "total": 16,
         "slots": [
           {
@@ -259,10 +265,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18727,
-              "name": "Crimson Felt Hat",
+              "id": 13404,
+              "name": "Mask of the Unforgiven",
               "quality": "RARE"
             }
           },
@@ -285,10 +291,10 @@
                 "source": "Work Well Done"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12103,
-              "name": "Star of Mystaria",
+              "id": 275736,
+              "name": "Horn of Ve'han",
               "quality": "RARE"
             }
           },
@@ -311,10 +317,10 @@
                 "source": "The Temple of Atal'Hakkar Balcony Bosses"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 226778,
-              "name": "Feralheart Spaulders",
+              "id": 226798,
+              "name": "Feralheart Pauldrons",
               "quality": "RARE"
             }
           },
@@ -339,8 +345,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 272411,
-              "name": "Arcanoweave Cloak",
+              "id": 272414,
+              "name": "Howler's Furs",
               "quality": "RARE"
             }
           },
@@ -363,10 +369,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 22409,
-              "name": "Tunic of the Crescent Moon",
+              "id": 13378,
+              "name": "Songbird Blouse",
               "quality": "RARE"
             }
           },
@@ -389,10 +395,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 226775,
-              "name": "Feralheart Wraps",
+              "id": 226796,
+              "name": "Feralheart Wristguards",
               "quality": "RARE"
             }
           },
@@ -415,10 +421,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 279485,
-              "name": "Gloves of Unbound Thought",
+              "id": 226802,
+              "name": "Feralheart Grips",
               "quality": "EPIC"
             }
           },
@@ -441,10 +447,10 @@
                 "source": "Warden's Leather Waistguard (Leatherworking BOP)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 226772,
-              "name": "Feralheart Sash",
+              "id": 226797,
+              "name": "Feralheart Waistguard",
               "quality": "RARE"
             }
           },
@@ -467,11 +473,11 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 252486,
-              "name": "Ironfeather Leggings",
-              "quality": "EPIC"
+              "id": 226799,
+              "name": "Feralheart Legguards",
+              "quality": "RARE"
             }
           },
           {
@@ -493,10 +499,10 @@
                 "source": "Warden's Leather Boots (Leatherworking BOP)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 226774,
-              "name": "Feralheart Galoshes",
+              "id": 226803,
+              "name": "Feralheart Treads",
               "quality": "EPIC"
             }
           },
@@ -519,10 +525,10 @@
                 "source": "The Watchers (Exalted)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 272406,
-              "name": "Channeler's Ring",
+              "id": 11669,
+              "name": "Naglering",
               "quality": "RARE"
             }
           },
@@ -545,10 +551,10 @@
                 "source": "The Watchers (Exalted)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 275738,
-              "name": "Jereman's Bauble",
+              "id": 12544,
+              "name": "Thrall's Resolve",
               "quality": "RARE"
             }
           },
@@ -571,10 +577,10 @@
                 "source": "Darkmoon Elementals Deck (Darkmoon Faire)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13968,
-              "name": "Eye of the Beast",
+              "id": 272437,
+              "name": "Adaptive Combat Assistant",
               "quality": "RARE"
             }
           },
@@ -597,10 +603,10 @@
                 "source": "Darkmoon Elementals Deck (Darkmoon Faire)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13213,
-              "name": "Smolderweb's Eye",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -625,8 +631,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280023,
-              "name": "Nanaya's Control Spire",
+              "id": 280059,
+              "name": "Tuskblade Halberd",
               "quality": "RARE"
             }
           },
@@ -645,10 +651,10 @@
                 "source": "Idol of the Ursine Twins"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 272430,
-              "name": "Swarming Idol",
+              "id": 23198,
+              "name": "Idol of Brutality",
               "quality": "RARE"
             }
           }
@@ -710,7 +716,8 @@
                 "bis": false,
                 "source": "The Unforgiven / Stratholme",
                 "icon": "inv_misc_bandana_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -752,7 +759,8 @@
                 "bis": false,
                 "source": "Work Well Done",
                 "icon": "inv_misc_horn_03",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278538,
@@ -812,7 +820,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_shoulder_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 10783,
@@ -941,7 +950,8 @@
                 "bis": false,
                 "source": "Hearthsinger Forresten / Stratholme",
                 "icon": "inv_chest_cloth_38",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -983,7 +993,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_bracer_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -1025,7 +1036,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_gauntlets_17",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 13258,
@@ -1103,7 +1115,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_15",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 226789,
@@ -1154,7 +1167,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_pants_08",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 15065,
@@ -1196,7 +1210,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_boots_08",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 252470,
@@ -1301,7 +1316,8 @@
                 "bis": false,
                 "source": "The Princess Saved?",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11669,
@@ -1310,7 +1326,8 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach / Blackrock Depths",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13373,
@@ -1352,7 +1369,8 @@
                 "bis": false,
                 "source": "125 Tarnished Undermine Real",
                 "icon": "inv_engineering_90_lightningbox",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22321,
@@ -1482,7 +1500,8 @@
                 "bis": false,
                 "source": "The Active Agent",
                 "icon": "inv_misc_armorkit_18",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -1575,7 +1594,8 @@
                 "bis": true,
                 "source": "Magistrate Barthilas",
                 "icon": "inv_relics_idolofferocity",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272428,
@@ -1599,12 +1619,11 @@
           }
         ],
         "setByHand": true,
-        "offTalents": true,
         "offSpec": {
           "list": "druid/balance",
           "title": "Balance Druid",
-          "have": 1,
-          "alt": 11,
+          "have": 0,
+          "alt": 0,
           "total": 16
         }
       }
@@ -21121,7 +21140,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-20T22:17:26.695Z",
+      "checkedAt": "2026-12-21T06:17:32.174Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -21186,8 +21205,8 @@
         },
         {
           "slot": "FEET",
-          "id": 279843,
-          "name": "Enchanted Sandals",
+          "id": 18307,
+          "name": "Riptide Shoes",
           "quality": "RARE",
           "inv": "FEET"
         },
@@ -21209,9 +21228,9 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 7553,
-          "name": "Band of the Unicorn",
-          "quality": "UNCOMMON",
+          "id": 22339,
+          "name": "Rune Band of Wizardry",
+          "quality": "RARE",
           "inv": "FINGER"
         },
         {
@@ -21237,24 +21256,17 @@
         },
         {
           "slot": "BACK",
-          "id": 274149,
-          "name": "Thornweaver Drape",
+          "id": 12968,
+          "name": "Frostweaver Cape",
           "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 10828,
-          "name": "Dire Nail of the Channeler",
-          "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 15936,
-          "name": "Duskwoven Branch of Frozen Wrath",
-          "quality": "UNCOMMON",
-          "inv": "HOLDABLE"
+          "id": 944,
+          "name": "Elemental Mage Staff",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -21348,9 +21360,9 @@
         "title": "Frost Mage",
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-15",
-        "have": 0,
-        "alt": 7,
-        "total": 17,
+        "have": 1,
+        "alt": 9,
+        "total": 16,
         "slots": [
           {
             "label": "Head",
@@ -21451,8 +21463,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274149,
-              "name": "Thornweaver Drape",
+              "id": 12968,
+              "name": "Frostweaver Cape",
               "quality": "RARE"
             }
           },
@@ -21605,10 +21617,10 @@
                 "source": "Warchief Rend Blackhand - Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 279843,
-              "name": "Enchanted Sandals",
+              "id": 18307,
+              "name": "Riptide Shoes",
               "quality": "RARE"
             }
           },
@@ -21631,11 +21643,11 @@
                 "source": "Darkmaster Gandling - Scholomance"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 7553,
-              "name": "Band of the Unicorn",
-              "quality": "UNCOMMON"
+              "id": 22339,
+              "name": "Rune Band of Wizardry",
+              "quality": "RARE"
             }
           },
           {
@@ -21735,37 +21747,11 @@
                 "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 10828,
-              "name": "Dire Nail of the Channeler",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Off hand",
-            "id": 19310,
-            "name": "Tome of the Ice Lord",
-            "source": "Alterac Valley Exalted",
-            "alternatives": [
-              {
-                "name": "Therazane's Touch",
-                "source": "Alterac Valley Exalted"
-              },
-              {
-                "name": "Obsidian Bauble",
-                "source": "Pusillin - Dire Maul East"
-              },
-              {
-                "name": "Tome of the Lost",
-                "source": "General Drakkisath - Blackrock Spire"
-              }
-            ],
-            "status": "missing",
-            "current": {
-              "id": 15936,
-              "name": "Duskwoven Branch of Frozen Wrath",
-              "quality": "UNCOMMON"
+              "id": 944,
+              "name": "Elemental Mage Staff",
+              "quality": "EPIC"
             }
           },
           {
@@ -22536,7 +22522,8 @@
                 "bis": false,
                 "source": "Hydrospawn - Dire Maul",
                 "icon": "inv_boots_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 254129,
@@ -22587,7 +22574,8 @@
                 "bis": false,
                 "source": "Lord Valthalak - Blackrock Spire",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22433,
@@ -22766,7 +22754,8 @@
                 "bis": true,
                 "source": "BOE World Drop",
                 "icon": "inv_staff_07",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 22383,
@@ -22881,57 +22870,6 @@
                 "bis": false,
                 "source": "Alterac Valley Reputation Revered",
                 "icon": "inv_staff_30",
-                "quality": "RARE"
-              }
-            ]
-          },
-          {
-            "label": "Off hand",
-            "slots": 1,
-            "options": [
-              {
-                "id": 19310,
-                "name": "Tome of the Ice Lord",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Alterac Valley Exalted",
-                "icon": "inv_misc_book_11",
-                "quality": "EPIC"
-              },
-              {
-                "id": 19315,
-                "name": "Therazane's Touch",
-                "rank": "Great",
-                "bis": false,
-                "source": "Alterac Valley Exalted",
-                "icon": "inv_misc_branch_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 18316,
-                "name": "Obsidian Bauble",
-                "rank": "Great",
-                "bis": false,
-                "source": "Pusillin - Dire Maul East",
-                "icon": "inv_misc_orb_04",
-                "quality": "RARE"
-              },
-              {
-                "id": 22253,
-                "name": "Tome of the Lost",
-                "rank": "Good",
-                "bis": false,
-                "source": "General Drakkisath - Blackrock Spire",
-                "icon": "inv_misc_book_06",
-                "quality": "RARE"
-              },
-              {
-                "id": 221344,
-                "name": "Personal Spellbook",
-                "rank": "Option",
-                "bis": false,
-                "source": "A Lesson in Literacy Mage Class Quest",
-                "icon": "inv_misc_book_11",
                 "quality": "RARE"
               }
             ]
@@ -25886,7 +25824,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-19T20:17:27.710Z",
+      "checkedAt": "2026-12-21T06:17:32.174Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -25909,11 +25847,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16667,
-          "name": "Coif of Elements",
+          "id": 22267,
+          "name": "Spellweaver's Turban",
           "quality": "RARE",
-          "inv": "HEAD",
-          "setId": 187
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -26045,7 +25982,7 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -26066,7 +26003,7 @@
             {
               "id": 16667,
               "name": "Coif of Elements",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16672,
@@ -26119,7 +26056,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-18",
         "have": 2,
-        "alt": 10,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -26141,10 +26078,10 @@
                 "source": "Tier 0.5 Quest Chain"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16667,
-              "name": "Coif of Elements",
+              "id": 22267,
+              "name": "Spellweaver's Turban",
               "quality": "RARE"
             }
           },
@@ -26613,7 +26550,8 @@
                 "bis": false,
                 "source": "General Drakkisath Blackrock Spire",
                 "icon": "inv_helmet_62",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278280,
@@ -43834,6 +43772,11 @@
       "icon": "inv_pants_06",
       "quality": "RARE"
     },
+    "12968": {
+      "ilvl": 63,
+      "icon": "inv_misc_cape_18",
+      "quality": "RARE"
+    },
     "13023": {
       "ilvl": 63,
       "icon": "inv_weapon_bow_11",
@@ -44667,6 +44610,11 @@
     "18302": {
       "ilvl": 58,
       "icon": "inv_jewelry_ring_20",
+      "quality": "RARE"
+    },
+    "18307": {
+      "ilvl": 58,
+      "icon": "inv_boots_05",
       "quality": "RARE"
     },
     "18309": {
@@ -47331,6 +47279,56 @@
     }
   },
   "log": [
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 18307,
+      "item": "Riptide Shoes",
+      "quality": "RARE",
+      "slot": "FEET",
+      "listed": true,
+      "at": "2026-12-21T05:46:26.000Z"
+    },
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 22339,
+      "item": "Rune Band of Wizardry",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-21T05:46:26.000Z"
+    },
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 944,
+      "item": "Elemental Mage Staff",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "bis": true,
+      "at": "2026-12-21T05:46:26.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 22267,
+      "item": "Spellweaver's Turban",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-21T05:35:50.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 13209,
+      "item": "Seal of the Dawn",
+      "quality": "RARE",
+      "slot": "TRINKET_2",
+      "listed": true,
+      "at": "2026-12-21T05:17:42.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
@@ -52107,8 +52105,8 @@
     },
     "2026-12-21": {
       "Chieph Beef": [
-        0,
-        0
+        14,
+        1
       ],
       "Mully Midrange": [
         10,
@@ -52147,8 +52145,8 @@
         1
       ],
       "Za Kk": [
-        7,
-        0
+        10,
+        1
       ],
       "Turb Low": [
         5,
@@ -52159,7 +52157,7 @@
         1
       ],
       "Bloolust Jadebreaker": [
-        12,
+        13,
         2
       ],
       "Krazykiller Forever": [

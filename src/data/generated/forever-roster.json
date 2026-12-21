@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T05:17:28.217Z",
+  "updatedAt": "2026-12-21T06:17:32.174Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-20T22:06:46.000Z",
+      "lastLogin": "2026-12-21T05:46:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-19T06:45:27.000Z",
+      "lastLogin": "2026-12-21T05:17:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-19T19:19:16.000Z",
+      "lastLogin": "2026-12-21T05:35:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -465,7 +465,7 @@
       "level": 15,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-13T22:11:43.000Z",
+      "lastLogin": "2026-12-21T05:45:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T08:14:26.344Z"
@@ -622,6 +622,82 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-21T05:46:26.000Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "item": {
+        "id": 18307,
+        "name": "Riptide Shoes",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-21T05:46:26.000Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "item": {
+        "id": 22339,
+        "name": "Rune Band of Wizardry",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-21T05:46:26.000Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "item": {
+        "id": 944,
+        "name": "Elemental Mage Staff",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 10,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-21T05:35:50.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 22267,
+        "name": "Spellweaver's Turban",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 13,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-21T05:17:42.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 13209,
+        "name": "Seal of the Dawn",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-21T05:17:28.217Z",
@@ -3120,57 +3196,6 @@
         "total": 17,
         "gold": true
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-13T04:22:31.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 278426,
-        "name": "Gloomrunner's Ring",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T04:17:17.674Z",
-      "approx": true,
-      "after": "2026-12-13T03:17:17.479Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 51,
-      "to": 52
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T04:17:17.674Z",
-      "approx": true,
-      "after": "2026-12-13T03:17:17.479Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 57,
-      "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T04:17:17.674Z",
-      "approx": true,
-      "after": "2026-12-13T03:17:17.479Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 44,
-      "to": 45
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T04:17:17.674Z",
-      "approx": true,
-      "after": "2026-12-13T03:17:17.479Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 56,
-      "to": 58
     }
   ],
   "explored": [
