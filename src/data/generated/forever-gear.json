@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T06:17:32.174Z",
+  "updatedAt": "2026-12-21T07:17:28.224Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-21T06:17:32.174Z",
@@ -37758,14 +37758,14 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-20T20:17:40.847Z",
+      "checkedAt": "2026-12-21T07:17:28.224Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 9,
+            "Arcane": 10,
             "Frost": 35
           }
         }
@@ -37829,16 +37829,16 @@
         },
         {
           "slot": "WRIST",
-          "id": 279883,
-          "name": "Mutinous Cuffs",
-          "quality": "UNCOMMON",
+          "id": 276884,
+          "name": "Verek's Loyal Wraps",
+          "quality": "RARE",
           "inv": "WRIST"
         },
         {
           "slot": "HANDS",
-          "id": 19116,
-          "name": "Greenleaf Handwraps",
-          "quality": "UNCOMMON",
+          "id": 22256,
+          "name": "Mana Shaping Handwraps",
+          "quality": "RARE",
           "inv": "HAND"
         },
         {
@@ -37878,8 +37878,8 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 20035,
-          "name": "Glacial Spike",
+          "id": 11922,
+          "name": "Blood-Etched Blade",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND"
         },
@@ -38059,9 +38059,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 279883,
-              "name": "Mutinous Cuffs",
-              "quality": "UNCOMMON"
+              "id": 276884,
+              "name": "Verek's Loyal Wraps",
+              "quality": "RARE"
             }
           },
           {
@@ -38085,9 +38085,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19116,
-              "name": "Greenleaf Handwraps",
-              "quality": "UNCOMMON"
+              "id": 22256,
+              "name": "Mana Shaping Handwraps",
+              "quality": "RARE"
             }
           },
           {
@@ -38293,8 +38293,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 20035,
-              "name": "Glacial Spike",
+              "id": 11922,
+              "name": "Blood-Etched Blade",
               "quality": "RARE"
             }
           },
@@ -43552,6 +43552,11 @@
       "icon": "inv_weapon_shortblade_10",
       "quality": "UNCOMMON"
     },
+    "11922": {
+      "ilvl": 57,
+      "icon": "inv_weapon_shortblade_15",
+      "quality": "RARE"
+    },
     "11923": {
       "ilvl": 57,
       "icon": "inv_hammer_07",
@@ -45157,6 +45162,11 @@
       "icon": "inv_wand_02",
       "quality": "RARE"
     },
+    "22256": {
+      "ilvl": 57,
+      "icon": "inv_gauntlets_17",
+      "quality": "RARE"
+    },
     "22267": {
       "ilvl": 63,
       "icon": "inv_helmet_62",
@@ -46305,6 +46315,11 @@
     "276754": {
       "ilvl": 55,
       "icon": "inv_shield_13",
+      "quality": "RARE"
+    },
+    "276884": {
+      "ilvl": 56,
+      "icon": "inv_bracer_07",
       "quality": "RARE"
     },
     "277117": {
