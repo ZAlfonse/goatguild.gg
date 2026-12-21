@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T19:17:24.137Z",
+  "updatedAt": "2026-12-21T20:17:28.341Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-21T06:17:32.174Z",
@@ -1629,7 +1629,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-21T17:17:26.908Z",
+      "checkedAt": "2026-12-21T20:17:28.341Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -21132,7 +21132,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-21T16:17:25.972Z",
+      "checkedAt": "2026-12-21T20:17:28.341Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -21162,9 +21162,9 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 7060,
-          "name": "Azure Shoulders",
-          "quality": "UNCOMMON",
+          "id": 18681,
+          "name": "Burial Shawl",
+          "quality": "RARE",
           "inv": "SHOULDER"
         },
         {
@@ -21212,11 +21212,10 @@
         },
         {
           "slot": "HANDS",
-          "id": 16684,
-          "name": "Magister's Gloves",
+          "id": 18693,
+          "name": "Shivery Handwraps",
           "quality": "RARE",
-          "inv": "HAND",
-          "setId": 181
+          "inv": "HAND"
         },
         {
           "slot": "FINGER_1",
@@ -21279,7 +21278,7 @@
         {
           "id": 181,
           "name": "Magister's Regalia",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -21300,7 +21299,7 @@
             {
               "id": 16684,
               "name": "Magister's Gloves",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16687,
@@ -21427,11 +21426,11 @@
                 "source": "All Lower Scholomance Bosses"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 7060,
-              "name": "Azure Shoulders",
-              "quality": "UNCOMMON"
+              "id": 18681,
+              "name": "Burial Shawl",
+              "quality": "RARE"
             }
           },
           {
@@ -21531,10 +21530,10 @@
                 "source": "Quartermaster Zigris - Blackrock Spire"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 16684,
-              "name": "Magister's Gloves",
+              "id": 18693,
+              "name": "Shivery Handwraps",
               "quality": "RARE"
             }
           },
@@ -21952,7 +21951,8 @@
                 "bis": false,
                 "source": "All Lower Scholomance Bosses",
                 "icon": "inv_shoulder_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13374,
@@ -22274,8 +22274,7 @@
                 "bis": false,
                 "source": "Scholomance Trash BoE",
                 "icon": "inv_gauntlets_17",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -24220,7 +24219,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-21T04:17:41.005Z",
+      "checkedAt": "2026-12-21T20:17:28.341Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -44784,6 +44783,11 @@
       "icon": "inv_jewelry_necklace_06",
       "quality": "RARE"
     },
+    "18693": {
+      "ilvl": 62,
+      "icon": "inv_gauntlets_16",
+      "quality": "RARE"
+    },
     "18720": {
       "ilvl": 63,
       "icon": "inv_shoulder_23",
@@ -47286,6 +47290,16 @@
     }
   },
   "log": [
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 18681,
+      "item": "Burial Shawl",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "listed": true,
+      "at": "2026-12-21T20:00:46.000Z"
+    },
     {
       "name": "Za Kk",
       "classId": 8,
