@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:17:41.005Z",
+  "updatedAt": "2026-12-21T05:17:28.217Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -3428,7 +3428,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-20T23:17:23.434Z",
+      "checkedAt": "2026-12-21T05:17:28.217Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -15260,7 +15260,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-21T00:17:26.100Z",
+      "checkedAt": "2026-12-21T05:17:28.217Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -15395,7 +15395,8 @@
           "id": 20536,
           "name": "Soul Harvester",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -30535,7 +30536,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-21T02:17:33.804Z",
+      "checkedAt": "2026-12-21T05:17:28.217Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -30586,8 +30587,8 @@
         },
         {
           "slot": "WAIST",
-          "id": 280070,
-          "name": "Veilpiercer Girdle",
+          "id": 280067,
+          "name": "Blackmaw Chain Belt",
           "quality": "RARE",
           "inv": "WAIST"
         },
@@ -30638,8 +30639,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280074,
-          "name": "Scalding Flamehoof",
+          "id": 280032,
+          "name": "Bolt's Charged Eyeball",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -31045,8 +31046,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280070,
-              "name": "Veilpiercer Girdle",
+              "id": 280067,
+              "name": "Blackmaw Chain Belt",
               "quality": "RARE"
             }
           },
@@ -31175,8 +31176,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280074,
-              "name": "Scalding Flamehoof",
+              "id": 280032,
+              "name": "Bolt's Charged Eyeball",
               "quality": "RARE"
             }
           },
@@ -32424,7 +32425,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-20T23:17:23.434Z",
+      "checkedAt": "2026-12-21T05:17:28.217Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -32570,6 +32571,13 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON",
+          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -33806,7 +33814,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-20T05:17:27.255Z",
+      "checkedAt": "2026-12-21T05:17:28.217Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -33905,15 +33913,15 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 286428,
-          "name": "Band of Bossman",
+          "id": 12545,
+          "name": "Eye of Orgrimmar",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 13178,
-          "name": "Rosewine Circle",
+          "id": 286428,
+          "name": "Band of Bossman",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -34116,7 +34124,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 9,
+        "alt": 8,
         "total": 17,
         "slots": [
           {
@@ -34398,10 +34406,10 @@
                 "source": "Pix Xizzix (Stranglethorn Vale): 75 currency"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13178,
-              "name": "Rosewine Circle",
+              "id": 12545,
+              "name": "Eye of Orgrimmar",
               "quality": "RARE"
             }
           },
@@ -35323,8 +35331,7 @@
                 "bis": false,
                 "source": "Urok Doomhowl (Blackrock Spire)",
                 "icon": "inv_jewelry_ring_22",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 275740,
@@ -35614,7 +35621,7 @@
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 3,
+          "alt": 4,
           "total": 17
         }
       }
@@ -46902,6 +46909,11 @@
       "icon": "inv_wand_04",
       "quality": "RARE"
     },
+    "280032": {
+      "ilvl": 63,
+      "icon": "inv_misc_eye_01",
+      "quality": "RARE"
+    },
     "280056": {
       "ilvl": 59,
       "icon": "inv_weapon_halberd_10",
@@ -46945,6 +46957,11 @@
     "280066": {
       "ilvl": 61,
       "icon": "inv_pants_06",
+      "quality": "RARE"
+    },
+    "280067": {
+      "ilvl": 61,
+      "icon": "inv_belt_12",
       "quality": "RARE"
     },
     "280070": {
@@ -52073,6 +52090,92 @@
       ],
       "Dunka Dunka": [
         10,
+        1
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        4,
+        0
+      ],
+      "Obzedatt Azz": [
+        15,
+        3
+      ]
+    },
+    "2026-12-21": {
+      "Chieph Beef": [
+        0,
+        0
+      ],
+      "Mully Midrange": [
+        10,
+        2
+      ],
+      "Clo Vis": [
+        16,
+        3
+      ],
+      "Torcula Sinus": [
+        12,
+        0
+      ],
+      "Evil Zebra": [
+        14,
+        13
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        17,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        10,
+        1
+      ],
+      "Za Kk": [
+        7,
+        0
+      ],
+      "Turb Low": [
+        5,
+        1
+      ],
+      "Alder Stormhide": [
+        7,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        12,
+        2
+      ],
+      "Krazykiller Forever": [
+        8,
+        0
+      ],
+      "Mobak Mohunt": [
+        5,
+        0
+      ],
+      "Gar Jon": [
+        3,
+        0
+      ],
+      "Dunka Dunka": [
+        9,
         1
       ],
       "Ketchup Tom": [
