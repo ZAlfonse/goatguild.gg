@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-21T22:17:27.534Z",
+  "updatedAt": "2026-12-21T23:17:26.494Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-21T21:17:21.668Z",
+      "checkedAt": "2026-12-21T23:17:26.494Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -36,7 +36,8 @@
           "id": 275736,
           "name": "Horn of Ve'han",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "Defense +5"
         },
         {
           "slot": "SHOULDER",
@@ -59,7 +60,8 @@
           "name": "Feralheart Armor",
           "quality": "EPIC",
           "inv": "CHEST",
-          "setId": 1667
+          "setId": 1667,
+          "enchant": "Defense +4 and Stamina +10"
         },
         {
           "slot": "WAIST",
@@ -93,7 +95,8 @@
           "name": "Feralheart Wristguards",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1667
+          "setId": 1667,
+          "enchant": "Defense +9"
         },
         {
           "slot": "HANDS",
@@ -113,8 +116,8 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 12544,
-          "name": "Thrall's Resolve",
+          "id": 11669,
+          "name": "Naglering",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -141,8 +144,8 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 280059,
-          "name": "Tuskblade Halberd",
+          "id": 11809,
+          "name": "Flame Wrath",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
           "enchant": "Crusader"
@@ -244,7 +247,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 13,
+        "alt": 14,
         "total": 16,
         "slots": [
           {
@@ -528,8 +531,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 12544,
-              "name": "Thrall's Resolve",
+              "id": 11669,
+              "name": "Naglering",
               "quality": "RARE"
             }
           },
@@ -630,10 +633,10 @@
                 "source": "Umbrinoth / The Barrow Deeps"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280059,
-              "name": "Tuskblade Halberd",
+              "id": 11809,
+              "name": "Flame Wrath",
               "quality": "RARE"
             }
           },
@@ -1318,8 +1321,7 @@
                 "bis": false,
                 "source": "The Princess Saved?",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11669,
@@ -1328,7 +1330,8 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach / Blackrock Depths",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13373,
@@ -1562,7 +1565,8 @@
                 "bis": false,
                 "source": "Ambassador Flamelash / Blackrock Depths",
                 "icon": "inv_spear_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278678,
@@ -13109,22 +13113,22 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-21T19:01:57.170Z",
+      "checkedAt": "2026-12-21T23:17:26.494Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Balance": 21,
-            "Restoration": 30
+            "Balance": 16,
+            "Restoration": 35
           }
         },
         {
           "active": false,
           "trees": {
-            "Balance": 16,
-            "Restoration": 35
+            "Balance": 21,
+            "Restoration": 30
           }
         }
       ],
@@ -18816,7 +18820,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-21T15:17:28.385Z",
+      "checkedAt": "2026-12-21T23:17:26.494Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -32354,7 +32358,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-21T05:17:28.217Z",
+      "checkedAt": "2026-12-21T23:17:26.494Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -32409,7 +32413,8 @@
           "name": "Vest of Elements",
           "quality": "RARE",
           "inv": "CHEST",
-          "setId": 187
+          "setId": 187,
+          "enchant": "All Stats +3"
         },
         {
           "slot": "WAIST",
@@ -32432,7 +32437,8 @@
           "id": 260185,
           "name": "Hippogryph Hide Boots",
           "quality": "RARE",
-          "inv": "FEET"
+          "inv": "FEET",
+          "enchant": "Speed Increase"
         },
         {
           "slot": "WRIST",
@@ -32453,8 +32459,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 280015,
-          "name": "Venomvessel Ring",
+          "id": 272406,
+          "name": "Channeler's Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -32500,13 +32506,6 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
-        },
-        {
-          "slot": "TABARD",
-          "id": 5976,
-          "name": "Guild Tabard",
-          "quality": "COMMON",
-          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -32681,7 +32680,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 0,
-        "alt": 3,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -32963,10 +32962,10 @@
                 "source": "Gharalis the Abyssal"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280015,
-              "name": "Venomvessel Ring",
+              "id": 272406,
+              "name": "Channeler's Ring",
               "quality": "RARE"
             }
           },
@@ -33579,7 +33578,8 @@
                 "bis": false,
                 "source": null,
                 "icon": "inv_jewelry_ring_24",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -43483,6 +43483,11 @@
       "icon": "inv_belt_11",
       "quality": "RARE"
     },
+    "11809": {
+      "ilvl": 56,
+      "icon": "inv_spear_01",
+      "quality": "RARE"
+    },
     "11810": {
       "ilvl": 60,
       "icon": "inv_jewelry_amulet_01",
@@ -47290,6 +47295,26 @@
     }
   },
   "log": [
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 272406,
+      "item": "Channeler's Ring",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-21T23:05:05.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 11809,
+      "item": "Flame Wrath",
+      "quality": "RARE",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-21T22:34:28.000Z"
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
@@ -52158,7 +52183,7 @@
     },
     "2026-12-21": {
       "Chieph Beef": [
-        14,
+        15,
         1
       ],
       "Mully Midrange": [
@@ -52222,7 +52247,7 @@
         0
       ],
       "Gar Jon": [
-        3,
+        4,
         0
       ],
       "Dunka Dunka": [
