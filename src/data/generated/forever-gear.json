@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:17:26.282Z",
+  "updatedAt": "2026-12-21T15:17:28.385Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-21T06:17:32.174Z",
@@ -18823,7 +18823,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-21T13:17:22.877Z",
+      "checkedAt": "2026-12-21T15:17:28.385Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18846,9 +18846,9 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
           "inv": "HEAD"
         },
         {
@@ -18914,11 +18914,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -18957,11 +18958,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +60"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -19052,7 +19053,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 4,
           "total": 8,
           "pieces": [
             {
@@ -19078,7 +19079,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -19126,7 +19127,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 7,
+        "alt": 9,
         "total": 16,
         "slots": [
           {
@@ -19148,11 +19149,11 @@
                 "source": "Saving the Best for Last Saving the Best for Last"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -19306,8 +19307,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -19512,11 +19513,11 @@
                 "source": "World Drop - BoE"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -19563,7 +19564,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 250599,
@@ -20909,7 +20911,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -21137,7 +21140,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-21T06:17:32.174Z",
+      "checkedAt": "2026-12-21T15:17:28.385Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -52153,7 +52156,7 @@
         1
       ],
       "Ten Zion": [
-        8,
+        10,
         1
       ],
       "Za Kk": [
