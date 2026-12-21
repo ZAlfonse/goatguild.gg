@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T01:17:24.630Z",
+  "updatedAt": "2026-12-21T02:10:56.151Z",
   "maxLevel": 60,
   "members": [
     {
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-20T22:46:26.000Z",
+      "lastLogin": "2026-12-21T01:26:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -249,7 +249,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-20T19:01:51.000Z",
+      "lastLogin": "2026-12-21T01:44:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -615,13 +615,28 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-20T14:34:10.000Z",
+      "lastLogin": "2026-12-21T02:03:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-21T02:03:55.000Z",
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "item": {
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-21T01:17:24.630Z",
@@ -3129,13 +3144,6 @@
       "classId": 3,
       "from": 55,
       "to": 56
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-13T00:04:00.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "achievement": "Expert Enchanter"
     }
   ],
   "explored": [
@@ -3193,6 +3201,11 @@
       "name": "Pryme Priest",
       "zone": "Durotar",
       "at": "2026-11-06T00:17:05.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "zone": "Durotar",
+      "at": "2026-11-06T00:26:58.000Z"
     },
     {
       "name": "Oom Athurman",
@@ -3375,6 +3388,11 @@
       "at": "2026-11-15T07:29:23.000Z"
     },
     {
+      "name": "Obzedatt Azz",
+      "zone": "Thousand Needles",
+      "at": "2026-11-15T11:10:25.000Z"
+    },
+    {
       "name": "Zari Spiritwalker",
       "zone": "Stonetalon Mountains",
       "at": "2026-11-15T21:45:00.000Z"
@@ -3443,6 +3461,11 @@
       "name": "Yeti Wintermane",
       "zone": "Moonglade",
       "at": "2026-11-18T21:35:38.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "zone": "Arathi Highlands",
+      "at": "2026-11-20T20:25:36.000Z"
     },
     {
       "name": "Gar Jon",
@@ -3700,6 +3723,11 @@
       "at": "2026-11-27T05:47:10.000Z"
     },
     {
+      "name": "Obzedatt Azz",
+      "zone": "Searing Gorge",
+      "at": "2026-11-27T23:36:25.000Z"
+    },
+    {
       "name": "Gar Jon",
       "zone": "Badlands",
       "at": "2026-11-28T05:48:19.000Z"
@@ -3743,6 +3771,11 @@
       "name": "Ketchup Tom",
       "zone": "Silverpine Forest",
       "at": "2026-11-29T05:50:41.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "zone": "Un'Goro Crater",
+      "at": "2026-11-29T15:46:26.000Z"
     },
     {
       "name": "Pryme Priest",
@@ -3968,6 +4001,16 @@
       "name": "Fillibuster Picklelord",
       "zone": "Moonglade",
       "at": "2026-12-05T03:08:52.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "zone": "Moonglade",
+      "at": "2026-12-05T18:21:14.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "zone": "Mount Hyjal",
+      "at": "2026-12-05T19:10:11.000Z"
     },
     {
       "name": "Ketchup Tom",
@@ -4265,6 +4308,11 @@
       "at": "2026-12-13T15:37:47.000Z"
     },
     {
+      "name": "Obzedatt Azz",
+      "zone": "Burning Steppes",
+      "at": "2026-12-13T16:19:15.000Z"
+    },
+    {
       "name": "Goat Vanios",
       "zone": "Mount Hyjal",
       "at": "2026-12-13T17:02:00.000Z"
@@ -4323,6 +4371,11 @@
       "name": "Dunka Dunka",
       "zone": "Tirisfal Glades",
       "at": "2026-12-17T00:53:36.000Z"
+    },
+    {
+      "name": "Obzedatt Azz",
+      "zone": "Felwood",
+      "at": "2026-12-17T02:19:41.000Z"
     },
     {
       "name": "Mobak Mohunt",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T01:17:24.630Z",
+  "updatedAt": "2026-12-21T02:10:56.151Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-19T07:17:25.546Z",
@@ -28136,7 +28136,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-20T23:17:23.434Z",
+      "checkedAt": "2026-12-21T02:10:56.151Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28215,9 +28215,9 @@
         },
         {
           "slot": "HANDS",
-          "id": 281279,
-          "name": "Hailgiant's Fists",
-          "quality": "UNCOMMON",
+          "id": 13539,
+          "name": "Banshee's Touch",
+          "quality": "RARE",
           "inv": "HAND"
         },
         {
@@ -28236,9 +28236,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 12846,
-          "name": "Argent Dawn Commission",
-          "quality": "COMMON",
+          "id": 280065,
+          "name": "Behemoth Bones",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -28265,8 +28265,8 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 12602,
-          "name": "Draconian Deflector",
+          "id": 13375,
+          "name": "Crest of Retribution",
           "quality": "RARE",
           "inv": "SHIELD"
         },
@@ -28504,9 +28504,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 281279,
-              "name": "Hailgiant's Fists",
-              "quality": "UNCOMMON"
+              "id": 13539,
+              "name": "Banshee's Touch",
+              "quality": "RARE"
             }
           },
           {
@@ -28660,8 +28660,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -28684,11 +28684,11 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12846,
-              "name": "Argent Dawn Commission",
-              "quality": "COMMON"
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
             }
           },
           {
@@ -28736,10 +28736,10 @@
                 "source": "Amethrax - The Barrow Deeps"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12602,
-              "name": "Draconian Deflector",
+              "id": 13375,
+              "name": "Crest of Retribution",
               "quality": "RARE"
             }
           },
@@ -30068,7 +30068,8 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -30406,8 +30407,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -39612,7 +39612,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-21T01:17:24.630Z",
+      "checkedAt": "2026-12-21T02:10:56.151Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -39736,13 +39736,13 @@
           "name": "Soul Harvester",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power"
+          "enchant": "+65 Spell Power, Spellstone 3"
         },
         {
           "slot": "RANGED",
-          "id": 275837,
-          "name": "Felflick's Fire Flicker",
-          "quality": "UNCOMMON",
+          "id": 22408,
+          "name": "Ritssyn's Wand of Bad Mojo",
+          "quality": "RARE",
           "inv": "RANGEDRIGHT"
         }
       ],
@@ -40238,9 +40238,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 275837,
-              "name": "Felflick's Fire Flicker",
-              "quality": "UNCOMMON"
+              "id": 22408,
+              "name": "Ritssyn's Wand of Bad Mojo",
+              "quality": "RARE"
             }
           }
         ],
@@ -42963,7 +42963,8 @@
                 "bis": false,
                 "source": "Baron Rivendare Stratholme",
                 "icon": "inv_wand_07",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18761,
@@ -43008,8 +43009,7 @@
                 "bis": false,
                 "source": "A Revenge Now Bitter Mount Hyjal",
                 "icon": "inv_wand_11",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 249232,
@@ -43981,6 +43981,11 @@
       "icon": "inv_weapon_shortblade_12",
       "quality": "RARE"
     },
+    "13375": {
+      "ilvl": 60,
+      "icon": "inv_shield_19",
+      "quality": "RARE"
+    },
     "13376": {
       "ilvl": 59,
       "icon": "inv_misc_cape_14",
@@ -44019,6 +44024,11 @@
     "13527": {
       "ilvl": 62,
       "icon": "inv_boots_plate_09",
+      "quality": "RARE"
+    },
+    "13539": {
+      "ilvl": 60,
+      "icon": "inv_gauntlets_29",
       "quality": "RARE"
     },
     "13544": {
@@ -45244,6 +45254,11 @@
     "22403": {
       "ilvl": 61,
       "icon": "inv_jewelry_necklace_10",
+      "quality": "RARE"
+    },
+    "22408": {
+      "ilvl": 63,
+      "icon": "inv_wand_07",
       "quality": "RARE"
     },
     "22409": {
@@ -47278,6 +47293,16 @@
     }
   },
   "log": [
+    {
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "id": 22408,
+      "item": "Ritssyn's Wand of Bad Mojo",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-21T02:03:55.000Z"
+    },
     {
       "name": "Obzedatt Azz",
       "classId": 9,
