@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T00:17:27.532Z",
+  "updatedAt": "2026-12-22T01:17:27.074Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-21T23:24:45.000Z",
+      "lastLogin": "2026-12-22T00:24:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-21T05:35:50.000Z",
+      "lastLogin": "2026-12-22T01:16:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-21T19:51:20.000Z",
+      "lastLogin": "2026-12-22T00:32:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -293,7 +293,7 @@
       "level": 29,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-21T21:05:05.000Z",
+      "lastLogin": "2026-12-22T00:28:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T23:17:26.494Z"
@@ -444,7 +444,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-22T00:05:32.000Z",
+      "lastLogin": "2026-12-22T00:17:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -632,6 +632,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-22T01:16:02.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 227001,
+        "name": "Bindings of The Five Thunders",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Five Thunders",
+        "equipped": 1,
+        "total": 8
+      },
+      "bis": {
+        "have": 13,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-21T23:24:45.000Z",
@@ -3186,22 +3206,6 @@
       "bis": {
         "have": 5,
         "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-13T19:32:40.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 16726,
-        "name": "Lightforge Breastplate",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Lightforge Armor",
-        "equipped": 5,
-        "total": 8
       }
     }
   ],

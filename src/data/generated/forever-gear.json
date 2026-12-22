@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T00:17:27.532Z",
+  "updatedAt": "2026-12-22T01:17:27.074Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-21T23:17:26.494Z",
@@ -1634,7 +1634,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-21T20:17:28.341Z",
+      "checkedAt": "2026-12-22T01:17:27.074Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -21137,7 +21137,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-22T00:17:27.532Z",
+      "checkedAt": "2026-12-22T01:17:27.074Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -25820,7 +25820,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-21T06:17:32.174Z",
+      "checkedAt": "2026-12-22T01:17:27.074Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -25850,11 +25850,10 @@
         },
         {
           "slot": "NECK",
-          "id": 22403,
-          "name": "Nacreous Shell Necklace",
+          "id": 16309,
+          "name": "Drakefire Amulet",
           "quality": "RARE",
-          "inv": "NECK",
-          "enchant": "+6 Spell Power"
+          "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
@@ -25903,11 +25902,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 16671,
-          "name": "Bindings of Elements",
+          "id": 227001,
+          "name": "Bindings of The Five Thunders",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 187
+          "setId": 1679
         },
         {
           "slot": "HANDS",
@@ -25976,9 +25975,79 @@
       ],
       "sets": [
         {
+          "id": 1679,
+          "name": "The Five Thunders",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 227039,
+              "name": "Boots of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227040,
+              "name": "Chest of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227038,
+              "name": "Gloves of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227037,
+              "name": "Helm of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227036,
+              "name": "Legs of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227035,
+              "name": "Shoulders of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227034,
+              "name": "Waist of The Five Thunders",
+              "equipped": false
+            },
+            {
+              "id": 227001,
+              "name": "Bindings of The Five Thunders",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
+            },
+            {
+              "count": 5,
+              "text": "When struck in melee combat, has a 5% chance of Disarming the attacker for 4 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
+        {
           "id": 187,
           "name": "The Elements",
-          "equipped": 2,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
@@ -25994,7 +26063,7 @@
             {
               "id": 16671,
               "name": "Bindings of Elements",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16667,
@@ -26100,10 +26169,10 @@
                 "source": "Trash Drop Dire Maul"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 22403,
-              "name": "Nacreous Shell Necklace",
+              "id": 16309,
+              "name": "Drakefire Amulet",
               "quality": "RARE"
             }
           },
@@ -26204,10 +26273,10 @@
                 "source": "Warsong Gulch Vendors Exalted"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16671,
-              "name": "Bindings of Elements",
+              "id": 227001,
+              "name": "Bindings of The Five Thunders",
               "quality": "RARE"
             }
           },
@@ -26643,8 +26712,7 @@
                 "bis": false,
                 "source": "Cannon Master Willey Stratholme",
                 "icon": "inv_jewelry_necklace_10",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278453,
@@ -27076,7 +27144,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Quest Chain",
                 "icon": "inv_bracer_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 10265,
@@ -33744,7 +33813,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-22T00:17:27.532Z",
+      "checkedAt": "2026-12-22T01:17:27.074Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -47296,6 +47365,17 @@
     }
   },
   "log": [
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 227001,
+      "item": "Bindings of The Five Thunders",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "The Five Thunders",
+      "listed": true,
+      "at": "2026-12-22T01:16:02.000Z"
+    },
     {
       "name": "Za Kk",
       "classId": 8,
