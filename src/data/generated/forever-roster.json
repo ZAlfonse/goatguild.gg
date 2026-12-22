@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T20:17:28.817Z",
+  "updatedAt": "2026-12-22T21:17:27.280Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-22T18:47:01.000Z",
+      "lastLogin": "2026-12-22T20:42:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -293,7 +293,7 @@
       "level": 29,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-22T04:12:59.000Z",
+      "lastLogin": "2026-12-22T21:03:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T23:17:26.494Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-22T03:01:01.000Z",
+      "lastLogin": "2026-12-22T20:30:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -663,6 +663,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-22T20:42:03.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 16672,
+        "name": "Gauntlets of Elements",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Elements",
+        "equipped": 2,
+        "total": 8
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-22T20:17:28.817Z",
@@ -3225,21 +3241,6 @@
       "bis": {
         "have": 4,
         "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T04:27:37.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 22149,
-        "name": "Beads of Ogre Mojo",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
       }
     }
   ],

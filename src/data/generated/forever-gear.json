@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T20:17:28.817Z",
+  "updatedAt": "2026-12-22T21:17:27.280Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-22T20:17:28.817Z",
@@ -8091,7 +8091,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-22T03:17:27.230Z",
+      "checkedAt": "2026-12-22T21:17:27.280Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -25822,7 +25822,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-22T19:17:27.291Z",
+      "checkedAt": "2026-12-22T21:17:27.280Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -25912,10 +25912,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 278552,
-          "name": "Grips of Influence",
-          "quality": "EPIC",
-          "inv": "HAND"
+          "id": 16672,
+          "name": "Gauntlets of Elements",
+          "quality": "RARE",
+          "inv": "HAND",
+          "setId": 187,
+          "enchant": "Skinning +10"
         },
         {
           "slot": "FINGER_1",
@@ -25979,7 +25981,7 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 1,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -26005,7 +26007,7 @@
             {
               "id": 16672,
               "name": "Gauntlets of Elements",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16668,
@@ -26053,7 +26055,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-18",
         "have": 2,
-        "alt": 11,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -26231,11 +26233,11 @@
                 "source": "Onyxia Onyxia's Lair"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 278552,
-              "name": "Grips of Influence",
-              "quality": "EPIC"
+              "id": 16672,
+              "name": "Gauntlets of Elements",
+              "quality": "RARE"
             }
           },
           {
@@ -27146,8 +27148,7 @@
                 "bis": false,
                 "source": "Onyxia Onyxia's Lair",
                 "icon": "inv_glove_leather_skybornec60_b_02",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 278510,
@@ -44300,6 +44301,11 @@
       "icon": "inv_bracer_02",
       "quality": "RARE"
     },
+    "16672": {
+      "ilvl": 59,
+      "icon": "inv_gauntlets_11",
+      "quality": "RARE"
+    },
     "16673": {
       "ilvl": 58,
       "icon": "inv_belt_16",
@@ -47317,6 +47323,16 @@
     }
   },
   "log": [
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 16672,
+      "item": "Gauntlets of Elements",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "The Elements",
+      "at": "2026-12-22T20:42:03.000Z"
+    },
     {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
@@ -52414,7 +52430,7 @@
         1
       ],
       "Bloolust Jadebreaker": [
-        13,
+        12,
         2
       ],
       "Krazykiller Forever": [
