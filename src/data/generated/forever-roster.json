@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T23:17:26.494Z",
+  "updatedAt": "2026-12-22T00:17:27.532Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-21T20:00:46.000Z",
+      "lastLogin": "2026-12-21T23:24:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -444,7 +444,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-21T21:01:04.000Z",
+      "lastLogin": "2026-12-22T00:05:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -584,7 +584,7 @@
       "level": 28,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-21T17:51:37.000Z",
+      "lastLogin": "2026-12-21T23:17:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-21T08:59:29.044Z"
@@ -632,6 +632,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-21T23:24:45.000Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "item": {
+        "id": 14152,
+        "name": "Robe of the Archmage",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 11,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-21T23:17:26.494Z",
@@ -3185,22 +3201,6 @@
       "set": {
         "name": "Lightforge Armor",
         "equipped": 5,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-13T18:38:55.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 16673,
-        "name": "Cord of Elements",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "The Elements",
-        "equipped": 1,
         "total": 8
       }
     }
