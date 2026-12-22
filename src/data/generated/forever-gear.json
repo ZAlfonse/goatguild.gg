@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:17:24.498Z",
+  "updatedAt": "2026-12-22T14:17:27.815Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-22T04:17:28.473Z",
@@ -18823,7 +18823,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-22T06:17:28.885Z",
+      "checkedAt": "2026-12-22T14:17:27.815Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18846,11 +18846,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 12640,
-          "name": "Lionheart Helm",
-          "quality": "EPIC",
-          "inv": "HEAD",
-          "enchant": "Attack Speed +1%"
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -18892,9 +18891,9 @@
         },
         {
           "slot": "LEGS",
-          "id": 11802,
-          "name": "Lavacrest Leggings",
-          "quality": "RARE",
+          "id": 10389,
+          "name": "Hyperion Legplates of the Tiger",
+          "quality": "UNCOMMON",
           "inv": "LEGS"
         },
         {
@@ -18915,12 +18914,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 16724,
-          "name": "Lightforge Gauntlets",
+          "id": 13071,
+          "name": "Plated Fist of Hakoo",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 188,
-          "enchant": "Holy Damage +20"
+          "enchant": "Fishing +2"
         },
         {
           "slot": "FINGER_1",
@@ -18959,11 +18957,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 647,
-          "name": "Destiny",
-          "quality": "EPIC",
-          "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -19054,7 +19051,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -19080,7 +19077,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16728,
@@ -19128,7 +19125,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 10,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -19150,11 +19147,11 @@
                 "source": "Saving the Best for Last Saving the Best for Last"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12640,
-              "name": "Lionheart Helm",
-              "quality": "EPIC"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -19308,8 +19305,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16724,
-              "name": "Lightforge Gauntlets",
+              "id": 13071,
+              "name": "Plated Fist of Hakoo",
               "quality": "RARE"
             }
           },
@@ -19360,9 +19357,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11802,
-              "name": "Lavacrest Leggings",
-              "quality": "RARE"
+              "id": 10389,
+              "name": "Hyperion Legplates of the Tiger",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -19514,11 +19511,11 @@
                 "source": "World Drop - BoE"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 647,
-              "name": "Destiny",
-              "quality": "EPIC"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -19565,8 +19562,7 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 250599,
@@ -20913,8 +20909,7 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 9418,
@@ -43302,6 +43297,11 @@
       "icon": "inv_pants_03",
       "quality": "RARE"
     },
+    "10389": {
+      "ilvl": 64,
+      "icon": "inv_pants_04",
+      "quality": "UNCOMMON"
+    },
     "10418": {
       "ilvl": 50,
       "icon": "inv_jewelry_talisman_02",
@@ -52400,7 +52400,7 @@
         1
       ],
       "Ten Zion": [
-        11,
+        9,
         1
       ],
       "Za Kk": [
