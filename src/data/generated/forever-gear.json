@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:00:36.711Z",
+  "updatedAt": "2026-12-22T22:17:24.729Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-22T20:17:28.817Z",
@@ -18821,7 +18821,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-22T14:17:27.815Z",
+      "checkedAt": "2026-12-22T22:17:24.729Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18844,10 +18844,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -18912,11 +18913,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 16724,
+          "name": "Lightforge Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 188,
+          "enchant": "Holy Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -18927,9 +18929,9 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 272406,
-          "name": "Channeler's Ring",
-          "quality": "RARE",
+          "id": 19325,
+          "name": "Don Julio's Band",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -18955,10 +18957,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -19049,7 +19052,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -19075,7 +19078,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16728,
@@ -19123,7 +19126,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 8,
+        "alt": 10,
         "total": 16,
         "slots": [
           {
@@ -19145,11 +19148,11 @@
                 "source": "Saving the Best for Last Saving the Best for Last"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -19303,8 +19306,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 16724,
+              "name": "Lightforge Gauntlets",
               "quality": "RARE"
             }
           },
@@ -19407,9 +19410,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 272406,
-              "name": "Channeler's Ring",
-              "quality": "RARE"
+              "id": 19325,
+              "name": "Don Julio's Band",
+              "quality": "EPIC"
             }
           },
           {
@@ -19509,11 +19512,11 @@
                 "source": "World Drop - BoE"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -19560,7 +19563,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 250599,
@@ -20695,7 +20699,8 @@
                 "bis": false,
                 "source": "Exalted with Stormpike Guard Exalted with Frostwolf Clan",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 272406,
@@ -20704,8 +20709,7 @@
                 "bis": false,
                 "source": "Sold by Pix Xizzix for 75x Tarnished Undermine Real",
                 "icon": "inv_jewelry_ring_24",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 20682,
@@ -20907,7 +20911,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -21129,13 +21134,13 @@
           "list": "paladin/protection",
           "title": "Protection Paladin",
           "have": 1,
-          "alt": 1,
+          "alt": 2,
           "total": 16
         }
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-22T05:17:22.453Z",
+      "checkedAt": "2026-12-22T22:17:24.729Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -47324,6 +47329,16 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 19325,
+      "item": "Don Julio's Band",
+      "quality": "EPIC",
+      "slot": "FINGER_2",
+      "listed": true,
+      "at": "2026-12-22T22:11:15.000Z"
+    },
+    {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
       "id": 16672,
@@ -52414,7 +52429,7 @@
         1
       ],
       "Ten Zion": [
-        9,
+        11,
         1
       ],
       "Za Kk": [
