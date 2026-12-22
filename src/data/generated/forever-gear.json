@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:17:24.346Z",
+  "updatedAt": "2026-12-22T03:17:27.230Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-21T23:17:26.494Z",
@@ -1634,7 +1634,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-22T01:17:27.074Z",
+      "checkedAt": "2026-12-22T03:17:27.230Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -8093,7 +8093,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-21T04:17:41.005Z",
+      "checkedAt": "2026-12-22T03:17:27.230Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -8109,10 +8109,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 11925,
-          "name": "Ghostshroud",
-          "quality": "RARE",
-          "inv": "HEAD"
+          "id": 226829,
+          "name": "Darkmantle Cap",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "setId": 1676
         },
         {
           "slot": "NECK",
@@ -8148,11 +8149,10 @@
         },
         {
           "slot": "WAIST",
-          "id": 226832,
-          "name": "Darkmantle Belt",
-          "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 1676
+          "id": 272395,
+          "name": "Assassin's Waistguard",
+          "quality": "EPIC",
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -8186,7 +8186,8 @@
           "name": "Stormshroud Gloves",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 142
+          "setId": 142,
+          "enchant": "Agility +10"
         },
         {
           "slot": "FINGER_1",
@@ -8257,76 +8258,6 @@
       ],
       "sets": [
         {
-          "id": 1676,
-          "name": "Darkmantle Armor",
-          "equipped": 4,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 226831,
-              "name": "Darkmantle Footpads",
-              "equipped": true
-            },
-            {
-              "id": 226852,
-              "name": "Darkmantle Chest",
-              "equipped": false
-            },
-            {
-              "id": 226850,
-              "name": "Darkmantle Gloves",
-              "equipped": false
-            },
-            {
-              "id": 226849,
-              "name": "Darkmantle Helm",
-              "equipped": false
-            },
-            {
-              "id": 226827,
-              "name": "Darkmantle Pants",
-              "equipped": true
-            },
-            {
-              "id": 226847,
-              "name": "Darkmantle Shoulders",
-              "equipped": false
-            },
-            {
-              "id": 226832,
-              "name": "Darkmantle Belt",
-              "equipped": true
-            },
-            {
-              "id": 226830,
-              "name": "Darkmantle Bracers",
-              "equipped": true
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Restores 15 health per 5 sec."
-            },
-            {
-              "count": 4,
-              "text": "Chance on melee attack to restore 20 Energy."
-            },
-            {
-              "count": 5,
-              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 6,
-              "text": "+40 Attack Power."
-            }
-          ]
-        },
-        {
           "id": 142,
           "name": "Stormshroud Armor",
           "equipped": 3,
@@ -8367,6 +8298,76 @@
               "text": "+14 Attack Power."
             }
           ]
+        },
+        {
+          "id": 1676,
+          "name": "Darkmantle Armor",
+          "equipped": 4,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226831,
+              "name": "Darkmantle Footpads",
+              "equipped": true
+            },
+            {
+              "id": 226852,
+              "name": "Darkmantle Chest",
+              "equipped": false
+            },
+            {
+              "id": 226850,
+              "name": "Darkmantle Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226829,
+              "name": "Darkmantle Cap",
+              "equipped": true
+            },
+            {
+              "id": 226827,
+              "name": "Darkmantle Pants",
+              "equipped": true
+            },
+            {
+              "id": 226847,
+              "name": "Darkmantle Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226846,
+              "name": "Darkmantle Waist",
+              "equipped": false
+            },
+            {
+              "id": 226830,
+              "name": "Darkmantle Bracers",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 15 health per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee attack to restore 20 Energy."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "+40 Attack Power."
+            }
+          ]
         }
       ],
       "bis": {
@@ -8374,7 +8375,7 @@
         "title": "Assassination Rogue",
         "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
         "updated": "2026-12-01",
-        "have": 13,
+        "have": 15,
         "alt": 1,
         "total": 17,
         "slots": [
@@ -8397,11 +8398,11 @@
                 "source": "Darkmaster Gandling (Scholomance)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 11925,
-              "name": "Ghostshroud",
-              "quality": "RARE"
+              "id": 226829,
+              "name": "Darkmantle Cap",
+              "quality": "EPIC"
             }
           },
           {
@@ -8579,11 +8580,11 @@
                 "source": "Just Compensation (Ironforge) / Just Compensation (Orgrimmar)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 226832,
-              "name": "Darkmantle Belt",
-              "quality": "RARE"
+              "id": 272395,
+              "name": "Assassin's Waistguard",
+              "quality": "EPIC"
             }
           },
           {
@@ -8821,7 +8822,8 @@
                 "bis": true,
                 "source": "Saving the Best for Last (Ironforge) / Saving the Best for Last (Orgrimmar) Vendor: 100g",
                 "icon": "inv_helmet_41",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 12587,
@@ -9139,7 +9141,8 @@
                 "bis": true,
                 "source": "Pix Xizzix (Stranglethorn Vale): 100 Tarnished Undermine Real",
                 "icon": "inv_belt_26",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 20190,
@@ -13113,7 +13116,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-21T23:17:26.494Z",
+      "checkedAt": "2026-12-22T03:17:27.230Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -47291,6 +47294,27 @@
   },
   "log": [
     {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 226829,
+      "item": "Darkmantle Cap",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "set": "Darkmantle Armor",
+      "bis": true,
+      "at": "2026-12-22T03:01:01.000Z"
+    },
+    {
+      "name": "Evil Zebra",
+      "classId": 4,
+      "id": 272395,
+      "item": "Assassin's Waistguard",
+      "quality": "EPIC",
+      "slot": "WAIST",
+      "bis": true,
+      "at": "2026-12-22T03:01:01.000Z"
+    },
+    {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
       "id": 227001,
@@ -52215,8 +52239,8 @@
         0
       ],
       "Evil Zebra": [
-        14,
-        13
+        16,
+        15
       ],
       "Lia Valentine": [
         3,

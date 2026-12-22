@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:17:24.346Z",
+  "updatedAt": "2026-12-22T03:17:27.230Z",
   "maxLevel": 60,
   "members": [
     {
@@ -160,7 +160,7 @@
       "slug": "obzedatt-azz",
       "level": 60,
       "classId": 9,
-      "rank": 5,
+      "rank": 4,
       "lastLogin": "2026-12-22T02:14:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-21T22:44:26.000Z",
+      "lastLogin": "2026-12-22T03:15:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-22T00:32:57.000Z",
+      "lastLogin": "2026-12-22T02:29:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -292,7 +292,7 @@
       "slug": "tommy-masala",
       "level": 29,
       "classId": 8,
-      "rank": 5,
+      "rank": 4,
       "lastLogin": "2026-12-22T00:28:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-21T03:56:11.000Z",
+      "lastLogin": "2026-12-22T03:01:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -473,13 +473,13 @@
     {
       "name": "Jeaph Redeemed",
       "slug": "jeaph-redeemed",
-      "level": 17,
+      "level": 20,
       "classId": 2,
-      "rank": 5,
-      "lastLogin": "2026-12-21T16:57:26.000Z",
+      "rank": 2,
+      "lastLogin": "2026-12-22T03:03:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-21T23:17:26.494Z"
+      "lastLevelUp": "2026-12-22T03:03:06.000Z"
     },
     {
       "name": "Yeti Wintermane",
@@ -581,13 +581,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 28,
+      "level": 29,
       "classId": 9,
-      "rank": 5,
+      "rank": 4,
       "lastLogin": "2026-12-21T23:17:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-21T08:59:29.044Z"
+      "lastLevelUp": "2026-12-22T03:17:27.230Z"
     },
     {
       "name": "Zen Undead",
@@ -629,9 +629,102 @@
       "lastLogin": null,
       "firstSeen": "2026-12-21",
       "lastLevelUp": null
+    },
+    {
+      "name": "Zak Cow",
+      "slug": "zak-cow",
+      "level": 1,
+      "classId": 11,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-21",
+      "lastLevelUp": null
+    },
+    {
+      "name": "John Warsøng",
+      "slug": "john-warsøng",
+      "level": 7,
+      "classId": 3,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-21",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-22T03:17:27.230Z",
+      "approx": true,
+      "after": "2026-12-22T02:17:24.346Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 28,
+      "to": 29
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-22T03:17:27.230Z",
+      "approx": true,
+      "after": "2026-12-22T02:17:24.346Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "level": 1
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-22T03:17:27.230Z",
+      "approx": true,
+      "after": "2026-12-22T02:17:24.346Z",
+      "name": "John Warsøng",
+      "classId": 3,
+      "level": 7
+    },
+    {
+      "type": "level",
+      "at": "2026-12-22T03:03:06.000Z",
+      "name": "Jeaph Redeemed",
+      "classId": 2,
+      "from": 17,
+      "to": 20
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-22T03:01:01.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 226829,
+        "name": "Darkmantle Cap",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Darkmantle Armor",
+        "equipped": 4,
+        "total": 8
+      },
+      "bis": {
+        "have": 16,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-22T03:01:01.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 272395,
+        "name": "Assassin's Waistguard",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 16,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-22T01:16:02.000Z",
@@ -3139,74 +3232,6 @@
       "classId": 2,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T00:17:09.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 18761,
-        "name": "Oblivion's Touch",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 8,
-        "total": 16
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-13T23:58:00.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "achievement": "Field of Honor: Week 4"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-13T23:58:00.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "achievement": "Rank 3"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-13T23:56:00.000Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 18,
-      "to": 19
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-13T19:56:01.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 272429,
-        "name": "Idol of Synthesis",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-13T19:32:40.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 12929,
-        "name": "Emberfury Talisman",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
     }
   ],
   "explored": [
@@ -6101,7 +6126,7 @@
       "Dunka Dunka": 60,
       "Vateau Dubois": 3,
       "Lunch Mcbox": 32,
-      "Jeaph Redeemed": 17,
+      "Jeaph Redeemed": 20,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
@@ -6111,11 +6136,13 @@
       "Mully Mindbend": 23,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 28,
+      "Maya Hopf": 29,
       "Zen Undead": 5,
       "Gar Garblinks": 2,
       "Mully Moose": 11,
-      "Mully Maelstrom": 7
+      "Mully Maelstrom": 7,
+      "Zak Cow": 1,
+      "John Warsøng": 7
     }
   }
 }
