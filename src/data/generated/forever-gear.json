@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:17:22.453Z",
+  "updatedAt": "2026-12-22T06:17:28.885Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-22T04:17:28.473Z",
@@ -1634,7 +1634,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-22T03:17:27.230Z",
+      "checkedAt": "2026-12-22T06:17:28.885Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -18823,7 +18823,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-21T23:17:26.494Z",
+      "checkedAt": "2026-12-22T06:17:28.885Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18849,7 +18849,8 @@
           "id": 12640,
           "name": "Lionheart Helm",
           "quality": "EPIC",
-          "inv": "HEAD"
+          "inv": "HEAD",
+          "enchant": "Attack Speed +1%"
         },
         {
           "slot": "NECK",
@@ -18875,11 +18876,11 @@
         },
         {
           "slot": "CHEST",
-          "id": 16726,
-          "name": "Lightforge Breastplate",
-          "quality": "RARE",
+          "id": 252484,
+          "name": "Timbermaw Tunic",
+          "quality": "EPIC",
           "inv": "CHEST",
-          "setId": 188
+          "enchant": "All Stats +3"
         },
         {
           "slot": "WAIST",
@@ -19053,7 +19054,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 4,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -19074,7 +19075,7 @@
             {
               "id": 16726,
               "name": "Lightforge Breastplate",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16724,
@@ -19127,7 +19128,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 9,
+        "alt": 10,
         "total": 16,
         "slots": [
           {
@@ -19253,11 +19254,11 @@
                 "source": "Leatherworking"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16726,
-              "name": "Lightforge Breastplate",
-              "quality": "RARE"
+              "id": 252484,
+              "name": "Timbermaw Tunic",
+              "quality": "EPIC"
             }
           },
           {
@@ -20046,7 +20047,8 @@
                 "bis": false,
                 "source": "Leatherworking",
                 "icon": "inv_chest_fur",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 226973,
@@ -37827,14 +37829,14 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-22T05:17:22.453Z",
+      "checkedAt": "2026-12-22T06:17:28.885Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 10,
+            "Arcane": 11,
             "Frost": 35
           }
         }
@@ -47378,6 +47380,16 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 252484,
+      "item": "Timbermaw Tunic",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "listed": true,
+      "at": "2026-12-22T05:35:28.000Z"
+    },
+    {
       "name": "Evil Zebra",
       "classId": 4,
       "id": 226829,
@@ -52429,7 +52441,7 @@
         1
       ],
       "Ten Zion": [
-        10,
+        11,
         1
       ],
       "Za Kk": [

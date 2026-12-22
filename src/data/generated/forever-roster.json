@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:17:22.453Z",
+  "updatedAt": "2026-12-22T06:17:28.885Z",
   "maxLevel": 60,
   "members": [
     {
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-22T02:29:19.000Z",
+      "lastLogin": "2026-12-22T06:17:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -359,7 +359,7 @@
       "level": 52,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-22T05:11:57.000Z",
+      "lastLogin": "2026-12-22T05:48:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T05:17:28.217Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-21T22:19:40.000Z",
+      "lastLogin": "2026-12-22T05:35:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -652,6 +652,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-22T05:35:28.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 252484,
+        "name": "Timbermaw Tunic",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 11,
+        "total": 16
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-22T04:44:00.000Z",
@@ -3219,16 +3234,6 @@
       "classId": 7,
       "from": 59,
       "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T00:17:25.307Z",
-      "approx": true,
-      "after": "2026-12-13T23:17:19.633Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 58,
-      "to": 59
     }
   ],
   "explored": [
