@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T06:17:28.885Z",
+  "updatedAt": "2026-12-22T07:17:27.805Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-22T01:16:02.000Z",
+      "lastLogin": "2026-12-22T06:31:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -348,7 +348,7 @@
       "level": 43,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-21T07:37:30.000Z",
+      "lastLogin": "2026-12-22T07:09:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-18T15:17:27.645Z"
@@ -549,13 +549,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 23,
+      "level": 25,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-22T05:00:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-21T05:17:28.217Z"
+      "lastLevelUp": "2026-12-22T07:17:27.805Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -592,12 +592,12 @@
     {
       "name": "Zen Undead",
       "slug": "zen-undead",
-      "level": 5,
+      "level": 7,
       "classId": 5,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-11",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-22T07:17:27.805Z"
     },
     {
       "name": "Gar Garblinks",
@@ -652,6 +652,52 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-22T07:17:27.805Z",
+      "approx": true,
+      "after": "2026-12-22T06:17:28.885Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 23,
+      "to": 25
+    },
+    {
+      "type": "level",
+      "at": "2026-12-22T07:17:27.805Z",
+      "approx": true,
+      "after": "2026-12-22T06:17:28.885Z",
+      "name": "Zen Undead",
+      "classId": 5,
+      "from": 5,
+      "to": 7
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-22T06:31:31.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 278213,
+        "name": "Stormroot Bindings",
+        "quality": "EPIC"
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-22T06:31:31.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 278552,
+        "name": "Grips of Influence",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 13,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-22T05:35:28.000Z",
@@ -3183,57 +3229,6 @@
       "classId": 2,
       "from": 47,
       "to": 48
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T04:07:46.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 13965,
-        "name": "Blackhand's Breadth",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T03:13:52.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 19312,
-        "name": "Lei of the Lifegiver",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 8,
-        "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T00:17:25.307Z",
-      "approx": true,
-      "after": "2026-12-13T23:17:19.633Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 53,
-      "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T00:17:25.307Z",
-      "approx": true,
-      "after": "2026-12-13T23:17:19.633Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "from": 59,
-      "to": 60
     }
   ],
   "explored": [
@@ -6151,11 +6146,11 @@
       "Ketchup Tom": 51,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
-      "Mully Mindbend": 23,
+      "Mully Mindbend": 25,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 29,
-      "Zen Undead": 5,
+      "Zen Undead": 7,
       "Gar Garblinks": 2,
       "Mully Moose": 11,
       "Mully Maelstrom": 7,
