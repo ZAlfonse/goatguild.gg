@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-22T03:17:27.230Z",
+  "updatedAt": "2026-12-22T04:17:28.473Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-21T23:17:26.494Z",
+      "checkedAt": "2026-12-22T04:17:28.473Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -15279,7 +15279,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-22T02:17:24.346Z",
+      "checkedAt": "2026-12-22T04:17:28.473Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -15295,10 +15295,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 16698,
+          "name": "Dreadmist Mask",
+          "quality": "RARE",
+          "inv": "HEAD",
+          "setId": 183
         },
         {
           "slot": "NECK",
@@ -15410,10 +15411,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 20536,
+          "name": "Soul Harvester",
+          "quality": "RARE",
+          "inv": "TWOHWEAPON",
+          "enchant": "Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -15493,6 +15495,76 @@
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
+        },
+        {
+          "id": 183,
+          "name": "Dreadmist Raiment",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16702,
+              "name": "Dreadmist Belt",
+              "equipped": false
+            },
+            {
+              "id": 16703,
+              "name": "Dreadmist Bracers",
+              "equipped": false
+            },
+            {
+              "id": 16699,
+              "name": "Dreadmist Leggings",
+              "equipped": false
+            },
+            {
+              "id": 16701,
+              "name": "Dreadmist Mantle",
+              "equipped": false
+            },
+            {
+              "id": 16700,
+              "name": "Dreadmist Robe",
+              "equipped": false
+            },
+            {
+              "id": 16704,
+              "name": "Dreadmist Sandals",
+              "equipped": false
+            },
+            {
+              "id": 16698,
+              "name": "Dreadmist Mask",
+              "equipped": true
+            },
+            {
+              "id": 16705,
+              "name": "Dreadmist Wraps",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Your spellcasts have a 5% chance to heal you for 270 to 330."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
         }
       ],
       "bis": {
@@ -15501,7 +15573,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-17",
         "have": 1,
-        "alt": 6,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -15523,11 +15595,11 @@
                 "source": "General Drakkisath Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 16698,
+              "name": "Dreadmist Mask",
+              "quality": "RARE"
             }
           },
           {
@@ -15887,11 +15959,11 @@
                 "source": "The Defilers The League of Arathor Exalted"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 20536,
+              "name": "Soul Harvester",
+              "quality": "RARE"
             }
           },
           {
@@ -16117,7 +16189,8 @@
                 "bis": false,
                 "source": "Darkmaster Gandling Scholomance",
                 "icon": "inv_helmet_29",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 16686,
@@ -18379,7 +18452,8 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_sword_48",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 22335,
@@ -22874,7 +22948,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-21T22:17:27.534Z",
+      "checkedAt": "2026-12-22T04:17:28.473Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -22984,8 +23058,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11122,
-          "name": "Carrot on a Stick",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -23008,7 +23082,8 @@
           "id": 13285,
           "name": "The Blackrock Slicer",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -23458,8 +23533,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
@@ -24153,7 +24228,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-21T20:17:28.341Z",
+      "checkedAt": "2026-12-22T04:17:28.473Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -28075,7 +28150,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-21T04:17:41.005Z",
+      "checkedAt": "2026-12-22T04:17:28.473Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28091,8 +28166,8 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 10749,
-          "name": "Avenguard Helm",
+          "id": 12952,
+          "name": "Gyth's Skull of Arcane Resistance",
           "quality": "RARE",
           "inv": "HEAD"
         },
@@ -28175,8 +28250,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 280065,
+          "name": "Behemoth Bones",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -28263,7 +28338,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 8,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -28287,8 +28362,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10749,
-              "name": "Avenguard Helm",
+              "id": 12952,
+              "name": "Gyth's Skull of Arcane Resistance",
               "quality": "RARE"
             }
           },
@@ -28599,8 +28674,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -28623,10 +28698,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -30008,7 +30083,8 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -37748,7 +37824,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-22T02:17:24.346Z",
+      "checkedAt": "2026-12-22T04:17:28.473Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -43759,6 +43835,11 @@
     "12940": {
       "ilvl": 63,
       "icon": "inv_sword_43",
+      "quality": "RARE"
+    },
+    "12952": {
+      "ilvl": 60,
+      "icon": "inv_helmet_23",
       "quality": "RARE"
     },
     "12964": {
@@ -52255,7 +52336,7 @@
         1
       ],
       "Fillibuster Picklelord": [
-        7,
+        9,
         1
       ],
       "Ten Zion": [
@@ -52279,7 +52360,7 @@
         2
       ],
       "Krazykiller Forever": [
-        8,
+        9,
         0
       ],
       "Mobak Mohunt": [
