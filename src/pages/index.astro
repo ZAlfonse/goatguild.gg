@@ -137,7 +137,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
 
 
   <!-- Hero: WoW: Forever is the guild's current focus -->
-  <ParallaxSky snow flag cairn={cairn} class="min-h-[max(620px,78svh)] md:min-h-0 md:h-[92svh] md:max-h-[880px] -mt-[67px]">
+  <ParallaxSky snow flag cairn={cairn} class="min-h-[max(620px,78svh)] md:min-h-[min(92svh,880px)] -mt-[67px]">
     <!-- Goats starred on their own pages, as stars around the logo (this browser only) -->
     <StarredSky />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 lg:pt-36 pb-10 text-center">
@@ -161,8 +161,9 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
       </p>
 
       {summitGoats.length > 0 && (
-        <div class={`inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 bg-midnight-900/70 px-4 py-2.5 ${showNextUp ? 'mb-3' : 'mb-8'} panel text-sm`} style="--panel: rgb(11 14 28 / 0.7)">
-          <span class="inline-flex items-center gap-2 font-pixel text-[10px] uppercase tracking-wider text-goat-moon">
+        <!-- Kept to the middle column so it wraps clear of the summit (goat, cairn, flag) on the right -->
+        <div class={`inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-w-3xl lg:max-w-[min(42rem,calc(66vw-13rem))] bg-midnight-900/70 px-4 py-2.5 ${showNextUp ? 'mb-3' : 'mb-8'} panel text-sm`} style="--panel: rgb(11 14 28 / 0.7)">
+          <span class="basis-full inline-flex items-center justify-center gap-2 font-pixel text-[10px] uppercase tracking-wider text-goat-moon">
             <svg viewBox="0 0 7 9" width="14" height="18" shape-rendering="crispEdges" aria-hidden="true">
               <rect x="0" y="0" width="1" height="9" fill="#9C5A3C" />
               <rect x="1" y="0" width="5" height="1" fill="#FFC20E" />
@@ -170,7 +171,7 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
               <rect x="1" y="3" width="4" height="1" fill="#FFC20E" />
               <rect x="5" y="3" width="1" height="1" fill="#B5850A" />
             </svg>
-            At level {foreverRoster!.maxLevel}
+            At level <span class="font-body font-semibold tabular-nums text-gray-200">{foreverRoster!.maxLevel}</span><span class="text-gray-600" aria-hidden="true">/</span><span><span class="font-body font-semibold tabular-nums text-gray-200">{summitGoats.length}</span> goats</span>
           </span>
           {summitGoats.map((m, i) => (
             <span class="font-medium"><a href={hrefFor(m.name)} class={`hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>{i < summitGoats.length - 1 && <span class="text-gray-600 ml-3" aria-hidden="true">/</span>}</span>

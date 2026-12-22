@@ -28,9 +28,27 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 2 recap: only shown once the Dec 22 reset has passed (7:00 am PST), and pinned for lockout 3. Facts
+  // from generated/forever-raids.json and the roster as of the morning of Dec 22, plus the hand-entered Barrow
+  // Deeps kills (MANUAL_KILLS). Onyxia times are each goat's latest kill, all inside lockout 2.
+  ...(lockout >= 3 ? [{
+    id: 'forever-lockout-2',
+    title: 'Lockout 2: five in the Deeps',
+    date: '2026-12-22',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "Lockout 2 ended Tuesday, Dec 22, at 7:00 am PST. The herd took the first five Barrow Deeps bosses on Thursday, Dec 17, its first kills outside Onyxia's Lair. Six goats killed Onyxia during the week: Clo Vis and Mully Midrange on Dec 15, Torcula Sinus that evening, Obzedatt Azz on Dec 18, then Chieph Beef and Bloolust Jadebreaker on Dec 21. Chieph Beef also finished the Feralheart Raiment that day. Krazykiller Forever, Alder Stormhide, Turb Low, Mobak Mohunt, and Za Kk reached 60, and Obzedatt Azz arrived already there, so lockout 3 starts with 19 goats at the cap. Hyjal Summit takes 20. Zen Fuzz is next, at 52.",
+    pinned: lockout === 3,
+    game: 'forever' as const,
+    stats: [
+      { value: '5 of 8', label: 'Barrow Deeps' },
+      { value: '6', label: 'goats on Onyxia' },
+      { value: '13 → 19', label: 'goats at 60' },
+    ],
+  }] : []),
   // The first Barrow Deeps kills, entered by hand in MANUAL_KILLS (foreverRaids.ts): reported by the guild on
   // Dec 19 as Thursday, Dec 17. The kill sync has no record of them, so who was there isn't known. Pinned
-  // for the rest of lockout 2 (to Dec 22, 7:00 am PST).
+  // for the rest of lockout 2 (to Dec 22, 7:00 am PST); the lockout 2 recap above takes the pin after that.
   {
     id: 'forever-barrow-deeps-five',
     title: 'Five down in Barrow Deeps',
@@ -164,6 +182,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2026-12-29',
+    time: '7:00 AM PST',
+    description: "Lockout 3 ends. Ravus and Darlissa, Del'lynar Songwood, and Sonya Darkhallow have yet to fall to the herd.",
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raid reset',
     date: '2026-12-22',
