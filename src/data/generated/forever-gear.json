@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:50:42.152Z",
+  "updatedAt": "2026-12-22T17:17:25.660Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-22T04:17:28.473Z",
@@ -1634,7 +1634,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-22T06:17:28.885Z",
+      "checkedAt": "2026-12-22T17:17:25.660Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1724,12 +1724,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 15063,
-          "name": "Devilsaur Gauntlets",
+          "id": 287010,
+          "name": "Outrider's Gloves",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 143,
-          "enchant": "Agility +7"
+          "enchant": "Stamina +3 and Armor +24"
         },
         {
           "slot": "FINGER_1",
@@ -1880,7 +1879,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 2,
+          "equipped": 1,
           "total": 2,
           "pieces": [
             {
@@ -1891,7 +1890,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -1908,7 +1907,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-18",
         "have": 2,
-        "alt": 8,
+        "alt": 7,
         "total": 16,
         "slots": [
           {
@@ -2086,10 +2085,10 @@
                 "source": "Stormshroud Gloves (Leatherworking)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 15063,
-              "name": "Devilsaur Gauntlets",
+              "id": 287010,
+              "name": "Outrider's Gloves",
               "quality": "RARE"
             }
           },
@@ -2784,8 +2783,7 @@
                 "bis": false,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13963,
@@ -3446,7 +3444,7 @@
           "list": "hunter/survival/melee-weaving",
           "title": "Survival Hunter (Melee Weaving)",
           "have": 1,
-          "alt": 8,
+          "alt": 7,
           "total": 16
         }
       }
@@ -52368,7 +52366,7 @@
         1
       ],
       "Mully Midrange": [
-        10,
+        9,
         2
       ],
       "Clo Vis": [
