@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:17:27.291Z",
+  "updatedAt": "2026-12-22T20:17:28.817Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-22T03:24:41.000Z",
+      "lastLogin": "2026-12-22T20:12:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -227,7 +227,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-22T17:25:35.000Z",
+      "lastLogin": "2026-12-22T19:25:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -584,7 +584,7 @@
       "level": 29,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-22T16:23:48.000Z",
+      "lastLogin": "2026-12-22T20:11:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-22T03:17:27.230Z"
@@ -592,22 +592,22 @@
     {
       "name": "Zen Undead",
       "slug": "zen-undead",
-      "level": 7,
+      "level": 8,
       "classId": 5,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-11",
-      "lastLevelUp": "2026-12-22T07:17:27.805Z"
+      "lastLevelUp": "2026-12-22T20:17:28.817Z"
     },
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 2,
+      "level": 3,
       "classId": 8,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-19T15:17:22.270Z"
+      "lastLevelUp": "2026-12-22T20:17:28.817Z"
     },
     {
       "name": "Mully Moose",
@@ -649,9 +649,49 @@
       "lastLogin": null,
       "firstSeen": "2026-12-21",
       "lastLevelUp": null
+    },
+    {
+      "name": "Clo Magus",
+      "slug": "clo-magus",
+      "level": 21,
+      "classId": 8,
+      "rank": 5,
+      "lastLogin": "2026-12-22T19:15:54.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-22",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-22T20:17:28.817Z",
+      "approx": true,
+      "after": "2026-12-22T19:17:27.291Z",
+      "name": "Zen Undead",
+      "classId": 5,
+      "from": 7,
+      "to": 8
+    },
+    {
+      "type": "level",
+      "at": "2026-12-22T20:17:28.817Z",
+      "approx": true,
+      "after": "2026-12-22T19:17:27.291Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 2,
+      "to": 3
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-22T20:17:28.817Z",
+      "approx": true,
+      "after": "2026-12-22T19:17:27.291Z",
+      "name": "Clo Magus",
+      "classId": 8,
+      "level": 21
+    },
     {
       "type": "level",
       "at": "2026-12-22T07:17:27.805Z",
@@ -3201,34 +3241,6 @@
         "have": 9,
         "total": 16
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T04:17:24.238Z",
-      "approx": true,
-      "after": "2026-12-14T03:17:21.916Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T04:17:24.238Z",
-      "approx": true,
-      "after": "2026-12-14T03:17:21.916Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 19,
-      "to": 20
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T04:08:20.000Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 47,
-      "to": 48
     }
   ],
   "explored": [
@@ -6155,12 +6167,13 @@
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 29,
-      "Zen Undead": 7,
-      "Gar Garblinks": 2,
+      "Zen Undead": 8,
+      "Gar Garblinks": 3,
       "Mully Moose": 11,
       "Mully Maelstrom": 7,
       "Zak Cow": 1,
-      "John Warsøng": 7
+      "John Warsøng": 7,
+      "Clo Magus": 21
     }
   }
 }

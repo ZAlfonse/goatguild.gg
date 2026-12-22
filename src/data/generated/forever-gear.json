@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-22T19:17:27.291Z",
+  "updatedAt": "2026-12-22T20:17:28.817Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-22T04:17:28.473Z",
+      "checkedAt": "2026-12-22T20:17:28.817Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -130,9 +130,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 13209,
+          "name": "Seal of the Dawn",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -609,9 +609,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "RARE"
             }
           },
           {
@@ -1450,8 +1450,7 @@
                 "bis": false,
                 "source": "Saving Sharpbeak / Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_coin_09",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 10455,
@@ -1505,7 +1504,8 @@
                 "bis": false,
                 "source": "The Active Agent",
                 "icon": "inv_misc_armorkit_18",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -3450,7 +3450,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-22T18:17:26.258Z",
+      "checkedAt": "2026-12-22T20:17:28.817Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
