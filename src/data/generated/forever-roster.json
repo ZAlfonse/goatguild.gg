@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:17:24.729Z",
+  "updatedAt": "2026-12-22T23:17:33.455Z",
   "maxLevel": 60,
   "members": [
     {
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-22T03:25:01.000Z",
+      "lastLogin": "2026-12-22T22:30:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -293,7 +293,7 @@
       "level": 29,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-22T21:03:41.000Z",
+      "lastLogin": "2026-12-22T23:01:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T23:17:26.494Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-22T20:30:09.000Z",
+      "lastLogin": "2026-12-22T22:40:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -663,6 +663,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-22T22:40:44.000Z",
+      "name": "Evil Zebra",
+      "classId": 4,
+      "item": {
+        "id": 2100,
+        "name": "Precisely Calibrated Boomstick",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 17,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-22T22:11:15.000Z",
@@ -3227,21 +3242,6 @@
       "classId": 7,
       "from": 40,
       "to": 41
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T04:37:04.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 18386,
-        "name": "Padre's Trousers",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 4,
-        "total": 17
-      }
     }
   ],
   "explored": [
