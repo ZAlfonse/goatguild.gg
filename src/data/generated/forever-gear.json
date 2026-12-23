@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:17:33.455Z",
+  "updatedAt": "2026-12-23T00:17:27.508Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-22T20:17:28.817Z",
@@ -8091,7 +8091,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-22T23:17:33.455Z",
+      "checkedAt": "2026-12-23T00:17:27.508Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -30987,7 +30987,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-22T18:17:26.258Z",
+      "checkedAt": "2026-12-23T00:17:27.508Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -31109,9 +31109,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 11815,
-          "name": "Hand of Justice",
-          "quality": "RARE",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -31135,6 +31135,13 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON",
+          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -31671,9 +31678,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11815,
-              "name": "Hand of Justice",
-              "quality": "RARE"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -32372,7 +32379,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-22T18:17:26.258Z",
+      "checkedAt": "2026-12-23T00:17:27.508Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -32471,17 +32478,18 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 12545,
-          "name": "Eye of Orgrimmar",
+          "id": 13178,
+          "name": "Rosewine Circle",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 286428,
-          "name": "Band of Bossman",
+          "id": 13392,
+          "name": "The Postmaster's Seal",
           "quality": "RARE",
-          "inv": "FINGER"
+          "inv": "FINGER",
+          "setId": 81
         },
         {
           "slot": "TRINKET_1",
@@ -32535,6 +32543,57 @@
         }
       ],
       "sets": [
+        {
+          "id": 81,
+          "name": "The Postmaster",
+          "equipped": 1,
+          "total": 5,
+          "pieces": [
+            {
+              "id": 13390,
+              "name": "The Postmaster's Band",
+              "equipped": false
+            },
+            {
+              "id": 13388,
+              "name": "The Postmaster's Tunic",
+              "equipped": false
+            },
+            {
+              "id": 13391,
+              "name": "The Postmaster's Treads",
+              "equipped": false
+            },
+            {
+              "id": 13392,
+              "name": "The Postmaster's Seal",
+              "equipped": true
+            },
+            {
+              "id": 13389,
+              "name": "The Postmaster's Trousers",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Increases run speed by 8%."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            },
+            {
+              "count": 4,
+              "text": "Falling below 25% health grants Return to Sender, reflecting the next spell cast on you within 6 sec. Can only occur once every 3 min."
+            },
+            {
+              "count": 5,
+              "text": "Improves your chance to hit by 1.0%."
+            }
+          ]
+        },
         {
           "id": 1675,
           "name": "Vestments of the Virtuous",
@@ -32682,7 +32741,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 8,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -32964,10 +33023,10 @@
                 "source": "Pix Xizzix (Stranglethorn Vale): 75 currency"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12545,
-              "name": "Eye of Orgrimmar",
+              "id": 13178,
+              "name": "Rosewine Circle",
               "quality": "RARE"
             }
           },
@@ -32992,8 +33051,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 286428,
-              "name": "Band of Bossman",
+              "id": 13392,
+              "name": "The Postmaster's Seal",
               "quality": "RARE"
             }
           },
@@ -33889,7 +33948,8 @@
                 "bis": false,
                 "source": "Urok Doomhowl (Blackrock Spire)",
                 "icon": "inv_jewelry_ring_22",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 275740,
@@ -34179,7 +34239,7 @@
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 4,
+          "alt": 3,
           "total": 17
         }
       }
@@ -38183,7 +38243,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-22T02:17:24.346Z",
+      "checkedAt": "2026-12-23T00:17:27.508Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -38289,9 +38349,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 11122,
-          "name": "Carrot on a Stick",
-          "quality": "UNCOMMON",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -38394,7 +38454,7 @@
         "title": "Affliction Warlock",
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-17",
-        "have": 2,
+        "have": 3,
         "alt": 12,
         "total": 16,
         "slots": [
@@ -38755,11 +38815,11 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
-              "quality": "UNCOMMON"
+              "id": 18467,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "RARE"
             }
           },
           {
@@ -41061,7 +41121,8 @@
                 "bis": true,
                 "source": "Harnessing Shadows",
                 "icon": "inv_jewelry_talisman_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272438,
@@ -42604,6 +42665,11 @@
     "13378": {
       "ilvl": 58,
       "icon": "inv_chest_cloth_38",
+      "quality": "RARE"
+    },
+    "13392": {
+      "ilvl": 61,
+      "icon": "inv_jewelry_ring_23",
       "quality": "RARE"
     },
     "13394": {
@@ -45953,6 +46019,16 @@
     }
   },
   "log": [
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 13392,
+      "item": "The Postmaster's Seal",
+      "quality": "RARE",
+      "slot": "FINGER_2",
+      "set": "The Postmaster",
+      "at": "2026-12-22T23:30:21.000Z"
+    },
     {
       "name": "Evil Zebra",
       "classId": 4,
@@ -51092,7 +51168,7 @@
         0
       ],
       "Dunka Dunka": [
-        9,
+        10,
         1
       ],
       "Ketchup Tom": [
@@ -51104,8 +51180,8 @@
         0
       ],
       "Obzedatt Azz": [
-        14,
-        2
+        15,
+        3
       ]
     }
   }
