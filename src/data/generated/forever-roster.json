@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:25:58.720Z",
+  "updatedAt": "2026-12-23T03:17:26.089Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-22T20:12:35.000Z",
+      "lastLogin": "2026-12-23T03:13:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-22T21:29:36.000Z",
+      "lastLogin": "2026-12-23T02:55:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-23T01:05:23.000Z",
+      "lastLogin": "2026-12-23T03:03:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-23T00:08:43.000Z",
+      "lastLogin": "2026-12-23T03:14:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-22T23:38:13.000Z",
+      "lastLogin": "2026-12-23T03:14:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -663,6 +663,47 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:14:33.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 278616,
+        "name": "Winterhide Cinch",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:14:33.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 279512,
+        "name": "Ring of Feral Hunger",
+        "quality": "EPIC"
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:13:48.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-23T00:17:27.508Z",
@@ -3215,41 +3256,6 @@
       "classId": 9,
       "from": 21,
       "to": 22
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T17:11:10.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 18466,
-        "name": "Royal Seal of Eldre'Thalas",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 15,
-        "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T08:17:22.531Z",
-      "approx": true,
-      "after": "2026-12-14T07:17:21.864Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 54,
-      "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T08:17:22.531Z",
-      "approx": true,
-      "after": "2026-12-14T07:17:21.864Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 16,
-      "to": 18
     }
   ],
   "explored": [

@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T02:25:58.720Z",
+  "updatedAt": "2026-12-23T03:17:26.089Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-22T20:17:28.817Z",
+      "checkedAt": "2026-12-23T03:17:26.089Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -73,12 +73,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 226799,
-          "name": "Feralheart Legguards",
-          "quality": "RARE",
-          "inv": "LEGS",
-          "setId": 1667,
-          "enchant": "Stamina +5 and Armor +40"
+          "id": 278958,
+          "name": "Greatbear Legguards",
+          "quality": "EPIC",
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
@@ -109,15 +107,15 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 275968,
-          "name": "Initiate's Signet of Ferocity",
+          "id": 11669,
+          "name": "Naglering",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 275972,
+          "name": "Tracker's Signet of Ferocity",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -130,9 +128,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13209,
-          "name": "Seal of the Dawn",
-          "quality": "RARE",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -169,7 +167,7 @@
         {
           "id": 1667,
           "name": "Feralheart Raiment",
-          "equipped": 8,
+          "equipped": 7,
           "total": 8,
           "pieces": [
             {
@@ -193,9 +191,9 @@
               "equipped": true
             },
             {
-              "id": 226799,
-              "name": "Feralheart Legguards",
-              "equipped": true
+              "id": 226818,
+              "name": "Feralheart Legs",
+              "equipped": false
             },
             {
               "id": 226798,
@@ -479,9 +477,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 226799,
-              "name": "Feralheart Legguards",
-              "quality": "RARE"
+              "id": 278958,
+              "name": "Greatbear Legguards",
+              "quality": "EPIC"
             }
           },
           {
@@ -557,8 +555,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 275968,
-              "name": "Initiate's Signet of Ferocity",
+              "id": 275972,
+              "name": "Tracker's Signet of Ferocity",
               "quality": "RARE"
             }
           },
@@ -609,9 +607,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
-              "quality": "RARE"
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -1154,7 +1152,8 @@
                 "bis": false,
                 "source": "Elder Tangleclaw / The Barrow Deeps",
                 "icon": "inv_pants_14",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 22741,
@@ -1172,8 +1171,7 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_pants_08",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 15065,
@@ -1450,7 +1448,8 @@
                 "bis": false,
                 "source": "Saving Sharpbeak / Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_coin_09",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               },
               {
                 "id": 10455,
@@ -1504,8 +1503,7 @@
                 "bis": false,
                 "source": "The Active Agent",
                 "icon": "inv_misc_armorkit_18",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11815,
@@ -8091,7 +8089,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-23T00:17:27.508Z",
+      "checkedAt": "2026-12-23T03:17:26.089Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -8229,7 +8227,7 @@
           "name": "Felstriker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Instant Poison VI (171 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -8237,7 +8235,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Deadly Poison IV (161 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -22952,7 +22950,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-22T22:00:36.711Z",
+      "checkedAt": "2026-12-23T03:17:26.089Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -23086,8 +23084,7 @@
           "id": 13285,
           "name": "The Blackrock Slicer",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -26704,7 +26701,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-23T01:17:25.220Z",
+      "checkedAt": "2026-12-23T03:17:26.089Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -26804,8 +26801,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280065,
-          "name": "Behemoth Bones",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -26829,8 +26826,7 @@
           "name": "Dal'Rend's Sacred Charge",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "setId": 41,
-          "enchant": "Sharpened +6"
+          "setId": 41
         },
         {
           "slot": "OFF_HAND",
@@ -26893,7 +26889,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 9,
+        "alt": 8,
         "total": 17,
         "slots": [
           {
@@ -27229,8 +27225,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280065,
-              "name": "Behemoth Bones",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -27253,10 +27249,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -28638,8 +28634,7 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11815,
@@ -30988,7 +30983,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-23T00:17:27.508Z",
+      "checkedAt": "2026-12-23T03:17:26.089Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -31048,11 +31043,10 @@
         },
         {
           "slot": "WAIST",
-          "id": 16673,
-          "name": "Cord of Elements",
-          "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 187
+          "id": 278616,
+          "name": "Winterhide Cinch",
+          "quality": "EPIC",
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -31096,9 +31090,9 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 260219,
-          "name": "Engraved Band",
-          "quality": "RARE",
+          "id": 279512,
+          "name": "Ring of Feral Hunger",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -31110,9 +31104,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 12846,
-          "name": "Argent Dawn Commission",
-          "quality": "COMMON",
+          "id": 11815,
+          "name": "Hand of Justice",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -31219,13 +31213,13 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 2,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
               "id": 16673,
               "name": "Cord of Elements",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16670,
@@ -31317,7 +31311,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 0,
-        "alt": 4,
+        "alt": 5,
         "total": 16,
         "slots": [
           {
@@ -31521,11 +31515,11 @@
                 "source": "Chillhowl"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16673,
-              "name": "Cord of Elements",
-              "quality": "RARE"
+              "id": 278616,
+              "name": "Winterhide Cinch",
+              "quality": "EPIC"
             }
           },
           {
@@ -31627,9 +31621,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 260219,
-              "name": "Engraved Band",
-              "quality": "RARE"
+              "id": 279512,
+              "name": "Ring of Feral Hunger",
+              "quality": "EPIC"
             }
           },
           {
@@ -31679,9 +31673,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12846,
-              "name": "Argent Dawn Commission",
-              "quality": "COMMON"
+              "id": 11815,
+              "name": "Hand of Justice",
+              "quality": "RARE"
             }
           },
           {
@@ -32076,7 +32070,8 @@
                 "bis": false,
                 "source": "Chillhowl",
                 "icon": "inv_belt_03",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               }
             ]
           },
@@ -44938,6 +44933,11 @@
       "icon": "inv_jewelry_ring_25",
       "quality": "RARE"
     },
+    "275972": {
+      "ilvl": 68,
+      "icon": "inv_jewelry_ring_25",
+      "quality": "RARE"
+    },
     "275977": {
       "ilvl": 60,
       "icon": "inv_jewelry_ring_09",
@@ -45348,6 +45348,11 @@
       "icon": "inv_shoulder_05",
       "quality": "EPIC"
     },
+    "278616": {
+      "ilvl": 65,
+      "icon": "inv_belt_03",
+      "quality": "EPIC"
+    },
     "278658": {
       "ilvl": 70,
       "icon": "inv_shield_1h_raidbarrowc60_d_01",
@@ -45416,6 +45421,11 @@
     "278946": {
       "ilvl": 72,
       "icon": "inv_shoulder_03",
+      "quality": "EPIC"
+    },
+    "278958": {
+      "ilvl": 65,
+      "icon": "inv_pants_14",
       "quality": "EPIC"
     },
     "278959": {
@@ -45501,6 +45511,11 @@
     "279498": {
       "ilvl": 75,
       "icon": "inv_jewelry_necklace_05",
+      "quality": "EPIC"
+    },
+    "279512": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_ring_24",
       "quality": "EPIC"
     },
     "279518": {
@@ -46020,6 +46035,35 @@
     }
   },
   "log": [
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 278616,
+      "item": "Winterhide Cinch",
+      "quality": "EPIC",
+      "slot": "WAIST",
+      "listed": true,
+      "at": "2026-12-23T03:14:33.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 279512,
+      "item": "Ring of Feral Hunger",
+      "quality": "EPIC",
+      "slot": "FINGER_2",
+      "at": "2026-12-23T03:14:33.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 278958,
+      "item": "Greatbear Legguards",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-23T03:13:48.000Z"
+    },
     {
       "name": "Dunka Dunka",
       "classId": 5,
@@ -51157,7 +51201,7 @@
         2
       ],
       "Krazykiller Forever": [
-        9,
+        8,
         0
       ],
       "Mobak Mohunt": [
@@ -51165,7 +51209,7 @@
         0
       ],
       "Gar Jon": [
-        4,
+        5,
         0
       ],
       "Dunka Dunka": [
