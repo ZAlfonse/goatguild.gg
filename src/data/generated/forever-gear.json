@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:17:44.085Z",
+  "updatedAt": "2026-12-23T15:17:27.239Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T05:17:26.958Z",
@@ -22950,7 +22950,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-23T14:17:44.085Z",
+      "checkedAt": "2026-12-23T15:17:27.239Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -23061,9 +23061,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 276743,
-          "name": "Fingerbreaker Stamp",
-          "quality": "RARE",
+          "id": 17905,
+          "name": "Frostwolf Insignia Rank 2",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -23517,9 +23517,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 276743,
-              "name": "Fingerbreaker Stamp",
-              "quality": "RARE"
+              "id": 17905,
+              "name": "Frostwolf Insignia Rank 2",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -24236,7 +24236,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-23T04:17:28.734Z",
+      "checkedAt": "2026-12-23T15:17:27.239Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -44639,6 +44639,11 @@
     "17779": {
       "ilvl": 49,
       "icon": "inv_shoulder_23",
+      "quality": "UNCOMMON"
+    },
+    "17905": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_frostwolftrinket_01",
       "quality": "UNCOMMON"
     },
     "17906": {
