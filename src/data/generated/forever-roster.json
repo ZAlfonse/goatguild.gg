@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:17:26.979Z",
+  "updatedAt": "2026-12-23T12:17:26.663Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-23T02:55:47.000Z",
+      "lastLogin": "2026-12-23T11:48:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -673,6 +673,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-23T11:23:00.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "achievement": "Journeyman Alchemist"
+    },
     {
       "type": "gear",
       "at": "2026-12-23T06:28:31.000Z",
@@ -3307,17 +3314,6 @@
       "classId": 8,
       "from": 46,
       "to": 47
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-15T23:07:45.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 18348,
-        "name": "Quel'Serrar",
-        "quality": "EPIC"
-      }
     }
   ],
   "explored": [
