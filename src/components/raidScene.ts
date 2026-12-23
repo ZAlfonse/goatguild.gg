@@ -25,6 +25,10 @@ const C = {
   maw: '#B5361B',
   lairGlowLow: '#2e0f07',
   leaf: '#1d3328',
+  tentDark: '#5b4636',
+  tentHi: '#7a5e48',
+  stone: '#3a4470',
+  ash: '#2a2418',
 };
 const EYE: Record<ForeverRaid['key'], string> = {
   'barrow-deeps': '#BFE3FF', // barrow wights
@@ -717,6 +721,9 @@ const VH = 64;
 const STEP_W = 14;
 const SLOT = 12;
 const GATE_FLOOR = 42;
+// The camp outside the gate once the raids are open: its width and where the fire sits.
+export const CAMP_W = 70;
+export const CAMP_FIRE = 34;
 
 // Each raid is drawn on its own, starting just past the gate at x0; tabs switch between them.
 function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
@@ -954,9 +961,29 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
     });
   });
 
+  // ---- Once open, a camp outside the gate for the goats past the herd and the two on the gate ----
+  // A tent, a ring of stones and a fire, on the same ground as the gate. The goats stand around it in
+  // RaidGate.astro; this only draws the place.
+  const camp: { fire: Px[]; x: number; floor: number } | null = open ? { fire: fire(CAMP_FIRE, GATE_FLOOR), x: 0, floor: GATE_FLOOR } : null;
+  if (open) {
+    const f = GATE_FLOOR;
+    // A tent in stepped rows, flap open on the fire side.
+    [[6, 1], [5, 3], [4, 5], [3, 7], [2, 9], [1, 11]].forEach(([dx, w], k) =>
+      scenery.push({ x: 1 + dx, y: f - 12 + k * 2, w, h: 2, f: C.tentDark }),
+    );
+    scenery.push({ x: 7, y: f - 13, w: 1, h: 1, f: C.post }); // ridge pole
+    scenery.push({ x: 8, y: f - 6, w: 3, h: 6, f: C.cave }); // the open flap
+    scenery.push({ x: 7, y: f - 8, w: 1, h: 8, f: C.tentHi });
+    // Stones around the fire, and a log to sit on.
+    [-3, -2, 2, 3].forEach(dx => scenery.push({ x: CAMP_FIRE + dx, y: f - 1, w: 1, h: 1, f: C.stone }));
+    scenery.push({ x: CAMP_FIRE - 1, y: f, w: 3, h: 1, f: C.ash });
+    scenery.push({ x: CAMP_FIRE + 5, y: f - 2, w: 6, h: 2, f: C.post });
+    scenery.push({ x: CAMP_FIRE + 10, y: f - 2, w: 1, h: 2, f: C.trunk });
+  }
+
   // ---- The gate, set into the cliff ----
-  const GX = open ? 0 : stepDays.length * STEP_W + 2;
-  scenery.push(...ground(Math.max(0, GX - 2), 34, GATE_FLOOR, VH));
+  const GX = open ? CAMP_W : stepDays.length * STEP_W + 2;
+  scenery.unshift(...ground(open ? 0 : Math.max(0, GX - 2), open ? GX + 34 : 34, GATE_FLOOR, VH));
 
   // Before the opening the herd waits on today's step, or at the gate on the day itself.
   let todayStep = 0;
@@ -968,5 +995,5 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
       : { x: todayStep * STEP_W, floor: dayFloor(todayStep) };
 
   const panels = raids.map(r => raidPanel(r, GX + 30, open));
-  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, panels };
+  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, camp, panels };
 }

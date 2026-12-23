@@ -11,7 +11,7 @@ import RaidLog from './RaidLog.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
-import { buildScene, RAID_HUE } from './raidScene';
+import { buildScene, RAID_HUE, CAMP_FIRE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
@@ -172,7 +172,7 @@ const herd = atCap
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
 const SPRITE_PX_W = SPRITE_W * HERD_K;
-const goatTransform = (at: { x: number; floor: number }, g: (typeof herd)[number]) =>
+const goatTransform = (at: { x: number; floor: number }, g: { dx: number; dy: number; flip: boolean }) =>
   g.flip
     ? `translate(${at.x + g.dx + SPRITE_PX_W} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${-HERD_K} ${HERD_K})`
     : `translate(${at.x + g.dx} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${HERD_K})`;
@@ -183,9 +183,26 @@ const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
-const unseen = herdExtra - atGate.length;
+// Anyone past those waits at the camp outside the gate, around the fire: the left side facing in,
+// the right side turned back toward it. They stand still; it's a camp.
+const CAMP_SPOTS = [
+  { dx: CAMP_FIRE - 13, dy: 0, flip: false },
+  { dx: CAMP_FIRE + 4, dy: 0, flip: true },
+  { dx: CAMP_FIRE - 20, dy: -2, flip: false },
+  { dx: CAMP_FIRE + 11, dy: -2, flip: true },
+  { dx: CAMP_FIRE - 6, dy: -5, flip: false },
+  { dx: CAMP_FIRE + 18, dy: -1, flip: true },
+  { dx: CAMP_FIRE + 25, dy: -3, flip: true },
+  { dx: CAMP_FIRE - 1, dy: -7, flip: true },
+]
+const atCamp = open
+  ? atCap.slice(HERD_MAX + GATE_SPOTS.length, HERD_MAX + GATE_SPOTS.length + CAMP_SPOTS.length)
+    .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...CAMP_SPOTS[k] }))
+    .sort((a, b) => a.dy - b.dy)
+  : [];
+const herdClasses = [...new Set([...herd, ...atGate, ...atCamp].map(g => g.cls))];
+// Goats on the gate and at camp have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length - atCamp.length;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
@@ -237,6 +254,28 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               </g>
             </g>
           ))}
+
+          <!-- The camp outside the gate, once the raids are open -->
+          {scene.camp && (
+            <g data-camp>
+              <g class="raid-fire">
+                <title>The camp outside the gate</title>
+                {scene.camp.fire.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              </g>
+              {[0, 1.3, 2.6].map((delay, k) => (
+                <rect x={CAMP_FIRE - 1 + k} y={scene.camp!.floor - 6} width="1" height="1" fill="#FF7A1A" class="raid-ember"
+                  style={`--drift: ${k - 1}px; animation-duration: 2.6s; animation-delay: ${delay}s`} />
+              ))}
+              {atCamp.map(g => (
+                <g data-camp-goat>
+                  <title>{`${g.name}, at camp`}</title>
+                  <g transform={goatTransform(scene.camp!, g)}>
+                    <use href={`#raid-goat-${g.cls}`} />
+                  </g>
+                </g>
+              ))}
+            </g>
+          )}
 
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
           <g transform={`translate(0 ${scene.GATE_DY})`}>
