@@ -1,4 +1,4 @@
-// The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase,
+// The raid path as a pixel scene, in SVG units (drawn at 3x). Before the gate is a hillside staircase (a camp, once open),
 // one step and torch per day since the announcement. Past the gate the path drops into the Barrow Deeps,
 // climbs the Hyjal ridge to The Wild King's glade under Nordrassil, and ends at the cave in Onyxia's mound. Each boss is a silhouette
 // with glowing eyes; a kill puts the eyes out and plants a gold banner. The Barrow Deeps end in Sonya
@@ -926,6 +926,53 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
 }
 
+// The camp: a tent, a fire on two logs, and seats around it. Camping and its buffs are a WoW: Forever system
+// (Blizzard's Dec 18 hotfixes). Seats fill in order; the left ones face the fire, the right ones face back
+// at it, and the back row sits a little higher. x is the goat's left edge, dy is up from the floor.
+const CAMP_W = 60;
+const CAMP_FIRE = 34;
+export type CampSeat = { x: number; floor: number; flip: boolean };
+export interface Camp { scenery: Px[]; fire: Px[]; embers: Particle[]; seats: CampSeat[]; fireAt: Px }
+const CAMP_SEATS: [number, number, boolean][] = [
+  [22, 0, false], [37, 0, true], [15, -1, false], [44, -1, true],
+  [19, -2, false], [48, -2, true], [41, -2, true], [11, -2, false],
+];
+function buildCamp(): Camp {
+  const f = GATE_FLOOR;
+  const scenery: Px[] = [...ground(0, CAMP_W, f, VH)];
+  // Firelight on the ground around the fire
+  scenery.push({ x: CAMP_FIRE - 7, y: f, w: 15, h: 1, f: '#4a3420' }, { x: CAMP_FIRE - 4, y: f, w: 9, h: 1, f: '#6b4a24' });
+  scenery.push({ x: 4, y: f + 6, w: 3, h: 1, f: C.speck }, { x: 50, y: f + 10, w: 2, h: 1, f: C.speck });
+  // A tent, stepping out from its pole, with a dark door
+  const tc = 7;
+  for (let i = 0; i < 9; i++) {
+    const half = Math.floor(i * 0.7);
+    scenery.push({ x: tc - half, y: f - 9 + i, w: 2 * half + 1, h: 1, f: i % 3 === 2 ? '#4a392d' : C.post });
+  }
+  scenery.push({ x: tc, y: f - 10, w: 1, h: 1, f: C.trunk });
+  scenery.push({ x: tc - 1, y: f - 4, w: 3, h: 4, f: C.cave }, { x: tc, y: f - 5, w: 1, h: 1, f: C.cave });
+  // Two logs under the fire, and stones either side
+  scenery.push(
+    { x: CAMP_FIRE - 3, y: f - 1, w: 7, h: 1, f: C.post },
+    { x: CAMP_FIRE - 2, y: f - 1, w: 1, h: 1, f: C.trunk },
+    { x: CAMP_FIRE + 2, y: f - 1, w: 1, h: 1, f: C.trunk },
+    { x: CAMP_FIRE - 5, y: f - 1, w: 2, h: 1, f: C.treadHi },
+    { x: CAMP_FIRE + 4, y: f - 1, w: 2, h: 1, f: C.treadHi },
+  );
+  const r = rand(31);
+  const embers: Particle[] = [];
+  for (let k = 0; k < 6; k++) {
+    embers.push({ x: CAMP_FIRE - 1 + Math.floor(r() * 3), y: f - 5, dur: 1.8 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
+  }
+  return {
+    scenery,
+    fire: fire(CAMP_FIRE, f - 1),
+    embers,
+    seats: CAMP_SEATS.map(([x, dy, flip]) => ({ x, floor: f + dy, flip })),
+    fireAt: { x: CAMP_FIRE - 5, y: f - 6, w: 11, h: 6, f: 'transparent' },
+  };
+}
+
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {
   const { days, today, open, raids } = opts;
   const scenery: Px[] = [];
@@ -954,8 +1001,11 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
     });
   });
 
+  // ---- Once open, a camp before the gate, for the goats at the cap who don't fit on the step or the gate ----
+  const camp = open ? buildCamp() : null;
+
   // ---- The gate, set into the cliff ----
-  const GX = open ? 0 : stepDays.length * STEP_W + 2;
+  const GX = open ? CAMP_W : stepDays.length * STEP_W + 2;
   scenery.push(...ground(Math.max(0, GX - 2), 34, GATE_FLOOR, VH));
 
   // Before the opening the herd waits on today's step, or at the gate on the day itself.
@@ -968,5 +1018,5 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
       : { x: todayStep * STEP_W, floor: dayFloor(todayStep) };
 
   const panels = raids.map(r => raidPanel(r, GX + 30, open));
-  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, panels };
+  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, panels, camp };
 }
