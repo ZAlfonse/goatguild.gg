@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T15:17:27.239Z",
+  "updatedAt": "2026-12-23T16:17:28.127Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-23T06:16:45.000Z",
+      "lastLogin": "2026-12-23T15:19:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -444,7 +444,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-23T06:28:31.000Z",
+      "lastLogin": "2026-12-23T16:08:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -592,12 +592,24 @@
     {
       "name": "Zen Undead",
       "slug": "zen-undead",
-      "level": 8,
+      "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-23T05:24:41.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-11",
-      "lastLevelUp": "2026-12-22T20:17:28.817Z"
+      "lastLevelUp": "2026-12-23T16:17:28.127Z"
+    },
+    {
+      "name": "Clo Magus",
+      "slug": "clo-magus",
+      "level": 21,
+      "classId": 8,
+      "rank": 5,
+      "lastLogin": "2026-12-22T21:52:30.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-22",
+      "lastLevelUp": null
     },
     {
       "name": "Gar Garblinks",
@@ -623,43 +635,12 @@
     {
       "name": "Mully Maelstrom",
       "slug": "mully-maelstrom",
-      "level": 7,
+      "level": 8,
       "classId": 7,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-21",
-      "lastLevelUp": null
-    },
-    {
-      "name": "Zak Cow",
-      "slug": "zak-cow",
-      "level": 1,
-      "classId": 11,
-      "rank": 5,
-      "lastLogin": null,
-      "firstSeen": "2026-12-21",
-      "lastLevelUp": null
-    },
-    {
-      "name": "John Warsøng",
-      "slug": "john-warsøng",
-      "level": 7,
-      "classId": 3,
-      "rank": 3,
-      "lastLogin": null,
-      "firstSeen": "2026-12-21",
-      "lastLevelUp": null
-    },
-    {
-      "name": "Clo Magus",
-      "slug": "clo-magus",
-      "level": 21,
-      "classId": 8,
-      "rank": 5,
-      "lastLogin": "2026-12-22T21:52:30.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-22",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-23T16:17:28.127Z"
     },
     {
       "name": "Evil Axolotl",
@@ -670,9 +651,90 @@
       "lastLogin": null,
       "firstSeen": "2026-12-22",
       "lastLevelUp": null
+    },
+    {
+      "name": "Zak Cow",
+      "slug": "zak-cow",
+      "level": 3,
+      "classId": 11,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-21",
+      "lastLevelUp": "2026-12-23T16:17:28.127Z"
+    },
+    {
+      "name": "John Warsøng",
+      "slug": "john-warsøng",
+      "level": 9,
+      "classId": 3,
+      "rank": 3,
+      "lastLogin": null,
+      "firstSeen": "2026-12-21",
+      "lastLevelUp": "2026-12-23T16:17:28.127Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-23T16:17:28.127Z",
+      "approx": true,
+      "after": "2026-12-23T15:17:27.239Z",
+      "name": "Zen Undead",
+      "classId": 5,
+      "from": 8,
+      "to": 10
+    },
+    {
+      "type": "level",
+      "at": "2026-12-23T16:17:28.127Z",
+      "approx": true,
+      "after": "2026-12-23T15:17:27.239Z",
+      "name": "Mully Maelstrom",
+      "classId": 7,
+      "from": 7,
+      "to": 8
+    },
+    {
+      "type": "level",
+      "at": "2026-12-23T16:17:28.127Z",
+      "approx": true,
+      "after": "2026-12-23T15:17:27.239Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "from": 1,
+      "to": 3
+    },
+    {
+      "type": "level",
+      "at": "2026-12-23T16:17:28.127Z",
+      "approx": true,
+      "after": "2026-12-23T15:17:27.239Z",
+      "name": "John Warsøng",
+      "classId": 3,
+      "from": 7,
+      "to": 9
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T16:08:32.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 280913,
+        "name": "Handguards of Conviction",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Vestments of Conviction",
+        "equipped": 1,
+        "total": 6
+      },
+      "bis": {
+        "have": 6,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-23T13:54:39.000Z",
@@ -3238,83 +3300,6 @@
       "classId": 1,
       "from": 59,
       "to": 60
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T04:08:58.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 18723,
-        "name": "Animated Chain Necklace",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 11,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T04:08:58.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 226780,
-        "name": "Feralheart Cord",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 11,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T04:08:58.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 226784,
-        "name": "Feralheart Gauntlets",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 11,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T04:00:47.000Z",
-      "name": "Torcula Sinus",
-      "classId": 8,
-      "item": {
-        "id": 228166,
-        "name": "Key to the Kingdom",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T01:17:20.704Z",
-      "approx": true,
-      "after": "2026-12-16T00:17:26.065Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 53,
-      "to": 54
     }
   ],
   "explored": [
@@ -6279,14 +6264,14 @@
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
       "Maya Hopf": 30,
-      "Zen Undead": 8,
+      "Zen Undead": 10,
+      "Clo Magus": 21,
       "Gar Garblinks": 3,
       "Mully Moose": 11,
-      "Mully Maelstrom": 7,
-      "Zak Cow": 1,
-      "John Warsøng": 7,
-      "Clo Magus": 21,
-      "Evil Axolotl": 6
+      "Mully Maelstrom": 8,
+      "Evil Axolotl": 6,
+      "Zak Cow": 3,
+      "John Warsøng": 9
     }
   }
 }

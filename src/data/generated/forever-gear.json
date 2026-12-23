@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T15:17:27.239Z",
+  "updatedAt": "2026-12-23T16:17:28.127Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T05:17:26.958Z",
@@ -25765,7 +25765,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-23T06:17:23.285Z",
+      "checkedAt": "2026-12-23T16:17:28.127Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -33688,7 +33688,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-23T07:17:22.526Z",
+      "checkedAt": "2026-12-23T16:17:28.127Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -33696,15 +33696,15 @@
           "active": true,
           "trees": {
             "Discipline": 17,
-            "Holy": 34
+            "Holy": 2,
+            "Shadow Magic": 32
           }
         },
         {
           "active": false,
           "trees": {
             "Discipline": 17,
-            "Holy": 2,
-            "Shadow Magic": 32
+            "Holy": 34
           }
         }
       ],
@@ -33721,7 +33721,8 @@
           "id": 1443,
           "name": "Jeweled Amulet of Cainwyn",
           "quality": "EPIC",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "Healing Spells +11, Damage Spells +4"
         },
         {
           "slot": "SHOULDER",
@@ -33747,16 +33748,15 @@
         },
         {
           "slot": "WAIST",
-          "id": 16696,
-          "name": "Devout Belt",
+          "id": 13956,
+          "name": "Clutch of Andros",
           "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 182
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
-          "id": 18386,
-          "name": "Padre's Trousers",
+          "id": 11929,
+          "name": "Haunting Specter Leggings",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -33778,12 +33778,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 16692,
-          "name": "Devout Gloves",
-          "quality": "RARE",
+          "id": 280913,
+          "name": "Handguards of Conviction",
+          "quality": "EPIC",
           "inv": "HAND",
-          "setId": 182,
-          "enchant": "Agility +7"
+          "setId": 2104,
+          "enchant": "Haste +1%"
         },
         {
           "slot": "FINGER_1",
@@ -33802,15 +33802,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 272439,
-          "name": "Serenity Field",
+          "id": 13968,
+          "name": "Eye of the Beast",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 19990,
-          "name": "Blessed Prayer Beads",
+          "id": 22268,
+          "name": "Draconic Infused Emblem",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -33823,23 +33823,22 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 18491,
-          "name": "Lorespinner",
+          "id": 18372,
+          "name": "Blade of the New Moon",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "enchant": "Insight"
+          "inv": "WEAPONMAINHAND"
         },
         {
           "slot": "OFF_HAND",
-          "id": 15805,
-          "name": "Penelope's Rose",
+          "id": 18316,
+          "name": "Obsidian Bauble",
           "quality": "RARE",
           "inv": "HOLDABLE"
         },
         {
           "slot": "RANGED",
-          "id": 22254,
-          "name": "Wand of Eternal Light",
+          "id": 20082,
+          "name": "Woestave",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -33974,72 +33973,58 @@
           ]
         },
         {
-          "id": 182,
-          "name": "Vestments of the Devout",
-          "equipped": 2,
-          "total": 8,
+          "id": 2104,
+          "name": "Vestments of Conviction",
+          "equipped": 1,
+          "total": 6,
           "pieces": [
             {
-              "id": 16696,
-              "name": "Devout Belt",
+              "id": 280918,
+              "name": "Halo of Conviction",
+              "equipped": false
+            },
+            {
+              "id": 280917,
+              "name": "Pauldrons of Conviction",
+              "equipped": false
+            },
+            {
+              "id": 280912,
+              "name": "Robes of Conviction",
+              "equipped": false
+            },
+            {
+              "id": 280913,
+              "name": "Handguards of Conviction",
               "equipped": true
             },
             {
-              "id": 16691,
-              "name": "Devout Sandals",
+              "id": 280915,
+              "name": "Leggings of Conviction",
               "equipped": false
             },
             {
-              "id": 16697,
-              "name": "Devout Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16693,
-              "name": "Devout Crown",
-              "equipped": false
-            },
-            {
-              "id": 16692,
-              "name": "Devout Gloves",
-              "equipped": true
-            },
-            {
-              "id": 16695,
-              "name": "Devout Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16694,
-              "name": "Devout Skirt",
-              "equipped": false
-            },
-            {
-              "id": 16690,
-              "name": "Devout Robe",
+              "id": 280914,
+              "name": "Boots of Conviction",
               "equipped": false
             }
           ],
           "bonuses": [
             {
               "count": 2,
-              "text": "+8 All Resistances."
+              "text": "Increases Spirit by 10."
             },
             {
               "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+              "text": "Reduces the cooldown of your Fear Ward spell by 60 sec."
             },
             {
               "count": 4,
-              "text": "When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec."
+              "text": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
             },
             {
               "count": 5,
-              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
+              "text": "Reduces the cooldown of your Penance and Prayer of Mending spells by 1 sec."
             }
           ]
         }
@@ -34050,7 +34035,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
         "have": 2,
-        "alt": 8,
+        "alt": 4,
         "total": 17,
         "slots": [
           {
@@ -34228,11 +34213,11 @@
                 "source": "Dawn Gloves and Belt Set Vendor: 50g"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 16692,
-              "name": "Devout Gloves",
-              "quality": "RARE"
+              "id": 280913,
+              "name": "Handguards of Conviction",
+              "quality": "EPIC"
             }
           },
           {
@@ -34256,8 +34241,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16696,
-              "name": "Devout Belt",
+              "id": 13956,
+              "name": "Clutch of Andros",
               "quality": "RARE"
             }
           },
@@ -34280,10 +34265,10 @@
                 "source": "T0.5 Questline (50g)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18386,
-              "name": "Padre's Trousers",
+              "id": 11929,
+              "name": "Haunting Specter Leggings",
               "quality": "RARE"
             }
           },
@@ -34384,10 +34369,10 @@
                 "source": "Golem Lord Argelmach (Blackrock Depths)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 272439,
-              "name": "Serenity Field",
+              "id": 13968,
+              "name": "Eye of the Beast",
               "quality": "RARE"
             }
           },
@@ -34412,8 +34397,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19990,
-              "name": "Blessed Prayer Beads",
+              "id": 22268,
+              "name": "Draconic Infused Emblem",
               "quality": "RARE"
             }
           },
@@ -34436,10 +34421,10 @@
                 "source": "Balnazzar (Stratholme)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18491,
-              "name": "Lorespinner",
+              "id": 18372,
+              "name": "Blade of the New Moon",
               "quality": "RARE"
             }
           },
@@ -34462,10 +34447,10 @@
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
               }
             ],
-            "status": "bis",
+            "status": "missing",
             "current": {
-              "id": 15805,
-              "name": "Penelope's Rose",
+              "id": 18316,
+              "name": "Obsidian Bauble",
               "quality": "RARE"
             }
           },
@@ -34488,10 +34473,10 @@
                 "source": "Secret Safe (Blackrock Depths)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 22254,
-              "name": "Wand of Eternal Light",
+              "id": 20082,
+              "name": "Woestave",
               "quality": "RARE"
             }
           }
@@ -34908,7 +34893,8 @@
                 "bis": true,
                 "source": "Corrupted Gloves of the Sentinel: Ravus (The Barrow Deeps)",
                 "icon": "inv_glove_cloth_raidpriesthyjalc60_d_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278508,
@@ -35100,8 +35086,7 @@
                 "bis": false,
                 "source": "Illyanna Ravenoak (Dire Maul)",
                 "icon": "inv_pants_06",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14137,
@@ -35309,8 +35294,7 @@
                 "bis": false,
                 "source": "Pix Xizzix (Stranglethorn Vale): 125 currency",
                 "icon": "inv_misc_enggizmos_36",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11819,
@@ -35370,8 +35354,7 @@
                 "bis": false,
                 "source": "Lethtendris's Web (Dire Maul)",
                 "icon": "inv_weapon_shortblade_21",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 276404,
@@ -35440,8 +35423,7 @@
                 "bis": true,
                 "source": "Kirtonos the Herald (Scholomance)",
                 "icon": "inv_misc_flower_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278405,
@@ -35510,8 +35492,7 @@
                 "bis": false,
                 "source": "Secret Safe (Blackrock Depths)",
                 "icon": "inv_wand_02",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18761,
@@ -35544,11 +35525,12 @@
           }
         ],
         "setByHand": true,
+        "offTalents": true,
         "offSpec": {
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 3,
+          "alt": 7,
           "total": 17
         }
       }
@@ -47454,6 +47436,17 @@
   },
   "log": [
     {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 280913,
+      "item": "Handguards of Conviction",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Vestments of Conviction",
+      "bis": true,
+      "at": "2026-12-23T16:08:32.000Z"
+    },
+    {
       "name": "Turb Low",
       "classId": 7,
       "id": 2245,
@@ -52892,7 +52885,7 @@
         0
       ],
       "Dunka Dunka": [
-        10,
+        6,
         2
       ],
       "Ketchup Tom": [
