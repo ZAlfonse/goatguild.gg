@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:17:26.958Z",
+  "updatedAt": "2026-12-23T06:17:23.285Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-22T20:42:03.000Z",
+      "lastLogin": "2026-12-23T06:16:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-23T03:14:33.000Z",
+      "lastLogin": "2026-12-23T06:08:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -348,7 +348,7 @@
       "level": 43,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-22T07:09:48.000Z",
+      "lastLogin": "2026-12-23T05:21:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-18T15:17:27.645Z"
@@ -673,6 +673,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-23T06:16:45.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 278964,
+        "name": "Darlissa's Embrace",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 13,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-23T05:00:03.000Z",
@@ -3294,16 +3309,6 @@
       "name": "Mully Midrange",
       "classId": 3,
       "achievement": "Conqueror of the Lair"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-15T21:17:22.108Z",
-      "approx": true,
-      "after": "2026-12-15T20:17:19.059Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 22,
-      "to": 23
     }
   ],
   "explored": [

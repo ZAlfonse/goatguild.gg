@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:17:26.958Z",
+  "updatedAt": "2026-12-23T06:17:23.285Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T05:17:26.958Z",
@@ -25762,7 +25762,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-22T21:17:27.280Z",
+      "checkedAt": "2026-12-23T06:17:23.285Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -25788,7 +25788,8 @@
           "id": 22267,
           "name": "Spellweaver's Turban",
           "quality": "RARE",
-          "inv": "HEAD"
+          "inv": "HEAD",
+          "enchant": "Healing and Spell Damage +8"
         },
         {
           "slot": "NECK",
@@ -25814,9 +25815,9 @@
         },
         {
           "slot": "CHEST",
-          "id": 280057,
-          "name": "Robes of Dark Summons",
-          "quality": "RARE",
+          "id": 278964,
+          "name": "Darlissa's Embrace",
+          "quality": "EPIC",
           "inv": "ROBE",
           "enchant": "Spell Power +6 and Armor +40"
         },
@@ -25852,12 +25853,10 @@
         },
         {
           "slot": "HANDS",
-          "id": 16672,
-          "name": "Gauntlets of Elements",
-          "quality": "RARE",
-          "inv": "HAND",
-          "setId": 187,
-          "enchant": "Skinning +10"
+          "id": 278552,
+          "name": "Grips of Influence",
+          "quality": "EPIC",
+          "inv": "HAND"
         },
         {
           "slot": "FINGER_1",
@@ -25921,7 +25920,7 @@
         {
           "id": 187,
           "name": "The Elements",
-          "equipped": 2,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
@@ -25947,7 +25946,7 @@
             {
               "id": 16672,
               "name": "Gauntlets of Elements",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16668,
@@ -25995,7 +25994,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-18",
         "have": 2,
-        "alt": 10,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -26123,9 +26122,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280057,
-              "name": "Robes of Dark Summons",
-              "quality": "RARE"
+              "id": 278964,
+              "name": "Darlissa's Embrace",
+              "quality": "EPIC"
             }
           },
           {
@@ -26173,11 +26172,11 @@
                 "source": "Onyxia Onyxia's Lair"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16672,
-              "name": "Gauntlets of Elements",
-              "quality": "RARE"
+              "id": 278552,
+              "name": "Grips of Influence",
+              "quality": "EPIC"
             }
           },
           {
@@ -26895,7 +26894,8 @@
                 "bis": false,
                 "source": null,
                 "icon": "inv_chest_cloth_17",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280057,
@@ -26904,8 +26904,7 @@
                 "bis": false,
                 "source": "Impaan the Imprisoner Blackmaw Hold",
                 "icon": "inv_chest_cloth_25",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 15066,
@@ -27088,7 +27087,8 @@
                 "bis": false,
                 "source": "Onyxia Onyxia's Lair",
                 "icon": "inv_glove_leather_skybornec60_b_02",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278510,
@@ -32301,7 +32301,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-23T03:17:26.089Z",
+      "checkedAt": "2026-12-23T06:17:23.285Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -32439,8 +32439,7 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -32448,13 +32447,6 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
-        },
-        {
-          "slot": "TABARD",
-          "id": 5976,
-          "name": "Guild Tabard",
-          "quality": "COMMON",
-          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -46821,6 +46813,11 @@
       "icon": "inv_cape_mail_raidhunterhyjalc60_d_01",
       "quality": "EPIC"
     },
+    "278964": {
+      "ilvl": 70,
+      "icon": "inv_chest_cloth_17",
+      "quality": "EPIC"
+    },
     "278971": {
       "ilvl": 70,
       "icon": "inv_gauntlets_20",
@@ -47423,6 +47420,16 @@
     }
   },
   "log": [
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 278964,
+      "item": "Darlissa's Embrace",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "listed": true,
+      "at": "2026-12-23T06:16:45.000Z"
+    },
     {
       "name": "Za Kk",
       "classId": 8,
@@ -52817,7 +52824,7 @@
         1
       ],
       "Bloolust Jadebreaker": [
-        12,
+        13,
         2
       ],
       "Krazykiller Forever": [
