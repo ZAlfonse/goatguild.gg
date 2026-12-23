@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:17:23.285Z",
+  "updatedAt": "2026-12-23T07:17:22.526Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T05:17:26.958Z",
@@ -33685,7 +33685,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-23T00:17:27.508Z",
+      "checkedAt": "2026-12-23T07:17:22.526Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -33715,9 +33715,9 @@
         },
         {
           "slot": "NECK",
-          "id": 13960,
-          "name": "Heart of the Fiend",
-          "quality": "RARE",
+          "id": 1443,
+          "name": "Jeweled Amulet of Cainwyn",
+          "quality": "EPIC",
           "inv": "NECK"
         },
         {
@@ -34046,8 +34046,8 @@
         "title": "Holy Priest",
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
-        "have": 1,
-        "alt": 9,
+        "have": 2,
+        "alt": 8,
         "total": 17,
         "slots": [
           {
@@ -34095,11 +34095,11 @@
                 "source": "Ramstein the Gorger (Stratholme)"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 13960,
-              "name": "Heart of the Fiend",
-              "quality": "RARE"
+              "id": 1443,
+              "name": "Jeweled Amulet of Cainwyn",
+              "quality": "EPIC"
             }
           },
           {
@@ -34592,7 +34592,8 @@
                 "bis": true,
                 "source": "World Drop",
                 "icon": "inv_jewelry_amulet_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278913,
@@ -34637,8 +34638,7 @@
                 "bis": false,
                 "source": "Kirtonos the Herald (Scholomance)",
                 "icon": "inv_misc_orb_03",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -47421,6 +47421,16 @@
   },
   "log": [
     {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 1443,
+      "item": "Jeweled Amulet of Cainwyn",
+      "quality": "EPIC",
+      "slot": "NECK",
+      "bis": true,
+      "at": "2026-12-23T06:28:31.000Z"
+    },
+    {
       "name": "Bloolust Jadebreaker",
       "classId": 7,
       "id": 278964,
@@ -52841,7 +52851,7 @@
       ],
       "Dunka Dunka": [
         10,
-        1
+        2
       ],
       "Ketchup Tom": [
         0,

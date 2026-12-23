@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:17:23.285Z",
+  "updatedAt": "2026-12-23T07:17:22.526Z",
   "maxLevel": 60,
   "members": [
     {
@@ -444,7 +444,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-22T23:30:21.000Z",
+      "lastLogin": "2026-12-23T06:28:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -673,6 +673,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-23T06:28:31.000Z",
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "item": {
+        "id": 1443,
+        "name": "Jeweled Amulet of Cainwyn",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-23T06:16:45.000Z",
@@ -3302,13 +3318,6 @@
         "name": "Quel'Serrar",
         "quality": "EPIC"
       }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-15T21:52:00.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "achievement": "Conqueror of the Lair"
     }
   ],
   "explored": [
