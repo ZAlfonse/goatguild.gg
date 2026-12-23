@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T21:17:26.500Z",
+  "updatedAt": "2026-12-23T22:17:27.867Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-23T05:17:26.958Z",
+      "checkedAt": "2026-12-23T22:17:27.867Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -129,9 +129,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 13209,
+          "name": "Seal of the Dawn",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -608,9 +608,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "RARE"
             }
           },
           {
@@ -1449,8 +1449,7 @@
                 "bis": false,
                 "source": "Saving Sharpbeak / Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_coin_09",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 10455,
@@ -1504,7 +1503,8 @@
                 "bis": false,
                 "source": "The Active Agent",
                 "icon": "inv_misc_armorkit_18",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -15280,7 +15280,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-23T20:17:27.634Z",
+      "checkedAt": "2026-12-23T22:17:27.867Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -15391,16 +15391,16 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 20534,
-          "name": "Abyss Shard",
-          "quality": "RARE",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 19812,
+          "name": "Rune of the Dawn",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -15574,7 +15574,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-17",
         "have": 1,
-        "alt": 8,
+        "alt": 7,
         "total": 16,
         "slots": [
           {
@@ -15908,11 +15908,11 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 20534,
-              "name": "Abyss Shard",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -15936,9 +15936,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 19812,
+              "name": "Rune of the Dawn",
+              "quality": "RARE"
             }
           },
           {
@@ -18280,8 +18280,7 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_misc_gem_02",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 249469,
@@ -22955,39 +22954,39 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-23T17:17:27.015Z",
+      "checkedAt": "2026-12-23T22:17:27.867Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 3,
-            "Enhancement": 37,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         },
         {
           "active": false,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Elemental Combat": 3,
+            "Enhancement": 37,
+            "Restoration": 11
           }
         }
       ],
       "items": [
         {
           "slot": "HEAD",
-          "id": 2245,
-          "name": "Helm of Narv",
+          "id": 252605,
+          "name": "Black Dragonscale Helm",
           "quality": "EPIC",
           "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 13177,
-          "name": "Talisman of Evasion",
+          "id": 11933,
+          "name": "Imperial Jewel",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -23007,8 +23006,8 @@
         },
         {
           "slot": "CHEST",
-          "id": 11820,
-          "name": "Royal Decorated Armor",
+          "id": 11926,
+          "name": "Deathdealer Breastplate",
           "quality": "RARE",
           "inv": "CHEST"
         },
@@ -23052,30 +23051,30 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 18302,
+          "name": "Band of Vigor",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 12544,
-          "name": "Thrall's Resolve",
+          "id": 11118,
+          "name": "Archaedic Stone of Power",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
-          "id": 276743,
-          "name": "Fingerbreaker Stamp",
-          "quality": "RARE",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 17906,
-          "name": "Frostwolf Insignia Rank 3",
-          "quality": "UNCOMMON",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -23087,18 +23086,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 12621,
-          "name": "Demonfork",
+          "id": 13285,
+          "name": "The Blackrock Slicer",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "enchant": "Rockbiter 7"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 13529,
-          "name": "Husk of Nerub'enkan",
-          "quality": "RARE",
-          "inv": "SHIELD"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -23186,7 +23177,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 2,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -23208,10 +23199,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 2245,
-              "name": "Helm of Narv",
+              "id": 252605,
+              "name": "Black Dragonscale Helm",
               "quality": "EPIC"
             }
           },
@@ -23236,8 +23227,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13177,
-              "name": "Talisman of Evasion",
+              "id": 11933,
+              "name": "Imperial Jewel",
               "quality": "RARE"
             }
           },
@@ -23314,8 +23305,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11820,
-              "name": "Royal Decorated Armor",
+              "id": 11926,
+              "name": "Deathdealer Breastplate",
               "quality": "RARE"
             }
           },
@@ -23470,8 +23461,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 18302,
+              "name": "Band of Vigor",
               "quality": "RARE"
             }
           },
@@ -23496,8 +23487,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12544,
-              "name": "Thrall's Resolve",
+              "id": 11118,
+              "name": "Archaedic Stone of Power",
               "quality": "RARE"
             }
           },
@@ -23520,18 +23511,18 @@
                 "source": "Sold by Pix Xizzix"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 276743,
-              "name": "Fingerbreaker Stamp",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
           {
             "label": "Trinket",
-            "id": 13965,
-            "name": "Blackhand's Breadth",
-            "source": "General Drakkisath's Demise/For The Horde!",
+            "id": 19289,
+            "name": "Darkmoon Card: Maelstrom",
+            "source": "Darkmoon Elementals Deck",
             "alternatives": [
               {
                 "name": "Blackhand's Breadth",
@@ -23548,8 +23539,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17906,
-              "name": "Frostwolf Insignia Rank 3",
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
@@ -23574,8 +23565,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12621,
-              "name": "Demonfork",
+              "id": 13285,
+              "name": "The Blackrock Slicer",
               "quality": "RARE"
             }
           },
@@ -23627,7 +23618,8 @@
                 "bis": false,
                 "source": "Crafted by Leatherworking",
                 "icon": "inv_helmet_09",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280957,
@@ -24112,7 +24104,8 @@
                 "bis": false,
                 "source": "General Drakkisath's Demise/For The Horde!",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19289,
@@ -24241,7 +24234,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-23T19:17:37.839Z",
+      "checkedAt": "2026-12-23T22:17:27.867Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -28027,7 +28020,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-23T05:17:26.958Z",
+      "checkedAt": "2026-12-23T22:17:27.867Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -52945,7 +52938,7 @@
         1
       ],
       "Fillibuster Picklelord": [
-        9,
+        8,
         1
       ],
       "Ten Zion": [
@@ -52957,7 +52950,7 @@
         2
       ],
       "Turb Low": [
-        3,
+        5,
         1
       ],
       "Alder Stormhide": [
