@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:17:27.417Z",
+  "updatedAt": "2026-12-23T14:17:44.085Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T05:17:26.958Z",
@@ -22950,38 +22950,39 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-23T12:17:26.663Z",
+      "checkedAt": "2026-12-23T14:17:44.085Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Elemental Combat": 3,
+            "Enhancement": 37,
+            "Restoration": 11
           }
         },
         {
           "active": false,
           "trees": {
-            "Enhancement": 40,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         }
       ],
       "items": [
         {
           "slot": "HEAD",
-          "id": 252605,
-          "name": "Black Dragonscale Helm",
+          "id": 2245,
+          "name": "Helm of Narv",
           "quality": "EPIC",
           "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 11933,
-          "name": "Imperial Jewel",
+          "id": 13177,
+          "name": "Talisman of Evasion",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -23001,8 +23002,8 @@
         },
         {
           "slot": "CHEST",
-          "id": 11926,
-          "name": "Deathdealer Breastplate",
+          "id": 11820,
+          "name": "Royal Decorated Armor",
           "quality": "RARE",
           "inv": "CHEST"
         },
@@ -23046,29 +23047,29 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 18302,
-          "name": "Band of Vigor",
+          "id": 11669,
+          "name": "Naglering",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 11118,
-          "name": "Archaedic Stone of Power",
+          "id": 12544,
+          "name": "Thrall's Resolve",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "TRINKET_1",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 276743,
+          "name": "Fingerbreaker Stamp",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 18370,
+          "name": "Vigilance Charm",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -23081,10 +23082,18 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13285,
-          "name": "The Blackrock Slicer",
+          "id": 12621,
+          "name": "Demonfork",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Rockbiter 7"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 13529,
+          "name": "Husk of Nerub'enkan",
+          "quality": "RARE",
+          "inv": "SHIELD"
         },
         {
           "slot": "RANGED",
@@ -23172,7 +23181,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 4,
+        "alt": 2,
         "total": 16,
         "slots": [
           {
@@ -23194,10 +23203,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 252605,
-              "name": "Black Dragonscale Helm",
+              "id": 2245,
+              "name": "Helm of Narv",
               "quality": "EPIC"
             }
           },
@@ -23222,8 +23231,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11933,
-              "name": "Imperial Jewel",
+              "id": 13177,
+              "name": "Talisman of Evasion",
               "quality": "RARE"
             }
           },
@@ -23300,8 +23309,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11926,
-              "name": "Deathdealer Breastplate",
+              "id": 11820,
+              "name": "Royal Decorated Armor",
               "quality": "RARE"
             }
           },
@@ -23456,8 +23465,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 18302,
-              "name": "Band of Vigor",
+              "id": 11669,
+              "name": "Naglering",
               "quality": "RARE"
             }
           },
@@ -23482,8 +23491,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11118,
-              "name": "Archaedic Stone of Power",
+              "id": 12544,
+              "name": "Thrall's Resolve",
               "quality": "RARE"
             }
           },
@@ -23506,18 +23515,18 @@
                 "source": "Sold by Pix Xizzix"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 276743,
+              "name": "Fingerbreaker Stamp",
               "quality": "RARE"
             }
           },
           {
             "label": "Trinket",
-            "id": 19289,
-            "name": "Darkmoon Card: Maelstrom",
-            "source": "Darkmoon Elementals Deck",
+            "id": 13965,
+            "name": "Blackhand's Breadth",
+            "source": "General Drakkisath's Demise/For The Horde!",
             "alternatives": [
               {
                 "name": "Blackhand's Breadth",
@@ -23534,9 +23543,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 18370,
+              "name": "Vigilance Charm",
+              "quality": "RARE"
             }
           },
           {
@@ -23560,8 +23569,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13285,
-              "name": "The Blackrock Slicer",
+              "id": 12621,
+              "name": "Demonfork",
               "quality": "RARE"
             }
           },
@@ -23613,8 +23622,7 @@
                 "bis": false,
                 "source": "Crafted by Leatherworking",
                 "icon": "inv_helmet_09",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 280957,
@@ -24099,8 +24107,7 @@
                 "bis": false,
                 "source": "General Drakkisath's Demise/For The Horde!",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 19289,
@@ -43074,6 +43081,11 @@
       "icon": "inv_sword_12",
       "quality": "EPIC"
     },
+    "2245": {
+      "ilvl": 59,
+      "icon": "inv_helmet_05",
+      "quality": "EPIC"
+    },
     "2516": {
       "ilvl": 5,
       "icon": "inv_ammo_bullet_02",
@@ -43534,6 +43546,11 @@
       "icon": "inv_jewelry_talisman_06",
       "quality": "RARE"
     },
+    "11820": {
+      "ilvl": 58,
+      "icon": "inv_chest_plate04",
+      "quality": "RARE"
+    },
     "11822": {
       "ilvl": 59,
       "icon": "inv_boots_05",
@@ -43874,6 +43891,11 @@
       "icon": "inv_pants_13",
       "quality": "RARE"
     },
+    "13177": {
+      "ilvl": 60,
+      "icon": "inv_jewelry_amulet_04",
+      "quality": "RARE"
+    },
     "13178": {
       "ilvl": 60,
       "icon": "inv_jewelry_ring_22",
@@ -44032,6 +44054,11 @@
     "13527": {
       "ilvl": 62,
       "icon": "inv_boots_plate_09",
+      "quality": "RARE"
+    },
+    "13529": {
+      "ilvl": 61,
+      "icon": "inv_shield_02",
       "quality": "RARE"
     },
     "13539": {
@@ -44707,6 +44734,11 @@
     "18368": {
       "ilvl": 60,
       "icon": "inv_gauntlets_01",
+      "quality": "RARE"
+    },
+    "18370": {
+      "ilvl": 62,
+      "icon": "inv_misc_stonetablet_04",
       "quality": "RARE"
     },
     "18372": {
@@ -47416,6 +47448,15 @@
     }
   },
   "log": [
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 2245,
+      "item": "Helm of Narv",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "at": "2026-12-23T13:54:39.000Z"
+    },
     {
       "name": "Dunka Dunka",
       "classId": 5,
@@ -52822,7 +52863,7 @@
         2
       ],
       "Turb Low": [
-        5,
+        3,
         1
       ],
       "Alder Stormhide": [

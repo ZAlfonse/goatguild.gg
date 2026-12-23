@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:17:27.417Z",
+  "updatedAt": "2026-12-23T14:17:44.085Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-23T11:48:48.000Z",
+      "lastLogin": "2026-12-23T13:54:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -673,6 +673,17 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-23T13:54:39.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 2245,
+        "name": "Helm of Narv",
+        "quality": "EPIC"
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-23T11:23:00.000Z",
@@ -3304,16 +3315,6 @@
       "classId": 11,
       "from": 53,
       "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T01:17:20.704Z",
-      "approx": true,
-      "after": "2026-12-16T00:17:26.065Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 46,
-      "to": 47
     }
   ],
   "explored": [
