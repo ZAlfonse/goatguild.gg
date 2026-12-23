@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:00:28.168Z",
+  "updatedAt": "2026-12-23T23:17:28.055Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T22:17:27.867Z",
@@ -39611,7 +39611,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-23T05:17:26.958Z",
+      "checkedAt": "2026-12-23T23:17:28.055Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -39731,11 +39731,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 20536,
-          "name": "Soul Harvester",
-          "quality": "RARE",
+          "id": 278671,
+          "name": "Parallax",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power, Lesser Wizard Oil, Spellstone 3"
+          "enchant": "+65 Spell Power, Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -40211,9 +40211,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 20536,
-              "name": "Soul Harvester",
-              "quality": "RARE"
+              "id": 278671,
+              "name": "Parallax",
+              "quality": "EPIC"
             }
           },
           {
@@ -42659,7 +42659,8 @@
                 "bis": false,
                 "source": "Raid drop Raid and boss not confirmed yet",
                 "icon": "inv_staff_04",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 272603,
@@ -42708,8 +42709,7 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_sword_48",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 22335,
@@ -46840,6 +46840,11 @@
       "icon": "inv_axe_2h_raidbarrowc60_d_01",
       "quality": "EPIC"
     },
+    "278671": {
+      "ilvl": 70,
+      "icon": "inv_staff_04",
+      "quality": "EPIC"
+    },
     "278913": {
       "ilvl": 72,
       "icon": "inv_misc_organ_01",
@@ -47517,6 +47522,16 @@
     }
   },
   "log": [
+    {
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "id": 278671,
+      "item": "Parallax",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-23T23:00:28.000Z"
+    },
     {
       "name": "Krazykiller Forever",
       "classId": 1,

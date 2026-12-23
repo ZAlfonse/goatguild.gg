@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:00:28.168Z",
+  "updatedAt": "2026-12-23T23:17:28.055Z",
   "maxLevel": 60,
   "members": [
     {
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-23T04:48:04.000Z",
+      "lastLogin": "2026-12-23T23:00:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -675,6 +675,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-23T23:00:28.000Z",
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "item": {
+        "id": 278671,
+        "name": "Parallax",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-23T22:33:41.000Z",
@@ -3277,21 +3292,6 @@
       "item": {
         "id": 287034,
         "name": "Grove Subjugator's Blade",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T06:08:26.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 22253,
-        "name": "Tome of the Lost",
         "quality": "RARE"
       },
       "bis": {
