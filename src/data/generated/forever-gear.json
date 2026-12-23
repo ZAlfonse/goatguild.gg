@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-23T04:17:28.734Z",
+  "updatedAt": "2026-12-23T05:17:26.958Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-23T03:17:26.089Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -76,7 +76,8 @@
           "id": 278958,
           "name": "Greatbear Legguards",
           "quality": "EPIC",
-          "inv": "LEGS"
+          "inv": "LEGS",
+          "enchant": "Defense +4 and Stamina +10"
         },
         {
           "slot": "FEET",
@@ -1632,7 +1633,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-22T17:17:25.660Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1660,7 +1661,7 @@
           "quality": "EPIC",
           "inv": "HEAD",
           "setId": 1669,
-          "enchant": "Attack Speed +1%"
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -1701,7 +1702,7 @@
           "quality": "RARE",
           "inv": "LEGS",
           "setId": 143,
-          "enchant": "Attack Speed +1%"
+          "enchant": "Haste +1%"
         },
         {
           "slot": "FEET",
@@ -3448,7 +3449,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-22T20:17:28.817Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3597,11 +3598,11 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 1168,
-          "name": "Skullflame Shield",
-          "quality": "EPIC",
+          "id": 12602,
+          "name": "Draconian Deflector",
+          "quality": "RARE",
           "inv": "SHIELD",
-          "enchant": "Thorium Spike (20-30)"
+          "enchant": "Stamina +9"
         },
         {
           "slot": "RANGED",
@@ -3703,7 +3704,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 3,
-        "alt": 13,
+        "alt": 14,
         "total": 17,
         "slots": [
           {
@@ -4115,11 +4116,11 @@
                 "source": "Amethrax - The Barrow Deeps"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 1168,
-              "name": "Skullflame Shield",
-              "quality": "EPIC"
+              "id": 12602,
+              "name": "Draconian Deflector",
+              "quality": "RARE"
             }
           },
           {
@@ -5793,7 +5794,8 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               }
             ]
           },
@@ -5923,7 +5925,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-23T02:17:27.126Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -5960,9 +5962,9 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 260169,
-          "name": "Amice of Sorrow",
-          "quality": "UNCOMMON",
+          "id": 18681,
+          "name": "Burial Shawl",
+          "quality": "RARE",
           "inv": "SHOULDER"
         },
         {
@@ -6050,8 +6052,8 @@
         },
         {
           "slot": "BACK",
-          "id": 19121,
-          "name": "Deep Woodlands Cloak",
+          "id": 272411,
+          "name": "Arcanoweave Cloak",
           "quality": "RARE",
           "inv": "CLOAK"
         },
@@ -6061,7 +6063,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power"
+          "enchant": "+65 Spell Power, Flame"
         },
         {
           "slot": "RANGED",
@@ -6219,7 +6221,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 12,
+        "alt": 14,
         "total": 16,
         "slots": [
           {
@@ -6293,11 +6295,11 @@
                 "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 260169,
-              "name": "Amice of Sorrow",
-              "quality": "UNCOMMON"
+              "id": 18681,
+              "name": "Burial Shawl",
+              "quality": "RARE"
             }
           },
           {
@@ -6319,10 +6321,10 @@
                 "source": "Houndmaster Grebmar - Blackrock Depths"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19121,
-              "name": "Deep Woodlands Cloak",
+              "id": 272411,
+              "name": "Arcanoweave Cloak",
               "quality": "RARE"
             }
           },
@@ -6863,7 +6865,8 @@
                 "bis": false,
                 "source": "All Lower Scholomance Bosses",
                 "icon": "inv_shoulder_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13374,
@@ -6968,7 +6971,8 @@
                 "bis": false,
                 "source": "75 Tarnished Undermine Real",
                 "icon": "inv_misc_cape_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11623,
@@ -8083,13 +8087,13 @@
           "list": "mage/frost",
           "title": "Frost Mage",
           "have": 1,
-          "alt": 9,
+          "alt": 11,
           "total": 16
         }
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-23T03:17:26.089Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -8227,7 +8231,7 @@
           "name": "Felstriker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Crusader, Instant Poison VI (171 |4Charge:Charges;)"
+          "enchant": "Crusader, Instant Poison VI (201 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -8235,7 +8239,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader, Deadly Poison IV (161 |4Charge:Charges;)"
+          "enchant": "Crusader, Deadly Poison IV (173 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -8283,7 +8287,7 @@
           "bonuses": [
             {
               "count": 2,
-              "text": "10% chance of dealing 15 to 25 Nature damage on a successful melee attack."
+              "text": "10% chance of dealing 3 to 7 Nature damage on a successful melee attack."
             },
             {
               "count": 3,
@@ -13113,7 +13117,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-23T01:17:25.220Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -18820,7 +18824,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-22T22:17:24.729Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18881,11 +18885,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 16723,
-          "name": "Lightforge Belt",
+          "id": 226971,
+          "name": "Soulforge Belt",
           "quality": "RARE",
           "inv": "WAIST",
-          "setId": 188
+          "setId": 1673
         },
         {
           "slot": "LEGS",
@@ -18912,12 +18916,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 16724,
-          "name": "Lightforge Gauntlets",
-          "quality": "RARE",
+          "id": 226975,
+          "name": "Soulforge Gauntlets",
+          "quality": "EPIC",
           "inv": "HAND",
-          "setId": 188,
-          "enchant": "Holy Damage +20"
+          "setId": 1673
         },
         {
           "slot": "FINGER_1",
@@ -18964,8 +18967,8 @@
         },
         {
           "slot": "RANGED",
-          "id": 23201,
-          "name": "Libram of Divinity",
+          "id": 23203,
+          "name": "Libram of Fervor",
           "quality": "RARE",
           "inv": "RELIC"
         },
@@ -18981,7 +18984,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 1,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -18995,9 +18998,9 @@
               "equipped": false
             },
             {
-              "id": 226998,
-              "name": "Soulforge Gloves",
-              "equipped": false
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "equipped": true
             },
             {
               "id": 226997,
@@ -19015,9 +19018,9 @@
               "equipped": false
             },
             {
-              "id": 226994,
-              "name": "Soulforge Waist",
-              "equipped": false
+              "id": 226971,
+              "name": "Soulforge Belt",
+              "equipped": true
             },
             {
               "id": 226970,
@@ -19051,13 +19054,13 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 3,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
               "id": 16723,
               "name": "Lightforge Belt",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16725,
@@ -19077,7 +19080,7 @@
             {
               "id": 16724,
               "name": "Lightforge Gauntlets",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16728,
@@ -19125,7 +19128,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 10,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -19303,11 +19306,11 @@
                 "source": "Unfinished Gordok Business"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16724,
-              "name": "Lightforge Gauntlets",
-              "quality": "RARE"
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -19331,8 +19334,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 16723,
-              "name": "Lightforge Belt",
+              "id": 226971,
+              "name": "Soulforge Belt",
               "quality": "RARE"
             }
           },
@@ -19533,10 +19536,10 @@
                 "source": "Enchanting - BoE"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 23201,
-              "name": "Libram of Divinity",
+              "id": 23203,
+              "name": "Libram of Fervor",
               "quality": "RARE"
             }
           }
@@ -20260,7 +20263,8 @@
                 "bis": false,
                 "source": "Just Compensation Just Compensation",
                 "icon": "inv_gauntlets_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280028,
@@ -20356,7 +20360,8 @@
                 "bis": false,
                 "source": "Just Compensation Just Compensation",
                 "icon": "inv_belt_11",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18405,
@@ -20441,8 +20446,7 @@
                 "bis": false,
                 "source": "Trash Drop (Stratholme)",
                 "icon": "inv_belt_11",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13142,
@@ -21115,7 +21119,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_relics_libramoftruth",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 279248,
@@ -21132,14 +21137,14 @@
         "offSpec": {
           "list": "paladin/protection",
           "title": "Protection Paladin",
-          "have": 1,
-          "alt": 2,
+          "have": 2,
+          "alt": 4,
           "total": 16
         }
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-23T01:17:25.220Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -21187,7 +21192,7 @@
           "name": "Robe of the Archmage",
           "quality": "EPIC",
           "inv": "ROBE",
-          "enchant": "Minor Absorption"
+          "enchant": "Intellect +6"
         },
         {
           "slot": "WAIST",
@@ -21198,9 +21203,9 @@
         },
         {
           "slot": "LEGS",
-          "id": 279826,
-          "name": "Marshdweller's Pants",
-          "quality": "UNCOMMON",
+          "id": 278934,
+          "name": "Dreadspun Legwraps",
+          "quality": "EPIC",
           "inv": "LEGS"
         },
         {
@@ -21208,16 +21213,15 @@
           "id": 18307,
           "name": "Riptide Shoes",
           "quality": "RARE",
-          "inv": "FEET"
+          "inv": "FEET",
+          "enchant": "Stamina +5"
         },
         {
           "slot": "WRIST",
-          "id": 16683,
-          "name": "Magister's Bindings",
-          "quality": "RARE",
-          "inv": "WRIST",
-          "setId": 181,
-          "enchant": "Strength +5"
+          "id": 278928,
+          "name": "Manaflow Bracers",
+          "quality": "EPIC",
+          "inv": "WRIST"
         },
         {
           "slot": "HANDS",
@@ -21260,14 +21264,15 @@
           "name": "Frostweaver Cape",
           "quality": "RARE",
           "inv": "CLOAK",
-          "enchant": "Armor +60"
+          "enchant": "+3 All Resistances"
         },
         {
           "slot": "MAIN_HAND",
           "id": 944,
           "name": "Elemental Mage Staff",
           "quality": "EPIC",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Frost Spell Damage +15, Wizard Oil"
         },
         {
           "slot": "RANGED",
@@ -21288,7 +21293,7 @@
         {
           "id": 181,
           "name": "Magister's Regalia",
-          "equipped": 2,
+          "equipped": 1,
           "total": 8,
           "pieces": [
             {
@@ -21299,7 +21304,7 @@
             {
               "id": 16683,
               "name": "Magister's Bindings",
-              "equipped": true
+              "equipped": false
             },
             {
               "id": 16686,
@@ -21362,7 +21367,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-15",
         "have": 2,
-        "alt": 9,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -21514,11 +21519,11 @@
                 "source": "The Love Potion - Blackrock Depths"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 16683,
-              "name": "Magister's Bindings",
-              "quality": "RARE"
+              "id": 278928,
+              "name": "Manaflow Bracers",
+              "quality": "EPIC"
             }
           },
           {
@@ -21594,9 +21599,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 279826,
-              "name": "Marshdweller's Pants",
-              "quality": "UNCOMMON"
+              "id": 278934,
+              "name": "Dreadspun Legwraps",
+              "quality": "EPIC"
             }
           },
           {
@@ -22215,8 +22220,7 @@
                 "bis": false,
                 "source": "BoE in Blackrock Spire",
                 "icon": "inv_jewelry_ring_23",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -28015,7 +28019,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-23T03:17:26.089Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28059,8 +28063,8 @@
         },
         {
           "slot": "CHEST",
-          "id": 13394,
-          "name": "Skul's Cold Embrace",
+          "id": 18503,
+          "name": "Kromcrush's Chestplate",
           "quality": "RARE",
           "inv": "CHEST"
         },
@@ -28094,8 +28098,8 @@
         },
         {
           "slot": "HANDS",
-          "id": 13539,
-          "name": "Banshee's Touch",
+          "id": 18722,
+          "name": "Death Grips",
           "quality": "RARE",
           "inv": "HAND"
         },
@@ -28331,8 +28335,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13394,
-              "name": "Skul's Cold Embrace",
+              "id": 18503,
+              "name": "Kromcrush's Chestplate",
               "quality": "RARE"
             }
           },
@@ -28383,8 +28387,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13539,
-              "name": "Banshee's Touch",
+              "id": 18722,
+              "name": "Death Grips",
               "quality": "RARE"
             }
           },
@@ -39553,7 +39557,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-23T00:17:27.508Z",
+      "checkedAt": "2026-12-23T05:17:26.958Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -39677,7 +39681,7 @@
           "name": "Soul Harvester",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power"
+          "enchant": "+65 Spell Power, Lesser Wizard Oil, Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -44817,6 +44821,11 @@
       "icon": "inv_misc_cape_21",
       "quality": "RARE"
     },
+    "18503": {
+      "ilvl": 62,
+      "icon": "inv_chest_chain_14",
+      "quality": "RARE"
+    },
     "18510": {
       "ilvl": 62,
       "icon": "inv_misc_cape_01",
@@ -44855,6 +44864,11 @@
     "18720": {
       "ilvl": 63,
       "icon": "inv_shoulder_23",
+      "quality": "RARE"
+    },
+    "18722": {
+      "ilvl": 62,
+      "icon": "inv_gauntlets_13",
       "quality": "RARE"
     },
     "18723": {
@@ -46752,6 +46766,11 @@
       "icon": "inv_jewelry_ring_09",
       "quality": "EPIC"
     },
+    "278928": {
+      "ilvl": 68,
+      "icon": "inv_bracer_12",
+      "quality": "EPIC"
+    },
     "278929": {
       "ilvl": 68,
       "icon": "inv_helm_leather_skybornec60_b_01",
@@ -46760,6 +46779,11 @@
     "278930": {
       "ilvl": 65,
       "icon": "inv_boots_cloth_12",
+      "quality": "EPIC"
+    },
+    "278934": {
+      "ilvl": 68,
+      "icon": "inv_pants_13",
       "quality": "EPIC"
     },
     "278935": {
@@ -47399,6 +47423,76 @@
     }
   },
   "log": [
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 278934,
+      "item": "Dreadspun Legwraps",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "at": "2026-12-23T05:00:03.000Z"
+    },
+    {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 278928,
+      "item": "Manaflow Bracers",
+      "quality": "EPIC",
+      "slot": "WRIST",
+      "at": "2026-12-23T05:00:03.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 226971,
+      "item": "Soulforge Belt",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "Soulforge Armor",
+      "listed": true,
+      "at": "2026-12-23T04:56:44.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 226975,
+      "item": "Soulforge Gauntlets",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Soulforge Armor",
+      "listed": true,
+      "at": "2026-12-23T04:56:44.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 23203,
+      "item": "Libram of Fervor",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-23T04:56:44.000Z"
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 18681,
+      "item": "Burial Shawl",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "listed": true,
+      "at": "2026-12-23T04:43:18.000Z"
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 272411,
+      "item": "Arcanoweave Cloak",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-23T04:43:18.000Z"
+    },
     {
       "name": "Alder Stormhide",
       "classId": 11,
@@ -52626,6 +52720,92 @@
       ],
       "Za Kk": [
         11,
+        2
+      ],
+      "Turb Low": [
+        5,
+        1
+      ],
+      "Alder Stormhide": [
+        4,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        12,
+        2
+      ],
+      "Krazykiller Forever": [
+        8,
+        0
+      ],
+      "Mobak Mohunt": [
+        5,
+        0
+      ],
+      "Gar Jon": [
+        5,
+        0
+      ],
+      "Dunka Dunka": [
+        10,
+        1
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        4,
+        0
+      ],
+      "Obzedatt Azz": [
+        15,
+        3
+      ]
+    },
+    "2026-12-23": {
+      "Chieph Beef": [
+        15,
+        1
+      ],
+      "Mully Midrange": [
+        9,
+        2
+      ],
+      "Clo Vis": [
+        17,
+        3
+      ],
+      "Torcula Sinus": [
+        14,
+        0
+      ],
+      "Evil Zebra": [
+        17,
+        15
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        17,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        9,
+        1
+      ],
+      "Ten Zion": [
+        13,
+        1
+      ],
+      "Za Kk": [
+        10,
         2
       ],
       "Turb Low": [
