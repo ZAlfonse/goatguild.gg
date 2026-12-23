@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:17:27.867Z",
+  "updatedAt": "2026-12-23T23:00:28.168Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T22:17:27.867Z",
@@ -1633,7 +1633,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-23T20:17:27.634Z",
+      "checkedAt": "2026-12-23T23:00:28.168Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1723,11 +1723,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 287010,
-          "name": "Outrider's Gloves",
+          "id": 15063,
+          "name": "Devilsaur Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Stamina +3 and Armor +24"
+          "setId": 143,
+          "enchant": "Agility +7"
         },
         {
           "slot": "FINGER_1",
@@ -1878,7 +1879,7 @@
         {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 2,
           "pieces": [
             {
@@ -1889,7 +1890,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -1906,7 +1907,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-18",
         "have": 2,
-        "alt": 7,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -2084,10 +2085,10 @@
                 "source": "Stormshroud Gloves (Leatherworking)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 287010,
-              "name": "Outrider's Gloves",
+              "id": 15063,
+              "name": "Devilsaur Gauntlets",
               "quality": "RARE"
             }
           },
@@ -2782,7 +2783,8 @@
                 "bis": false,
                 "source": "Devilsaur Gauntlets (Leatherworking)",
                 "icon": "inv_gauntlets_26",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13963,
@@ -3443,7 +3445,7 @@
           "list": "hunter/survival/melee-weaving",
           "title": "Survival Hunter (Melee Weaving)",
           "have": 1,
-          "alt": 7,
+          "alt": 8,
           "total": 16
         }
       }
@@ -8093,7 +8095,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-23T19:17:37.839Z",
+      "checkedAt": "2026-12-23T23:00:28.168Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -13117,7 +13119,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-23T05:17:26.958Z",
+      "checkedAt": "2026-12-23T23:00:28.168Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -24234,7 +24236,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-23T22:17:27.867Z",
+      "checkedAt": "2026-12-23T23:00:28.168Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -28020,7 +28022,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-23T22:17:27.867Z",
+      "checkedAt": "2026-12-23T23:00:28.168Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28106,8 +28108,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 272408,
+          "name": "Cutthroat's Signet",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -28208,7 +28210,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 8,
+        "alt": 9,
         "total": 17,
         "slots": [
           {
@@ -28492,8 +28494,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13373,
-              "name": "Band of Flesh",
+              "id": 272408,
+              "name": "Cutthroat's Signet",
               "quality": "RARE"
             }
           },
@@ -28516,10 +28518,10 @@
                 "source": "Exalted with The Watchers"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 13373,
+              "name": "Band of Flesh",
               "quality": "RARE"
             }
           },
@@ -29811,7 +29813,8 @@
                 "bis": false,
                 "source": "75 Tarnished Undermine Real",
                 "icon": "inv_jewelry_ring_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 17713,
@@ -47515,6 +47518,16 @@
   },
   "log": [
     {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 272408,
+      "item": "Cutthroat's Signet",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-23T22:33:41.000Z"
+    },
+    {
       "name": "Ten Zion",
       "classId": 2,
       "id": 16728,
@@ -52910,7 +52923,7 @@
         1
       ],
       "Mully Midrange": [
-        9,
+        10,
         2
       ],
       "Clo Vis": [
@@ -52962,7 +52975,7 @@
         2
       ],
       "Krazykiller Forever": [
-        8,
+        9,
         0
       ],
       "Mobak Mohunt": [

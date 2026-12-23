@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:17:27.867Z",
+  "updatedAt": "2026-12-23T23:00:28.168Z",
   "maxLevel": 60,
   "members": [
     {
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-23T21:57:01.000Z",
+      "lastLogin": "2026-12-23T22:33:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-23T21:21:56.000Z",
+      "lastLogin": "2026-12-23T22:40:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -194,7 +194,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-21T17:23:02.000Z",
+      "lastLogin": "2026-12-23T22:43:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-23T04:57:36.000Z",
+      "lastLogin": "2026-12-23T22:49:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-23T19:44:15.000Z",
+      "lastLogin": "2026-12-23T22:41:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-23T18:19:23.000Z",
+      "lastLogin": "2026-12-23T22:44:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -675,6 +675,28 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-23T22:33:41.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 272408,
+        "name": "Cutthroat's Signet",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 9,
+        "total": 17
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-23T22:19:00.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "achievement": "Experienced Spelunker"
+    },
     {
       "type": "gear",
       "at": "2026-12-23T20:49:30.000Z",
@@ -3276,26 +3298,6 @@
         "have": 10,
         "total": 17
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T05:17:18.029Z",
-      "approx": true,
-      "after": "2026-12-16T04:17:23.165Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 53,
-      "to": 54
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T05:17:18.029Z",
-      "approx": true,
-      "after": "2026-12-16T04:17:23.165Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 23,
-      "to": 24
     }
   ],
   "explored": [
