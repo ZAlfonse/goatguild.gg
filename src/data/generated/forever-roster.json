@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T19:17:37.839Z",
+  "updatedAt": "2026-12-23T20:17:27.634Z",
   "maxLevel": 60,
   "members": [
     {
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-23T04:38:55.000Z",
+      "lastLogin": "2026-12-23T19:44:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-22T04:04:05.000Z",
+      "lastLogin": "2026-12-23T19:26:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -293,7 +293,7 @@
       "level": 30,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-23T01:27:01.000Z",
+      "lastLogin": "2026-12-23T20:04:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-23T00:17:27.508Z"
@@ -645,35 +645,64 @@
     {
       "name": "Evil Axolotl",
       "slug": "evil-axolotl",
-      "level": 6,
+      "level": 9,
       "classId": 4,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-22",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-23T20:17:27.634Z"
     },
     {
       "name": "Zak Cow",
       "slug": "zak-cow",
-      "level": 3,
+      "level": 9,
       "classId": 11,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-23T16:17:28.127Z"
+      "lastLevelUp": "2026-12-23T20:17:27.634Z"
     },
     {
       "name": "John Warsøng",
       "slug": "john-warsøng",
-      "level": 9,
+      "level": 11,
       "classId": 3,
       "rank": 3,
-      "lastLogin": null,
+      "lastLogin": "2026-12-23T20:14:23.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-23T16:17:28.127Z"
+      "lastLevelUp": "2026-12-23T20:14:23.000Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-23T20:17:27.634Z",
+      "approx": true,
+      "after": "2026-12-23T19:17:37.839Z",
+      "name": "Evil Axolotl",
+      "classId": 4,
+      "from": 6,
+      "to": 9
+    },
+    {
+      "type": "level",
+      "at": "2026-12-23T20:17:27.634Z",
+      "approx": true,
+      "after": "2026-12-23T19:17:37.839Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "from": 3,
+      "to": 9
+    },
+    {
+      "type": "level",
+      "at": "2026-12-23T20:14:23.000Z",
+      "name": "John Warsøng",
+      "classId": 3,
+      "from": 9,
+      "to": 11
+    },
     {
       "type": "level",
       "at": "2026-12-23T16:17:28.127Z",
@@ -3261,45 +3290,6 @@
       "classId": 2,
       "from": 49,
       "to": 50
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T04:58:11.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "item": {
-        "id": 16705,
-        "name": "Dreadmist Wraps",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Dreadmist Raiment",
-        "equipped": 1,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T04:57:00.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 13346,
-        "name": "Robes of the Exalted",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 4,
-        "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T04:55:08.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "from": 59,
-      "to": 60
     }
   ],
   "explored": [
@@ -3844,6 +3834,11 @@
       "at": "2026-11-25T02:37:40.000Z"
     },
     {
+      "name": "John Warsøng",
+      "zone": "Moonglade",
+      "at": "2026-11-25T03:44:00.000Z"
+    },
+    {
       "name": "Bloolust Jadebreaker",
       "zone": "Moonglade",
       "at": "2026-11-25T03:44:49.000Z"
@@ -3907,6 +3902,11 @@
       "name": "Ten Zion",
       "zone": "Blasted Lands",
       "at": "2026-11-28T10:56:08.000Z"
+    },
+    {
+      "name": "John Warsøng",
+      "zone": "Un'Goro Crater",
+      "at": "2026-11-29T00:10:00.000Z"
     },
     {
       "name": "Bloolust Jadebreaker",
@@ -6269,9 +6269,9 @@
       "Gar Garblinks": 3,
       "Mully Moose": 11,
       "Mully Maelstrom": 8,
-      "Evil Axolotl": 6,
-      "Zak Cow": 3,
-      "John Warsøng": 9
+      "Evil Axolotl": 9,
+      "Zak Cow": 9,
+      "John Warsøng": 11
     }
   }
 }
