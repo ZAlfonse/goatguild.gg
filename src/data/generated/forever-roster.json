@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T03:17:26.089Z",
+  "updatedAt": "2026-12-23T04:17:28.734Z",
   "maxLevel": 60,
   "members": [
     {
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-22T22:30:28.000Z",
+      "lastLogin": "2026-12-23T03:35:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -581,13 +581,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 29,
+      "level": 30,
       "classId": 9,
       "rank": 4,
       "lastLogin": "2026-12-22T20:11:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-22T03:17:27.230Z"
+      "lastLevelUp": "2026-12-23T04:17:28.734Z"
     },
     {
       "name": "Zen Undead",
@@ -660,9 +660,137 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
       "lastLevelUp": null
+    },
+    {
+      "name": "Evil Axolotl",
+      "slug": "evil-axolotl",
+      "level": 6,
+      "classId": 4,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-22",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-23T04:17:28.734Z",
+      "approx": true,
+      "after": "2026-12-23T03:17:26.089Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 29,
+      "to": 30
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-23T04:17:28.734Z",
+      "approx": true,
+      "after": "2026-12-23T03:17:26.089Z",
+      "name": "Evil Axolotl",
+      "classId": 4,
+      "level": 6
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:35:14.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 18205,
+        "name": "Eskhandar's Collar",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Spirit of Eskhandar",
+        "equipped": 1,
+        "total": 4
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:35:14.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 226789,
+        "name": "Feralheart Girdle",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:35:14.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 15065,
+        "name": "Warbear Woolies",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:35:14.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 226788,
+        "name": "Feralheart Bands",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 3,
+        "total": 8
+      },
+      "bis": {
+        "have": 4,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:35:14.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 226793,
+        "name": "Feralheart Fists",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 3,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-23T03:35:14.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 19106,
+        "name": "Ice Barbed Spear",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-23T03:14:33.000Z",
@@ -3158,104 +3286,6 @@
         "total": 17,
         "gold": true
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-15T02:00:09.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 13965,
-        "name": "Blackhand's Breadth",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 12,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-15T02:00:09.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 272414,
-        "name": "Howler's Furs",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 12,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-15T00:17:22.974Z",
-      "approx": true,
-      "after": "2026-12-14T23:17:20.574Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 52,
-      "to": 53
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T23:27:46.000Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 21,
-      "to": 22
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T20:38:27.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 272406,
-        "name": "Channeler's Ring",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-14T20:38:27.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 272411,
-        "name": "Arcanoweave Cloak",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-14T20:24:42.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "achievement": "Explore Dustwallow Marsh"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-14T20:17:19.398Z",
-      "approx": true,
-      "after": "2026-12-14T19:17:25.533Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 21,
-      "to": 22
     }
   ],
   "explored": [
@@ -6201,14 +6231,15 @@
       "Mully Mindbend": 25,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 10,
-      "Maya Hopf": 29,
+      "Maya Hopf": 30,
       "Zen Undead": 8,
       "Gar Garblinks": 3,
       "Mully Moose": 11,
       "Mully Maelstrom": 7,
       "Zak Cow": 1,
       "John Warsøng": 7,
-      "Clo Magus": 21
+      "Clo Magus": 21,
+      "Evil Axolotl": 6
     }
   }
 }
