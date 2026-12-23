@@ -11,18 +11,32 @@ import ParallaxSky from '../components/ParallaxSky.astro';
 import ClassSprite from '../components/ClassSprite.astro';
 import ClimbTrail from '../components/ClimbTrail.astro';
 import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
-import { foreverRoster as r, nameClass, classKey, classBg, classText, timeAgo, goatHref } from '../data/foreverRoster';
+import { foreverRoster as r, nameClass, classKey, classBg, timeAgo, goatHref } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
-import { classInterest, roleInterest, factionInterest, totalResponses } from '../data/wowForever';
 
 const maxLevel = r?.maxLevel ?? 60;
 // One cairn stone per goat at the cap, in arrival order (the same cairn as the homepage hero)
 const cairn = (r?.summit ?? []).map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// Pre-launch survey (archived at the bottom of the page)
-const surveyClasses = Object.entries(classInterest).sort((a, b) => b[1] - a[1]);
-const maxSurvey = Math.max(...surveyClasses.map(([, n]) => n));
+// The roster splits at the cap: everyone, the goats at it, and the goats still climbing. The table
+// renders every row once and the filter hides the rest; each view has its own title and note.
+const climbing = r ? r.total - r.atMax : 0;
+const levelsToGo = r ? r.members.reduce((s, m) => s + Math.max(0, maxLevel - m.level), 0) : 0;
+const views = r
+  ? [
+      { id: 'all', hash: '', label: 'Everyone', short: 'All', count: r.total, title: `${r.total} characters`, note: `${r.atMax} at ${maxLevel} · avg ${r.averageLevel}`, empty: '' },
+      { id: 'cap', hash: `at-${maxLevel}`, label: `At ${maxLevel}`, count: r.atMax, title: `${r.atMax} at ${maxLevel}`, note: 'In order of arrival.', empty: `Nobody at ${maxLevel} yet. The summit is quiet.` },
+      { id: 'climb', hash: 'climbing', label: 'Climbing', count: climbing, title: `${climbing} climbing`, note: `${levelsToGo.toLocaleString('en-US')} ${levelsToGo === 1 ? 'level' : 'levels'} to go between them.`, empty: `Everyone is at ${maxLevel}. The climb is over.` },
+    ]
+  : [];
+const heroLine = !r
+  ? "Every goat in WoW: Forever, how high they've climbed, and who's leveling fastest this week."
+  : r.atMax === 0
+    ? `${r.total} goats in WoW: Forever, none at ${maxLevel} yet.`
+    : climbing === 0
+      ? `${r.total} goats in WoW: Forever, all of them at ${maxLevel}.`
+      : `${r.total} goats in WoW: Forever. ${r.atMax} at the cap, ${climbing} still climbing.`;
 
 // Where the herd is: characters per 10-level bracket, with the cap in its own column
 const brackets = r
@@ -44,8 +58,10 @@ const listLabels = (labels: string[]) =>
 const busiestLine = !busiest || busiest.count === 0
   ? ''
   : tiedTop.length === 1
-    ? `Most goats are in the ${busiest.label} range.`
-    : `${listLabels(tiedTop.map(b => b.label))} are tied at ${busiest.count} goats each.`;
+    ? busiest.cap
+      ? `More goats are at ${maxLevel} than in any other range.`
+      : `Most goats are in the ${busiest.label} range.`
+    : `${listLabels(tiedTop.map(b => (b.cap ? `level ${b.label}` : b.label)))} are tied at ${busiest.count} goats each.`;
 ---
 
 <Layout title="WoW: Forever Roster" description="Every Goat Guild character in WoW: Forever: names, classes, levels, and who's climbing fastest.">
@@ -55,7 +71,7 @@ const busiestLine = !busiest || busiest.count === 0
       <p class="eyebrow mb-4">WoW: Forever</p>
       <h1 class="font-display text-4xl md:text-6xl font-bold text-goat-gold mb-4 tracking-wide hero-title">The Forever Roster</h1>
       <p class="text-base md:text-lg text-gray-300 max-w-2xl mx-auto">
-        Every goat in WoW: Forever, how high they've climbed, and who's leveling fastest this week. Each name has its own page.
+        {heroLine} Each name has its own page.
       </p>
     </div>
   </ParallaxSky>
@@ -97,10 +113,28 @@ const busiestLine = !busiest || busiest.count === 0
       {r ? (
         <div class="grid lg:grid-cols-3 gap-8">
           <!-- Full roster -->
-          <div class="lg:col-span-2 panel overflow-hidden reveal">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 border-b-2 border-midnight-600">
-              <h2 class="font-display text-xl font-semibold text-gray-100">{r.total} characters</h2>
-              <span class="text-sm text-gray-400"><span class="tabular-nums text-goat-gold font-semibold">{r.atMax}</span> at {maxLevel} · avg {r.averageLevel}</span>
+          <div class="lg:col-span-2 panel overflow-hidden reveal scroll-mt-24" id="roster" data-roster data-view="all">
+            <div class="px-5 pt-4 border-b-2 border-midnight-600 bg-midnight-800/80">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                <h2 class="font-display text-xl font-semibold text-gray-100" data-roster-title>{views[0].title}</h2>
+                <span class="text-sm text-gray-400" data-roster-note>{views[0].note}</span>
+              </div>
+              <div role="group" aria-label="Show" class="flex gap-1 -mb-[2px]">
+                {views.map((v, i) => (
+                  <button
+                    type="button"
+                    class="roster-tab"
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    data-roster-view={v.id}
+                    data-hash={v.hash}
+                    data-title={v.title}
+                    data-note={v.note}
+                    data-empty={v.empty}
+                  >
+                    {v.short ? <><span class="sm:hidden">{v.short}</span><span class="hidden sm:inline">{v.label}</span></> : v.label}<span class={`roster-count ${v.id === 'cap' ? 'text-goat-gold' : 'text-gray-300'}`}>{v.count}</span>
+                  </button>
+                ))}
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
@@ -110,7 +144,7 @@ const busiestLine = !busiest || busiest.count === 0
                     <th class="py-2 px-2 font-normal">Character</th>
                     <th class="py-2 px-2 font-normal w-40">Level</th>
                     <th class="py-2 px-2 font-normal text-right">This week</th>
-                    <th class="py-2 px-2 font-normal text-right whitespace-nowrap">Last ding</th>
+                    <th class="py-2 px-2 font-normal text-right whitespace-nowrap" data-cap-label={`Reached ${maxLevel}`}>Last ding</th>
                     <th class="py-2 pl-2 pr-5 font-normal text-right whitespace-nowrap">Last seen</th>
                   </tr>
                 </thead>
@@ -118,8 +152,8 @@ const busiestLine = !busiest || busiest.count === 0
                   {r.members.map((m, i) => {
                     const cls = classKey(m.classId);
                     return (
-                      <tr class="group border-b border-midnight-600/60 last:border-0 hover:bg-midnight-600/30 transition-colors">
-                        <td class="py-2 pl-5 pr-2 tabular-nums text-gray-600">{i + 1}</td>
+                      <tr class="group border-b border-midnight-600/60 hover:bg-midnight-600/30 transition-colors" data-tier={m.level >= maxLevel ? 'cap' : 'climb'} data-last={i === r.members.length - 1 ? '' : undefined}>
+                        <td class="py-2 pl-5 pr-2 tabular-nums text-gray-600" data-rank>{i + 1}</td>
                         <td class="py-2 px-2">
                           <div class="flex items-center gap-3">
                             <ClassSprite cls={cls} class="roster-goat" />
@@ -135,6 +169,7 @@ const busiestLine = !busiest || busiest.count === 0
                             <div class="flex-1 pixel-track h-2 min-w-16">
                               <div class={`pixel-fill ${cls ? classBg[cls] : 'bg-gray-400'}`} style={`width: ${Math.min(100, (m.level / maxLevel) * 100)}%`}></div>
                             </div>
+                            {m.level < maxLevel && <span class="roster-togo text-xs tabular-nums text-gray-500 whitespace-nowrap">{maxLevel - m.level} to go</span>}
                           </div>
                         </td>
                         <td class="py-2 px-2 text-right tabular-nums font-medium whitespace-nowrap">
@@ -150,6 +185,9 @@ const busiestLine = !busiest || busiest.count === 0
                       </tr>
                     );
                   })}
+                  <tr data-roster-empty hidden>
+                    <td colspan="6" class="px-5 py-8 text-center text-sm text-gray-400"></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -201,40 +239,83 @@ const busiestLine = !busiest || busiest.count === 0
         </div>
         <BluePosts game="forever" limit={4} />
       </div>
-
-      <!-- Archive: the pre-launch interest survey -->
-      <details class="mt-14 pixel-details panel panel-inset">
-        <summary>
-          Pre-launch survey ({totalResponses} responses)
-        </summary>
-        <div class="p-5 pt-1 grid md:grid-cols-3 gap-6">
-          <div class="md:col-span-2 space-y-2">
-            <p class="text-sm text-gray-400 mb-3">What members said they planned to play before launch (multiple picks allowed).</p>
-            {surveyClasses.map(([cls, count]) => (
-              <div class="flex items-center gap-3">
-                <span class={`w-16 shrink-0 text-sm font-medium ${classText[cls]}`}>{cap(cls)}</span>
-                <div class="flex-1 pixel-track h-3">
-                  <div class={`pixel-fill ${classBg[cls]}`} style={`width: ${(count / maxSurvey) * 100}%`}></div>
-                </div>
-                <span class="w-5 text-right text-sm text-gray-300">{count}</span>
-              </div>
-            ))}
-          </div>
-          <div class="space-y-2 text-sm">
-            {['Tank', 'Healer', 'DPS'].map(role => (
-              <div class="flex justify-between bg-midnight-900/60 px-3 py-1.5"><span class="text-gray-300">{role}</span><span class="tabular-nums text-goat-gold">{roleInterest[role] ?? 0}</span></div>
-            ))}
-            {['Horde', 'Alliance', 'Either'].map(f => (
-              <div class="flex justify-between bg-midnight-900/60 px-3 py-1.5"><span class="text-gray-300">{f}</span><span class="tabular-nums text-goat-gold">{factionInterest[f] ?? 0}</span></div>
-            ))}
-          </div>
-        </div>
-      </details>
     </div>
   </section>
 </Layout>
 
+<script>
+  // The roster filter: show everyone, the goats at the cap, or the goats still climbing. Rows are
+  // renumbered within the view. #at-60 and #climbing open a view, so it can be linked.
+  document.querySelectorAll<HTMLElement>('[data-roster]').forEach(root => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-roster-view]')];
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('tr[data-tier]')];
+    const empty = root.querySelector<HTMLTableRowElement>('[data-roster-empty]');
+    const title = root.querySelector<HTMLElement>('[data-roster-title]');
+    const note = root.querySelector<HTMLElement>('[data-roster-note]');
+    const ding = root.querySelector<HTMLElement>('[data-cap-label]');
+    const dingLabel = ding?.textContent ?? '';
+
+    const show = (tab: HTMLButtonElement) => {
+      const view = tab.dataset.rosterView ?? 'all';
+      root.dataset.view = view;
+      tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+      let n = 0;
+      let last: HTMLTableRowElement | null = null;
+      for (const row of rows) {
+        const on = view === 'all' || row.dataset.tier === view;
+        row.hidden = !on;
+        row.removeAttribute('data-last');
+        if (!on) continue;
+        const rank = row.querySelector('[data-rank]');
+        if (rank) rank.textContent = String(++n);
+        last = row;
+      }
+      last?.setAttribute('data-last', '');
+      if (empty) {
+        empty.hidden = n > 0;
+        empty.cells[0].textContent = tab.dataset.empty ?? '';
+      }
+      if (title) title.textContent = tab.dataset.title ?? '';
+      if (note) note.textContent = tab.dataset.note ?? '';
+      if (ding) ding.textContent = view === 'cap' ? ding.dataset.capLabel ?? dingLabel : dingLabel;
+    };
+    const fromHash = () => tabs.find(t => t.dataset.hash && `#${t.dataset.hash}` === location.hash);
+
+    tabs.forEach(t => t.addEventListener('click', () => {
+      show(t);
+      history.replaceState(null, '', t.dataset.hash ? `#${t.dataset.hash}` : location.pathname + location.search);
+    }));
+    window.addEventListener('hashchange', () => {
+      const t = fromHash();
+      if (t) show(t);
+    });
+    const initial = fromHash();
+    if (initial) {
+      show(initial);
+      root.scrollIntoView();
+    }
+  });
+</script>
+
 <style is:global>
+  /* Filter tabs along the bottom edge of the roster's header. The pressed tab takes the panel's fill
+     and covers the header's bottom line, so it reads as joined to the table. */
+  .roster-tab {
+    @apply font-pixel text-[11px] uppercase tracking-wider whitespace-nowrap text-gray-400 px-2 sm:px-3 py-2
+      border-2 border-b-0 border-transparent transition-colors hover:text-gray-100;
+  }
+  .roster-tab[aria-pressed='true'] {
+    @apply text-goat-gold border-midnight-600;
+    background: var(--panel);
+    box-shadow: 0 2px 0 0 var(--panel);
+  }
+  .roster-count { @apply ml-1.5 sm:ml-2 px-1 py-0.5 tabular-nums bg-midnight-900/70; }
+  .roster-tab:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: -4px; }
+  [data-roster] tr[data-last] { border-bottom-width: 0; }
+  /* "N to go" only in the climbing view */
+  .roster-togo { display: none; }
+  [data-roster][data-view='climb'] .roster-togo { display: inline; }
+
   /* The goat hops once when you hover its row */
   .group:hover .roster-goat { animation: roster-hop 0.45s steps(1, end); }
   @keyframes roster-hop {

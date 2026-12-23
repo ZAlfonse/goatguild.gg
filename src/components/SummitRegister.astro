@@ -71,7 +71,7 @@ const cap = (s: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : 
             <li class="flex items-baseline justify-between gap-2 text-sm">
               <a href={goatHref(m)} class={`truncate font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
               <span class="text-xs text-gray-400 shrink-0">
-                <span class="tabular-nums text-gray-200">{maxLevel - m.level}</span> {maxLevel - m.level === 1 ? 'level' : 'levels'} to go
+                <span class="tabular-nums text-gray-200">{maxLevel - m.level}</span>{' '}{maxLevel - m.level === 1 ? 'level' : 'levels'} to go
               </span>
             </li>
           ))}

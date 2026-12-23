@@ -128,7 +128,7 @@ change a visitor would notice every day.** Bigger moves are welcome, for example
   a holiday, a guild milestone)
 - Draw small SVG illustrations or decorations (inline, or in `public/images/`)
 - Rewrite stale or flat copy, following the voice guide in `CLAUDE.md` (dry, understated, goat puns welcome)
-- Improve the `/wow-forever` page (it still mostly shows the pre-launch survey)
+- Improve the `/wow-forever` roster page (it's built around who's at the level cap and who's still climbing)
 - Polish: spacing, mobile layout, hover states, empty states
 
 Bundle up to about five related changes in one PR. Everything you build follows the visual style

@@ -170,7 +170,7 @@ export interface SummitArrival {
 }
 
 /** Everyone at the cap, in the order they arrived. Uses the activity feed (level-ups to the cap) first,
- *  then the daily snapshots, and puts anyone with no recorded arrival last. */
+ *  then the daily snapshots, then the goat's last level-up, and puts anyone with no recorded arrival last. */
 function summitArrivals(f: RosterFile, members: RosterRow[], daily: ClimbDay[]): SummitArrival[] {
   const atCap = new Map(members.filter(m => m.level >= f.maxLevel).map(m => [m.name, m]));
   const out: SummitArrival[] = [];
@@ -186,7 +186,10 @@ function summitArrivals(f: RosterFile, members: RosterRow[], daily: ClimbDay[]):
     }
   }
   for (const m of atCap.values()) {
-    if (!seen(m.name)) out.push({ name: m.name, classId: m.classId, at: null, day: null, sort: '9999' });
+    if (seen(m.name)) continue;
+    // Arrived before the feed and the first snapshot: a goat at the cap's last level-up is the one to it
+    if (m.lastLevelUp) out.push({ name: m.name, classId: m.classId, at: m.lastLevelUp, day: null, sort: m.lastLevelUp });
+    else out.push({ name: m.name, classId: m.classId, at: null, day: null, sort: '9999' });
   }
   return out.sort((a, b) => a.sort.localeCompare(b.sort) || a.name.localeCompare(b.name));
 }

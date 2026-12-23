@@ -154,7 +154,7 @@ export const news: NewsPost[] = [
     author: 'Officer',
     category: 'announcement',
     game: 'forever',
-    summary: '22 goats answered the interest survey. Shaman, Priest, and Druid came out on top. The full breakdown is archived at the bottom of the roster page.',
+    summary: '22 goats answered the interest survey. Shaman, Priest, and Druid came out on top.',
   },
   {
     id: 'recruitment-s2',
