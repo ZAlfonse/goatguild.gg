@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T20:17:27.634Z",
+  "updatedAt": "2026-12-23T21:17:26.500Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-23T05:17:26.958Z",
@@ -18824,7 +18824,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-23T13:17:27.417Z",
+      "checkedAt": "2026-12-23T21:17:26.500Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -18847,10 +18847,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -18865,7 +18866,8 @@
           "name": "Lightforge Spaulders",
           "quality": "RARE",
           "inv": "SHOULDER",
-          "setId": 188
+          "setId": 188,
+          "enchant": "+5 Shadow Resistance"
         },
         {
           "slot": "SHIRT",
@@ -18892,10 +18894,11 @@
         },
         {
           "slot": "LEGS",
-          "id": 10389,
-          "name": "Hyperion Legplates of the Tiger",
-          "quality": "UNCOMMON",
-          "inv": "LEGS"
+          "id": 16728,
+          "name": "Lightforge Legplates",
+          "quality": "RARE",
+          "inv": "LEGS",
+          "setId": 188
         },
         {
           "slot": "FEET",
@@ -18915,11 +18918,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
-          "quality": "RARE",
+          "id": 226975,
+          "name": "Soulforge Gauntlets",
+          "quality": "EPIC",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 1673
         },
         {
           "slot": "FINGER_1",
@@ -18937,15 +18940,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 22321,
-          "name": "Heart of Wyrmthalak",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -18958,11 +18961,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -18983,7 +18986,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -18997,9 +19000,9 @@
               "equipped": false
             },
             {
-              "id": 226998,
-              "name": "Soulforge Gloves",
-              "equipped": false
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "equipped": true
             },
             {
               "id": 226997,
@@ -19053,7 +19056,7 @@
         {
           "id": 188,
           "name": "Lightforge Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -19084,7 +19087,7 @@
             {
               "id": 16728,
               "name": "Lightforge Legplates",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 16729,
@@ -19127,7 +19130,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 9,
+        "alt": 11,
         "total": 16,
         "slots": [
           {
@@ -19149,11 +19152,11 @@
                 "source": "Saving the Best for Last Saving the Best for Last"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -19305,11 +19308,11 @@
                 "source": "Unfinished Gordok Business"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
-              "quality": "RARE"
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -19359,9 +19362,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10389,
-              "name": "Hyperion Legplates of the Tiger",
-              "quality": "UNCOMMON"
+              "id": 16728,
+              "name": "Lightforge Legplates",
+              "quality": "RARE"
             }
           },
           {
@@ -19487,10 +19490,10 @@
                 "source": "Sold by Pix Xizzix for 125x Tarnished Undermine Real"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -19513,11 +19516,11 @@
                 "source": "World Drop - BoE"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -19564,7 +19567,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 250599,
@@ -20261,7 +20265,8 @@
                 "bis": false,
                 "source": "Just Compensation Just Compensation",
                 "icon": "inv_gauntlets_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280028,
@@ -20806,8 +20811,7 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 272438,
@@ -20911,7 +20915,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -21134,7 +21139,7 @@
           "list": "paladin/protection",
           "title": "Protection Paladin",
           "have": 2,
-          "alt": 3,
+          "alt": 4,
           "total": 16
         }
       }
@@ -33688,7 +33693,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-23T16:17:28.127Z",
+      "checkedAt": "2026-12-23T21:17:26.500Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -33696,15 +33701,15 @@
           "active": true,
           "trees": {
             "Discipline": 17,
-            "Holy": 2,
-            "Shadow Magic": 32
+            "Holy": 34
           }
         },
         {
           "active": false,
           "trees": {
             "Discipline": 17,
-            "Holy": 34
+            "Holy": 2,
+            "Shadow Magic": 32
           }
         }
       ],
@@ -33748,15 +33753,16 @@
         },
         {
           "slot": "WAIST",
-          "id": 13956,
-          "name": "Clutch of Andros",
+          "id": 16696,
+          "name": "Devout Belt",
           "quality": "RARE",
-          "inv": "WAIST"
+          "inv": "WAIST",
+          "setId": 182
         },
         {
           "slot": "LEGS",
-          "id": 11929,
-          "name": "Haunting Specter Leggings",
+          "id": 18386,
+          "name": "Padre's Trousers",
           "quality": "RARE",
           "inv": "LEGS"
         },
@@ -33802,15 +33808,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13968,
-          "name": "Eye of the Beast",
+          "id": 272439,
+          "name": "Serenity Field",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 22268,
-          "name": "Draconic Infused Emblem",
+          "id": 19990,
+          "name": "Blessed Prayer Beads",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -33823,22 +33829,23 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 18372,
-          "name": "Blade of the New Moon",
+          "id": 18491,
+          "name": "Lorespinner",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Insight"
         },
         {
           "slot": "OFF_HAND",
-          "id": 18316,
-          "name": "Obsidian Bauble",
+          "id": 15805,
+          "name": "Penelope's Rose",
           "quality": "RARE",
           "inv": "HOLDABLE"
         },
         {
           "slot": "RANGED",
-          "id": 20082,
-          "name": "Woestave",
+          "id": 22254,
+          "name": "Wand of Eternal Light",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -34027,6 +34034,76 @@
               "text": "Reduces the cooldown of your Penance and Prayer of Mending spells by 1 sec."
             }
           ]
+        },
+        {
+          "id": 182,
+          "name": "Vestments of the Devout",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16696,
+              "name": "Devout Belt",
+              "equipped": true
+            },
+            {
+              "id": 16691,
+              "name": "Devout Sandals",
+              "equipped": false
+            },
+            {
+              "id": 16697,
+              "name": "Devout Bracers",
+              "equipped": false
+            },
+            {
+              "id": 16693,
+              "name": "Devout Crown",
+              "equipped": false
+            },
+            {
+              "id": 16692,
+              "name": "Devout Gloves",
+              "equipped": false
+            },
+            {
+              "id": 16695,
+              "name": "Devout Mantle",
+              "equipped": false
+            },
+            {
+              "id": 16694,
+              "name": "Devout Skirt",
+              "equipped": false
+            },
+            {
+              "id": 16690,
+              "name": "Devout Robe",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Increases damage and healing done by magical spells and effects by up to 18."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 6,
+              "text": "Restores 8 mana per 5 sec."
+            }
+          ]
         }
       ],
       "bis": {
@@ -34034,8 +34111,8 @@
         "title": "Holy Priest",
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
-        "have": 2,
-        "alt": 4,
+        "have": 3,
+        "alt": 8,
         "total": 17,
         "slots": [
           {
@@ -34241,8 +34318,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13956,
-              "name": "Clutch of Andros",
+              "id": 16696,
+              "name": "Devout Belt",
               "quality": "RARE"
             }
           },
@@ -34265,10 +34342,10 @@
                 "source": "T0.5 Questline (50g)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11929,
-              "name": "Haunting Specter Leggings",
+              "id": 18386,
+              "name": "Padre's Trousers",
               "quality": "RARE"
             }
           },
@@ -34369,10 +34446,10 @@
                 "source": "Golem Lord Argelmach (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13968,
-              "name": "Eye of the Beast",
+              "id": 272439,
+              "name": "Serenity Field",
               "quality": "RARE"
             }
           },
@@ -34397,8 +34474,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 22268,
-              "name": "Draconic Infused Emblem",
+              "id": 19990,
+              "name": "Blessed Prayer Beads",
               "quality": "RARE"
             }
           },
@@ -34421,10 +34498,10 @@
                 "source": "Balnazzar (Stratholme)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18372,
-              "name": "Blade of the New Moon",
+              "id": 18491,
+              "name": "Lorespinner",
               "quality": "RARE"
             }
           },
@@ -34447,10 +34524,10 @@
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 18316,
-              "name": "Obsidian Bauble",
+              "id": 15805,
+              "name": "Penelope's Rose",
               "quality": "RARE"
             }
           },
@@ -34473,10 +34550,10 @@
                 "source": "Secret Safe (Blackrock Depths)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 20082,
-              "name": "Woestave",
+              "id": 22254,
+              "name": "Wand of Eternal Light",
               "quality": "RARE"
             }
           }
@@ -35086,7 +35163,8 @@
                 "bis": false,
                 "source": "Illyanna Ravenoak (Dire Maul)",
                 "icon": "inv_pants_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 14137,
@@ -35294,7 +35372,8 @@
                 "bis": false,
                 "source": "Pix Xizzix (Stranglethorn Vale): 125 currency",
                 "icon": "inv_misc_enggizmos_36",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11819,
@@ -35354,7 +35433,8 @@
                 "bis": false,
                 "source": "Lethtendris's Web (Dire Maul)",
                 "icon": "inv_weapon_shortblade_21",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 276404,
@@ -35423,7 +35503,8 @@
                 "bis": true,
                 "source": "Kirtonos the Herald (Scholomance)",
                 "icon": "inv_misc_flower_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278405,
@@ -35492,7 +35573,8 @@
                 "bis": false,
                 "source": "Secret Safe (Blackrock Depths)",
                 "icon": "inv_wand_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 18761,
@@ -35525,12 +35607,11 @@
           }
         ],
         "setByHand": true,
-        "offTalents": true,
         "offSpec": {
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 7,
+          "alt": 3,
           "total": 17
         }
       }
@@ -44468,6 +44549,11 @@
       "icon": "inv_helmet_08",
       "quality": "RARE"
     },
+    "16728": {
+      "ilvl": 61,
+      "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
     "16729": {
       "ilvl": 60,
       "icon": "inv_shoulder_10",
@@ -47435,6 +47521,16 @@
     }
   },
   "log": [
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 16728,
+      "item": "Lightforge Legplates",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Lightforge Armor",
+      "at": "2026-12-23T20:49:30.000Z"
+    },
     {
       "name": "Dunka Dunka",
       "classId": 5,
@@ -52853,7 +52949,7 @@
         1
       ],
       "Ten Zion": [
-        10,
+        12,
         1
       ],
       "Za Kk": [
@@ -52885,8 +52981,8 @@
         0
       ],
       "Dunka Dunka": [
-        6,
-        2
+        11,
+        3
       ],
       "Ketchup Tom": [
         0,
