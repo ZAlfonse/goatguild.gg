@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T05:17:27.915Z",
+  "updatedAt": "2026-12-24T06:17:28.062Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -22952,7 +22952,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-23T22:17:27.867Z",
+      "checkedAt": "2026-12-24T06:17:28.062Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -23026,10 +23026,11 @@
         },
         {
           "slot": "FEET",
-          "id": 270120,
-          "name": "Boots of Requite",
+          "id": 14616,
+          "name": "Bloodmail Boots",
           "quality": "RARE",
-          "inv": "FEET"
+          "inv": "FEET",
+          "setId": 123
         },
         {
           "slot": "WRIST",
@@ -23056,9 +23057,9 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 11118,
-          "name": "Archaedic Stone of Power",
-          "quality": "RARE",
+          "id": 2246,
+          "name": "Myrmidon's Signet",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -23077,9 +23078,9 @@
         },
         {
           "slot": "BACK",
-          "id": 10212,
-          "name": "Elegant Cloak of the Tiger",
-          "quality": "UNCOMMON",
+          "id": 18734,
+          "name": "Pale Moon Cloak",
+          "quality": "RARE",
           "inv": "CLOAK"
         },
         {
@@ -23087,7 +23088,8 @@
           "id": 13285,
           "name": "The Blackrock Slicer",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -23098,6 +23100,57 @@
         }
       ],
       "sets": [
+        {
+          "id": 123,
+          "name": "Bloodmail Regalia",
+          "equipped": 1,
+          "total": 5,
+          "pieces": [
+            {
+              "id": 14614,
+              "name": "Bloodmail Belt",
+              "equipped": false
+            },
+            {
+              "id": 14616,
+              "name": "Bloodmail Boots",
+              "equipped": true
+            },
+            {
+              "id": 14615,
+              "name": "Bloodmail Gauntlets",
+              "equipped": false
+            },
+            {
+              "id": 14611,
+              "name": "Bloodmail Hauberk",
+              "equipped": false
+            },
+            {
+              "id": 14612,
+              "name": "Bloodmail Legguards",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+10 Attack Power."
+            },
+            {
+              "count": 3,
+              "text": "Grants your melee attacks a chance to wound the target, causing them to Bleed for 70 damage over 10 sec."
+            },
+            {
+              "count": 4,
+              "text": "+5 All Resistances."
+            },
+            {
+              "count": 5,
+              "text": "Improves your chance to get a critical strike by 1.5%."
+            }
+          ]
+        },
         {
           "id": 1679,
           "name": "The Five Thunders",
@@ -23277,9 +23330,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10212,
-              "name": "Elegant Cloak of the Tiger",
-              "quality": "UNCOMMON"
+              "id": 18734,
+              "name": "Pale Moon Cloak",
+              "quality": "RARE"
             }
           },
           {
@@ -23433,8 +23486,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 270120,
-              "name": "Boots of Requite",
+              "id": 14616,
+              "name": "Bloodmail Boots",
               "quality": "RARE"
             }
           },
@@ -23485,9 +23538,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11118,
-              "name": "Archaedic Stone of Power",
-              "quality": "RARE"
+              "id": 2246,
+              "name": "Myrmidon's Signet",
+              "quality": "EPIC"
             }
           },
           {
@@ -28087,7 +28140,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-24T01:17:40.455Z",
+      "checkedAt": "2026-12-24T06:17:28.062Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28134,7 +28187,8 @@
           "id": 18503,
           "name": "Kromcrush's Chestplate",
           "quality": "RARE",
-          "inv": "CHEST"
+          "inv": "CHEST",
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "WAIST",
@@ -28148,14 +28202,16 @@
           "id": 12935,
           "name": "Warmaster Legguards",
           "quality": "RARE",
-          "inv": "LEGS"
+          "inv": "LEGS",
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "FEET",
           "id": 11787,
           "name": "Shalehusk Boots",
           "quality": "RARE",
-          "inv": "FEET"
+          "inv": "FEET",
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "WRIST",
@@ -28169,7 +28225,8 @@
           "id": 18722,
           "name": "Death Grips",
           "quality": "RARE",
-          "inv": "HAND"
+          "inv": "HAND",
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "FINGER_1",
@@ -28212,7 +28269,8 @@
           "name": "Dal'Rend's Sacred Charge",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "setId": 41
+          "setId": 41,
+          "enchant": "Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -35629,21 +35687,22 @@
       }
     },
     "Ketchup Tom": {
-      "checkedAt": "2026-12-19T00:17:27.622Z",
+      "checkedAt": "2026-12-24T06:17:28.062Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/67/75766595-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/67/75766595-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Holy": 11,
+            "Holy": 12,
+            "Protection": 1,
             "Retribution": 31
           }
         },
         {
           "active": false,
           "trees": {
-            "Protection": 28,
+            "Protection": 31,
             "Retribution": 12
           }
         }
@@ -35744,9 +35803,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 3456,
-          "name": "Dog Whistle",
-          "quality": "RARE",
+          "id": 10455,
+          "name": "Chained Essence of Eranikus",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -36185,9 +36244,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 3456,
-              "name": "Dog Whistle",
-              "quality": "RARE"
+              "id": 10455,
+              "name": "Chained Essence of Eranikus",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -43161,6 +43220,11 @@
       "icon": "inv_helmet_05",
       "quality": "EPIC"
     },
+    "2246": {
+      "ilvl": 58,
+      "icon": "inv_jewelry_ring_05",
+      "quality": "EPIC"
+    },
     "2516": {
       "ilvl": 5,
       "icon": "inv_ammo_bullet_02",
@@ -43409,6 +43473,11 @@
     "10418": {
       "ilvl": 50,
       "icon": "inv_jewelry_talisman_02",
+      "quality": "UNCOMMON"
+    },
+    "10455": {
+      "ilvl": 60,
+      "icon": "inv_stone_03",
       "quality": "UNCOMMON"
     },
     "10513": {
@@ -47548,6 +47617,25 @@
     }
   },
   "log": [
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 14616,
+      "item": "Bloodmail Boots",
+      "quality": "RARE",
+      "slot": "FEET",
+      "set": "Bloodmail Regalia",
+      "at": "2026-12-24T05:26:41.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 2246,
+      "item": "Myrmidon's Signet",
+      "quality": "EPIC",
+      "slot": "FINGER_2",
+      "at": "2026-12-24T05:26:41.000Z"
+    },
     {
       "name": "Alder Stormhide",
       "classId": 11,

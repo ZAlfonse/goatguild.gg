@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T05:17:27.915Z",
+  "updatedAt": "2026-12-24T06:17:28.062Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-23T21:46:32.000Z",
+      "lastLogin": "2026-12-24T05:26:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-24T00:42:08.000Z",
+      "lastLogin": "2026-12-24T05:39:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -520,7 +520,7 @@
       "level": 52,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-18T23:54:15.000Z",
+      "lastLogin": "2026-12-24T05:37:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-24T04:17:26.716Z"
@@ -670,7 +670,7 @@
       "level": 11,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-24T05:03:14.000Z",
+      "lastLogin": "2026-12-24T06:00:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-23T20:14:23.000Z"
@@ -687,6 +687,40 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-24T05:44:00.000Z",
+      "name": "John Warsøng",
+      "classId": 3,
+      "achievement": "Journeyman Engineer"
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-24T05:26:41.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 14616,
+        "name": "Bloodmail Boots",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Bloodmail Regalia",
+        "equipped": 1,
+        "total": 5
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-24T05:26:41.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 2246,
+        "name": "Myrmidon's Signet",
+        "quality": "EPIC"
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-24T04:52:37.000Z",
@@ -3266,31 +3300,6 @@
         "total": 17,
         "gold": true
       }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-16T21:38:00.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "achievement": "Expert Enchanter"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T21:17:22.173Z",
-      "approx": true,
-      "after": "2026-12-16T20:17:25.111Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 19,
-      "to": 20
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T21:10:29.000Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 47,
-      "to": 48
     }
   ],
   "explored": [
