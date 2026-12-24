@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T17:17:26.659Z",
+  "updatedAt": "2026-12-24T18:17:26.261Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -1633,7 +1633,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-24T04:17:26.716Z",
+      "checkedAt": "2026-12-24T18:17:26.261Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1772,7 +1772,7 @@
           "name": "Sword of Zeal",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
@@ -1780,7 +1780,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Agility +15, Sharpened +8"
+          "enchant": "Agility +15"
         },
         {
           "slot": "RANGED",
@@ -3451,7 +3451,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-24T01:17:40.455Z",
+      "checkedAt": "2026-12-24T18:17:26.261Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -3570,8 +3570,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 18466,
+          "name": "Royal Seal of Eldre'Thalas",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -3705,7 +3705,7 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
-        "have": 2,
+        "have": 3,
         "alt": 13,
         "total": 17,
         "slots": [
@@ -4023,6 +4023,32 @@
           },
           {
             "label": "Trinket",
+            "id": 18466,
+            "name": "Royal Seal of Eldre'Thalas",
+            "source": "Codex of Defense",
+            "alternatives": [
+              {
+                "name": "Right Tusk of Umbrinoth",
+                "source": "Umbrinoth - The Barrow Deeps"
+              },
+              {
+                "name": "Heart of Wyrmthalak",
+                "source": "Overlord Wyrmthalak"
+              },
+              {
+                "name": "Darkmoon Card: Maelstrom",
+                "source": "Elementals Deck"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 18466,
+              "name": "Royal Seal of Eldre'Thalas",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
             "id": 272437,
             "name": "Adaptive Combat Assistant",
             "source": "125x Tarnished Undermine Real",
@@ -4044,32 +4070,6 @@
             "current": {
               "id": 272437,
               "name": "Adaptive Combat Assistant",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
-            "id": 18466,
-            "name": "Royal Seal of Eldre'Thalas",
-            "source": "Codex of Defense",
-            "alternatives": [
-              {
-                "name": "Right Tusk of Umbrinoth",
-                "source": "Umbrinoth - The Barrow Deeps"
-              },
-              {
-                "name": "Heart of Wyrmthalak",
-                "source": "Overlord Wyrmthalak"
-              },
-              {
-                "name": "Darkmoon Card: Maelstrom",
-                "source": "Elementals Deck"
-              }
-            ],
-            "status": "missing",
-            "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -5385,7 +5385,8 @@
                 "bis": true,
                 "source": "Codex of Defense",
                 "icon": "inv_jewelry_talisman_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272437,
@@ -5919,7 +5920,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 0,
-          "alt": 6,
+          "alt": 5,
           "total": 17
         }
       }
@@ -24288,7 +24289,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-24T17:17:26.659Z",
+      "checkedAt": "2026-12-24T18:17:26.261Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -28143,7 +28144,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-24T06:17:28.062Z",
+      "checkedAt": "2026-12-24T18:17:26.261Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28272,8 +28273,7 @@
           "name": "Dal'Rend's Sacred Charge",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "setId": 41,
-          "enchant": "Sharpened +8"
+          "setId": 41
         },
         {
           "slot": "OFF_HAND",
@@ -53191,8 +53191,8 @@
         2
       ],
       "Clo Vis": [
-        15,
-        2
+        16,
+        3
       ],
       "Torcula Sinus": [
         14,
