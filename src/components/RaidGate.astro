@@ -14,6 +14,7 @@ import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprite
 import { buildScene, RAID_HUE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
+import { isWinterVeil } from '../data/seasons';
 
 const ANNOUNCED = '2026-12-03';
 const open = Date.now() >= Date.parse(OPENS);
@@ -183,9 +184,33 @@ const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
-const unseen = herdExtra - atGate.length;
+// Past those two, the rest camp in the gate's archway around a small fire, the back ones higher up and
+// drawn first. The front corners stay clear of the fire. Gate units, floor at BASE; hops are off, they're sitting.
+const CAMP_SPOTS = [
+  { dx: 1, dy: 0, flip: false },
+  { dx: 20, dy: 0, flip: true },
+  { dx: 5, dy: -2, flip: false },
+  { dx: 15, dy: -2, flip: true },
+  { dx: 2, dy: -4, flip: true },
+  { dx: 18, dy: -4, flip: false },
+  { dx: 10, dy: -5, flip: false },
+  { dx: 7, dy: -6, flip: true },
+  { dx: 13, dy: -6, flip: false },
+];
+const atCamp = atCap.slice(HERD_MAX + GATE_SPOTS.length, HERD_MAX + GATE_SPOTS.length + CAMP_SPOTS.length)
+  .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...CAMP_SPOTS[k] }))
+  .sort((a, b) => a.dy - b.dy);
+const campBack = atCamp.filter(g => g.dy < 0);
+const campFront = atCamp.filter(g => g.dy === 0);
+const campTransform = (g: (typeof atCamp)[number]) =>
+  g.flip
+    ? `translate(${GX + g.dx + SPRITE_PX_W} ${BASE + g.dy - SPRITE_H * HERD_K}) scale(${-HERD_K} ${HERD_K})`
+    : `translate(${GX + g.dx} ${BASE + g.dy - SPRITE_H * HERD_K}) scale(${HERD_K})`;
+const campTitle = (name: string) => `${name}, at the fire in the gate. Barrow Deeps takes ${foreverRaids[0].size}.`;
+const winterVeil = isWinterVeil();
+const herdClasses = [...new Set([...herd, ...atGate, ...atCamp].map(g => g.cls))];
+// Goats on the gate and at the fire have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length - atCamp.length;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
@@ -274,6 +299,45 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                 </g>
               </g>
             ))}
+            {open && atCamp.length > 0 && (
+              <g data-camp>
+                {campBack.map(g => (
+                  <g>
+                    <title>{campTitle(g.name)}</title>
+                    <g transform={campTransform(g)}><use href={`#raid-goat-${g.cls}`} /></g>
+                  </g>
+                ))}
+                <g>
+                  <title>{winterVeil ? 'The fire in the gate. Someone left a Winter Veil gift by it.' : 'The fire in the gate.'}</title>
+                  <rect x={GX + 11} y={BASE - 1} width="6" height="1" fill="#6b3f2a" />
+                  <rect x={GX + 12} y={BASE - 2} width="4" height="1" fill="#9C5A3C" />
+                  <g class="raid-fire">
+                    <rect x={GX + 12} y={BASE - 4} width="4" height="2" fill="#FF7A1A" />
+                    <rect x={GX + 13} y={BASE - 5} width="2" height="1" fill="#FF7A1A" />
+                    <rect x={GX + 13} y={BASE - 4} width="2" height="2" fill="#FFC20E" />
+                    <rect x={GX + 14} y={BASE - 6} width="1" height="1" fill="#FFC20E" />
+                  </g>
+                  {[{ x: 13, drift: -2, dur: 2.2, delay: 0 }, { x: 15, drift: 2, dur: 2.8, delay: 1.1 }].map(q => (
+                    <rect x={GX + q.x} y={BASE - 6} width="1" height="1" fill="#FF7A1A" class="raid-ember"
+                      style={`--drift: ${q.drift}px; animation-duration: ${q.dur}s; animation-delay: ${q.delay}s`} />
+                  ))}
+                  {winterVeil && (
+                    <g data-gift>
+                      <rect x={GX + 17} y={BASE - 3} width="3" height="3" fill="#a8323a" />
+                      <rect x={GX + 18} y={BASE - 3} width="1" height="3" fill="#FFC20E" />
+                      <rect x={GX + 17} y={BASE - 2} width="3" height="1" fill="#FFC20E" />
+                      <rect x={GX + 18} y={BASE - 4} width="1" height="1" fill="#FFC20E" />
+                    </g>
+                  )}
+                </g>
+                {campFront.map(g => (
+                  <g>
+                    <title>{campTitle(g.name)}</title>
+                    <g transform={campTransform(g)}><use href={`#raid-goat-${g.cls}`} /></g>
+                  </g>
+                ))}
+              </g>
+            )}
           </g>
 
           <!-- One raid at a time, switched by the tabs below -->

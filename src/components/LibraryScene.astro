@@ -9,6 +9,7 @@ import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey, pastureGoats } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { RAIDS_OPEN, lockoutOf, lockoutStart, lockoutEnd } from '../data/foreverRaids';
+import { isWinterVeil } from '../data/seasons';
 
 const VW = 320;
 const VH = 180;
@@ -191,6 +192,26 @@ ladder.px('#6b3e2a', 128, 42, 1, BB - 42);
 ladder.px('#6b3e2a', 134, 42, 1, BB - 42);
 for (let y = 50; y < BB - 2; y += 6) ladder.px('#55311f', 129, y, 5, 1);
 
+// Winter Veil (seasons.ts): a pine bough over the doorway, and a stocking hung from a ladder rung.
+// Drawn under the back wall's distance shade, like everything else back there.
+const winterVeil = isWinterVeil();
+const veil = layer();
+if (winterVeil) {
+  veil.px('#1f3a2a', 154, 80, 12, 1);
+  veil.px('#1f3a2a', 151, 81, 18, 1);
+  veil.px('#2c5038', 156, 81, 3, 1);
+  veil.px('#2c5038', 162, 80, 2, 1);
+  veil.px('#1f3a2a', 149, 82, 3, 1);
+  veil.px('#1f3a2a', 168, 82, 3, 1);
+  veil.px('#a8323a', 153, 82, 1, 1);
+  veil.px('#a8323a', 160, 82, 1, 1);
+  veil.px('#a8323a', 167, 83, 1, 1);
+  veil.px('#e8ecff', 130, 57, 3, 1);
+  veil.px('#a8323a', 130, 58, 2, 4);
+  veil.px('#a8323a', 130, 62, 4, 1);
+  veil.px('#7a2229', 132, 61, 2, 1);
+}
+
 // ---- Torches on the side walls, between the cases ----
 const TORCH_X = 51; // wall column; the east torch mirrors it
 const torchY = Math.round(wallTop(TORCH_X) + 0.34 * (wallBot(TORCH_X) - wallTop(TORCH_X)));
@@ -313,6 +334,13 @@ const goatTransform = (g: (typeof goats)[number]) =>
     {banner.paths().map(p => <path d={p.d} fill={p.fill} />)}
     {emblem.paths().map(p => <path d={p.d} fill={p.fill} />)}
     {ladder.paths().map(p => <path d={p.d} fill={p.fill} />)}
+    {winterVeil && (
+      <g data-winter-veil>
+        <title>Winter Veil greenery. Nobody admits to hanging it.</title>
+        {veil.paths().map(p => <path d={p.d} fill={p.fill} />)}
+        <rect x="157" y="80" width="1" height="1" fill="#FFC20E" class="lib-candle" style="animation-delay:-0.5s" />
+      </g>
+    )}
     <rect x={BL} y={BT} width={BR - BL} height={BB - BT} fill="#05070f" opacity="0.25" />
 
     <!-- the side walls' bookcases -->
