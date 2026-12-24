@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:17:26.337Z",
+  "updatedAt": "2026-12-24T20:17:26.208Z",
   "maxLevel": 60,
   "members": [
     {
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-24T18:09:43.000Z",
+      "lastLogin": "2026-12-24T20:00:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-24T17:14:00.000Z",
+      "lastLogin": "2026-12-24T19:51:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -584,7 +584,7 @@
       "level": 31,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-24T16:17:57.000Z",
+      "lastLogin": "2026-12-24T20:14:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -595,7 +595,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-23T05:24:41.000Z",
+      "lastLogin": "2026-12-24T19:24:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-11",
       "lastLevelUp": "2026-12-23T16:17:28.127Z"
@@ -627,7 +627,7 @@
       "level": 15,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-24T16:39:58.000Z",
+      "lastLogin": "2026-12-24T19:48:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -687,6 +687,28 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-24T20:00:55.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 18499,
+        "name": "Barrier Shield",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 10,
+        "total": 17
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-24T19:54:00.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "achievement": "Conqueror of the Lair"
+    },
     {
       "type": "level",
       "at": "2026-12-24T18:48:10.122Z",
@@ -3233,38 +3255,6 @@
         "equipped": 6,
         "total": 8
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T03:01:25.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 226910,
-        "name": "Deathmist Leggings",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Deathmist Raiment",
-        "equipped": 6,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T03:01:25.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 226908,
-        "name": "Deathmist Sandals",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Deathmist Raiment",
-        "equipped": 6,
-        "total": 8
-      }
     }
   ],
   "explored": [
@@ -3342,6 +3332,11 @@
       "name": "Oom Athurman",
       "zone": "Mulgore",
       "at": "2026-11-06T03:37:03.000Z"
+    },
+    {
+      "name": "Zen Undead",
+      "zone": "Durotar",
+      "at": "2026-11-06T19:24:00.000Z"
     },
     {
       "name": "Zen Fuzz",
@@ -4439,6 +4434,11 @@
       "at": "2026-12-10T22:21:27.000Z"
     },
     {
+      "name": "Zen Undead",
+      "zone": "Moonglade",
+      "at": "2026-12-11T00:19:00.000Z"
+    },
+    {
       "name": "Zen Fuzz",
       "zone": "Moonglade",
       "at": "2026-12-11T00:19:23.000Z"
@@ -4472,6 +4472,11 @@
       "name": "Za Kk",
       "zone": "Un'Goro Crater",
       "at": "2026-12-13T04:21:44.000Z"
+    },
+    {
+      "name": "Zen Undead",
+      "zone": "Deadwind Pass",
+      "at": "2026-12-13T15:37:00.000Z"
     },
     {
       "name": "Zen Fuzz",
