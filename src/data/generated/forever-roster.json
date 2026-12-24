@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:17:28.811Z",
+  "updatedAt": "2026-12-24T08:17:26.622Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-23T06:08:07.000Z",
+      "lastLogin": "2026-12-24T08:10:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -517,13 +517,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 52,
+      "level": 53,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-24T05:37:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-24T04:17:26.716Z"
+      "lastLevelUp": "2026-12-24T08:17:26.622Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -570,13 +570,13 @@
     {
       "name": "Chieph Damage",
       "slug": "chieph-damage",
-      "level": 10,
+      "level": 13,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-24T05:16:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-11",
-      "lastLevelUp": "2026-12-12T00:17:19.632Z"
+      "lastLevelUp": "2026-12-24T08:17:26.622Z"
     },
     {
       "name": "Maya Hopf",
@@ -624,13 +624,13 @@
     {
       "name": "Mully Moose",
       "slug": "mully-moose",
-      "level": 11,
+      "level": 13,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-24T06:49:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
-      "lastLevelUp": "2026-12-21T04:25:10.000Z"
+      "lastLevelUp": "2026-12-24T08:17:26.622Z"
     },
     {
       "name": "Mully Maelstrom",
@@ -656,24 +656,24 @@
     {
       "name": "Zak Cow",
       "slug": "zak-cow",
-      "level": 10,
+      "level": 12,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-24T05:08:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-24T00:17:25.498Z"
+      "lastLevelUp": "2026-12-24T08:17:26.622Z"
     },
     {
       "name": "John Warsøng",
       "slug": "john-warsøng",
-      "level": 11,
+      "level": 12,
       "classId": 3,
       "rank": 3,
       "lastLogin": "2026-12-24T06:00:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-23T20:14:23.000Z"
+      "lastLevelUp": "2026-12-24T08:17:26.622Z"
     },
     {
       "name": "Chieph Voodoo",
@@ -687,6 +687,56 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-24T08:17:26.622Z",
+      "approx": true,
+      "after": "2026-12-24T07:17:28.811Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 52,
+      "to": 53
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T08:17:26.622Z",
+      "approx": true,
+      "after": "2026-12-24T07:17:28.811Z",
+      "name": "Chieph Damage",
+      "classId": 8,
+      "from": 10,
+      "to": 13
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T08:17:26.622Z",
+      "approx": true,
+      "after": "2026-12-24T07:17:28.811Z",
+      "name": "Mully Moose",
+      "classId": 11,
+      "from": 11,
+      "to": 13
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T08:17:26.622Z",
+      "approx": true,
+      "after": "2026-12-24T07:17:28.811Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "from": 10,
+      "to": 12
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T08:17:26.622Z",
+      "approx": true,
+      "after": "2026-12-24T07:17:28.811Z",
+      "name": "John Warsøng",
+      "classId": 3,
+      "from": 11,
+      "to": 12
+    },
     {
       "type": "achievement",
       "at": "2026-12-24T05:44:00.000Z",
@@ -3238,67 +3288,6 @@
       "bis": {
         "have": 5,
         "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-17T01:17:22.561Z",
-      "approx": true,
-      "after": "2026-12-17T00:57:23.271Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 54,
-      "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-17T01:17:22.561Z",
-      "approx": true,
-      "after": "2026-12-17T00:57:23.271Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 25,
-      "to": 26
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-17T01:17:22.561Z",
-      "approx": true,
-      "after": "2026-12-17T00:57:23.271Z",
-      "name": "Gar Garblinks",
-      "classId": 8,
-      "level": 1
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T21:46:11.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 18510,
-        "name": "Hide of the Wild",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 6,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T21:46:11.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 22254,
-        "name": "Wand of Eternal Light",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 17,
-        "gold": true
       }
     }
   ],
@@ -6341,21 +6330,21 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 52,
+      "Ketchup Tom": 53,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Mully Mindbend": 25,
       "Harvey Birdshaman": 6,
-      "Chieph Damage": 10,
+      "Chieph Damage": 13,
       "Maya Hopf": 30,
       "Zen Undead": 10,
       "Clo Magus": 21,
       "Gar Garblinks": 3,
-      "Mully Moose": 11,
+      "Mully Moose": 13,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
-      "Zak Cow": 10,
-      "John Warsøng": 11,
+      "Zak Cow": 12,
+      "John Warsøng": 12,
       "Chieph Voodoo": 1
     }
   }
