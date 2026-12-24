@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:17:28.055Z",
+  "updatedAt": "2026-12-24T00:17:25.498Z",
   "maxLevel": 60,
   "members": [
     {
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-23T21:23:48.000Z",
+      "lastLogin": "2026-12-23T23:21:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-23T22:44:12.000Z",
+      "lastLogin": "2026-12-23T23:57:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -645,22 +645,24 @@
     {
       "name": "Evil Axolotl",
       "slug": "evil-axolotl",
-      "level": 9,
+      "level": 10,
       "classId": 4,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-23T22:57:16.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-22",
-      "lastLevelUp": "2026-12-23T20:17:27.634Z"
+      "lastLevelUp": "2026-12-24T00:17:25.498Z"
     },
     {
       "name": "Zak Cow",
       "slug": "zak-cow",
-      "level": 9,
+      "level": 10,
       "classId": 11,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-23T20:11:35.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-23T20:17:27.634Z"
+      "lastLevelUp": "2026-12-24T00:17:25.498Z"
     },
     {
       "name": "John Warsøng",
@@ -675,6 +677,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-24T00:17:25.498Z",
+      "approx": true,
+      "after": "2026-12-23T23:17:28.055Z",
+      "name": "Evil Axolotl",
+      "classId": 4,
+      "from": 9,
+      "to": 10
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T00:17:25.498Z",
+      "approx": true,
+      "after": "2026-12-23T23:17:28.055Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "from": 9,
+      "to": 10
+    },
     {
       "type": "gear",
       "at": "2026-12-23T23:00:28.000Z",
@@ -3273,31 +3295,6 @@
       "classId": 7,
       "from": 54,
       "to": 55
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T17:17:21.247Z",
-      "approx": true,
-      "after": "2026-12-16T16:17:24.821Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 50,
-      "to": 51
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T06:08:26.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 287034,
-        "name": "Grove Subjugator's Blade",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17
-      }
     }
   ],
   "explored": [
@@ -6277,8 +6274,8 @@
       "Gar Garblinks": 3,
       "Mully Moose": 11,
       "Mully Maelstrom": 8,
-      "Evil Axolotl": 9,
-      "Zak Cow": 9,
+      "Evil Axolotl": 10,
+      "Zak Cow": 10,
       "John Warsøng": 11
     }
   }
