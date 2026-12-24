@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T22:17:33.928Z",
+  "updatedAt": "2026-12-24T23:17:30.484Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-24T14:12:03.000Z",
+      "lastLogin": "2026-12-24T22:43:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -359,7 +359,7 @@
       "level": 52,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-24T21:17:18.000Z",
+      "lastLogin": "2026-12-24T22:41:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T05:17:28.217Z"
@@ -367,13 +367,13 @@
     {
       "name": "Damelia Shadowbourn",
       "slug": "damelia-shadowbourn",
-      "level": 33,
+      "level": 34,
       "classId": 5,
       "rank": 5,
       "lastLogin": "2026-12-24T22:13:17.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-20T07:17:26.232Z"
+      "lastLevelUp": "2026-12-24T23:17:30.484Z"
     },
     {
       "name": "Ten Zion",
@@ -595,7 +595,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-24T21:22:56.000Z",
+      "lastLogin": "2026-12-24T22:49:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-11",
       "lastLevelUp": "2026-12-23T16:17:28.127Z"
@@ -603,13 +603,13 @@
     {
       "name": "Clo Magus",
       "slug": "clo-magus",
-      "level": 21,
+      "level": 22,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-24T18:37:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-24T23:17:30.484Z"
     },
     {
       "name": "Gar Garblinks",
@@ -627,7 +627,7 @@
       "level": 15,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-24T19:48:53.000Z",
+      "lastLogin": "2026-12-24T23:00:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -687,6 +687,40 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-24T23:17:30.484Z",
+      "approx": true,
+      "after": "2026-12-24T22:17:33.928Z",
+      "name": "Damelia Shadowbourn",
+      "classId": 5,
+      "from": 33,
+      "to": 34
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T23:17:30.484Z",
+      "approx": true,
+      "after": "2026-12-24T22:17:33.928Z",
+      "name": "Clo Magus",
+      "classId": 8,
+      "from": 21,
+      "to": 22
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-24T22:19:00.000Z",
+      "name": "Zen Undead",
+      "classId": 5,
+      "achievement": "Journeyman Alchemist"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-24T22:19:00.000Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "achievement": "Journeyman Alchemist"
+    },
     {
       "type": "gear",
       "at": "2026-12-24T20:00:55.000Z",
@@ -3186,74 +3220,6 @@
         "have": 7,
         "total": 16,
         "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T04:45:19.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "item": {
-        "id": 13965,
-        "name": "Blackhand's Breadth",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T04:45:00.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 272411,
-        "name": "Arcanoweave Cloak",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T04:20:56.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 226949,
-        "name": "Virtuous Bracers",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Vestments of the Virtuous",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 7,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T03:01:25.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 226912,
-        "name": "Deathmist Mantle",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Deathmist Raiment",
-        "equipped": 6,
-        "total": 8
       }
     }
   ],
@@ -6337,7 +6303,7 @@
       "Evil Zebra": 60,
       "Hilla Kelkin": 43,
       "Zen Fuzz": 52,
-      "Damelia Shadowbourn": 33,
+      "Damelia Shadowbourn": 34,
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
@@ -6359,7 +6325,7 @@
       "Chieph Damage": 13,
       "Maya Hopf": 31,
       "Zen Undead": 10,
-      "Clo Magus": 21,
+      "Clo Magus": 22,
       "Gar Garblinks": 3,
       "Mully Moose": 15,
       "Mully Maelstrom": 8,
