@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:17:40.455Z",
+  "updatedAt": "2026-12-24T02:17:27.716Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-23T17:30:47.000Z",
+      "lastLogin": "2026-12-24T01:27:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-23T22:14:55.000Z",
+      "lastLogin": "2026-12-24T01:18:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-24T00:30:36.000Z",
+      "lastLogin": "2026-12-24T01:30:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -476,7 +476,7 @@
       "level": 20,
       "classId": 2,
       "rank": 2,
-      "lastLogin": "2026-12-22T03:03:06.000Z",
+      "lastLogin": "2026-12-24T01:27:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-22T03:03:06.000Z"
@@ -677,6 +677,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-24T01:27:20.000Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "item": {
+        "id": 272438,
+        "name": "Weakness Analyzer",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 11,
+        "total": 16,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-24T00:23:11.000Z",
@@ -3292,13 +3308,6 @@
       "at": "2026-12-16T17:40:00.000Z",
       "name": "Kerry Goldhand",
       "classId": 2,
-      "achievement": "Novice Mage"
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-16T17:40:00.000Z",
-      "name": "Tommy Masala",
-      "classId": 8,
       "achievement": "Novice Mage"
     }
   ],
