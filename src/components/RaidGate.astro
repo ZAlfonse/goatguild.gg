@@ -6,6 +6,7 @@
 // Past the gate, tabs switch between the three raids, each its own scene (raidScene.ts); once open, a killed
 // boss loses its eyes and gets a banner (foreverRaids.ts). The goats at the cap hop on the current step:
 // today's step before the opening, then the step before the next boss standing in the raid on show.
+// Two more stand on the gate, and the rest sit at a camp fire in front of it.
 import GoatName from './GoatName.astro';
 import RaidLog from './RaidLog.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
@@ -14,6 +15,7 @@ import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprite
 import { buildScene, RAID_HUE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
+import { isWinterVeil } from '../data/seasons';
 
 const ANNOUNCED = '2026-12-03';
 const open = Date.now() >= Date.parse(OPENS);
@@ -183,9 +185,40 @@ const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
-const unseen = herdExtra - atGate.length;
+// Past the gate, the rest sit around the camp fire in front of it, facing in, standing still.
+// Ten spots, nearest the fire first; anyone past that is in the herd's tooltip count.
+const CAMP_SPOTS = [
+  { dx: -12, dy: 0, flip: false },
+  { dx: 4, dy: 0, flip: true },
+  { dx: -18, dy: -2, flip: false },
+  { dx: 10, dy: -2, flip: true },
+  { dx: -7, dy: -4, flip: false },
+  { dx: 0, dy: -4, flip: true },
+  { dx: -13, dy: -6, flip: false },
+  { dx: 5, dy: -6, flip: true },
+  { dx: -19, dy: -8, flip: false },
+  { dx: 12, dy: -8, flip: true },
+];
+const atCamp = open && scene.camp
+  ? atCap.slice(HERD_MAX + GATE_SPOTS.length, HERD_MAX + GATE_SPOTS.length + CAMP_SPOTS.length)
+      .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...CAMP_SPOTS[k] }))
+      .sort((a, b) => a.dy - b.dy)
+  : [];
+const campAt = scene.camp ? { x: scene.camp.fireX, floor: scene.GATE_FLOOR } : null;
+const campTransform = (g: (typeof atCamp)[number]) =>
+  g.flip
+    ? `translate(${campAt!.x + g.dx + SPRITE_PX_W} ${campAt!.floor + g.dy - SPRITE_H * HERD_K}) scale(${-HERD_K} ${HERD_K})`
+    : `translate(${campAt!.x + g.dx} ${campAt!.floor + g.dy - SPRITE_H * HERD_K}) scale(${HERD_K})`;
+// Winter Veil: a small dark tree at the edge of the camp, as on the hero's summit.
+const winter = open && scene.camp && isWinterVeil();
+const CAMP_TREE = ['...X...', '..XXX..', '.XXXXX.', '..XXX..', '.XXXXX.', 'XXXXXXX', '...X...'];
+const campTreeTop = scene.GATE_FLOOR - CAMP_TREE.length;
+const campTree = CAMP_TREE.flatMap((row, y) => [...row].flatMap((ch, x) => (ch === 'X' ? [{ x: 1 + x, y: campTreeTop + y }] : [])));
+const campLights = [[2, 2, '#FFC20E'], [4, 4, '#FFA3B1'], [1, 5, '#FFE7A8'], [5, 5, '#FFC20E']]
+  .map(([x, y, c], i) => ({ x: 1 + (x as number), y: campTreeTop + (y as number), c: c as string, delay: i * 0.9 }));
+const herdClasses = [...new Set([...herd, ...atGate, ...atCamp].map(g => g.cls))];
+// Goats on the gate and at the camp have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length - atCamp.length;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
@@ -237,6 +270,39 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               </g>
             </g>
           ))}
+
+          <!-- The camp in front of the open gate: a fire, and the goats who sit this one out -->
+          {scene.camp && (
+            <g data-camp>
+              {winter && (
+                <g>
+                  <title>Winter Veil</title>
+                  {campTree.map(t => <rect x={t.x} y={t.y} width="1" height="1" fill="#1d3328" />)}
+                  <rect x="4" y={campTreeTop - 1} width="1" height="1" fill="#FFC20E" />
+                  {campLights.map(l => <rect x={l.x} y={l.y} width="1" height="1" fill={l.c} class="raid-light" style={`animation-delay: ${l.delay}s`} />)}
+                </g>
+              )}
+              {atCamp.map(g => (
+                <g data-camp-goat>
+                  <title>{`${g.name}, at the camp`}</title>
+                  <g transform={campTransform(g)}>
+                    <use href={`#raid-goat-${g.cls}`} />
+                  </g>
+                </g>
+              ))}
+              <g>
+                <title>{atCamp.length ? 'The camp. Someone has to mind the fire.' : 'The camp. Nobody is minding the fire.'}</title>
+                <rect x={scene.camp.fireX - 3} y={scene.GATE_FLOOR - 7} width="7" height="7" fill="transparent" />
+                <g class="raid-fire">
+                  {scene.camp.fire.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                </g>
+              </g>
+              {scene.camp.embers.map(q => (
+                <rect x={q.x} y={q.y} width="1" height="1" fill="#FF7A1A" class="raid-ember"
+                  style={`--drift: ${q.drift}px; animation-duration: ${q.dur}s; animation-delay: ${q.delay}s`} />
+              ))}
+            </g>
+          )}
 
           <!-- The gate: stepped stone arch, portcullis down until it opens -->
           <g transform={`translate(0 ${scene.GATE_DY})`}>
@@ -658,11 +724,18 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
     95%, 99% { opacity: 0.8; }
     100% { opacity: 0; }
   }
+  /* Winter Veil lights on the camp's tree, each lit in turn */
+  .raid-light { animation: raid-light 3.6s steps(1) infinite; }
+  @keyframes raid-light {
+    0% { opacity: 1; }
+    40% { opacity: 0.25; }
+    70% { opacity: 1; }
+  }
   /* The raid on show */
   [data-raid-tab][aria-selected='true'] { box-shadow: inset 0 0 0 2px #FFC20E; }
   [data-raid-tab]:focus-visible { outline: 2px solid #FFC20E; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    .raid-eye, .raid-snow, .raid-fire, .raid-goat, .raid-loom, .raid-bob, .raid-pulse { animation: none; }
+    .raid-eye, .raid-snow, .raid-fire, .raid-goat, .raid-loom, .raid-bob, .raid-pulse, .raid-light { animation: none; }
     .raid-drip { animation: none; opacity: 1; }
     .raid-flurry, .raid-rise { animation: none; opacity: 0.6; }
     .raid-lurk { animation: none; opacity: 0.5; }

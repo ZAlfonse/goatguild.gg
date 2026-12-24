@@ -717,6 +717,8 @@ const VH = 64;
 const STEP_W = 14;
 const SLOT = 12;
 const GATE_FLOOR = 42;
+const CAMP_W = 52; // the camp in front of the gate, once the raids are open
+const CAMP_FIRE_X = 27;
 
 // Each raid is drawn on its own, starting just past the gate at x0; tabs switch between them.
 function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
@@ -955,8 +957,33 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
   });
 
   // ---- The gate, set into the cliff ----
-  const GX = open ? 0 : stepDays.length * STEP_W + 2;
-  scenery.push(...ground(Math.max(0, GX - 2), 34, GATE_FLOOR, VH));
+  // Once open, the hillside steps are gone and a camp takes their place in front of the gate: a fire on
+  // the level ground, where the goats at the cap who don't fit in the herd or on the gate sit it out.
+  const GX = open ? CAMP_W : stepDays.length * STEP_W + 2;
+  scenery.push(...ground(open ? 0 : Math.max(0, GX - 2), open ? GX + 32 : 34, GATE_FLOOR, VH));
+  let camp: { fire: Px[]; fireX: number; embers: Particle[] } | null = null;
+  if (open) {
+    const fx = CAMP_FIRE_X;
+    // Two logs crossed under the fire, and a ring of stones.
+    scenery.push(
+      { x: fx - 3, y: GATE_FLOOR - 1, w: 7, h: 1, f: C.post },
+      { x: fx - 2, y: GATE_FLOOR - 2, w: 2, h: 1, f: C.post },
+      { x: fx + 1, y: GATE_FLOOR - 2, w: 2, h: 1, f: C.post },
+      { x: fx - 5, y: GATE_FLOOR - 1, w: 2, h: 1, f: C.treadHi },
+      { x: fx + 4, y: GATE_FLOOR - 1, w: 2, h: 1, f: C.treadHi },
+      // Firelight on the ground either side.
+      { x: fx - 9, y: GATE_FLOOR, w: 19, h: 1, f: '#3a3040' },
+    );
+    camp = {
+      fire: fire(fx, GATE_FLOOR - 2),
+      fireX: fx,
+      embers: [
+        { x: fx, y: GATE_FLOOR - 7, dur: 3.1, delay: 0, drift: -2 },
+        { x: fx + 1, y: GATE_FLOOR - 6, dur: 3.7, delay: 1.4, drift: 2 },
+        { x: fx - 1, y: GATE_FLOOR - 6, dur: 4.3, delay: 2.6, drift: -1 },
+      ],
+    };
+  }
 
   // Before the opening the herd waits on today's step, or at the gate on the day itself.
   let todayStep = 0;
@@ -968,5 +995,5 @@ export function buildScene(opts: { days: string[]; today: string; open: boolean;
       : { x: todayStep * STEP_W, floor: dayFloor(todayStep) };
 
   const panels = raids.map(r => raidPanel(r, GX + 30, open));
-  return { VH, GX, GATE_DY: GATE_FLOOR - 40, scenery, steps, herd, panels };
+  return { VH, GX, GATE_DY: GATE_FLOOR - 40, GATE_FLOOR, scenery, steps, herd, camp, panels };
 }
