@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T15:17:27.999Z",
+  "updatedAt": "2026-12-24T16:17:37.526Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -13117,7 +13117,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-24T05:17:27.915Z",
+      "checkedAt": "2026-12-24T16:17:37.526Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -15280,7 +15280,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-24T13:17:24.734Z",
+      "checkedAt": "2026-12-24T16:17:37.526Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -15398,8 +15398,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 20534,
-          "name": "Abyss Shard",
+          "id": 274444,
+          "name": "Greater Insignia of the Horde",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -15574,7 +15574,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-17",
         "have": 1,
-        "alt": 8,
+        "alt": 7,
         "total": 16,
         "slots": [
           {
@@ -15908,11 +15908,11 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 20534,
-              "name": "Abyss Shard",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -15936,9 +15936,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 274444,
+              "name": "Greater Insignia of the Horde",
+              "quality": "RARE"
             }
           },
           {
@@ -18280,8 +18280,7 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_misc_gem_02",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 249469,
@@ -21141,7 +21140,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-24T05:17:27.915Z",
+      "checkedAt": "2026-12-24T16:17:37.526Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -46420,6 +46419,11 @@
       "icon": "inv_wand_07",
       "quality": "RARE"
     },
+    "274444": {
+      "ilvl": 1,
+      "icon": "inv_jewelry_trinketpvp_02",
+      "quality": "RARE"
+    },
     "274615": {
       "ilvl": 40,
       "icon": "inv_elemental_primal_water",
@@ -53211,7 +53215,7 @@
         1
       ],
       "Fillibuster Picklelord": [
-        9,
+        8,
         1
       ],
       "Ten Zion": [
