@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:19:20.502Z",
+  "updatedAt": "2026-12-24T04:17:26.716Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-24T01:27:20.000Z",
+      "lastLogin": "2026-12-24T03:50:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-24T01:18:47.000Z",
+      "lastLogin": "2026-12-24T03:39:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-24T03:18:42.000Z",
+      "lastLogin": "2026-12-24T03:34:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -260,7 +260,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-23T21:05:16.000Z",
+      "lastLogin": "2026-12-24T03:56:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -290,13 +290,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 30,
+      "level": 31,
       "classId": 8,
       "rank": 4,
       "lastLogin": "2026-12-24T03:07:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-23T00:17:27.508Z"
+      "lastLevelUp": "2026-12-24T04:17:26.716Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-23T20:49:30.000Z",
+      "lastLogin": "2026-12-24T04:12:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -517,13 +517,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 51,
+      "level": 52,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-18T23:54:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-16T17:17:21.247Z"
+      "lastLevelUp": "2026-12-24T04:17:26.716Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -552,7 +552,7 @@
       "level": 25,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-22T05:00:00.000Z",
+      "lastLogin": "2026-12-24T03:39:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-22T07:17:27.805Z"
@@ -674,9 +674,48 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-23T20:14:23.000Z"
+    },
+    {
+      "name": "Chieph Voodoo",
+      "slug": "chieph-voodoo",
+      "level": 1,
+      "classId": 9,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-23",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-24T04:17:26.716Z",
+      "approx": true,
+      "after": "2026-12-24T03:19:20.502Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 30,
+      "to": 31
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T04:17:26.716Z",
+      "approx": true,
+      "after": "2026-12-24T03:19:20.502Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 51,
+      "to": 52
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-24T04:17:26.716Z",
+      "approx": true,
+      "after": "2026-12-24T03:19:20.502Z",
+      "name": "Chieph Voodoo",
+      "classId": 9,
+      "level": 1
+    },
     {
       "type": "gear",
       "at": "2026-12-24T01:27:20.000Z",
@@ -3279,36 +3318,6 @@
         "total": 16,
         "gold": true
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-16T20:21:06.000Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 24,
-      "to": 25
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-16T18:44:41.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 19120,
-        "name": "Rune of the Guard Captain",
-        "quality": "UNCOMMON"
-      },
-      "bis": {
-        "have": 16,
-        "total": 16
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-16T17:40:00.000Z",
-      "name": "Kerry Goldhand",
-      "classId": 2,
-      "achievement": "Novice Mage"
     }
   ],
   "explored": [
@@ -4636,6 +4645,11 @@
       "name": "Clo Magus",
       "zone": "Durotar",
       "at": "2026-12-21T19:35:04.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "zone": "Winterspring",
+      "at": "2026-12-24T02:01:46.000Z"
     }
   ],
   "history": {
@@ -6255,7 +6269,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 30,
+      "Tommy Masala": 31,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 60,
       "Blump Trickel": 28,
@@ -6276,7 +6290,7 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 51,
+      "Ketchup Tom": 52,
       "Lionhart Tayrona": 16,
       "Mully Magix": 5,
       "Mully Mindbend": 25,
@@ -6290,7 +6304,8 @@
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
       "Zak Cow": 10,
-      "John Warsøng": 11
+      "John Warsøng": 11,
+      "Chieph Voodoo": 1
     }
   }
 }
