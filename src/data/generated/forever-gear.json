@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:17:29.497Z",
+  "updatedAt": "2026-12-24T03:19:20.502Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T02:17:27.716Z",
@@ -1633,7 +1633,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-23T23:00:28.168Z",
+      "checkedAt": "2026-12-24T03:19:20.502Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1772,7 +1772,7 @@
           "name": "Sword of Zeal",
           "quality": "RARE",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -1780,7 +1780,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Agility +15"
+          "enchant": "Agility +15, Sharpened +8"
         },
         {
           "slot": "RANGED",
@@ -1799,9 +1799,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 11284,
-          "name": "Accurate Slugs",
-          "quality": "COMMON",
+          "id": 11630,
+          "name": "Rockshard Pellets",
+          "quality": "RARE",
           "inv": "AMMO"
         }
       ],
