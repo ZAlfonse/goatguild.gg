@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:48:10.122Z",
+  "updatedAt": "2026-12-24T19:17:26.337Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -18824,15 +18824,15 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-24T13:17:24.734Z",
+      "checkedAt": "2026-12-24T19:17:26.337Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Holy": 12,
-            "Protection": 8,
+            "Holy": 14,
+            "Protection": 6,
             "Retribution": 31
           }
         },
@@ -18847,10 +18847,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -18917,16 +18918,16 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
-          "quality": "RARE",
+          "id": 226975,
+          "name": "Soulforge Gauntlets",
+          "quality": "EPIC",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 1673
         },
         {
           "slot": "FINGER_1",
-          "id": 11824,
-          "name": "Cyclopean Band",
+          "id": 272406,
+          "name": "Channeler's Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -18960,11 +18961,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -18985,7 +18986,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -18999,9 +19000,9 @@
               "equipped": false
             },
             {
-              "id": 226998,
-              "name": "Soulforge Gloves",
-              "equipped": false
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "equipped": true
             },
             {
               "id": 226997,
@@ -19129,7 +19130,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-18",
         "have": 1,
-        "alt": 8,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -19151,11 +19152,11 @@
                 "source": "Saving the Best for Last Saving the Best for Last"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -19307,11 +19308,11 @@
                 "source": "Unfinished Gordok Business"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
-              "quality": "RARE"
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -19413,9 +19414,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19325,
-              "name": "Don Julio's Band",
-              "quality": "EPIC"
+              "id": 272406,
+              "name": "Channeler's Ring",
+              "quality": "RARE"
             }
           },
           {
@@ -19437,11 +19438,11 @@
                 "source": "Prince Skaldrenox (Silithus)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11824,
-              "name": "Cyclopean Band",
-              "quality": "RARE"
+              "id": 19325,
+              "name": "Don Julio's Band",
+              "quality": "EPIC"
             }
           },
           {
@@ -19515,11 +19516,11 @@
                 "source": "World Drop - BoE"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -19566,7 +19567,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 250599,
@@ -20263,7 +20265,8 @@
                 "bis": false,
                 "source": "Just Compensation Just Compensation",
                 "icon": "inv_gauntlets_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280028,
@@ -20711,7 +20714,8 @@
                 "bis": false,
                 "source": "Sold by Pix Xizzix for 75x Tarnished Undermine Real",
                 "icon": "inv_jewelry_ring_24",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 20682,
@@ -20912,7 +20916,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 9418,
@@ -21135,7 +21140,7 @@
           "list": "paladin/protection",
           "title": "Protection Paladin",
           "have": 2,
-          "alt": 3,
+          "alt": 4,
           "total": 16
         }
       }
@@ -24289,7 +24294,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-24T18:17:26.261Z",
+      "checkedAt": "2026-12-24T19:17:26.337Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -53219,7 +53224,7 @@
         1
       ],
       "Ten Zion": [
-        9,
+        13,
         1
       ],
       "Za Kk": [
