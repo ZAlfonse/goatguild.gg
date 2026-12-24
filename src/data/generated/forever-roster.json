@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:17:26.261Z",
+  "updatedAt": "2026-12-24T18:48:10.122Z",
   "maxLevel": 60,
   "members": [
     {
@@ -581,13 +581,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 30,
+      "level": 31,
       "classId": 9,
       "rank": 4,
       "lastLogin": "2026-12-24T16:17:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-23T04:17:28.734Z"
+      "lastLevelUp": "2026-12-24T18:48:10.122Z"
     },
     {
       "name": "Zen Undead",
@@ -606,7 +606,7 @@
       "level": 21,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-22T21:52:30.000Z",
+      "lastLogin": "2026-12-24T18:37:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
       "lastLevelUp": null
@@ -624,13 +624,13 @@
     {
       "name": "Mully Moose",
       "slug": "mully-moose",
-      "level": 13,
+      "level": 15,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-24T16:39:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
-      "lastLevelUp": "2026-12-24T08:17:26.622Z"
+      "lastLevelUp": "2026-12-24T18:48:10.122Z"
     },
     {
       "name": "Mully Maelstrom",
@@ -656,13 +656,13 @@
     {
       "name": "Zak Cow",
       "slug": "zak-cow",
-      "level": 12,
+      "level": 13,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-24T16:12:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-24T08:17:26.622Z"
+      "lastLevelUp": "2026-12-24T18:48:10.122Z"
     },
     {
       "name": "John Warsøng",
@@ -687,6 +687,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-24T18:48:10.122Z",
+      "approx": true,
+      "after": "2026-12-24T18:17:26.261Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 30,
+      "to": 31
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T18:48:10.122Z",
+      "approx": true,
+      "after": "2026-12-24T18:17:26.261Z",
+      "name": "Mully Moose",
+      "classId": 11,
+      "from": 13,
+      "to": 15
+    },
+    {
+      "type": "level",
+      "at": "2026-12-24T18:48:10.122Z",
+      "approx": true,
+      "after": "2026-12-24T18:17:26.261Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "from": 12,
+      "to": 13
+    },
     {
       "type": "achievement",
       "at": "2026-12-24T16:08:03.000Z",
@@ -3234,52 +3264,6 @@
         "name": "Deathmist Raiment",
         "equipped": 6,
         "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T03:01:25.000Z",
-      "name": "Fillibuster Picklelord",
-      "classId": 9,
-      "item": {
-        "id": 17045,
-        "name": "Blood of the Martyr",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T02:27:50.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 22274,
-        "name": "Grizzled Pelt",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T02:27:50.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 13965,
-        "name": "Blackhand's Breadth",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 9,
-        "total": 16,
-        "gold": true
       }
     }
   ],
@@ -6338,14 +6322,14 @@
       "Mully Mindbend": 25,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 13,
-      "Maya Hopf": 30,
+      "Maya Hopf": 31,
       "Zen Undead": 10,
       "Clo Magus": 21,
       "Gar Garblinks": 3,
-      "Mully Moose": 13,
+      "Mully Moose": 15,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
-      "Zak Cow": 12,
+      "Zak Cow": 13,
       "John Warsøng": 12,
       "Chieph Voodoo": 1
     }
