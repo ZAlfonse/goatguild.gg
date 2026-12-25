@@ -4,11 +4,13 @@
 // (everyone who logged in on the day of the last sync) visit, sized by how close they stand: 3x at the front,
 // 2x at the reading table, 1x at the back. The site rebuilds hourly and the visitors are drawn again each hour.
 // The candle on the reading table burns down with the current raid lockout and is a fresh one after each reset;
-// the stubs of past lockouts stand beside it (up to four).
+// the stubs of past lockouts stand beside it (up to four). During Winter Veil a garland hangs over the back cases
+// and a tree stands in the doorway.
 import GoatName from './GoatName.astro';
 import { foreverRoster as r, classKey, pastureGoats } from '../data/foreverRoster';
 import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { RAIDS_OPEN, lockoutOf, lockoutStart, lockoutEnd } from '../data/foreverRaids';
+import { isWinterVeil } from '../data/seasons';
 
 const VW = 320;
 const VH = 180;
@@ -191,6 +193,30 @@ ladder.px('#6b3e2a', 128, 42, 1, BB - 42);
 ladder.px('#6b3e2a', 134, 42, 1, BB - 42);
 for (let y = 50; y < BB - 2; y += 6) ladder.px('#55311f', 129, y, 5, 1);
 
+// ---- Winter Veil: a garland sagging along the tops of the back cases, and a small tree through the doorway ----
+const winter = isWinterVeil();
+const garland = layer();
+const garlandLights: { x: number; y: number; fill: string; delay: number }[] = [];
+const LIGHTS = ['#c0392b', '#FFC20E', '#FFA3B1'];
+if (winter) {
+  for (const [x0, x1] of [[104, 140], [180, 216]] as const) {
+    for (let x = x0; x < x1; x += 2) {
+      const t = (x - x0) % 12; // one swag every 12 columns, pinned at its ends
+      const y = 48 + (t === 0 ? 0 : t === 2 || t === 10 ? 1 : 2);
+      garland.px('#2f5a3a', x, y, 2, 1);
+      if (t === 6) garlandLights.push({ x, y: y + 1, fill: LIGHTS[garlandLights.length % 3], delay: garlandLights.length * 0.6 });
+    }
+  }
+}
+// The tree stands in the next room, so it is drawn dark and only its lights and star catch
+const TREE = [[164, 96, 1], [163, 97, 3], [162, 99, 5], [163, 101, 3], [161, 102, 7], [160, 105, 9]] as const;
+const tree = layer();
+if (winter) {
+  TREE.forEach(([x, y, w], i) => tree.px('#16301f', x, y, w, (TREE[i + 1]?.[1] ?? 108) - y));
+  tree.px('#2a1a12', 164, 108, 1, 2);
+}
+const treeLights = winter ? [[163, 98], [165, 100], [162, 103], [166, 104], [161, 106], [164, 106], [167, 107]].map(([x, y], i) => ({ x, y, fill: LIGHTS[i % 3], delay: i * 0.5 })) : [];
+
 // ---- Torches on the side walls, between the cases ----
 const TORCH_X = 51; // wall column; the east torch mirrors it
 const torchY = Math.round(wallTop(TORCH_X) + 0.34 * (wallBot(TORCH_X) - wallTop(TORCH_X)));
@@ -310,8 +336,13 @@ const goatTransform = (g: (typeof goats)[number]) =>
     <rect x="159" y="98" width="1" height="2" fill="#B5850A" class="lib-candle" />
     <rect x="158" y="100" width="3" height="10" fill="#FFC20E" opacity="0.05" />
     <rect x="159" y="11" width="2" height="22" fill="#2a1a12" />
+    {tree.paths().map(p => <path d={p.d} fill={p.fill} />)}
+    {treeLights.map(l => <rect x={l.x} y={l.y} width="1" height="1" fill={l.fill} class="lib-candle" style={`animation-delay: -${l.delay}s`} />)}
+    {winter && <rect x="164" y="95" width="1" height="1" fill="#FFC20E" />}
     {banner.paths().map(p => <path d={p.d} fill={p.fill} />)}
     {emblem.paths().map(p => <path d={p.d} fill={p.fill} />)}
+    {garland.paths().map(p => <path d={p.d} fill={p.fill} />)}
+    {garlandLights.map(l => <rect x={l.x} y={l.y} width="1" height="1" fill={l.fill} class="lib-candle" style={`animation-delay: -${l.delay}s`} />)}
     {ladder.paths().map(p => <path d={p.d} fill={p.fill} />)}
     <rect x={BL} y={BT} width={BR - BL} height={BB - BT} fill="#05070f" opacity="0.25" />
 
@@ -412,6 +443,9 @@ const goatTransform = (g: (typeof goats)[number]) =>
       </p>
     ) : (
       <p class="text-gray-400">Nobody has logged in today. Someone left a candle burning.</p>
+    )}
+    {winter && (
+      <p class="text-gray-500 mt-1.5">Someone has hung a garland over the stacks. Nobody admits to it.</p>
     )}
     {raidsOpen && (
       <p class="text-gray-500 mt-1.5">

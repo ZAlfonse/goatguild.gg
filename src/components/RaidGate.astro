@@ -178,14 +178,29 @@ const goatTransform = (at: { x: number; floor: number }, g: (typeof herd)[number
     : `translate(${at.x + g.dx} ${at.floor + g.dy - SPRITE_H * HERD_K}) scale(${HERD_K})`;
 const herdExtra = atCap.length - herd.length;
 // The goats past the first ten keep watch from the top of the gate once it's open, standing still.
-// Two fit between the merlons; anyone past that is in the herd's tooltip count.
+// Two fit between the merlons; the next nine wait in the arch, and anyone past that is in the herd's tooltip count.
 const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
-const unseen = herdExtra - atGate.length;
+// The rest wait inside the arch, a third the size and dimmer the further back they stand: three rows of
+// three, back row first. Sprite pixels land on whole screen pixels at 1/3 scale, so they stay crisp.
+const ARCH_K = 1 / 3;
+const ARCH_SPOTS = [
+  { dx: 17, floor: 40, flip: true, dim: 0.9 }, { dx: 7, floor: 40, flip: false, dim: 0.9 }, { dx: 12, floor: 40, flip: true, dim: 0.9 },
+  { dx: 9, floor: 38, flip: false, dim: 0.7 }, { dx: 14, floor: 38, flip: false, dim: 0.7 }, { dx: 18, floor: 38, flip: true, dim: 0.7 },
+  { dx: 11, floor: 36, flip: true, dim: 0.5 }, { dx: 15, floor: 36, flip: false, dim: 0.5 }, { dx: 8, floor: 36, flip: false, dim: 0.5 },
+];
+const inArch = atCap.slice(HERD_MAX + GATE_SPOTS.length, HERD_MAX + GATE_SPOTS.length + ARCH_SPOTS.length)
+  .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...ARCH_SPOTS[k] }))
+  .sort((a, b) => a.floor - b.floor);
+const archTransform = (g: (typeof inArch)[number]) =>
+  g.flip
+    ? `translate(${GX + g.dx + SPRITE_W * ARCH_K} ${g.floor - SPRITE_H * ARCH_K}) scale(${-ARCH_K} ${ARCH_K})`
+    : `translate(${GX + g.dx} ${g.floor - SPRITE_H * ARCH_K}) scale(${ARCH_K})`;
+const herdClasses = [...new Set([...herd, ...atGate, ...inArch].map(g => g.cls))];
+// Goats on the gate and in the arch have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length - inArch.length;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
@@ -266,6 +281,14 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                 </g>
               </g>
             )}
+            {open && inArch.map(g => (
+              <g data-arch-goat opacity={g.dim}>
+                <title>{`${g.name}, waiting in the arch`}</title>
+                <g transform={archTransform(g)}>
+                  <use href={`#raid-goat-${g.cls}`} />
+                </g>
+              </g>
+            ))}
             {open && atGate.map(g => (
               <g data-gate-goat>
                 <title>{`${g.name}, on the gate. Barrow Deeps takes ${foreverRaids[0].size}.`}</title>
