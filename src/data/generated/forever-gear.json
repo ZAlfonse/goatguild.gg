@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:17:21.298Z",
+  "updatedAt": "2026-12-25T17:17:27.116Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-25T16:17:21.298Z",
@@ -21404,7 +21404,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-25T13:19:23.701Z",
+      "checkedAt": "2026-12-25T17:17:27.116Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21427,10 +21427,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -21497,11 +21498,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
-          "quality": "RARE",
+          "id": 226975,
+          "name": "Soulforge Gauntlets",
+          "quality": "EPIC",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 1673
         },
         {
           "slot": "FINGER_1",
@@ -21526,9 +21527,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13209,
-          "name": "Seal of the Dawn",
-          "quality": "RARE",
+          "id": 260308,
+          "name": "Hyjal Postal Clasp",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -21540,11 +21541,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -21565,7 +21566,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -21579,9 +21580,9 @@
               "equipped": false
             },
             {
-              "id": 226998,
-              "name": "Soulforge Gloves",
-              "equipped": false
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "equipped": true
             },
             {
               "id": 226997,
@@ -21709,7 +21710,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 1,
-        "alt": 8,
+        "alt": 11,
         "total": 16,
         "slots": [
           {
@@ -21731,11 +21732,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -21887,11 +21888,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
-              "quality": "RARE"
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -22071,9 +22072,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
-              "quality": "RARE"
+              "id": 260308,
+              "name": "Hyjal Postal Clasp",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -22095,11 +22096,11 @@
                 "source": "Gharalis the Abyssal (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -22155,7 +22156,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278280,
@@ -23292,7 +23294,8 @@
                 "bis": false,
                 "source": "Just Compensation Just Compensation",
                 "icon": "inv_gauntlets_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280028,
@@ -24333,7 +24336,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278478,
@@ -24574,7 +24578,7 @@
           "list": "paladin/protection",
           "title": "Protection Paladin",
           "have": 2,
-          "alt": 3,
+          "alt": 4,
           "total": 16
         }
       }
@@ -51442,6 +51446,11 @@
       "icon": "inv_jewelcrafting_70_lvlupring_purple",
       "quality": "RARE"
     },
+    "260308": {
+      "ilvl": 58,
+      "icon": "inv_misc_herb_gromsbloodleaf",
+      "quality": "UNCOMMON"
+    },
     "263411": {
       "ilvl": 16,
       "icon": "inv_relics_idolofrejuvenation",
@@ -58736,7 +58745,7 @@
         1
       ],
       "Ten Zion": [
-        9,
+        12,
         1
       ],
       "Za Kk": [
