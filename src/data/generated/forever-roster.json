@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T19:52:37.814Z",
+  "updatedAt": "2026-12-25T20:17:25.985Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-25T17:23:16.000Z",
+      "lastLogin": "2026-12-25T20:03:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-25T17:10:10.000Z",
+      "lastLogin": "2026-12-25T20:07:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -669,7 +669,7 @@
       "slug": "evil-axolotl",
       "level": 10,
       "classId": 4,
-      "rank": 5,
+      "rank": 4,
       "lastLogin": "2026-12-24T22:13:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
@@ -709,6 +709,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-25T20:03:48.000Z",
+      "name": "Za Kk",
+      "classId": 8,
+      "item": {
+        "id": 19812,
+        "name": "Rune of the Dawn",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-25T15:54:46.000Z",
@@ -3233,16 +3248,6 @@
         "total": 17,
         "gold": true
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-17T21:17:22.262Z",
-      "approx": true,
-      "after": "2026-12-17T20:17:35.074Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [

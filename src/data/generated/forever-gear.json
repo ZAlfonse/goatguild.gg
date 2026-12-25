@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T19:52:37.814Z",
+  "updatedAt": "2026-12-25T20:17:25.985Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-25T16:17:21.298Z",
@@ -21419,7 +21419,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-25T17:17:27.116Z",
+      "checkedAt": "2026-12-25T20:17:25.985Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21542,9 +21542,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 260308,
-          "name": "Hyjal Postal Clasp",
-          "quality": "UNCOMMON",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -21725,7 +21725,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 1,
-        "alt": 11,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -22085,11 +22085,11 @@
                 "source": "Your Final Reward"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 260308,
-              "name": "Hyjal Postal Clasp",
-              "quality": "UNCOMMON"
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
             }
           },
           {
@@ -24135,7 +24135,8 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 260205,
@@ -24599,7 +24600,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-25T18:17:27.610Z",
+      "checkedAt": "2026-12-25T20:17:25.985Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -24702,8 +24703,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 274615,
-          "name": "Heart of the Primeval",
+          "id": 19812,
+          "name": "Rune of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -25185,8 +25186,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 274615,
-              "name": "Heart of the Primeval",
+              "id": 19812,
+              "name": "Rune of the Dawn",
               "quality": "RARE"
             }
           },
@@ -26373,8 +26374,7 @@
                 "bis": false,
                 "source": "Primeval Elemental - The Drowned City",
                 "icon": "inv_elemental_primal_water",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 291869,
@@ -26401,7 +26401,8 @@
                 "bis": false,
                 "source": "The Active Agent - Stratholme Quest",
                 "icon": "inv_misc_rune_06",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 269741,
@@ -53019,6 +53020,16 @@
   },
   "log": [
     {
+      "name": "Za Kk",
+      "classId": 8,
+      "id": 19812,
+      "item": "Rune of the Dawn",
+      "quality": "RARE",
+      "slot": "TRINKET_1",
+      "listed": true,
+      "at": "2026-12-25T20:03:48.000Z"
+    },
+    {
       "name": "Krazykiller Forever",
       "classId": 1,
       "id": 226865,
@@ -58760,7 +58771,7 @@
         1
       ],
       "Ten Zion": [
-        12,
+        13,
         1
       ],
       "Za Kk": [
