@@ -113,7 +113,8 @@ const headline = open ? [
 ].filter(Boolean).join(' ');
 
 // ---- The scene: hillside, gate, and one panel per raid (raidScene.ts) ----
-const scene = buildScene({ days, today, open, raids: foreverRaids });
+// Ten in the herd and two on the gate; anyone at the cap past that waits at the camp left of the gate.
+const scene = buildScene({ days, today, open, raids: foreverRaids, camp: Math.max(0, atCap.length - 12) });
 const { VH, GX } = scene;
 const BASE = 40; // the gate is drawn on a 40-unit base and shifted onto its floor
 const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
@@ -183,9 +184,26 @@ const GATE_SPOTS = [{ dx: 18, dy: 6 }, { dx: 6, dy: 6 }];
 const atGate = atCap.slice(HERD_MAX, HERD_MAX + GATE_SPOTS.length)
   .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', ...GATE_SPOTS[k] }))
   .sort((a, b) => a.dy - b.dy);
-const herdClasses = [...new Set([...herd, ...atGate].map(g => g.cls))];
-// Goats on the gate have their own tooltips, so only the ones drawn nowhere are counted here.
-const unseen = herdExtra - atGate.length;
+// The rest sit round the camp fire, facing it, standing still: front row nearest the fire, the back rows
+// a step up and drawn first. Past ten, they're in the tooltip count.
+const CAMP_SPOTS = [
+  { dx: 7, dy: 0, flip: false }, { dx: 31, dy: 0, flip: true },
+  { dx: 0, dy: -2, flip: false }, { dx: 38, dy: -2, flip: true },
+  { dx: 12, dy: -4, flip: false }, { dx: 26, dy: -4, flip: true },
+  { dx: 4, dy: -6, flip: false }, { dx: 34, dy: -6, flip: true },
+  { dx: 15, dy: -9, flip: false }, { dx: 23, dy: -9, flip: true },
+];
+const atCamp = open
+  ? atCap.slice(HERD_MAX + GATE_SPOTS.length, HERD_MAX + GATE_SPOTS.length + CAMP_SPOTS.length)
+      .map((g, k) => ({ name: g.name, cls: classKey(g.classId) ?? 'none', dur: 0, delay: 0, ...CAMP_SPOTS[k] }))
+  : [];
+const campBack = atCamp.filter(g => g.dy < 0).sort((a, b) => a.dy - b.dy);
+const campFront = atCamp.filter(g => g.dy === 0);
+const campAt = { x: 0, floor: scene.GATE_FLOOR };
+const herdClasses = [...new Set([...herd, ...atGate, ...atCamp].map(g => g.cls))];
+// Goats on the gate and at the camp have their own tooltips, so only the ones drawn nowhere are counted here.
+const unseen = herdExtra - atGate.length - atCamp.length;
+const campTitle = (name: string) => `${name}, at the camp. The herd and the gate are full.`;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
 ---
 
@@ -275,6 +293,22 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               </g>
             ))}
           </g>
+
+          <!-- The camp: goats at the cap with no room in the herd or on the gate -->
+          {atCamp.length > 0 && (
+            <g data-camp>
+              {campBack.map(g => (
+                <g data-camp-goat><title>{campTitle(g.name)}</title><g transform={goatTransform(campAt, g)}><use href={`#raid-goat-${g.cls}`} /></g></g>
+              ))}
+              <g class="raid-fire">
+                <title>{`The camp. ${atCamp.length} ${atCamp.length === 1 ? 'goat' : 'goats'} at 60 waiting on a seat.`}</title>
+                {scene.campFire.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              </g>
+              {campFront.map(g => (
+                <g data-camp-goat><title>{campTitle(g.name)}</title><g transform={goatTransform(campAt, g)}><use href={`#raid-goat-${g.cls}`} /></g></g>
+              ))}
+            </g>
+          )}
 
           <!-- One raid at a time, switched by the tabs below -->
           {scene.panels.map(p => (

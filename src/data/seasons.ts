@@ -7,3 +7,7 @@ export const WINTER_VEIL = { from: '2026-12-17', until: '2027-01-02' };
 
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 export const isWinterVeil = (now = Date.now()) => day(now) >= WINTER_VEIL.from && day(now) <= WINTER_VEIL.until;
+
+// Christmas morning: from Dec 25 to the end of Winter Veil, a few wrapped boxes sit by the summit tree.
+// Ours, not Blizzard's.
+export const isGiftDay = (now = Date.now()) => isWinterVeil(now) && day(now) >= '2026-12-25';
