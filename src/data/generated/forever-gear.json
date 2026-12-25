@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:17:27.610Z",
+  "updatedAt": "2026-12-25T19:17:21.896Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-25T16:17:21.298Z",
@@ -6965,7 +6965,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-25T04:17:25.255Z",
+      "checkedAt": "2026-12-25T19:17:21.896Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -9133,7 +9133,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-25T02:17:35.986Z",
+      "checkedAt": "2026-12-25T19:17:21.896Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -9143,6 +9143,14 @@
             "Assassination": 31,
             "Combat": 19,
             "Subtlety": 1
+          }
+        },
+        {
+          "active": false,
+          "trees": {
+            "Assassination": 1,
+            "Combat": 19,
+            "Subtlety": 31
           }
         }
       ],
@@ -9271,7 +9279,7 @@
           "name": "Felstriker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Instant Poison VI (204 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -9279,7 +9287,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Deadly Poison IV (185 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -11578,7 +11586,14 @@
               }
             ]
           }
-        ]
+        ],
+        "offSpec": {
+          "list": "rogue/subtlety",
+          "title": "Subtlety Rogue",
+          "have": 0,
+          "alt": 12,
+          "total": 17
+        }
       }
     },
     "Lia Valentine": {
@@ -15534,7 +15549,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-25T01:17:26.495Z",
+      "checkedAt": "2026-12-25T19:17:21.896Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
