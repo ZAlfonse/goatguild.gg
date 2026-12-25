@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:17:37.005Z",
+  "updatedAt": "2026-12-25T01:17:26.495Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-24T22:43:42.000Z",
+      "lastLogin": "2026-12-25T01:09:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-24T20:00:55.000Z",
+      "lastLogin": "2026-12-25T00:51:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-24T16:48:27.000Z",
+      "lastLogin": "2026-12-25T00:47:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -359,7 +359,7 @@
       "level": 52,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-24T22:41:25.000Z",
+      "lastLogin": "2026-12-25T00:28:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T05:17:28.217Z"
@@ -595,7 +595,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-24T23:59:09.000Z",
+      "lastLogin": "2026-12-25T00:32:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-11",
       "lastLevelUp": "2026-12-23T16:17:28.127Z"
@@ -687,6 +687,28 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-25T00:51:03.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 280020,
+        "name": "Deep Jungle Rifle",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 11,
+        "total": 17
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-25T00:29:00.000Z",
+      "name": "Zen Undead",
+      "classId": 5,
+      "achievement": "Journeyman Engineer"
+    },
     {
       "type": "level",
       "at": "2026-12-24T23:17:30.484Z",
@@ -3185,42 +3207,6 @@
       "classId": 5,
       "from": 31,
       "to": 32
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T05:07:55.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "item": {
-        "id": 280065,
-        "name": "Behemoth Bones",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T04:45:19.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "item": {
-        "id": 227017,
-        "name": "Bands of The Five Thunders",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "The Five Thunders",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 7,
-        "total": 16,
-        "gold": true
-      }
     }
   ],
   "explored": [

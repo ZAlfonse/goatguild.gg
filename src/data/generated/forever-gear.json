@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:17:37.005Z",
+  "updatedAt": "2026-12-25T01:17:26.495Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -13118,7 +13118,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-24T17:17:26.659Z",
+      "checkedAt": "2026-12-25T01:17:26.495Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -22958,7 +22958,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-24T23:17:30.484Z",
+      "checkedAt": "2026-12-25T01:17:26.495Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -28146,7 +28146,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-24T20:17:26.208Z",
+      "checkedAt": "2026-12-25T01:17:26.495Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -28286,9 +28286,9 @@
         },
         {
           "slot": "RANGED",
-          "id": 15325,
-          "name": "Sharpshooter Harquebus of the Champion",
-          "quality": "UNCOMMON",
+          "id": 280020,
+          "name": "Deep Jungle Rifle",
+          "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
         {
@@ -28338,7 +28338,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 10,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -28776,11 +28776,11 @@
                 "source": "Rank 14 PVP"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 15325,
-              "name": "Sharpshooter Harquebus of the Champion",
-              "quality": "UNCOMMON"
+              "id": 280020,
+              "name": "Deep Jungle Rifle",
+              "quality": "RARE"
             }
           }
         ],
@@ -30492,7 +30492,8 @@
                 "bis": false,
                 "source": "Thunderhoof",
                 "icon": "inv_weapon_rifle_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19107,
@@ -37887,7 +37888,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-24T23:17:30.484Z",
+      "checkedAt": "2026-12-25T01:17:26.495Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -47646,6 +47647,16 @@
     {
       "name": "Krazykiller Forever",
       "classId": 1,
+      "id": 280020,
+      "item": "Deep Jungle Rifle",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-25T00:51:03.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
       "id": 18499,
       "item": "Barrier Shield",
       "quality": "RARE",
@@ -53256,7 +53267,7 @@
         2
       ],
       "Krazykiller Forever": [
-        10,
+        11,
         0
       ],
       "Mobak Mohunt": [
