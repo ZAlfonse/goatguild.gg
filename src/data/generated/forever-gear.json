@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T20:17:25.985Z",
+  "updatedAt": "2026-12-25T21:17:28.948Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-25T16:17:21.298Z",
@@ -29609,7 +29609,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-25T03:17:40.979Z",
+      "checkedAt": "2026-12-25T21:17:28.948Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -29708,8 +29708,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 17045,
-          "name": "Blood of the Martyr",
+          "id": 272406,
+          "name": "Channeler's Ring",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -29722,8 +29722,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 19812,
-          "name": "Rune of the Dawn",
+          "id": 272438,
+          "name": "Weakness Analyzer",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -29841,8 +29841,8 @@
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-22",
-        "have": 1,
-        "alt": 11,
+        "have": 2,
+        "alt": 12,
         "total": 17,
         "slots": [
           {
@@ -30124,10 +30124,10 @@
                 "source": "Lord Valthalak Blackrock Spire"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 17045,
-              "name": "Blood of the Martyr",
+              "id": 272406,
+              "name": "Channeler's Ring",
               "quality": "RARE"
             }
           },
@@ -30176,10 +30176,10 @@
                 "source": "Blazeroar Alcaz Prison"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 18471,
-              "name": "Royal Seal of Eldre'Thalas",
+              "id": 272438,
+              "name": "Weakness Analyzer",
               "quality": "RARE"
             }
           },
@@ -30202,10 +30202,10 @@
                 "source": "Blazeroar Alcaz Prison"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19812,
-              "name": "Rune of the Dawn",
+              "id": 18471,
+              "name": "Royal Seal of Eldre'Thalas",
               "quality": "RARE"
             }
           },
@@ -31371,7 +31371,8 @@
                 "bis": false,
                 "source": "Pix Xizzix 75 Tarnished Undermine Real",
                 "icon": "inv_jewelry_ring_24",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 20682,
@@ -31422,7 +31423,8 @@
                 "bis": true,
                 "source": "Pix Xizzix 125 Tarnished Undermine Real",
                 "icon": "inv_misc_blizzcon09_graphicscard",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278304,
@@ -53020,6 +53022,16 @@
   },
   "log": [
     {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 272406,
+      "item": "Channeler's Ring",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-25T21:16:42.000Z"
+    },
+    {
       "name": "Za Kk",
       "classId": 8,
       "id": 19812,
@@ -58787,8 +58799,8 @@
         1
       ],
       "Bloolust Jadebreaker": [
-        12,
-        1
+        14,
+        2
       ],
       "Krazykiller Forever": [
         12,

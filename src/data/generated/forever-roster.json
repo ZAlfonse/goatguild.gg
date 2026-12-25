@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T20:17:25.985Z",
+  "updatedAt": "2026-12-25T21:17:28.948Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-25T02:44:14.000Z",
+      "lastLogin": "2026-12-25T21:16:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -194,7 +194,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-24T16:28:35.000Z",
+      "lastLogin": "2026-12-25T20:24:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
@@ -709,6 +709,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-25T21:16:42.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 272406,
+        "name": "Channeler's Ring",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 14,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-25T20:03:48.000Z",
@@ -3229,22 +3244,6 @@
       },
       "bis": {
         "have": 14,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T21:43:47.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 19325,
-        "name": "Don Julio's Band",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 15,
         "total": 17,
         "gold": true
       }
