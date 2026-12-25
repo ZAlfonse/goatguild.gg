@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:17:35.986Z",
+  "updatedAt": "2026-12-25T03:17:40.979Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -25888,7 +25888,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-23T16:17:28.127Z",
+      "checkedAt": "2026-12-25T03:17:40.979Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -25982,7 +25982,8 @@
           "id": 278552,
           "name": "Grips of Influence",
           "quality": "EPIC",
-          "inv": "HAND"
+          "inv": "HAND",
+          "enchant": "Nature Damage +20"
         },
         {
           "slot": "FINGER_1",
@@ -26000,15 +26001,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 18471,
-          "name": "Royal Seal of Eldre'Thalas",
+          "id": 19812,
+          "name": "Rune of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 272438,
-          "name": "Weakness Analyzer",
+          "id": 18471,
+          "name": "Royal Seal of Eldre'Thalas",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -26119,7 +26120,7 @@
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-18",
-        "have": 2,
+        "have": 1,
         "alt": 11,
         "total": 17,
         "slots": [
@@ -26454,10 +26455,10 @@
                 "source": "Blazeroar Alcaz Prison"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
-              "id": 272438,
-              "name": "Weakness Analyzer",
+              "id": 18471,
+              "name": "Royal Seal of Eldre'Thalas",
               "quality": "RARE"
             }
           },
@@ -26480,10 +26481,10 @@
                 "source": "Blazeroar Alcaz Prison"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18471,
-              "name": "Royal Seal of Eldre'Thalas",
+              "id": 19812,
+              "name": "Rune of the Dawn",
               "quality": "RARE"
             }
           },
@@ -27700,8 +27701,7 @@
                 "bis": true,
                 "source": "Pix Xizzix 125 Tarnished Undermine Real",
                 "icon": "inv_misc_blizzcon09_graphicscard",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278304,
@@ -39692,7 +39692,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-24T22:17:33.928Z",
+      "checkedAt": "2026-12-25T03:17:40.979Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -39760,11 +39760,10 @@
         },
         {
           "slot": "WRIST",
-          "id": 226907,
-          "name": "Deathmist Bracers",
-          "quality": "RARE",
+          "id": 10213,
+          "name": "Elegant Bracers of Shadow Wrath",
+          "quality": "UNCOMMON",
           "inv": "WRIST",
-          "setId": 1681,
           "enchant": "+16 Spell Power"
         },
         {
@@ -39816,7 +39815,7 @@
           "name": "Parallax",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power, Spellstone 3"
+          "enchant": "+65 Spell Power"
         },
         {
           "slot": "RANGED",
@@ -39826,78 +39825,7 @@
           "inv": "RANGEDRIGHT"
         }
       ],
-      "sets": [
-        {
-          "id": 1681,
-          "name": "Deathmist Raiment",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 226927,
-              "name": "Deathmist Boots",
-              "equipped": false
-            },
-            {
-              "id": 226928,
-              "name": "Deathmist Chest",
-              "equipped": false
-            },
-            {
-              "id": 226926,
-              "name": "Deathmist Gloves",
-              "equipped": false
-            },
-            {
-              "id": 226925,
-              "name": "Deathmist Helm",
-              "equipped": false
-            },
-            {
-              "id": 226924,
-              "name": "Deathmist Legs",
-              "equipped": false
-            },
-            {
-              "id": 226923,
-              "name": "Deathmist Shoulders",
-              "equipped": false
-            },
-            {
-              "id": 226922,
-              "name": "Deathmist Waist",
-              "equipped": false
-            },
-            {
-              "id": 226907,
-              "name": "Deathmist Bracers",
-              "equipped": true
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Restores 8 mana per 5 sec."
-            },
-            {
-              "count": 4,
-              "text": "Your spellcasts have a 5% chance to heal you for 270 to 330."
-            },
-            {
-              "count": 5,
-              "text": "When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 6,
-              "text": "Increases damage and healing done by magical spells and effects by up to 23."
-            }
-          ]
-        }
-      ],
+      "sets": [],
       "bis": {
         "list": "warlock/affliction",
         "title": "Affliction Warlock",
@@ -40058,9 +39986,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 226907,
-              "name": "Deathmist Bracers",
-              "quality": "RARE"
+              "id": 10213,
+              "name": "Elegant Bracers of Shadow Wrath",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -43424,6 +43352,11 @@
     "10212": {
       "ilvl": 57,
       "icon": "inv_misc_cape_06",
+      "quality": "UNCOMMON"
+    },
+    "10213": {
+      "ilvl": 58,
+      "icon": "inv_bracer_13",
       "quality": "UNCOMMON"
     },
     "10220": {
@@ -53262,8 +53195,8 @@
         1
       ],
       "Bloolust Jadebreaker": [
-        13,
-        2
+        12,
+        1
       ],
       "Krazykiller Forever": [
         11,
