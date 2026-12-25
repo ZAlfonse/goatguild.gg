@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:17:21.780Z",
+  "updatedAt": "2026-12-25T16:17:21.298Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-24T03:39:33.000Z",
+      "lastLogin": "2026-12-25T15:43:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-25T06:07:46.000Z",
+      "lastLogin": "2026-12-25T16:17:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-25T14:39:57.000Z",
+      "lastLogin": "2026-12-25T15:54:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -429,6 +429,17 @@
       "lastLevelUp": "2026-12-02T16:17:22.715Z"
     },
     {
+      "name": "Thisname Thingisdumb",
+      "slug": "thisname-thingisdumb",
+      "level": 39,
+      "classId": 8,
+      "rank": 5,
+      "lastLogin": "2026-12-25T05:43:47.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-24",
+      "lastLevelUp": "2026-12-25T07:17:21.882Z"
+    },
+    {
       "name": "Guy Numberone",
       "slug": "guy-numberone",
       "level": 9,
@@ -535,6 +546,17 @@
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
+    },
+    {
+      "name": "Tur Bleezy",
+      "slug": "tur-bleezy",
+      "level": 10,
+      "classId": 1,
+      "rank": 5,
+      "lastLogin": "2026-12-25T01:35:44.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-24",
+      "lastLevelUp": null
     },
     {
       "name": "Mully Magix",
@@ -684,31 +706,45 @@
       "lastLogin": null,
       "firstSeen": "2026-12-23",
       "lastLevelUp": null
-    },
-    {
-      "name": "Thisname Thingisdumb",
-      "slug": "thisname-thingisdumb",
-      "level": 39,
-      "classId": 8,
-      "rank": 5,
-      "lastLogin": "2026-12-25T05:43:47.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-25T07:17:21.882Z"
-    },
-    {
-      "name": "Tur Bleezy",
-      "slug": "tur-bleezy",
-      "level": 10,
-      "classId": 1,
-      "rank": 5,
-      "lastLogin": "2026-12-25T01:35:44.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-24",
-      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-25T15:54:46.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 226865,
+        "name": "Wristguards of Heroism",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Battlegear of Heroism",
+        "equipped": 1,
+        "total": 8
+      },
+      "bis": {
+        "have": 12,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-25T15:54:46.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 16737,
+        "name": "Gauntlets of Valor",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Battlegear of Valor",
+        "equipped": 1,
+        "total": 8
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-25T07:17:21.882Z",
@@ -3207,31 +3243,6 @@
       "classId": 11,
       "from": 55,
       "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-17T21:17:22.262Z",
-      "approx": true,
-      "after": "2026-12-17T20:17:35.074Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 48,
-      "to": 49
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T19:03:31.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 22272,
-        "name": "Forest's Embrace",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
     }
   ],
   "explored": [
@@ -4864,6 +4875,11 @@
       "name": "Chieph Beef",
       "zone": "Winterspring",
       "at": "2026-12-24T02:01:46.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "zone": "Durotar",
+      "at": "2026-12-24T04:34:00.000Z"
     },
     {
       "name": "Chieph Damage",
@@ -6556,6 +6572,7 @@
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
+      "Thisname Thingisdumb": 39,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 3,
@@ -6566,6 +6583,7 @@
       "Ten Zien": 20,
       "Ketchup Tom": 53,
       "Lionhart Tayrona": 16,
+      "Tur Bleezy": 10,
       "Mully Magix": 5,
       "Mully Mindbend": 25,
       "Harvey Birdshaman": 6,
@@ -6579,9 +6597,7 @@
       "Evil Axolotl": 10,
       "Zak Cow": 13,
       "John Warsøng": 12,
-      "Chieph Voodoo": 1,
-      "Thisname Thingisdumb": 39,
-      "Tur Bleezy": 10
+      "Chieph Voodoo": 1
     }
   }
 }

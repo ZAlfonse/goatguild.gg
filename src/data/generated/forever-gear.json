@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-25T15:17:21.780Z",
+  "updatedAt": "2026-12-25T16:17:21.298Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-24T04:17:26.716Z",
+      "checkedAt": "2026-12-25T16:17:21.298Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -26654,7 +26654,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-25T06:08:04.833Z",
+      "checkedAt": "2026-12-25T16:17:21.298Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -31846,7 +31846,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-25T15:17:21.780Z",
+      "checkedAt": "2026-12-25T16:17:21.298Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -31921,18 +31921,19 @@
         },
         {
           "slot": "WRIST",
-          "id": 280010,
-          "name": "Gargantuan Wristguards",
+          "id": 226865,
+          "name": "Wristguards of Heroism",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1778
         },
         {
           "slot": "HANDS",
-          "id": 18722,
-          "name": "Death Grips",
+          "id": 16737,
+          "name": "Gauntlets of Valor",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Stamina +5 and Armor +40"
+          "setId": 189
         },
         {
           "slot": "FINGER_1",
@@ -32007,6 +32008,146 @@
         }
       ],
       "sets": [
+        {
+          "id": 189,
+          "name": "Battlegear of Valor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16736,
+              "name": "Belt of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16734,
+              "name": "Boots of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16735,
+              "name": "Bracers of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16730,
+              "name": "Breastplate of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16737,
+              "name": "Gauntlets of Valor",
+              "equipped": true
+            },
+            {
+              "id": 16731,
+              "name": "Helm of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16732,
+              "name": "Legplates of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16733,
+              "name": "Spaulders of Valor",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+15 Strength."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
+            },
+            {
+              "count": 6,
+              "text": "Restores 15 health per 5 sec."
+            }
+          ]
+        },
+        {
+          "id": 1778,
+          "name": "Battlegear of Heroism",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226879,
+              "name": "Boots of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226880,
+              "name": "Chest of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226878,
+              "name": "Gloves of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226877,
+              "name": "Helm of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226876,
+              "name": "Legs of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226875,
+              "name": "Shoulders of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226874,
+              "name": "Waist of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226865,
+              "name": "Wristguards of Heroism",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 15 health per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "+20 Strength."
+            }
+          ]
+        },
         {
           "id": 41,
           "name": "Dal'Rend's Arms",
@@ -32192,8 +32333,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280010,
-              "name": "Gargantuan Wristguards",
+              "id": 226865,
+              "name": "Wristguards of Heroism",
               "quality": "RARE"
             }
           },
@@ -32218,8 +32359,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 18722,
-              "name": "Death Grips",
+              "id": 16737,
+              "name": "Gauntlets of Valor",
               "quality": "RARE"
             }
           },
@@ -33060,7 +33201,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_bracer_18",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12936,
@@ -33078,8 +33220,7 @@
                 "bis": false,
                 "source": "Titanosaur",
                 "icon": "inv_bracer_14",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13400,
@@ -52853,6 +52994,27 @@
     }
   },
   "log": [
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 226865,
+      "item": "Wristguards of Heroism",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Battlegear of Heroism",
+      "listed": true,
+      "at": "2026-12-25T15:54:46.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 16737,
+      "item": "Gauntlets of Valor",
+      "quality": "RARE",
+      "slot": "HANDS",
+      "set": "Battlegear of Valor",
+      "at": "2026-12-25T15:54:46.000Z"
+    },
     {
       "name": "Fillibuster Picklelord",
       "classId": 9,
