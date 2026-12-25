@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:17:24.001Z",
+  "updatedAt": "2026-12-25T15:17:21.780Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -17751,7 +17751,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-25T14:17:24.001Z",
+      "checkedAt": "2026-12-25T15:17:21.780Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -31846,7 +31846,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-25T01:17:26.495Z",
+      "checkedAt": "2026-12-25T15:17:21.780Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -31869,8 +31869,8 @@
         },
         {
           "slot": "NECK",
-          "id": 16309,
-          "name": "Drakefire Amulet",
+          "id": 275736,
+          "name": "Horn of Ve'han",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -32038,7 +32038,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-23",
         "have": 0,
-        "alt": 11,
+        "alt": 12,
         "total": 17,
         "slots": [
           {
@@ -32086,10 +32086,10 @@
                 "source": "Falrin's Vendetta"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16309,
-              "name": "Drakefire Amulet",
+              "id": 275736,
+              "name": "Horn of Ve'han",
               "quality": "RARE"
             }
           },
@@ -32664,7 +32664,8 @@
                 "bis": false,
                 "source": "Work Well Done",
                 "icon": "inv_misc_horn_03",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 17044,
@@ -58593,7 +58594,7 @@
         1
       ],
       "Krazykiller Forever": [
-        11,
+        12,
         0
       ],
       "Mobak Mohunt": [
