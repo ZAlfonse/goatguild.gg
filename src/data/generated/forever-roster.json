@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:17:26.885Z",
+  "updatedAt": "2026-12-25T07:17:21.882Z",
   "maxLevel": 60,
   "members": [
     {
@@ -359,7 +359,7 @@
       "level": 53,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-25T02:15:42.000Z",
+      "lastLogin": "2026-12-25T06:19:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-25T03:17:40.979Z"
@@ -688,13 +688,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 37,
+      "level": 39,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-25T05:43:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-25T07:17:21.882Z"
     },
     {
       "name": "Tur Bleezy",
@@ -709,6 +709,16 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-25T07:17:21.882Z",
+      "approx": true,
+      "after": "2026-12-25T06:17:26.885Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 37,
+      "to": 39
+    },
     {
       "type": "gear",
       "at": "2026-12-25T04:37:07.000Z",
@@ -3216,21 +3226,6 @@
       "item": {
         "id": 22272,
         "name": "Forest's Embrace",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T19:03:31.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 272407,
-        "name": "Blessed Band of Light",
         "quality": "RARE"
       },
       "bis": {
@@ -6585,7 +6580,7 @@
       "Zak Cow": 13,
       "John Warsøng": 12,
       "Chieph Voodoo": 1,
-      "Thisname Thingisdumb": 37,
+      "Thisname Thingisdumb": 39,
       "Tur Bleezy": 10
     }
   }
