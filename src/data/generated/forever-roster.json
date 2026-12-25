@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:17:25.255Z",
+  "updatedAt": "2026-12-25T05:17:39.526Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-24T21:27:14.000Z",
+      "lastLogin": "2026-12-25T04:37:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-24T22:17:10.000Z",
+      "lastLogin": "2026-12-25T04:28:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -709,6 +709,42 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-25T04:37:07.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 227018,
+        "name": "Girdle of The Five Thunders",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "The Five Thunders",
+        "equipped": 3,
+        "total": 8
+      },
+      "bis": {
+        "have": 5,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-25T04:37:07.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "item": {
+        "id": 227022,
+        "name": "Fists of The Five Thunders",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "The Five Thunders",
+        "equipped": 3,
+        "total": 8
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-25T03:17:40.979Z",
@@ -3201,26 +3237,6 @@
         "have": 13,
         "total": 17
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-17T17:17:25.722Z",
-      "approx": true,
-      "after": "2026-12-17T16:17:22.547Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 55,
-      "to": 56
-    },
-    {
-      "type": "level",
-      "at": "2026-12-17T17:17:25.722Z",
-      "approx": true,
-      "after": "2026-12-17T16:17:22.547Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 41,
-      "to": 42
     }
   ],
   "explored": [
@@ -4661,52 +4677,6 @@
     }
   ],
   "history": {
-    "2026-11-24": {
-      "Za Kk": 37,
-      "Chieph Beef": 60,
-      "Turb Low": 44,
-      "Malanyr Malafjar": 23,
-      "Mako Blade": 14,
-      "Zet Blade": 55,
-      "Lia Valentine": 55,
-      "Bloolust Jadebreaker": 48,
-      "Bone Danger": 25,
-      "Torcula Sinus": 54,
-      "Goat Vanios": 23,
-      "Thomans Zu": 23,
-      "Krazykiller Forever": 42,
-      "Pryme Priest": 21,
-      "Alder Stormhide": 38,
-      "Zari Spiritwalker": 10,
-      "Gar Jon": 37,
-      "Clo Vis": 60,
-      "Hobo Magemon": 33,
-      "Mully Midrange": 60,
-      "Kerry Goldhand": 27,
-      "Tensor Fang": 24,
-      "Fillibuster Picklelord": 42,
-      "Tommy Masala": 8,
-      "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 39,
-      "Blump Trickel": 27,
-      "Budman Budmane": 41,
-      "Evil Zebra": 48,
-      "Hilla Kelkin": 28,
-      "Zen Fuzz": 31,
-      "Damelia Shadowbourn": 17,
-      "Ten Zion": 46,
-      "Anz Zu": 13,
-      "Bustin Supreme": 1,
-      "Rotted Mcrotface": 1,
-      "Mooney Blightbane": 33,
-      "Guy Numberone": 9,
-      "Dunka Dunka": 30,
-      "Lunch Mcbox": 29,
-      "Jeaph Redeemed": 11,
-      "Yeti Wintermane": 12,
-      "Ten Zien": 10,
-      "Lionhart Tayrona": 16
-    },
     "2026-11-25": {
       "Za Kk": 38,
       "Chieph Beef": 60,
@@ -6270,6 +6240,73 @@
       "Chieph Voodoo": 1
     },
     "2026-12-24": {
+      "Za Kk": 60,
+      "Chieph Beef": 60,
+      "Turb Low": 60,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 39,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 60,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 60,
+      "De Bank": 1,
+      "Obzedatt Azz": 60,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 60,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 60,
+      "Oom Athurman": 60,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 30,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 60,
+      "Tommy Masala": 31,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 60,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 43,
+      "Zen Fuzz": 53,
+      "Damelia Shadowbourn": 34,
+      "Ten Zion": 60,
+      "Anz Zu": 13,
+      "Bustin Supreme": 1,
+      "Rotted Mcrotface": 1,
+      "Mooney Blightbane": 35,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 60,
+      "Vateau Dubois": 3,
+      "Lunch Mcbox": 32,
+      "Jeaph Redeemed": 20,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 20,
+      "Ketchup Tom": 53,
+      "Lionhart Tayrona": 16,
+      "Mully Magix": 5,
+      "Mully Mindbend": 25,
+      "Harvey Birdshaman": 6,
+      "Chieph Damage": 13,
+      "Maya Hopf": 31,
+      "Zen Undead": 10,
+      "Clo Magus": 22,
+      "Gar Garblinks": 3,
+      "Mully Moose": 16,
+      "Mully Maelstrom": 8,
+      "Evil Axolotl": 10,
+      "Zak Cow": 13,
+      "John Warsøng": 12,
+      "Chieph Voodoo": 1,
+      "Thisname Thingisdumb": 37,
+      "Tur Bleezy": 10
+    },
+    "2026-12-25": {
       "Za Kk": 60,
       "Chieph Beef": 60,
       "Turb Low": 60,

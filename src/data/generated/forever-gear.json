@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:17:25.255Z",
+  "updatedAt": "2026-12-25T05:17:39.526Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-24T04:17:26.716Z",
@@ -1633,7 +1633,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-24T22:17:33.928Z",
+      "checkedAt": "2026-12-25T05:17:39.526Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1685,7 +1685,8 @@
           "name": "Beastmaster's Tunic",
           "quality": "EPIC",
           "inv": "CHEST",
-          "setId": 1669
+          "setId": 1669,
+          "enchant": "All Stats +3"
         },
         {
           "slot": "WAIST",
@@ -1719,7 +1720,8 @@
           "name": "Beastmaster's Bindings",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1669
+          "setId": 1669,
+          "enchant": "Agility +3"
         },
         {
           "slot": "HANDS",
@@ -1728,7 +1730,7 @@
           "quality": "RARE",
           "inv": "HAND",
           "setId": 143,
-          "enchant": "Agility +7"
+          "enchant": "Haste +1%"
         },
         {
           "slot": "FINGER_1",
@@ -1799,8 +1801,8 @@
         },
         {
           "slot": "AMMO",
-          "id": 11630,
-          "name": "Rockshard Pellets",
+          "id": 13377,
+          "name": "Miniature Cannon Balls",
           "quality": "RARE",
           "inv": "AMMO"
         }
@@ -32434,7 +32436,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-24T22:17:33.928Z",
+      "checkedAt": "2026-12-25T05:17:39.526Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -32485,19 +32487,18 @@
         },
         {
           "slot": "CHEST",
-          "id": 16666,
-          "name": "Vest of Elements",
+          "id": 276739,
+          "name": "Cutthroat Chestguard",
           "quality": "RARE",
-          "inv": "CHEST",
-          "setId": 187,
-          "enchant": "All Stats +3"
+          "inv": "CHEST"
         },
         {
           "slot": "WAIST",
-          "id": 278616,
-          "name": "Winterhide Cinch",
-          "quality": "EPIC",
-          "inv": "WAIST"
+          "id": 227018,
+          "name": "Girdle of The Five Thunders",
+          "quality": "RARE",
+          "inv": "WAIST",
+          "setId": 1679
         },
         {
           "slot": "LEGS",
@@ -32525,12 +32526,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 15063,
-          "name": "Devilsaur Gauntlets",
-          "quality": "RARE",
+          "id": 227022,
+          "name": "Fists of The Five Thunders",
+          "quality": "EPIC",
           "inv": "HAND",
-          "setId": 143,
-          "enchant": "Agility +7"
+          "setId": 1679
         },
         {
           "slot": "FINGER_1",
@@ -32555,9 +32555,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13544,
-          "name": "Spectral Essence",
-          "quality": "UNCOMMON",
+          "id": 11815,
+          "name": "Hand of Justice",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -32587,7 +32587,7 @@
         {
           "id": 1679,
           "name": "The Five Thunders",
-          "equipped": 1,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -32601,9 +32601,9 @@
               "equipped": false
             },
             {
-              "id": 227038,
-              "name": "Gloves of The Five Thunders",
-              "equipped": false
+              "id": 227022,
+              "name": "Fists of The Five Thunders",
+              "equipped": true
             },
             {
               "id": 227037,
@@ -32621,9 +32621,9 @@
               "equipped": false
             },
             {
-              "id": 227034,
-              "name": "Waist of The Five Thunders",
-              "equipped": false
+              "id": 227018,
+              "name": "Girdle of The Five Thunders",
+              "equipped": true
             },
             {
               "id": 227017,
@@ -32655,79 +32655,9 @@
           ]
         },
         {
-          "id": 187,
-          "name": "The Elements",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16673,
-              "name": "Cord of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16670,
-              "name": "Boots of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16671,
-              "name": "Bindings of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16667,
-              "name": "Coif of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16672,
-              "name": "Gauntlets of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16668,
-              "name": "Kilt of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16669,
-              "name": "Pauldrons of Elements",
-              "equipped": false
-            },
-            {
-              "id": 16666,
-              "name": "Vest of Elements",
-              "equipped": true
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck in melee combat, has a 5% chance of Disarming the attacker for 4 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
-            }
-          ]
-        },
-        {
           "id": 143,
           "name": "Devilsaur Armor",
-          "equipped": 2,
+          "equipped": 1,
           "total": 2,
           "pieces": [
             {
@@ -32738,7 +32668,7 @@
             {
               "id": 15063,
               "name": "Devilsaur Gauntlets",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -32883,8 +32813,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16666,
-              "name": "Vest of Elements",
+              "id": 276739,
+              "name": "Cutthroat Chestguard",
               "quality": "RARE"
             }
           },
@@ -32935,9 +32865,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 15063,
-              "name": "Devilsaur Gauntlets",
-              "quality": "RARE"
+              "id": 227022,
+              "name": "Fists of The Five Thunders",
+              "quality": "EPIC"
             }
           },
           {
@@ -32961,9 +32891,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 278616,
-              "name": "Winterhide Cinch",
-              "quality": "EPIC"
+              "id": 227018,
+              "name": "Girdle of The Five Thunders",
+              "quality": "RARE"
             }
           },
           {
@@ -33117,9 +33047,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13544,
-              "name": "Spectral Essence",
-              "quality": "UNCOMMON"
+              "id": 11815,
+              "name": "Hand of Justice",
+              "quality": "RARE"
             }
           },
           {
@@ -33496,7 +33426,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_16",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 279497,
@@ -33514,8 +33445,7 @@
                 "bis": false,
                 "source": "Chillhowl",
                 "icon": "inv_belt_03",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               }
             ]
           },
@@ -47577,6 +47507,27 @@
   },
   "log": [
     {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 227018,
+      "item": "Girdle of The Five Thunders",
+      "quality": "RARE",
+      "slot": "WAIST",
+      "set": "The Five Thunders",
+      "listed": true,
+      "at": "2026-12-25T04:37:07.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "classId": 7,
+      "id": 227022,
+      "item": "Fists of The Five Thunders",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "The Five Thunders",
+      "at": "2026-12-25T04:37:07.000Z"
+    },
+    {
       "name": "Krazykiller Forever",
       "classId": 1,
       "id": 280020,
@@ -53142,6 +53093,92 @@
       ]
     },
     "2026-12-24": {
+      "Chieph Beef": [
+        15,
+        1
+      ],
+      "Mully Midrange": [
+        10,
+        2
+      ],
+      "Clo Vis": [
+        16,
+        3
+      ],
+      "Torcula Sinus": [
+        14,
+        0
+      ],
+      "Evil Zebra": [
+        17,
+        15
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        17,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        8,
+        1
+      ],
+      "Ten Zion": [
+        12,
+        1
+      ],
+      "Za Kk": [
+        11,
+        3
+      ],
+      "Turb Low": [
+        5,
+        1
+      ],
+      "Alder Stormhide": [
+        8,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        12,
+        1
+      ],
+      "Krazykiller Forever": [
+        11,
+        0
+      ],
+      "Mobak Mohunt": [
+        5,
+        0
+      ],
+      "Gar Jon": [
+        5,
+        0
+      ],
+      "Dunka Dunka": [
+        12,
+        3
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        4,
+        0
+      ],
+      "Obzedatt Azz": [
+        15,
+        3
+      ]
+    },
+    "2026-12-25": {
       "Chieph Beef": [
         15,
         1
