@@ -13,11 +13,19 @@ import ClimbTrail from '../components/ClimbTrail.astro';
 import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
 import { foreverRoster as r, nameClass, classKey, classBg, timeAgo, goatHref } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
+import { foreverRaids } from '../data/foreverRaids';
+import { RAID_HUE } from '../components/raidScene';
 
 const maxLevel = r?.maxLevel ?? 60;
 // One cairn stone per goat at the cap, in arrival order (the same cairn as the homepage hero)
 const cairn = (r?.summit ?? []).map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Raid marks: one small block per raid a goat has a synced boss kill in, in the raid's color
+const raidMarks = (name: string) => foreverRaids
+  .map(raid => ({ raid, n: raid.bosses.filter(b => b.killers.some(k => k.name === name)).length }))
+  .filter(x => x.n > 0)
+  .map(({ raid, n }) => ({ hue: RAID_HUE[raid.key], label: `${raid.name}: ${n} of ${raid.totalBosses}` }));
 
 // The roster splits at the cap: everyone, the goats at it, and the goats still climbing. The table
 // renders every row once and the filter hides the rest; each view has its own title and note.
@@ -159,7 +167,14 @@ const busiestLine = !busiest || busiest.count === 0
                             <ClassSprite cls={cls} class="roster-goat" />
                             <div class="min-w-0">
                               <a href={goatHref(m)} class={`font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
-                              {cls && <div class="text-xs text-gray-500">{cap(cls)}</div>}
+                              {(cls || raidMarks(m.name).length > 0) && (
+                                <div class="flex items-center gap-2 text-xs text-gray-500">
+                                  {cls && cap(cls)}
+                                  {raidMarks(m.name).map(x => (
+                                    <span class="inline-block w-2 h-2" style={`background: ${x.hue}; box-shadow: inset 0 1px 0 #FFC20E;`} title={x.label} role="img" aria-label={x.label}></span>
+                                  ))}
+                                </div>
+                              )}
                             </div>
                           </div>
                         </td>
@@ -191,6 +206,15 @@ const busiestLine = !busiest || busiest.count === 0
                 </tbody>
               </table>
             </div>
+            {foreverRaids.some(raid => raid.bosses.some(b => b.killers.length > 0)) && (
+              <p class="px-5 py-3 text-xs text-gray-500 border-t-2 border-midnight-600">
+                A block under a name means a boss kill in that raid:
+                {foreverRaids.map((raid, i) => (
+                  <> <span class="inline-block w-2 h-2 align-middle" style={`background: ${RAID_HUE[raid.key]}; box-shadow: inset 0 1px 0 #FFC20E;`}></span> {raid.name}{i < foreverRaids.length - 1 ? ',' : '.'}</>
+                ))}
+                {' '}The goat's page has the rest.
+              </p>
+            )}
           </div>
 
           <!-- Sidebar: activity + climbers -->
