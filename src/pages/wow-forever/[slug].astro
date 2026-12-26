@@ -1,6 +1,6 @@
 ---
 // One page per goat on the WoW: Forever roster: level, the climb day by day, zones explored,
-// their own activity, where they sit in the herd, and gear from level 50. Everything comes
+// their own activity, where they sit in the herd, gear from level 50, and raid kills at the cap. Everything comes
 // from the roster sync.
 import Layout from '../../layouts/Layout.astro';
 import ParallaxSky from '../../components/ParallaxSky.astro';
@@ -13,6 +13,7 @@ import BisPanel from '../../components/BisPanel.astro';
 import PatchNotesPanel from '../../components/PatchNotesPanel.astro';
 import DungeonSetPanel from '../../components/DungeonSetPanel.astro';
 import StarToggle from '../../components/StarToggle.astro';
+import RaidRecord from '../../components/RaidRecord.astro';
 import { ds2Progress } from '../../data/dungeonSet2';
 import { activeSpec } from '../../data/foreverPatchNotes';
 import { gearFor } from '../../data/foreverGear';
@@ -178,6 +179,7 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
       <div class="grid lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-8">
 
+          {atCap && <RaidRecord name={name} />}
           {gear?.bis && <BisPanel gear={gear} hex={hex} />}
           {gear && <GearPanel name={name} gear={gear} hex={hex} />}
           {ds2 && <DungeonSetPanel ds2={ds2} hex={hex} level={m.level} />}
