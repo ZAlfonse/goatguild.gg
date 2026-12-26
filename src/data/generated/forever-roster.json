@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T02:17:26.955Z",
+  "updatedAt": "2026-12-26T03:17:21.188Z",
   "maxLevel": 60,
   "members": [
     {
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-26T01:52:07.000Z",
+      "lastLogin": "2026-12-26T02:52:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-25T18:56:10.000Z",
+      "lastLogin": "2026-12-26T02:34:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -709,6 +709,22 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-26T02:52:21.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 272471,
+        "name": "Premier Dragonhide Helm",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Champion's Sanctuary",
+        "equipped": 1,
+        "total": 6
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-26T00:03:49.794Z",
@@ -3204,17 +3220,6 @@
         "have": 10,
         "total": 17,
         "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:33:50.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 278668,
-        "name": "The Tangleclaw",
-        "quality": "EPIC"
       }
     }
   ],
