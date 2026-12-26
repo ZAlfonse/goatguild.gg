@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T04:17:31.623Z",
+  "updatedAt": "2026-12-26T05:17:21.140Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-26T02:17:26.955Z",
@@ -21571,7 +21571,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-26T02:17:26.955Z",
+      "checkedAt": "2026-12-26T05:17:21.140Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21594,10 +21594,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -21664,11 +21665,12 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
-          "quality": "RARE",
+          "id": 226975,
+          "name": "Soulforge Gauntlets",
+          "quality": "EPIC",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 1673,
+          "enchant": "Strength +15"
         },
         {
           "slot": "FINGER_1",
@@ -21686,15 +21688,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 260308,
-          "name": "Hyjal Postal Clasp",
-          "quality": "UNCOMMON",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -21703,7 +21705,8 @@
           "id": 272411,
           "name": "Arcanoweave Cloak",
           "quality": "RARE",
-          "inv": "CLOAK"
+          "inv": "CLOAK",
+          "enchant": "+5 Agility"
         },
         {
           "slot": "MAIN_HAND",
@@ -21732,7 +21735,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -21746,9 +21749,9 @@
               "equipped": false
             },
             {
-              "id": 226998,
-              "name": "Soulforge Gloves",
-              "equipped": false
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "equipped": true
             },
             {
               "id": 226997,
@@ -21875,8 +21878,8 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
-        "have": 0,
-        "alt": 10,
+        "have": 1,
+        "alt": 11,
         "total": 16,
         "slots": [
           {
@@ -21898,11 +21901,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -22054,11 +22057,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
-              "quality": "RARE"
+              "id": 226975,
+              "name": "Soulforge Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -22193,32 +22196,6 @@
           },
           {
             "label": "Trinket",
-            "id": 19289,
-            "name": "Darkmoon Card: Maelstrom",
-            "source": "Elementals Deck",
-            "alternatives": [
-              {
-                "name": "Hand of Justice",
-                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
-              },
-              {
-                "name": "Blackhand's Breadth",
-                "source": "For The Horde! General Drakkisath's Demise"
-              },
-              {
-                "name": "Highborne Research Tablet",
-                "source": "Your Final Reward"
-              }
-            ],
-            "status": "alt",
-            "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
             "id": 22321,
             "name": "Heart of Wyrmthalak",
             "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
@@ -22236,11 +22213,37 @@
                 "source": "Your Final Reward"
               }
             ],
+            "status": "bis",
+            "current": {
+              "id": 22321,
+              "name": "Heart of Wyrmthalak",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 19289,
+            "name": "Darkmoon Card: Maelstrom",
+            "source": "Elementals Deck",
+            "alternatives": [
+              {
+                "name": "Hand of Justice",
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
+              },
+              {
+                "name": "Blackhand's Breadth",
+                "source": "For The Horde! General Drakkisath's Demise"
+              },
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward"
+              }
+            ],
             "status": "missing",
             "current": {
-              "id": 260308,
-              "name": "Hyjal Postal Clasp",
-              "quality": "UNCOMMON"
+              "id": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "RARE"
             }
           },
           {
@@ -22322,7 +22325,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278280,
@@ -23459,7 +23463,8 @@
                 "bis": false,
                 "source": "Just Compensation Just Compensation",
                 "icon": "inv_gauntlets_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280028,
@@ -24265,7 +24270,8 @@
                 "bis": true,
                 "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
                 "icon": "inv_misc_gem_bloodstone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -24283,8 +24289,7 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 260205,
@@ -24741,8 +24746,8 @@
         "offSpec": {
           "list": "paladin/protection",
           "title": "Protection Paladin",
-          "have": 1,
-          "alt": 3,
+          "have": 2,
+          "alt": 4,
           "total": 16
         }
       }
@@ -26822,39 +26827,39 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-25T16:17:21.298Z",
+      "checkedAt": "2026-12-26T05:17:21.140Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 3,
-            "Enhancement": 37,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         },
         {
           "active": false,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Elemental Combat": 3,
+            "Enhancement": 37,
+            "Restoration": 11
           }
         }
       ],
       "items": [
         {
           "slot": "HEAD",
-          "id": 2245,
-          "name": "Helm of Narv",
+          "id": 252605,
+          "name": "Black Dragonscale Helm",
           "quality": "EPIC",
           "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 13177,
-          "name": "Talisman of Evasion",
+          "id": 22150,
+          "name": "Beads of Ogre Might",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -26874,8 +26879,8 @@
         },
         {
           "slot": "CHEST",
-          "id": 11820,
-          "name": "Royal Decorated Armor",
+          "id": 11926,
+          "name": "Deathdealer Breastplate",
           "quality": "RARE",
           "inv": "CHEST"
         },
@@ -26912,15 +26917,16 @@
         },
         {
           "slot": "HANDS",
-          "id": 22410,
-          "name": "Gauntlets of Deftness",
-          "quality": "RARE",
-          "inv": "HAND"
+          "id": 227022,
+          "name": "Fists of The Five Thunders",
+          "quality": "EPIC",
+          "inv": "HAND",
+          "setId": 1679
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 18302,
+          "name": "Band of Vigor",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -26933,39 +26939,32 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 276743,
-          "name": "Fingerbreaker Stamp",
-          "quality": "RARE",
-          "inv": "TRINKET"
-        },
-        {
-          "slot": "TRINKET_2",
-          "id": 17906,
-          "name": "Frostwolf Insignia Rank 3",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
+          "slot": "TRINKET_2",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
+          "quality": "RARE",
+          "inv": "TRINKET"
+        },
+        {
           "slot": "BACK",
-          "id": 12967,
-          "name": "Bloodmoon Cloak",
+          "id": 18734,
+          "name": "Pale Moon Cloak",
           "quality": "RARE",
           "inv": "CLOAK"
         },
         {
           "slot": "MAIN_HAND",
-          "id": 12621,
-          "name": "Demonfork",
+          "id": 13285,
+          "name": "The Blackrock Slicer",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "enchant": "Rockbiter 7"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 13529,
-          "name": "Husk of Nerub'enkan",
-          "quality": "RARE",
-          "inv": "SHIELD"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -27030,7 +27029,7 @@
         {
           "id": 1679,
           "name": "The Five Thunders",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -27044,9 +27043,9 @@
               "equipped": false
             },
             {
-              "id": 227038,
-              "name": "Gloves of The Five Thunders",
-              "equipped": false
+              "id": 227022,
+              "name": "Fists of The Five Thunders",
+              "equipped": true
             },
             {
               "id": 227037,
@@ -27104,7 +27103,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 2,
+        "alt": 4,
         "total": 16,
         "slots": [
           {
@@ -27126,10 +27125,10 @@
                 "source": "T0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 2245,
-              "name": "Helm of Narv",
+              "id": 252605,
+              "name": "Black Dragonscale Helm",
               "quality": "EPIC"
             }
           },
@@ -27154,8 +27153,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13177,
-              "name": "Talisman of Evasion",
+              "id": 22150,
+              "name": "Beads of Ogre Might",
               "quality": "RARE"
             }
           },
@@ -27206,8 +27205,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12967,
-              "name": "Bloodmoon Cloak",
+              "id": 18734,
+              "name": "Pale Moon Cloak",
               "quality": "RARE"
             }
           },
@@ -27232,8 +27231,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11820,
-              "name": "Royal Decorated Armor",
+              "id": 11926,
+              "name": "Deathdealer Breastplate",
               "quality": "RARE"
             }
           },
@@ -27284,9 +27283,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 22410,
-              "name": "Gauntlets of Deftness",
-              "quality": "RARE"
+              "id": 227022,
+              "name": "Fists of The Five Thunders",
+              "quality": "EPIC"
             }
           },
           {
@@ -27388,8 +27387,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 18302,
+              "name": "Band of Vigor",
               "quality": "RARE"
             }
           },
@@ -27438,18 +27437,18 @@
                 "source": "Sold by Pix Xizzix"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 276743,
-              "name": "Fingerbreaker Stamp",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
           {
             "label": "Trinket",
-            "id": 13965,
-            "name": "Blackhand's Breadth",
-            "source": "General Drakkisath's Demise/For The Horde!",
+            "id": 19289,
+            "name": "Darkmoon Card: Maelstrom",
+            "source": "Darkmoon Elementals Deck",
             "alternatives": [
               {
                 "name": "Blackhand's Breadth",
@@ -27466,8 +27465,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17906,
-              "name": "Frostwolf Insignia Rank 3",
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
               "quality": "UNCOMMON"
             }
           },
@@ -27492,8 +27491,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12621,
-              "name": "Demonfork",
+              "id": 13285,
+              "name": "The Blackrock Slicer",
               "quality": "RARE"
             }
           },
@@ -27545,7 +27544,8 @@
                 "bis": false,
                 "source": "Crafted by Leatherworking",
                 "icon": "inv_helmet_09",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280957,
@@ -28030,7 +28030,8 @@
                 "bis": false,
                 "source": "General Drakkisath's Demise/For The Horde!",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19289,
@@ -32002,7 +32003,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-25T16:17:21.298Z",
+      "checkedAt": "2026-12-26T05:17:21.140Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -32018,8 +32019,8 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 12952,
-          "name": "Gyth's Skull of Arcane Resistance",
+          "id": 22411,
+          "name": "Helm of the Executioner",
           "quality": "RARE",
           "inv": "HEAD"
         },
@@ -32107,8 +32108,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 280065,
-          "name": "Behemoth Bones",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -32357,10 +32358,10 @@
                 "source": "Tier 0.5 Questline"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12952,
-              "name": "Gyth's Skull of Arcane Resistance",
+              "id": 22411,
+              "name": "Helm of the Executioner",
               "quality": "RARE"
             }
           },
@@ -32671,8 +32672,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280065,
-              "name": "Behemoth Bones",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -32695,10 +32696,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -32847,7 +32848,8 @@
                 "bis": false,
                 "source": "Baron Rivendare",
                 "icon": "inv_helmet_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 226869,
@@ -34081,8 +34083,7 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11815,
@@ -53186,6 +53187,16 @@
   },
   "log": [
     {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 22411,
+      "item": "Helm of the Executioner",
+      "quality": "RARE",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-26T05:00:36.000Z"
+    },
+    {
       "name": "Mully Midrange",
       "classId": 3,
       "id": 252605,
@@ -59027,6 +59038,92 @@
       ],
       "Turb Low": [
         3,
+        1
+      ],
+      "Alder Stormhide": [
+        4,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        14,
+        2
+      ],
+      "Krazykiller Forever": [
+        12,
+        0
+      ],
+      "Mobak Mohunt": [
+        5,
+        0
+      ],
+      "Gar Jon": [
+        5,
+        0
+      ],
+      "Dunka Dunka": [
+        12,
+        3
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        4,
+        0
+      ],
+      "Obzedatt Azz": [
+        15,
+        3
+      ]
+    },
+    "2026-12-26": {
+      "Chieph Beef": [
+        15,
+        1
+      ],
+      "Mully Midrange": [
+        14,
+        3
+      ],
+      "Clo Vis": [
+        16,
+        3
+      ],
+      "Torcula Sinus": [
+        14,
+        0
+      ],
+      "Evil Zebra": [
+        11,
+        0
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        17,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        16,
+        1
+      ],
+      "Ten Zion": [
+        12,
+        1
+      ],
+      "Za Kk": [
+        12,
+        2
+      ],
+      "Turb Low": [
+        5,
         1
       ],
       "Alder Stormhide": [
