@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:17:28.321Z",
+  "updatedAt": "2026-12-26T21:17:26.872Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-26T17:17:28.135Z",
@@ -1669,23 +1669,23 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-26T07:17:26.966Z",
+      "checkedAt": "2026-12-26T21:17:26.872Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Beast Mastery": 16,
-            "Marksmanship": 10,
-            "Survival": 25
+            "Beast Mastery": 22,
+            "Survival": 29
           }
         },
         {
           "active": false,
           "trees": {
-            "Beast Mastery": 22,
-            "Survival": 29
+            "Beast Mastery": 16,
+            "Marksmanship": 10,
+            "Survival": 25
           }
         }
       ],
@@ -26828,24 +26828,24 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-26T05:17:21.140Z",
+      "checkedAt": "2026-12-26T21:17:26.872Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Elemental Combat": 3,
+            "Enhancement": 37,
+            "Restoration": 11
           }
         },
         {
           "active": false,
           "trees": {
-            "Elemental Combat": 3,
-            "Enhancement": 37,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         }
       ],
@@ -45041,7 +45041,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-26T11:17:31.784Z",
+      "checkedAt": "2026-12-26T21:17:26.872Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -45064,10 +45064,11 @@
         },
         {
           "slot": "NECK",
-          "id": 287035,
-          "name": "Demon Worshipper's Necklace",
+          "id": 22403,
+          "name": "Nacreous Shell Necklace",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "+6 Spell Power"
         },
         {
           "slot": "SHOULDER",
@@ -45164,7 +45165,7 @@
           "name": "Parallax",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power, Spellstone 3"
+          "enchant": "+65 Spell Power"
         },
         {
           "slot": "RANGED",
@@ -45231,8 +45232,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 287035,
-              "name": "Demon Worshipper's Necklace",
+              "id": 22403,
+              "name": "Nacreous Shell Necklace",
               "quality": "RARE"
             }
           },
@@ -45907,7 +45908,8 @@
                 "bis": false,
                 "source": "Cannon Master Willey Stratholme",
                 "icon": "inv_jewelry_necklace_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12929,
@@ -45943,8 +45945,7 @@
                 "bis": false,
                 "source": "Blackmaw Thrall Blackmaw Hold",
                 "icon": "inv_jewelry_necklace_07",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 274384,
@@ -53128,6 +53129,16 @@
     }
   },
   "log": [
+    {
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "id": 22403,
+      "item": "Nacreous Shell Necklace",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-26T20:42:06.000Z"
+    },
     {
       "name": "Krazykiller Forever",
       "classId": 1,

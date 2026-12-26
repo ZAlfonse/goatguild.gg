@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:17:28.321Z",
+  "updatedAt": "2026-12-26T21:17:26.872Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-26T04:26:56.000Z",
+      "lastLogin": "2026-12-26T21:02:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-26T11:08:27.000Z",
+      "lastLogin": "2026-12-26T20:42:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-26T06:19:22.000Z",
+      "lastLogin": "2026-12-26T21:02:51.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -484,13 +484,13 @@
     {
       "name": "Jeaph Redeemed",
       "slug": "jeaph-redeemed",
-      "level": 20,
+      "level": 22,
       "classId": 2,
       "rank": 2,
       "lastLogin": "2026-12-26T18:27:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-22T03:03:06.000Z"
+      "lastLevelUp": "2026-12-26T21:17:26.872Z"
     },
     {
       "name": "Yeti Wintermane",
@@ -625,13 +625,13 @@
     {
       "name": "Clo Magus",
       "slug": "clo-magus",
-      "level": 23,
+      "level": 24,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-26T17:16:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
-      "lastLevelUp": "2026-12-26T00:03:49.794Z"
+      "lastLevelUp": "2026-12-26T21:17:26.872Z"
     },
     {
       "name": "Gar Garblinks",
@@ -728,9 +728,63 @@
       "lastLogin": null,
       "firstSeen": "2026-12-23",
       "lastLevelUp": null
+    },
+    {
+      "name": "Salty Seagirl",
+      "slug": "salty-seagirl",
+      "level": 8,
+      "classId": 11,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-26",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-26T21:17:26.872Z",
+      "approx": true,
+      "after": "2026-12-26T20:17:28.321Z",
+      "name": "Jeaph Redeemed",
+      "classId": 2,
+      "from": 20,
+      "to": 22
+    },
+    {
+      "type": "level",
+      "at": "2026-12-26T21:17:26.872Z",
+      "approx": true,
+      "after": "2026-12-26T20:17:28.321Z",
+      "name": "Clo Magus",
+      "classId": 8,
+      "from": 23,
+      "to": 24
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-26T21:17:26.872Z",
+      "approx": true,
+      "after": "2026-12-26T20:17:28.321Z",
+      "name": "Salty Seagirl",
+      "classId": 11,
+      "level": 8
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T20:42:06.000Z",
+      "name": "Obzedatt Azz",
+      "classId": 9,
+      "item": {
+        "id": 22403,
+        "name": "Nacreous Shell Necklace",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-26T17:32:13.000Z",
@@ -3231,42 +3285,6 @@
       "classId": 8,
       "from": 56,
       "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T03:17:27.408Z",
-      "approx": true,
-      "after": "2026-12-19T02:17:27.534Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 58,
-      "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T02:41:35.000Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 26,
-      "to": 27
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T23:17:25.960Z",
-      "approx": true,
-      "after": "2026-12-18T22:17:27.214Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 58,
-      "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T22:23:40.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 55,
-      "to": 56
     }
   ],
   "explored": [
@@ -4944,6 +4962,11 @@
       "name": "Jeaph Redeemed",
       "zone": "Silverpine Forest",
       "at": "2026-12-26T17:32:13.000Z"
+    },
+    {
+      "name": "Mully Midrange",
+      "zone": "Shen'dralas",
+      "at": "2026-12-26T18:50:18.000Z"
     }
   ],
   "history": {
@@ -6644,7 +6667,7 @@
       "Dunka Dunka": 60,
       "Vateau Dubois": 3,
       "Lunch Mcbox": 32,
-      "Jeaph Redeemed": 20,
+      "Jeaph Redeemed": 22,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
@@ -6657,7 +6680,7 @@
       "Chieph Damage": 13,
       "Maya Hopf": 31,
       "Zen Undead": 10,
-      "Clo Magus": 23,
+      "Clo Magus": 24,
       "Gar Garblinks": 3,
       "Mully Moose": 16,
       "Mully Maelstrom": 8,
@@ -6666,7 +6689,8 @@
       "Torcula Thrombosed": 22,
       "Zak Cow": 13,
       "John Warsøng": 12,
-      "Chieph Voodoo": 1
+      "Chieph Voodoo": 1,
+      "Salty Seagirl": 8
     }
   }
 }
