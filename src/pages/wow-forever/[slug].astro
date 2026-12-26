@@ -20,6 +20,7 @@ import {
   foreverRoster, nameClass, classKey, classBg, timeAgo, goatSlug, goatHref, reachedLevelAt, type RosterRow,
 } from '../../data/foreverRoster';
 import { CLASS_HEX } from '../../data/classSprites';
+import { killsFor, foreverRaids, hasManualKills } from '../../data/foreverRaids';
 
 export function getStaticPaths() {
   return (foreverRoster?.members ?? []).map(m => ({ params: { slug: goatSlug(m) }, props: { name: m.name } }));
@@ -116,6 +117,13 @@ const headline = atCap
 // Chart sizing: columns scale from just below the lowest level so small climbs still show
 const floor = Math.max(0, Math.min(...levels.map(l => l.level)) - 5);
 const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - floor)) * 100);
+
+// Raid kills from the sync. Each raid's color matches the eyes in the homepage raid scene.
+const RAID_HEX: Record<string, string> = { 'barrow-deeps': '#BFE3FF', 'hyjal-summit': '#8CFF4D', 'onyxias-lair': '#FF7A1A' };
+const kills = killsFor(name);
+const slayers = (raid: string, boss: string) =>
+  foreverRaids.find(x => x.key === raid)?.bosses.find(b => b.name === boss)?.killers.length ?? 0;
+const showKills = atCap || kills.length > 0;
 ---
 
 <Layout title={`${name}, level ${m.level}${cls ? ` ${cap(cls)}` : ''}`} description={`${name} on the Goat Guild WoW: Forever roster: level ${m.level}, the climb so far, and zones explored.`}>
@@ -296,6 +304,45 @@ const colHeight = (level: number) => Math.max(4, ((level - floor) / (maxLevel - 
               </p>
             )}
           </div>
+
+          {showKills && (
+            <div class="panel p-5 reveal">
+              <h2 class="section-title text-lg mb-4">Raid kills</h2>
+              {kills.length > 0 ? (
+                <ul class="space-y-2">
+                  {kills.map(k => {
+                    const n = slayers(k.raid, k.boss);
+                    return (
+                      <li class="panel-inset flex items-center gap-3 px-3 py-2 text-sm" title={`${k.boss}, ${k.raidName}. Last kill ${fmtIso(k.last)}.`}>
+                        <svg viewBox="0 0 7 7" width="21" height="21" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0">
+                          <rect x="1" y="0" width="5" height="4" fill="#6b7194" />
+                          <rect x="0" y="1" width="7" height="2" fill="#6b7194" />
+                          <rect x="2" y="4" width="3" height="2" fill="#6b7194" />
+                          <rect x="1" y="2" width="2" height="1" fill={RAID_HEX[k.raid]} />
+                          <rect x="4" y="2" width="2" height="1" fill={RAID_HEX[k.raid]} />
+                          <rect x="2" y="6" width="1" height="1" fill="#6b7194" />
+                          <rect x="4" y="6" width="1" height="1" fill="#6b7194" />
+                        </svg>
+                        <div class="flex-1 min-w-0">
+                          <div class="text-gray-100 font-medium truncate">{k.boss}</div>
+                          <div class="text-xs text-gray-500 truncate">{k.raidName}{n > 1 && <>, with <span class="tabular-nums">{n - 1}</span> other {n - 1 === 1 ? 'goat' : 'goats'}</>}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="text-xs tabular-nums text-gray-200">{plural(k.kills, 'kill', 'kills')}</div>
+                          <div class="text-[10px] tabular-nums text-gray-500">{fmtIso(k.last)}</div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p class="text-sm text-gray-400">None on record. The gate is open whenever {name} is.</p>
+              )}
+              {hasManualKills && (
+                <p class="text-xs text-gray-500 mt-3">Barrow Deeps kills don't reach the Blizzard API yet, so they aren't counted here.</p>
+              )}
+            </div>
+          )}
 
           <div class="panel p-5 reveal">
             <h2 class="section-title text-lg mb-4">Recent activity</h2>

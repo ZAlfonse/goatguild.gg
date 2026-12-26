@@ -13,6 +13,7 @@ import ClimbTrail from '../components/ClimbTrail.astro';
 import ClassSpriteDefs from '../components/ClassSpriteDefs.astro';
 import { foreverRoster as r, nameClass, classKey, classBg, timeAgo, goatHref } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
+import { killsFor } from '../data/foreverRaids';
 
 const maxLevel = r?.maxLevel ?? 60;
 // One cairn stone per goat at the cap, in arrival order (the same cairn as the homepage hero)
@@ -49,6 +50,9 @@ const brackets = r
       { label: `${maxLevel}`, count: r.atMax, cap: true },
     ]
   : [];
+// A small mask beside each goat with a synced raid kill, eyes in the raid scene's color
+const RAID_HEX: Record<string, string> = { 'barrow-deeps': '#BFE3FF', 'hyjal-summit': '#8CFF4D', 'onyxias-lair': '#FF7A1A' };
+const killMarks = (name: string) => killsFor(name);
 const maxBracket = Math.max(1, ...brackets.map(b => b.count));
 const busiest = brackets.reduce((a, b) => (b.count > a.count ? b : a), brackets[0]);
 // Ties get named together instead of quietly picking the first bracket
@@ -159,6 +163,17 @@ const busiestLine = !busiest || busiest.count === 0
                             <ClassSprite cls={cls} class="roster-goat" />
                             <div class="min-w-0">
                               <a href={goatHref(m)} class={`font-medium hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>
+                              {killMarks(m.name).map(k => (
+                                <span class="inline-block align-middle ml-1.5" title={`${k.boss}: ${k.kills} ${k.kills === 1 ? 'kill' : 'kills'}`}>
+                                  <svg viewBox="0 0 7 7" width="14" height="14" shape-rendering="crispEdges" role="img" aria-label={`${k.boss} killed`} class="block">
+                                    <rect x="1" y="0" width="5" height="4" fill="#6b7194" />
+                                    <rect x="0" y="1" width="7" height="2" fill="#6b7194" />
+                                    <rect x="2" y="4" width="3" height="2" fill="#6b7194" />
+                                    <rect x="1" y="2" width="2" height="1" fill={RAID_HEX[k.raid]} />
+                                    <rect x="4" y="2" width="2" height="1" fill={RAID_HEX[k.raid]} />
+                                  </svg>
+                                </span>
+                              ))}
                               {cls && <div class="text-xs text-gray-500">{cap(cls)}</div>}
                             </div>
                           </div>
@@ -220,6 +235,7 @@ const busiestLine = !busiest || busiest.count === 0
             )}
             <p class="text-xs text-gray-500 px-1">
               Synced from the Blizzard API. Last update {new Date(r.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })} ET.
+              A small mask beside a name is a raid boss that goat has killed. Its eyes are the raid's color.
             </p>
           </div>
         </div>

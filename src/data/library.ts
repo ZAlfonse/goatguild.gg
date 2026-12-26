@@ -325,6 +325,19 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-ravus-darlissa-bait',
+    shelf: 'barrow-deeps',
+    title: 'Post a bait 40 yards behind each of Ravus and Darlissa',
+    text: "Primal Attraction charms a far-off non-tank from each boss, first at 25 seconds and every 40 after, and a charmed goat dies the moment it reaches its boss. Tank them on opposite sides, park one expendable player on the far side of each, and have everyone hit the charmed goat to half health, or stun, root, or slow it on the way. One guide counts the charm as the first death in most wipes it looked at; another says it doesn't always pick the furthest player, so the bait is likely, not certain.",
+    standing: 'reported',
+    sources: [
+      { label: 'Method: Ravus and Darlissa', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/ravus-and-darlissa' },
+      { label: 'Talents Forever: Ravus and Darlissa', url: 'https://talentsforever.com/raids/barrow-deeps/ravus-and-darlissa' },
+    ],
+    dated: '2026-12-17',
+    added: '2026-12-26',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",

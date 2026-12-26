@@ -146,3 +146,20 @@ export const foreverRaids: ForeverRaid[] = RAIDS.map(r => ({ ...r, bosses: bosse
 export const hasManualKills = foreverRaids.some(r => r.bosses.some(b => b.manual));
 export const bossesDown = foreverRaids.reduce((n, r) => n + Math.min(r.bosses.length, r.totalBosses), 0);
 export const bossesTotal = foreverRaids.reduce((n, r) => n + r.totalBosses, 0);
+
+// One goat's synced kills, raid by raid in the order above. Hand-entered kills have no names, so they never
+// show here.
+export interface GoatKill {
+  raid: ForeverRaid['key'];
+  raidName: string;
+  boss: string;
+  kills: number;
+  last: string;
+}
+export const killsFor = (name: string): GoatKill[] =>
+  foreverRaids.flatMap(r =>
+    r.bosses.flatMap(b => {
+      const k = b.killers.find(x => x.name === name);
+      return k ? [{ raid: r.key, raidName: r.name, boss: b.name, kills: k.kills, last: k.last }] : [];
+    }),
+  );
