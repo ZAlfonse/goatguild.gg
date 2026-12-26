@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:17:24.799Z",
+  "updatedAt": "2026-12-26T23:17:24.973Z",
   "maxLevel": 60,
   "members": [
     {
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-26T07:11:49.000Z",
+      "lastLogin": "2026-12-26T22:38:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -628,7 +628,7 @@
       "level": 24,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-26T17:16:49.000Z",
+      "lastLogin": "2026-12-26T23:17:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
       "lastLevelUp": "2026-12-26T21:17:26.872Z"
@@ -741,6 +741,41 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-26T22:38:07.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 226783,
+        "name": "Feralheart Embrace",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Feralheart Raiment",
+        "equipped": 6,
+        "total": 8
+      },
+      "bis": {
+        "have": 17,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T22:38:07.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 272398,
+        "name": "Caretaker's Cord",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 17,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-26T21:17:26.872Z",
@@ -3260,31 +3295,6 @@
         "name": "Gloves of Unbound Thought",
         "quality": "EPIC"
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T04:23:57.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 22334,
-        "name": "Band of Mending",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 14,
-        "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T03:17:27.408Z",
-      "approx": true,
-      "after": "2026-12-19T02:17:27.534Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 56,
-      "to": 57
     }
   ],
   "explored": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:17:24.799Z",
+  "updatedAt": "2026-12-26T23:17:24.973Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-26T17:17:28.135Z",
@@ -15700,7 +15700,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-26T07:17:26.966Z",
+      "checkedAt": "2026-12-26T23:17:24.973Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -15752,18 +15752,18 @@
         },
         {
           "slot": "CHEST",
-          "id": 22272,
-          "name": "Forest's Embrace",
-          "quality": "RARE",
-          "inv": "CHEST"
+          "id": 226783,
+          "name": "Feralheart Embrace",
+          "quality": "EPIC",
+          "inv": "CHEST",
+          "setId": 1667
         },
         {
           "slot": "WAIST",
-          "id": 226780,
-          "name": "Feralheart Cord",
-          "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 1667
+          "id": 272398,
+          "name": "Caretaker's Cord",
+          "quality": "EPIC",
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -15876,9 +15876,9 @@
               "equipped": true
             },
             {
-              "id": 226822,
-              "name": "Feralheart Chest",
-              "equipped": false
+              "id": 226783,
+              "name": "Feralheart Embrace",
+              "equipped": true
             },
             {
               "id": 226784,
@@ -15901,9 +15901,9 @@
               "equipped": true
             },
             {
-              "id": 226780,
-              "name": "Feralheart Cord",
-              "equipped": true
+              "id": 226816,
+              "name": "Feralheart Waist",
+              "equipped": false
             },
             {
               "id": 226782,
@@ -16073,9 +16073,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 22272,
-              "name": "Forest's Embrace",
-              "quality": "RARE"
+              "id": 226783,
+              "name": "Feralheart Embrace",
+              "quality": "EPIC"
             }
           },
           {
@@ -16151,9 +16151,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 226780,
-              "name": "Feralheart Cord",
-              "quality": "RARE"
+              "id": 272398,
+              "name": "Caretaker's Cord",
+              "quality": "EPIC"
             }
           },
           {
@@ -16816,8 +16816,7 @@
                 "bis": false,
                 "source": "A Better Ingredient (The Temple of Atal'Hakkar)",
                 "icon": "inv_chest_leather_08",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 226783,
@@ -16826,7 +16825,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_chest_plate06",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               }
             ]
           },
@@ -17075,7 +17075,8 @@
                 "bis": false,
                 "source": "Pix Xizzix (100 )",
                 "icon": "inv_belt_05",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 279252,
@@ -17093,8 +17094,7 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_15",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 19047,
@@ -51057,6 +51057,11 @@
       "icon": "inv_bracer_09",
       "quality": "RARE"
     },
+    "226783": {
+      "ilvl": 60,
+      "icon": "inv_chest_plate06",
+      "quality": "EPIC"
+    },
     "226784": {
       "ilvl": 55,
       "icon": "inv_gauntlets_17",
@@ -51705,6 +51710,11 @@
     "272397": {
       "ilvl": 60,
       "icon": "inv_belt_25",
+      "quality": "EPIC"
+    },
+    "272398": {
+      "ilvl": 60,
+      "icon": "inv_belt_05",
       "quality": "EPIC"
     },
     "272403": {
@@ -53129,6 +53139,27 @@
     }
   },
   "log": [
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 226783,
+      "item": "Feralheart Embrace",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "set": "Feralheart Raiment",
+      "listed": true,
+      "at": "2026-12-26T22:38:07.000Z"
+    },
+    {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 272398,
+      "item": "Caretaker's Cord",
+      "quality": "EPIC",
+      "slot": "WAIST",
+      "listed": true,
+      "at": "2026-12-26T22:38:07.000Z"
+    },
     {
       "name": "Obzedatt Azz",
       "classId": 9,
