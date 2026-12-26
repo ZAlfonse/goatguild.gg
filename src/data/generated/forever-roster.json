@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:17:20.674Z",
+  "updatedAt": "2026-12-26T17:17:28.135Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-26T02:10:58.000Z",
+      "lastLogin": "2026-12-26T16:26:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -194,7 +194,7 @@
       "level": 10,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-25T22:05:24.000Z",
+      "lastLogin": "2026-12-26T16:47:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
@@ -359,7 +359,7 @@
       "level": 54,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-26T07:06:40.000Z",
+      "lastLogin": "2026-12-26T16:34:59.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-26T00:03:49.794Z"
@@ -431,13 +431,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 42,
+      "level": 43,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-26T14:33:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-26T04:17:31.623Z"
+      "lastLevelUp": "2026-12-26T17:17:28.135Z"
     },
     {
       "name": "Guy Numberone",
@@ -606,7 +606,7 @@
       "level": 31,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-26T04:00:47.000Z",
+      "lastLogin": "2026-12-26T16:31:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -628,7 +628,7 @@
       "level": 23,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-26T00:34:48.000Z",
+      "lastLogin": "2026-12-26T17:16:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
       "lastLevelUp": "2026-12-26T00:03:49.794Z"
@@ -676,6 +676,28 @@
       "lastLevelUp": "2026-12-24T00:17:25.498Z"
     },
     {
+      "name": "Vaedric Blackveil",
+      "slug": "vaedric-blackveil",
+      "level": 10,
+      "classId": 2,
+      "rank": 5,
+      "lastLogin": "2026-12-26T03:44:25.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-25",
+      "lastLevelUp": null
+    },
+    {
+      "name": "Torcula Thrombosed",
+      "slug": "torcula-thrombosed",
+      "level": 22,
+      "classId": 7,
+      "rank": 5,
+      "lastLogin": "2026-12-26T03:58:27.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-25",
+      "lastLevelUp": null
+    },
+    {
       "name": "Zak Cow",
       "slug": "zak-cow",
       "level": 13,
@@ -706,31 +728,19 @@
       "lastLogin": null,
       "firstSeen": "2026-12-23",
       "lastLevelUp": null
-    },
-    {
-      "name": "Vaedric Blackveil",
-      "slug": "vaedric-blackveil",
-      "level": 10,
-      "classId": 2,
-      "rank": 5,
-      "lastLogin": "2026-12-26T03:44:25.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-25",
-      "lastLevelUp": null
-    },
-    {
-      "name": "Torcula Thrombosed",
-      "slug": "torcula-thrombosed",
-      "level": 22,
-      "classId": 7,
-      "rank": 5,
-      "lastLogin": "2026-12-26T03:58:27.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-25",
-      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-26T17:17:28.135Z",
+      "approx": true,
+      "after": "2026-12-26T16:17:20.674Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 42,
+      "to": 43
+    },
     {
       "type": "gear",
       "at": "2026-12-26T15:43:15.000Z",
@@ -3260,13 +3270,6 @@
       "classId": 11,
       "from": 57,
       "to": 58
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-18T18:55:22.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "achievement": "Explore Eastern Plaguelands"
     }
   ],
   "explored": [
@@ -6624,7 +6627,7 @@
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 42,
+      "Thisname Thingisdumb": 43,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 3,
@@ -6647,11 +6650,11 @@
       "Mully Moose": 16,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
+      "Vaedric Blackveil": 10,
+      "Torcula Thrombosed": 22,
       "Zak Cow": 13,
       "John Warsøng": 12,
-      "Chieph Voodoo": 1,
-      "Vaedric Blackveil": 10,
-      "Torcula Thrombosed": 22
+      "Chieph Voodoo": 1
     }
   }
 }
