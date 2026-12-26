@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:17:24.603Z",
+  "updatedAt": "2026-12-26T07:17:26.966Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-26T02:17:26.955Z",
@@ -1669,7 +1669,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-26T04:17:31.623Z",
+      "checkedAt": "2026-12-26T07:17:26.966Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1832,9 +1832,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 11284,
-          "name": "Accurate Slugs",
-          "quality": "COMMON",
+          "id": 19317,
+          "name": "Ice Threaded Bullet",
+          "quality": "UNCOMMON",
           "inv": "AMMO"
         }
       ],
@@ -15700,7 +15700,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-25T22:17:26.160Z",
+      "checkedAt": "2026-12-26T07:17:26.966Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -43034,7 +43034,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-26T02:17:26.955Z",
+      "checkedAt": "2026-12-26T07:17:26.966Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -43049,9 +43049,9 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 10751,
-          "name": "Gemburst Circlet",
-          "quality": "RARE",
+          "id": 13866,
+          "name": "Runecloth Headband",
+          "quality": "UNCOMMON",
           "inv": "HEAD"
         },
         {
@@ -43119,8 +43119,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 17768,
-          "name": "Woodseed Hoop",
+          "id": 12038,
+          "name": "Lagrave's Seal",
           "quality": "UNCOMMON",
           "inv": "FINGER"
         },
@@ -43133,9 +43133,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 276744,
-          "name": "Zarla's Snack Pouch",
-          "quality": "RARE",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -43181,7 +43181,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-19",
         "have": 0,
-        "alt": 4,
+        "alt": 5,
         "total": 17,
         "slots": [
           {
@@ -43205,9 +43205,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10751,
-              "name": "Gemburst Circlet",
-              "quality": "RARE"
+              "id": 13866,
+              "name": "Runecloth Headband",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -43465,8 +43465,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17768,
-              "name": "Woodseed Hoop",
+              "id": 12038,
+              "name": "Lagrave's Seal",
               "quality": "UNCOMMON"
             }
           },
@@ -43515,11 +43515,11 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 276744,
-              "name": "Zarla's Snack Pouch",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -44697,7 +44697,8 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak",
                 "icon": "inv_qiraj_jewelglyphed",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               },
               {
                 "id": 260205,
@@ -49694,6 +49695,11 @@
       "icon": "inv_misc_orb_05",
       "quality": "UNCOMMON"
     },
+    "13866": {
+      "ilvl": 59,
+      "icon": "inv_misc_bandana_03",
+      "quality": "UNCOMMON"
+    },
     "13937": {
       "ilvl": 62,
       "icon": "inv_jewelry_talisman_12",
@@ -50673,6 +50679,11 @@
       "ilvl": 60,
       "icon": "inv_misc_branch_01",
       "quality": "EPIC"
+    },
+    "19317": {
+      "ilvl": 54,
+      "icon": "spell_frost_frostblast",
+      "quality": "UNCOMMON"
     },
     "19321": {
       "ilvl": 60,
@@ -59155,7 +59166,7 @@
         0
       ],
       "Zen Fuzz": [
-        4,
+        5,
         0
       ],
       "Obzedatt Azz": [
