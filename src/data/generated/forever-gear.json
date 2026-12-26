@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:17:26.447Z",
+  "updatedAt": "2026-12-26T16:17:20.674Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-26T02:17:26.955Z",
@@ -17917,7 +17917,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-26T00:03:49.794Z",
+      "checkedAt": "2026-12-26T16:17:20.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -21571,7 +21571,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-26T05:17:21.140Z",
+      "checkedAt": "2026-12-26T16:17:20.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21695,8 +21695,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -21879,7 +21879,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 1,
-        "alt": 11,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -22239,10 +22239,10 @@
                 "source": "Your Final Reward"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -24289,7 +24289,8 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 260205,
@@ -32003,7 +32004,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-26T05:17:21.140Z",
+      "checkedAt": "2026-12-26T16:17:20.674Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -32078,11 +32079,10 @@
         },
         {
           "slot": "WRIST",
-          "id": 226865,
-          "name": "Wristguards of Heroism",
+          "id": 280010,
+          "name": "Gargantuan Wristguards",
           "quality": "RARE",
-          "inv": "WRIST",
-          "setId": 1778
+          "inv": "WRIST"
         },
         {
           "slot": "HANDS",
@@ -32090,7 +32090,8 @@
           "name": "Gauntlets of Valor",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 189
+          "setId": 189,
+          "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "FINGER_1",
@@ -32122,8 +32123,8 @@
         },
         {
           "slot": "BACK",
-          "id": 276737,
-          "name": "Cloak of the Tidemistress",
+          "id": 272415,
+          "name": "Stalwart Cloak",
           "quality": "RARE",
           "inv": "CLOAK"
         },
@@ -32232,76 +32233,6 @@
             {
               "count": 6,
               "text": "Restores 15 health per 5 sec."
-            }
-          ]
-        },
-        {
-          "id": 1778,
-          "name": "Battlegear of Heroism",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 226879,
-              "name": "Boots of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226880,
-              "name": "Chest of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226878,
-              "name": "Gloves of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226877,
-              "name": "Helm of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226876,
-              "name": "Legs of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226875,
-              "name": "Shoulders of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226874,
-              "name": "Waist of Heroism",
-              "equipped": false
-            },
-            {
-              "id": 226865,
-              "name": "Wristguards of Heroism",
-              "equipped": true
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Restores 15 health per 5 sec."
-            },
-            {
-              "count": 4,
-              "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
-            },
-            {
-              "count": 5,
-              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 6,
-              "text": "+20 Strength."
             }
           ]
         },
@@ -32438,8 +32369,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 276737,
-              "name": "Cloak of the Tidemistress",
+              "id": 272415,
+              "name": "Stalwart Cloak",
               "quality": "RARE"
             }
           },
@@ -32490,8 +32421,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 226865,
-              "name": "Wristguards of Heroism",
+              "id": 280010,
+              "name": "Gargantuan Wristguards",
               "quality": "RARE"
             }
           },
@@ -33166,7 +33097,8 @@
                 "bis": false,
                 "source": "75x Tarnished Undermine Real",
                 "icon": "inv_misc_cape_16",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 272414,
@@ -33202,8 +33134,7 @@
                 "bis": false,
                 "source": "Tidemistress Ca'zass",
                 "icon": "inv_misc_cape_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -33359,8 +33290,7 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_bracer_18",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 12936,
@@ -33378,7 +33308,8 @@
                 "bis": false,
                 "source": "Titanosaur",
                 "icon": "inv_bracer_14",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13400,
@@ -53199,6 +53130,16 @@
     {
       "name": "Krazykiller Forever",
       "classId": 1,
+      "id": 272415,
+      "item": "Stalwart Cloak",
+      "quality": "RARE",
+      "slot": "BACK",
+      "listed": true,
+      "at": "2026-12-26T15:43:15.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
       "id": 22411,
       "item": "Helm of the Executioner",
       "quality": "RARE",
@@ -59125,7 +59066,7 @@
         1
       ],
       "Ten Zion": [
-        12,
+        13,
         1
       ],
       "Za Kk": [

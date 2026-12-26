@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:17:26.447Z",
+  "updatedAt": "2026-12-26T16:17:20.674Z",
   "maxLevel": 60,
   "members": [
     {
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-26T05:00:36.000Z",
+      "lastLogin": "2026-12-26T15:43:15.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-25T23:50:11.000Z",
+      "lastLogin": "2026-12-26T15:38:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-26T04:27:39.000Z",
+      "lastLogin": "2026-12-26T15:39:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -520,7 +520,7 @@
       "level": 20,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-25T01:59:31.000Z",
+      "lastLogin": "2026-12-26T15:43:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T20:17:21.198Z"
@@ -731,6 +731,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-26T15:43:15.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 272415,
+        "name": "Stalwart Cloak",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 12,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-26T05:00:36.000Z",
@@ -3252,14 +3267,6 @@
       "name": "Gar Jon",
       "classId": 7,
       "achievement": "Explore Eastern Plaguelands"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T18:42:17.000Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 57,
-      "to": 58
     }
   ],
   "explored": [
