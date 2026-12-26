@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T23:17:24.757Z",
+  "updatedAt": "2026-12-26T00:03:49.794Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-25T16:17:21.298Z",
@@ -4490,7 +4490,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-24T18:17:26.261Z",
+      "checkedAt": "2026-12-26T00:03:49.794Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -17766,7 +17766,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-25T18:17:27.610Z",
+      "checkedAt": "2026-12-26T00:03:49.794Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -17884,8 +17884,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19812,
-          "name": "Rune of the Dawn",
+          "id": 20534,
+          "name": "Abyss Shard",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -18060,7 +18060,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-24",
         "have": 1,
-        "alt": 14,
+        "alt": 15,
         "total": 16,
         "slots": [
           {
@@ -18420,10 +18420,10 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19812,
-              "name": "Rune of the Dawn",
+              "id": 20534,
+              "name": "Abyss Shard",
               "quality": "RARE"
             }
           },
@@ -20853,7 +20853,8 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_misc_gem_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 249469,
@@ -58781,7 +58782,7 @@
         1
       ],
       "Fillibuster Picklelord": [
-        15,
+        16,
         1
       ],
       "Ten Zion": [

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T23:17:24.757Z",
+  "updatedAt": "2026-12-26T00:03:49.794Z",
   "maxLevel": 60,
   "members": [
     {
@@ -227,7 +227,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-24T18:12:26.000Z",
+      "lastLogin": "2026-12-25T23:20:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-25T17:53:51.000Z",
+      "lastLogin": "2026-12-25T23:50:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -356,13 +356,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 53,
+      "level": 54,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-25T06:19:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-25T03:17:40.979Z"
+      "lastLevelUp": "2026-12-26T00:03:49.794Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -431,13 +431,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 39,
+      "level": 40,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-25T21:51:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-25T07:17:21.882Z"
+      "lastLevelUp": "2026-12-26T00:03:49.794Z"
     },
     {
       "name": "Guy Numberone",
@@ -625,13 +625,13 @@
     {
       "name": "Clo Magus",
       "slug": "clo-magus",
-      "level": 22,
+      "level": 23,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-24T18:37:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
-      "lastLevelUp": "2026-12-24T23:17:30.484Z"
+      "lastLevelUp": "2026-12-26T00:03:49.794Z"
     },
     {
       "name": "Gar Garblinks",
@@ -709,6 +709,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-26T00:03:49.794Z",
+      "approx": true,
+      "after": "2026-12-25T23:17:24.757Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 53,
+      "to": 54
+    },
+    {
+      "type": "level",
+      "at": "2026-12-26T00:03:49.794Z",
+      "approx": true,
+      "after": "2026-12-25T23:17:24.757Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 39,
+      "to": 40
+    },
+    {
+      "type": "level",
+      "at": "2026-12-26T00:03:49.794Z",
+      "approx": true,
+      "after": "2026-12-25T23:17:24.757Z",
+      "name": "Clo Magus",
+      "classId": 8,
+      "from": 22,
+      "to": 23
+    },
     {
       "type": "achievement",
       "at": "2026-12-25T22:18:00.000Z",
@@ -3185,53 +3215,6 @@
         "id": 278668,
         "name": "The Tangleclaw",
         "quality": "EPIC"
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:16:15.000Z",
-      "name": "Clo Vis",
-      "classId": 1,
-      "item": {
-        "id": 278920,
-        "name": "Talusguard Legplates",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:10:43.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 278929,
-        "name": "Moonmist Mask",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-17T23:43:00.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 226827,
-        "name": "Darkmantle Pants",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Darkmantle Armor",
-        "equipped": 4,
-        "total": 8
-      },
-      "bis": {
-        "have": 14,
-        "total": 17,
-        "gold": true
       }
     }
   ],
@@ -6560,14 +6543,14 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 43,
-      "Zen Fuzz": 53,
+      "Zen Fuzz": 54,
       "Damelia Shadowbourn": 34,
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 39,
+      "Thisname Thingisdumb": 40,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 3,
@@ -6585,7 +6568,7 @@
       "Chieph Damage": 13,
       "Maya Hopf": 31,
       "Zen Undead": 10,
-      "Clo Magus": 22,
+      "Clo Magus": 23,
       "Gar Garblinks": 3,
       "Mully Moose": 16,
       "Mully Maelstrom": 8,
