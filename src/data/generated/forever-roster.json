@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:17:21.188Z",
+  "updatedAt": "2026-12-26T04:17:31.623Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-25T18:53:59.000Z",
+      "lastLogin": "2026-12-26T03:23:26.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-26T01:30:48.000Z",
+      "lastLogin": "2026-12-26T04:07:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-26T02:52:21.000Z",
+      "lastLogin": "2026-12-26T04:04:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-25T06:07:56.000Z",
+      "lastLogin": "2026-12-26T04:10:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-26T02:34:09.000Z",
+      "lastLogin": "2026-12-26T04:08:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -431,13 +431,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 40,
+      "level": 42,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-25T21:51:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-26T00:03:49.794Z"
+      "lastLevelUp": "2026-12-26T04:17:31.623Z"
     },
     {
       "name": "Guy Numberone",
@@ -606,7 +606,7 @@
       "level": 31,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-25T23:15:09.000Z",
+      "lastLogin": "2026-12-26T04:00:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -670,7 +670,7 @@
       "level": 10,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-24T22:13:18.000Z",
+      "lastLogin": "2026-12-26T03:44:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-22",
       "lastLevelUp": "2026-12-24T00:17:25.498Z"
@@ -692,7 +692,7 @@
       "level": 12,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-25T02:11:12.000Z",
+      "lastLogin": "2026-12-26T03:44:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-24T08:17:26.622Z"
@@ -706,9 +706,136 @@
       "lastLogin": null,
       "firstSeen": "2026-12-23",
       "lastLevelUp": null
+    },
+    {
+      "name": "Vaedric Blackveil",
+      "slug": "vaedric-blackveil",
+      "level": 10,
+      "classId": 2,
+      "rank": 5,
+      "lastLogin": "2026-12-26T03:44:25.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-25",
+      "lastLevelUp": null
+    },
+    {
+      "name": "Torcula Thrombosed",
+      "slug": "torcula-thrombosed",
+      "level": 22,
+      "classId": 7,
+      "rank": 5,
+      "lastLogin": "2026-12-26T03:58:27.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-25",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-26T04:17:31.623Z",
+      "approx": true,
+      "after": "2026-12-26T03:17:21.188Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 40,
+      "to": 42
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T04:10:57.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T04:10:57.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 12927,
+        "name": "Truestrike Shoulders",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T04:10:57.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 252483,
+        "name": "Dawn Armor",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T04:10:57.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 18375,
+        "name": "Bracers of the Eclipse",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 14,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-26T04:10:57.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Wildstalker Armor",
+        "equipped": 1,
+        "total": 6
+      },
+      "bis": {
+        "have": 14,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-26T03:58:27.000Z",
+      "name": "Torcula Thrombosed",
+      "classId": 7,
+      "level": 22
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-26T03:44:25.000Z",
+      "name": "Vaedric Blackveil",
+      "classId": 2,
+      "level": 10
+    },
     {
       "type": "gear",
       "at": "2026-12-26T02:52:21.000Z",
@@ -3126,101 +3253,6 @@
       "classId": 8,
       "from": 49,
       "to": 50
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T15:17:27.645Z",
-      "approx": true,
-      "after": "2026-12-18T14:17:40.112Z",
-      "name": "Hilla Kelkin",
-      "classId": 7,
-      "from": 42,
-      "to": 43
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T05:17:26.468Z",
-      "approx": true,
-      "after": "2026-12-18T04:17:27.734Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "from": 57,
-      "to": 58
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:50:55.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 12590,
-        "name": "Felstriker",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 14,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T04:37:19.000Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 56,
-      "to": 57
-    },
-    {
-      "type": "level",
-      "at": "2026-12-18T04:35:23.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 56,
-      "to": 57
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:33:50.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 278607,
-        "name": "Auroral Epaulets",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:33:50.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 16671,
-        "name": "Bindings of Elements",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "The Elements",
-        "equipped": 3,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-18T04:33:50.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 272438,
-        "name": "Weakness Analyzer",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -6555,7 +6587,7 @@
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 40,
+      "Thisname Thingisdumb": 42,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 3,
@@ -6580,7 +6612,9 @@
       "Evil Axolotl": 10,
       "Zak Cow": 13,
       "John Warsøng": 12,
-      "Chieph Voodoo": 1
+      "Chieph Voodoo": 1,
+      "Vaedric Blackveil": 10,
+      "Torcula Thrombosed": 22
     }
   }
 }
