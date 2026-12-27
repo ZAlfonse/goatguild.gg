@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T03:17:34.599Z",
+  "updatedAt": "2026-12-27T04:17:26.072Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-25T20:03:48.000Z",
+      "lastLogin": "2026-12-27T03:57:22.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-27T00:08:25.000Z",
+      "lastLogin": "2026-12-27T03:52:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-26T23:17:39.000Z",
+      "lastLogin": "2026-12-27T04:02:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-27T02:05:20.000Z",
+      "lastLogin": "2026-12-27T03:58:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -227,7 +227,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-26T21:21:28.000Z",
+      "lastLogin": "2026-12-27T03:51:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-26T23:37:27.000Z",
+      "lastLogin": "2026-12-27T03:56:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -455,7 +455,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-26T15:15:41.000Z",
+      "lastLogin": "2026-12-27T03:53:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -741,6 +741,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-27T03:58:53.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 13360,
+        "name": "Gift of the Elven Magi",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 17,
+        "total": 17
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-27T02:46:00.000Z",
@@ -3267,16 +3282,6 @@
       "name": "Mully Mindbend",
       "classId": 5,
       "achievement": "Journeyman Enchanter"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T15:17:22.270Z",
-      "approx": true,
-      "after": "2026-12-19T14:17:23.661Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "from": 59,
-      "to": 60
     }
   ],
   "explored": [
@@ -4989,6 +4994,11 @@
       "name": "Gar Jon",
       "zone": "Teldrassil",
       "at": "2026-12-27T00:05:08.000Z"
+    },
+    {
+      "name": "Dunka Dunka",
+      "zone": "Teldrassil",
+      "at": "2026-12-27T00:05:09.000Z"
     }
   ],
   "history": {
