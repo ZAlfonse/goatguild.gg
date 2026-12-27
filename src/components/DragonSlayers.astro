@@ -1,0 +1,94 @@
+---
+// Onyxia's slayers: every goat at the cap as a class sprite. Goats with a synced Onyxia kill stand lit on a
+// ledge in the lair's color, with their kill count underneath. The rest stand dimmed off to the side.
+// Built from generated/forever-raids.json (foreverRaids.ts) and the roster's arrival order. If nobody has
+// a synced kill, it renders nothing.
+import { foreverRoster as r, classKey } from '../data/foreverRoster';
+import { renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
+import { RAID_HUE } from './raidScene';
+import { foreverRaids } from '../data/foreverRaids';
+
+const lair = foreverRaids.find(x => x.key === 'onyxias-lair');
+const boss = lair?.bosses.find(b => !b.manual && /onyxia/i.test(b.name));
+const killers = boss?.killers ?? [];
+const hue = RAID_HUE['onyxias-lair'];
+
+const pt = (iso: string) => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' });
+
+const atCap = r?.summit ?? [];
+const killOf = new Map(killers.map(k => [k.name, k]));
+// Slayers first, most kills first, then by when they last killed her. Then everyone else, in arrival order.
+const slayers = atCap.filter(g => killOf.has(g.name))
+  .map(g => ({ ...g, kill: killOf.get(g.name)! }))
+  .sort((a, b) => b.kill.kills - a.kill.kills || a.kill.last.localeCompare(b.kill.last) || a.name.localeCompare(b.name));
+const waiting = atCap.filter(g => !killOf.has(g.name));
+
+// The newest slayer: someone with one kill whose kill is the latest on record. With one kill, the last kill
+// is the first. Only named when nobody has a later kill, so it's certain.
+const latestAny = killers.reduce((m, k) => (k.last > m ? k.last : m), '');
+const ones = killers.filter(k => k.kills === 1 && k.last === latestAny);
+const newest = ones.length === 1 ? ones[0] : null;
+
+const n = atCap.length;
+const headline = [
+  `${slayers.length} of ${n} goats at the cap have killed Onyxia.`,
+  newest ? `The latest is ${newest.name}, on ${pt(newest.last)}.` : '',
+  waiting.length === 1 ? 'The last one knows where she lives.' : waiting.length > 1 ? `The other ${waiting.length} know where she lives.` : 'That is the whole herd.',
+].filter(Boolean).join(' ');
+
+const sprite = (classId: number | null) => renderSprite(classKey(classId) ?? null);
+---
+
+{slayers.length > 0 && (
+  <div class="mt-6 pt-5 border-t-2 border-midnight-600" id="dragon-slayers">
+    <div class="flex items-start gap-3 mb-3">
+      <!-- A small dragon's head in profile, facing left, with one ember of an eye -->
+      <svg viewBox="0 0 12 10" width="24" height="20" shape-rendering="crispEdges" aria-hidden="true" class="shrink-0 mt-0.5">
+        <rect x="6" y="0" width="1" height="2" fill="#5a3a4a" />
+        <rect x="9" y="0" width="1" height="2" fill="#5a3a4a" />
+        <rect x="5" y="2" width="6" height="2" fill={hue} />
+        <rect x="1" y="4" width="10" height="2" fill={hue} />
+        <rect x="0" y="6" width="7" height="1" fill={hue} />
+        <rect x="8" y="6" width="3" height="4" fill={hue} />
+        <rect x="1" y="7" width="5" height="1" fill="#2a1a2a" />
+        <rect x="1" y="8" width="1" height="1" fill="#e8dcc0" />
+        <rect x="4" y="8" width="1" height="1" fill="#e8dcc0" />
+        <rect x="7" y="3" width="1" height="1" fill="#FFC20E" />
+      </svg>
+      <div class="min-w-0">
+        <h4 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon">Onyxia's slayers</h4>
+        <p class="text-sm text-gray-400 mt-1">{headline}</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-end gap-x-6 gap-y-4">
+      <ul class="flex flex-wrap items-end gap-x-1 gap-y-3" aria-label={`With the kill: ${slayers.map(g => `${g.name}, ${g.kill.kills} ${g.kill.kills === 1 ? 'kill' : 'kills'}`).join('; ')}`}>
+        {slayers.map(g => (
+          <li class="flex flex-col items-center" title={`${g.name}: ${g.kill.kills} ${g.kill.kills === 1 ? 'kill' : 'kills'}, last on ${pt(g.kill.last)}`}>
+            <svg viewBox={`0 0 ${SPRITE_W} ${SPRITE_H}`} width={SPRITE_W * 2} height={SPRITE_H * 2} shape-rendering="crispEdges" aria-hidden="true" class="sm:w-[45px] sm:h-[42px]">
+              {sprite(g.classId).map(p => <path d={p.d} fill={p.fill} />)}
+            </svg>
+            <span class="block w-full h-[3px]" style={`background: ${hue}`} aria-hidden="true"></span>
+            <span class={`text-[11px] tabular-nums mt-0.5 ${g.kill.kills > 1 ? 'text-goat-gold' : 'text-gray-500'}`} aria-hidden="true">{g.kill.kills}</span>
+          </li>
+        ))}
+      </ul>
+      {waiting.length > 0 && (
+        <ul class="flex flex-wrap items-end gap-x-1 gap-y-3" aria-label={`Not yet: ${waiting.map(g => g.name).join(', ')}`}>
+          {waiting.map(g => (
+            <li class="flex flex-col items-center" title={`${g.name}: no kill on record`}>
+              <svg viewBox={`0 0 ${SPRITE_W} ${SPRITE_H}`} width={SPRITE_W * 2} height={SPRITE_H * 2} shape-rendering="crispEdges" aria-hidden="true" class="opacity-30 sm:w-[45px] sm:h-[42px]">
+                {sprite(g.classId).map(p => <path d={p.d} fill={p.fill} />)}
+              </svg>
+              <span class="block w-full h-[3px] bg-midnight-600" aria-hidden="true"></span>
+              <span class="text-[11px] mt-0.5 text-transparent select-none" aria-hidden="true">0</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <p class="text-[11px] text-gray-500 mt-3">
+      Numbers are each goat's Onyxia kills, from Blizzard's statistics. Lit goats have her; the dim ones are still on their way.
+    </p>
+  </div>
+)}

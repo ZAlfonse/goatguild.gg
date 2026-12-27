@@ -4,6 +4,7 @@
 // goat. Built from generated/forever-raids.json (foreverRaids.ts). Before the opening it renders nothing.
 // Lockouts reset Tuesdays at 7:00 am Pacific; the first runs from the opening to Dec 15 (Blizzard, Dec 3).
 import GoatName from './GoatName.astro';
+import DragonSlayers from './DragonSlayers.astro';
 import { foreverRoster, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 import { RAID_HUE } from './raidScene';
@@ -182,6 +183,7 @@ const headline = kills.length === 0
         </div>
       </div>
     )}
+    <DragonSlayers />
     {raidsUpdatedAt && (
       <p class="text-[11px] text-gray-500 mt-4">
         Raid order isn't known yet, so bosses are numbered in the order the herd first killed them. Last sync {timeLabel(Date.parse(raidsUpdatedAt))} PST.
