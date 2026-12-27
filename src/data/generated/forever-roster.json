@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T02:17:26.370Z",
+  "updatedAt": "2026-12-27T03:17:34.599Z",
   "maxLevel": 60,
   "members": [
     {
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-26T21:38:29.000Z",
+      "lastLogin": "2026-12-27T03:03:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-27T01:13:53.000Z",
+      "lastLogin": "2026-12-27T03:10:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -692,7 +692,7 @@
       "level": 22,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-26T03:58:27.000Z",
+      "lastLogin": "2026-12-27T02:28:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-25",
       "lastLevelUp": null
@@ -741,6 +741,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-27T02:46:00.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "achievement": "Master of Alterac Valley"
+    },
     {
       "type": "achievement",
       "at": "2026-12-27T00:05:08.000Z",
@@ -3270,16 +3277,6 @@
       "classId": 11,
       "from": 59,
       "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T15:17:22.270Z",
-      "approx": true,
-      "after": "2026-12-19T14:17:23.661Z",
-      "name": "Gar Garblinks",
-      "classId": 8,
-      "from": 1,
-      "to": 2
     }
   ],
   "explored": [
@@ -3709,6 +3706,11 @@
       "at": "2026-11-21T16:22:00.000Z"
     },
     {
+      "name": "Torcula Thrombosed",
+      "zone": "Deadwind Pass",
+      "at": "2026-11-21T18:20:00.000Z"
+    },
+    {
       "name": "Torcula Sinus",
       "zone": "Deadwind Pass",
       "at": "2026-11-21T18:20:52.000Z"
@@ -3772,6 +3774,11 @@
       "name": "Bone Danger",
       "zone": "Silverpine Forest",
       "at": "2026-11-22T04:23:50.000Z"
+    },
+    {
+      "name": "Torcula Thrombosed",
+      "zone": "Un'Goro Crater",
+      "at": "2026-11-22T20:28:00.000Z"
     },
     {
       "name": "Torcula Sinus",
@@ -3974,6 +3981,11 @@
       "at": "2026-11-29T03:23:35.000Z"
     },
     {
+      "name": "Torcula Thrombosed",
+      "zone": "Mount Hyjal",
+      "at": "2026-11-29T03:34:00.000Z"
+    },
+    {
       "name": "Torcula Sinus",
       "zone": "Mount Hyjal",
       "at": "2026-11-29T03:34:47.000Z"
@@ -4077,6 +4089,11 @@
       "name": "Gar Jon",
       "zone": "Tirisfal Glades",
       "at": "2026-12-01T20:51:20.000Z"
+    },
+    {
+      "name": "Torcula Thrombosed",
+      "zone": "Moonglade",
+      "at": "2026-12-01T21:52:00.000Z"
     },
     {
       "name": "Torcula Sinus",
