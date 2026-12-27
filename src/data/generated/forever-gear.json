@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:17:28.072Z",
+  "updatedAt": "2026-12-27T22:17:24.868Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-27T04:17:26.072Z",
@@ -17752,7 +17752,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-27T20:17:33.540Z",
+      "checkedAt": "2026-12-27T22:17:24.868Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -21406,7 +21406,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-27T19:17:26.980Z",
+      "checkedAt": "2026-12-27T22:17:24.868Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21440,16 +21440,16 @@
           "id": 22150,
           "name": "Beads of Ogre Might",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "Strength +5"
         },
         {
           "slot": "SHOULDER",
-          "id": 16729,
-          "name": "Lightforge Spaulders",
+          "id": 226969,
+          "name": "Soulforge Spaulders",
           "quality": "RARE",
           "inv": "SHOULDER",
-          "setId": 188,
-          "enchant": "+5 Shadow Resistance"
+          "setId": 1673
         },
         {
           "slot": "SHIRT",
@@ -21476,19 +21476,21 @@
         },
         {
           "slot": "LEGS",
-          "id": 16728,
-          "name": "Lightforge Legplates",
+          "id": 226972,
+          "name": "Soulforge Legplates",
           "quality": "RARE",
           "inv": "LEGS",
-          "setId": 188
+          "setId": 1673,
+          "enchant": "Healing and Spell Damage +8"
         },
         {
           "slot": "FEET",
-          "id": 13527,
-          "name": "Lavawalker Greaves",
-          "quality": "RARE",
+          "id": 226974,
+          "name": "Soulforge Warboots",
+          "quality": "EPIC",
           "inv": "FEET",
-          "enchant": "Mithril Spurs"
+          "setId": 1673,
+          "enchant": "Agility +7"
         },
         {
           "slot": "WRIST",
@@ -21496,7 +21498,8 @@
           "name": "Soulforge Bracers",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1673
+          "setId": 1673,
+          "enchant": "Strength +7"
         },
         {
           "slot": "HANDS",
@@ -21523,9 +21526,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 260308,
-          "name": "Hyjal Postal Clasp",
-          "quality": "UNCOMMON",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -21570,13 +21573,13 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 3,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
-              "id": 226999,
-              "name": "Soulforge Boots",
-              "equipped": false
+              "id": 226974,
+              "name": "Soulforge Warboots",
+              "equipped": true
             },
             {
               "id": 227000,
@@ -21594,14 +21597,14 @@
               "equipped": false
             },
             {
-              "id": 226996,
-              "name": "Soulforge Legs",
-              "equipped": false
+              "id": 226972,
+              "name": "Soulforge Legplates",
+              "equipped": true
             },
             {
-              "id": 226995,
-              "name": "Soulforge Shoulders",
-              "equipped": false
+              "id": 226969,
+              "name": "Soulforge Spaulders",
+              "equipped": true
             },
             {
               "id": 226971,
@@ -21636,76 +21639,6 @@
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
-        },
-        {
-          "id": 188,
-          "name": "Lightforge Armor",
-          "equipped": 2,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16723,
-              "name": "Lightforge Belt",
-              "equipped": false
-            },
-            {
-              "id": 16725,
-              "name": "Lightforge Boots",
-              "equipped": false
-            },
-            {
-              "id": 16722,
-              "name": "Lightforge Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16726,
-              "name": "Lightforge Breastplate",
-              "equipped": false
-            },
-            {
-              "id": 16724,
-              "name": "Lightforge Gauntlets",
-              "equipped": false
-            },
-            {
-              "id": 16728,
-              "name": "Lightforge Legplates",
-              "equipped": true
-            },
-            {
-              "id": 16729,
-              "name": "Lightforge Spaulders",
-              "equipped": true
-            },
-            {
-              "id": 16727,
-              "name": "Lightforge Helm",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck by a harmful spell, has a 7% chance of Silencing the caster for 3 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Chance on melee autoattack and spellcast to increase your damage and healing done by magical spells and effects by up to 65 for 10 sec."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
-            }
-          ]
         }
       ],
       "bis": {
@@ -21713,8 +21646,8 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
-        "have": 0,
-        "alt": 13,
+        "have": 1,
+        "alt": 14,
         "total": 16,
         "slots": [
           {
@@ -21790,8 +21723,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 16729,
-              "name": "Lightforge Spaulders",
+              "id": 226969,
+              "name": "Soulforge Spaulders",
               "quality": "RARE"
             }
           },
@@ -21946,8 +21879,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16728,
-              "name": "Lightforge Legplates",
+              "id": 226972,
+              "name": "Soulforge Legplates",
               "quality": "RARE"
             }
           },
@@ -21970,11 +21903,11 @@
                 "source": "Anara Chillwind (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13527,
-              "name": "Lavawalker Greaves",
-              "quality": "RARE"
+              "id": 226974,
+              "name": "Soulforge Warboots",
+              "quality": "EPIC"
             }
           },
           {
@@ -22031,6 +21964,32 @@
           },
           {
             "label": "Trinket",
+            "id": 22321,
+            "name": "Heart of Wyrmthalak",
+            "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
+            "alternatives": [
+              {
+                "name": "Hand of Justice",
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
+              },
+              {
+                "name": "Blackhand's Breadth",
+                "source": "For The Horde! General Drakkisath's Demise"
+              },
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward"
+              }
+            ],
+            "status": "bis",
+            "current": {
+              "id": 22321,
+              "name": "Heart of Wyrmthalak",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
             "id": 19289,
             "name": "Darkmoon Card: Maelstrom",
             "source": "Elementals Deck",
@@ -22053,32 +22012,6 @@
               "id": 13965,
               "name": "Blackhand's Breadth",
               "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
-            "id": 22321,
-            "name": "Heart of Wyrmthalak",
-            "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
-            "alternatives": [
-              {
-                "name": "Hand of Justice",
-                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
-              },
-              {
-                "name": "Blackhand's Breadth",
-                "source": "For The Horde! General Drakkisath's Demise"
-              },
-              {
-                "name": "Highborne Research Tablet",
-                "source": "Your Final Reward"
-              }
-            ],
-            "status": "missing",
-            "current": {
-              "id": 260308,
-              "name": "Hyjal Postal Clasp",
-              "quality": "UNCOMMON"
             }
           },
           {
@@ -22534,7 +22467,8 @@
                 "bis": false,
                 "source": "Anthion's Parting Words Anthion's Parting Words",
                 "icon": "inv_shoulder_10",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 20184,
@@ -22570,8 +22504,7 @@
                 "bis": false,
                 "source": "The Beast (Lower Blackrock Spire)",
                 "icon": "inv_shoulder_10",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 12082,
@@ -23818,7 +23751,8 @@
                 "bis": false,
                 "source": "Anthion's Parting Words Anthion's Parting Words",
                 "icon": "inv_boots_plate_03",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 287033,
@@ -24106,7 +24040,8 @@
                 "bis": true,
                 "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
                 "icon": "inv_misc_gem_bloodstone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -24582,8 +24517,8 @@
         "offSpec": {
           "list": "paladin/protection",
           "title": "Protection Paladin",
-          "have": 1,
-          "alt": 4,
+          "have": 2,
+          "alt": 6,
           "total": 16
         }
       }
@@ -51323,6 +51258,11 @@
       "icon": "inv_belt_11",
       "quality": "RARE"
     },
+    "226972": {
+      "ilvl": 66,
+      "icon": "inv_pants_04",
+      "quality": "RARE"
+    },
     "226974": {
       "ilvl": 60,
       "icon": "inv_boots_plate_03",
@@ -53095,6 +53035,38 @@
     }
   },
   "log": [
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 226969,
+      "item": "Soulforge Spaulders",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Soulforge Armor",
+      "listed": true,
+      "at": "2026-12-27T22:06:01.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 226972,
+      "item": "Soulforge Legplates",
+      "quality": "RARE",
+      "slot": "LEGS",
+      "set": "Soulforge Armor",
+      "at": "2026-12-27T22:06:01.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 226974,
+      "item": "Soulforge Warboots",
+      "quality": "EPIC",
+      "slot": "FEET",
+      "set": "Soulforge Armor",
+      "listed": true,
+      "at": "2026-12-27T22:06:01.000Z"
+    },
     {
       "name": "Ten Zion",
       "classId": 2,
@@ -59232,8 +59204,8 @@
         1
       ],
       "Ten Zion": [
-        13,
-        0
+        15,
+        1
       ],
       "Za Kk": [
         12,
