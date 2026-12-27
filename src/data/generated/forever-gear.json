@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:17:27.223Z",
+  "updatedAt": "2026-12-27T15:17:27.313Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-27T04:17:26.072Z",
@@ -21406,7 +21406,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-27T13:17:25.658Z",
+      "checkedAt": "2026-12-27T15:17:27.313Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21523,9 +21523,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 22321,
-          "name": "Heart of Wyrmthalak",
-          "quality": "RARE",
+          "id": 260308,
+          "name": "Hyjal Postal Clasp",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -21713,7 +21713,7 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
-        "have": 1,
+        "have": 0,
         "alt": 13,
         "total": 16,
         "slots": [
@@ -22031,32 +22031,6 @@
           },
           {
             "label": "Trinket",
-            "id": 22321,
-            "name": "Heart of Wyrmthalak",
-            "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
-            "alternatives": [
-              {
-                "name": "Hand of Justice",
-                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
-              },
-              {
-                "name": "Blackhand's Breadth",
-                "source": "For The Horde! General Drakkisath's Demise"
-              },
-              {
-                "name": "Highborne Research Tablet",
-                "source": "Your Final Reward"
-              }
-            ],
-            "status": "bis",
-            "current": {
-              "id": 22321,
-              "name": "Heart of Wyrmthalak",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
             "id": 19289,
             "name": "Darkmoon Card: Maelstrom",
             "source": "Elementals Deck",
@@ -22079,6 +22053,32 @@
               "id": 13965,
               "name": "Blackhand's Breadth",
               "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 22321,
+            "name": "Heart of Wyrmthalak",
+            "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
+            "alternatives": [
+              {
+                "name": "Hand of Justice",
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
+              },
+              {
+                "name": "Blackhand's Breadth",
+                "source": "For The Horde! General Drakkisath's Demise"
+              },
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 260308,
+              "name": "Hyjal Postal Clasp",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -24106,8 +24106,7 @@
                 "bis": true,
                 "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
                 "icon": "inv_misc_gem_bloodstone_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 11815,
@@ -24583,7 +24582,7 @@
         "offSpec": {
           "list": "paladin/protection",
           "title": "Protection Paladin",
-          "have": 2,
+          "have": 1,
           "alt": 4,
           "total": 16
         }
@@ -59216,8 +59215,8 @@
         1
       ],
       "Ten Zion": [
-        14,
-        1
+        13,
+        0
       ],
       "Za Kk": [
         12,
