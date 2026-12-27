@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:17:24.973Z",
+  "updatedAt": "2026-12-27T00:17:25.409Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-26T16:26:49.000Z",
+      "lastLogin": "2026-12-27T00:08:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-26T20:42:06.000Z",
+      "lastLogin": "2026-12-26T23:17:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-26T18:55:47.000Z",
+      "lastLogin": "2026-12-27T00:10:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-26T04:08:21.000Z",
+      "lastLogin": "2026-12-26T23:37:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-26T21:47:53.000Z",
+      "lastLogin": "2026-12-26T23:32:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -434,7 +434,7 @@
       "level": 43,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-26T14:33:56.000Z",
+      "lastLogin": "2026-12-26T23:53:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
       "lastLevelUp": "2026-12-26T17:17:28.135Z"
@@ -741,6 +741,41 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-27T00:05:08.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "achievement": "Explore Kalimdor"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-27T00:05:08.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "achievement": "Explore Teldrassil"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-27T00:05:08.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "achievement": "Explore Azeroth"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-27T00:05:00.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "achievement": "Explorer"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-27T00:05:00.000Z",
+      "name": "Gar Jon",
+      "classId": 7,
+      "achievement": "Explorer"
+    },
     {
       "type": "gear",
       "at": "2026-12-26T22:38:07.000Z",
@@ -3245,56 +3280,6 @@
       "classId": 8,
       "from": 1,
       "to": 2
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T07:17:25.546Z",
-      "approx": true,
-      "after": "2026-12-19T06:17:36.575Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "from": 58,
-      "to": 59
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T07:17:25.546Z",
-      "approx": true,
-      "after": "2026-12-19T06:17:36.575Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 27,
-      "to": 28
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T07:17:25.546Z",
-      "approx": true,
-      "after": "2026-12-19T06:17:36.575Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 23,
-      "to": 25
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-19T07:17:25.546Z",
-      "approx": true,
-      "after": "2026-12-19T06:17:36.575Z",
-      "name": "Mully Moose",
-      "classId": 11,
-      "level": 6
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T06:45:27.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 279485,
-        "name": "Gloves of Unbound Thought",
-        "quality": "EPIC"
-      }
     }
   ],
   "explored": [
@@ -4969,6 +4954,11 @@
       "at": "2026-12-24T16:08:03.000Z"
     },
     {
+      "name": "Chieph Beef",
+      "zone": "Silverpine Forest",
+      "at": "2026-12-26T17:32:00.000Z"
+    },
+    {
       "name": "Jeaph Redeemed",
       "zone": "Silverpine Forest",
       "at": "2026-12-26T17:32:13.000Z"
@@ -4977,6 +4967,11 @@
       "name": "Mully Midrange",
       "zone": "Shen'dralas",
       "at": "2026-12-26T18:50:18.000Z"
+    },
+    {
+      "name": "Gar Jon",
+      "zone": "Teldrassil",
+      "at": "2026-12-27T00:05:08.000Z"
     }
   ],
   "history": {
