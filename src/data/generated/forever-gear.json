@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:17:24.868Z",
+  "updatedAt": "2026-12-27T23:17:23.659Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-27T04:17:26.072Z",
@@ -1668,23 +1668,23 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-27T05:17:26.638Z",
+      "checkedAt": "2026-12-27T23:17:23.659Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Beast Mastery": 22,
-            "Survival": 29
+            "Beast Mastery": 16,
+            "Marksmanship": 10,
+            "Survival": 25
           }
         },
         {
           "active": false,
           "trees": {
-            "Beast Mastery": 16,
-            "Marksmanship": 10,
-            "Survival": 25
+            "Beast Mastery": 22,
+            "Survival": 29
           }
         }
       ],
@@ -1764,9 +1764,9 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 275972,
-          "name": "Tracker's Signet of Ferocity",
-          "quality": "RARE",
+          "id": 19325,
+          "name": "Don Julio's Band",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -1999,7 +1999,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-23",
         "have": 3,
-        "alt": 11,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -2283,9 +2283,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13098,
-              "name": "Painweaver Band",
-              "quality": "RARE"
+              "id": 19325,
+              "name": "Don Julio's Band",
+              "quality": "EPIC"
             }
           },
           {
@@ -2307,10 +2307,10 @@
                 "source": "Anara Chillwind (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 275972,
-              "name": "Tracker's Signet of Ferocity",
+              "id": 13098,
+              "name": "Painweaver Band",
               "quality": "RARE"
             }
           },
@@ -3868,7 +3868,8 @@
                 "bis": false,
                 "source": "Stormpike Guard (Alliance) (Alterac Mountains): Requires Exalted, 72g Frostwolf Clan (Hor…",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278921,
@@ -29528,7 +29529,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-27T20:45:14.260Z",
+      "checkedAt": "2026-12-27T23:17:23.659Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -36511,7 +36512,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-27T07:17:25.528Z",
+      "checkedAt": "2026-12-27T23:17:23.659Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36569,11 +36570,10 @@
         },
         {
           "slot": "WAIST",
-          "id": 227018,
-          "name": "Girdle of The Five Thunders",
-          "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 1679
+          "id": 278616,
+          "name": "Winterhide Cinch",
+          "quality": "EPIC",
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -36662,7 +36662,7 @@
         {
           "id": 1679,
           "name": "The Five Thunders",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -36696,9 +36696,9 @@
               "equipped": false
             },
             {
-              "id": 227018,
-              "name": "Girdle of The Five Thunders",
-              "equipped": true
+              "id": 227034,
+              "name": "Waist of The Five Thunders",
+              "equipped": false
             },
             {
               "id": 227017,
@@ -36966,9 +36966,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 227018,
-              "name": "Girdle of The Five Thunders",
-              "quality": "RARE"
+              "id": 278616,
+              "name": "Winterhide Cinch",
+              "quality": "EPIC"
             }
           },
           {
@@ -37501,8 +37501,7 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_16",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 279497,
@@ -37520,7 +37519,8 @@
                 "bis": false,
                 "source": "Chillhowl",
                 "icon": "inv_belt_03",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               }
             ]
           },
@@ -42750,7 +42750,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-27T16:15:10.504Z",
+      "checkedAt": "2026-12-27T23:17:23.659Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -53036,6 +53036,16 @@
   },
   "log": [
     {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 19325,
+      "item": "Don Julio's Band",
+      "quality": "EPIC",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-27T23:11:44.000Z"
+    },
+    {
       "name": "Ten Zion",
       "classId": 2,
       "id": 226969,
@@ -59172,7 +59182,7 @@
         1
       ],
       "Mully Midrange": [
-        14,
+        15,
         3
       ],
       "Clo Vis": [

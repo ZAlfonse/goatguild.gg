@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:17:24.868Z",
+  "updatedAt": "2026-12-27T23:17:23.659Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-27T20:31:29.000Z",
+      "lastLogin": "2026-12-27T22:32:11.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-27T07:03:04.000Z",
+      "lastLogin": "2026-12-27T23:06:56.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-27T05:02:48.000Z",
+      "lastLogin": "2026-12-27T23:11:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -359,7 +359,7 @@
       "level": 56,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-27T16:09:29.000Z",
+      "lastLogin": "2026-12-27T22:31:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-27T14:17:27.223Z"
@@ -434,7 +434,7 @@
       "level": 45,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-27T12:29:16.000Z",
+      "lastLogin": "2026-12-27T23:06:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
       "lastLevelUp": "2026-12-27T22:17:24.868Z"
@@ -741,6 +741,21 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-27T23:11:44.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 19325,
+        "name": "Don Julio's Band",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-27T22:17:24.868Z",
@@ -3245,14 +3260,6 @@
         "have": 7,
         "total": 17
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-19T22:28:20.000Z",
-      "name": "Mully Moose",
-      "classId": 11,
-      "from": 9,
-      "to": 10
     }
   ],
   "explored": [
