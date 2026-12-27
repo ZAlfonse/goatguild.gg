@@ -8,7 +8,7 @@
 // today's step before the opening, then the step before the next boss standing in the raid on show.
 import GoatName from './GoatName.astro';
 import RaidLog from './RaidLog.astro';
-import { foreverRoster as r, classKey } from '../data/foreverRoster';
+import { foreverRoster as r, classKey, goatHref, nameClass } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
 import { buildScene, RAID_HUE } from './raidScene';
@@ -147,6 +147,22 @@ const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosse
 });
 // The raid on show first: once open, the first one not cleared.
 const selected = (open && foreverRaids.find(x => x.bosses.length < x.totalBosses)?.key) || foreverRaids[0].key;
+// Under a one-boss raid's scene: the goats with the kill, most kills first, one tally mark per kill, and
+// the goats at the cap who don't have it yet. From the kill sync (forever-raids.json), never hand-entered.
+const pdShort = (iso: string) => short(ptDay(Date.parse(iso)));
+const slayerBoard = (key: string) => {
+  const boss = foreverRaids.find(x => x.key === key)?.bosses[0];
+  if (!boss || boss.manual) return null;
+  const classIdOf = (name: string) => r?.members.find(m => m.name === name)?.classId ?? null;
+  const slayers = [...boss.killers]
+    .sort((a, b) => b.kills - a.kills || b.last.localeCompare(a.last))
+    .map(k => ({ ...k, classId: classIdOf(k.name), lastDay: pdShort(k.last) }));
+  const have = new Set(slayers.map(s => s.name));
+  const waiting = atCap.filter(g => !have.has(g.name));
+  const total = slayers.reduce((s, k) => s + k.kills, 0);
+  const newest = [...slayers].sort((a, b) => b.last.localeCompare(a.last))[0];
+  return { boss, slayers, waiting, total, newest };
+};
 const panelVW = Object.fromEntries(scene.panels.map(p => [p.key, p.VW]));
 
 // ---- The herd: goats at the cap, class sprites at 2/3 scale (2 screen pixels per sprite pixel) ----
@@ -403,6 +419,49 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
             </p>
         </div>
       ))}
+      {open && foreverRaids.filter(raid => raid.totalBosses === 1).map(raid => {
+        const board = slayerBoard(raid.key);
+        const hue = RAID_HUE[raid.key];
+        return (
+          <div data-raid-roster={raid.key} hidden={raid.key !== selected} class="mb-5">
+            {!board ? (
+              <p class="text-xs text-gray-500">{raid.bosses.length ? 'Killed, but the sync has no names for it yet.' : `${raid.name} has not been visited. It keeps.`}</p>
+            ) : (
+              <>
+                <p class="text-xs text-gray-400 mb-2">
+                  <span class="tabular-nums">{board.slayers.length}</span> {board.slayers.length === 1 ? 'goat has' : 'goats have'} killed {board.boss.name}, <span class="tabular-nums">{board.total}</span> {board.total === 1 ? 'time' : 'times'} between them.
+                  {board.newest && ` The newest name is ${board.newest.name}, ${board.newest.lastDay}.`}
+                </p>
+                <ol class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs mb-2">
+                  {board.slayers.map((s, k) => (
+                    <li class="flex items-center gap-1.5 min-w-0" title={`${s.name}: ${s.kills} ${s.kills === 1 ? 'kill' : 'kills'}, last on ${s.lastDay}`}>
+                      <span class="tabular-nums w-4 shrink-0 text-right text-goat-gold-dark">{k + 1}</span>
+                      <GoatName name={s.name} classId={s.classId} class="truncate" />
+                      <span class="flex gap-[2px] shrink-0 ml-auto" aria-label={`${s.kills} ${s.kills === 1 ? 'kill' : 'kills'}`}>
+                        {Array.from({ length: s.kills }, () => (
+                          <span class="inline-block w-1 h-2.5" style={`background: ${hue}; box-shadow: inset 0 1px 0 #FFC20E`}></span>
+                        ))}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                {board.waiting.length > 0 && (
+                  <p class="text-[11px] text-gray-500">
+                    <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mr-1">Not yet</span>
+                    {board.waiting.map((g, k) => (
+                      <><a href={goatHref(g)} class={`${nameClass(g.classId)} opacity-60 hover:opacity-100 hover:underline`}>{g.name}</a>{k < board.waiting.length - 1 ? ', ' : ''}</>
+                    ))}.
+                    {` ${board.waiting.length === 1 ? 'One goat' : `${board.waiting.length} goats`} at the cap without the kill. She is back every Tuesday at 7:00 am Pacific.`}
+                  </p>
+                )}
+                {board.waiting.length === 0 && (
+                  <p class="text-[11px] text-gray-500">Every goat at the cap has the kill. She is back every Tuesday anyway.</p>
+                )}
+              </>
+            )}
+          </div>
+        );
+      })}
       {open ? (
         <>
           <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bosses down</p>
