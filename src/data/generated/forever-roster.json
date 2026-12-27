@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:17:28.344Z",
+  "updatedAt": "2026-12-27T18:17:27.155Z",
   "maxLevel": 60,
   "members": [
     {
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-27T03:03:29.000Z",
+      "lastLogin": "2026-12-27T17:28:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -431,13 +431,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 43,
+      "level": 44,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-27T12:29:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-26T17:17:28.135Z"
+      "lastLevelUp": "2026-12-27T18:17:27.155Z"
     },
     {
       "name": "Guy Numberone",
@@ -721,13 +721,13 @@
     {
       "name": "John Warsøng",
       "slug": "john-warsøng",
-      "level": 13,
+      "level": 14,
       "classId": 3,
       "rank": 3,
       "lastLogin": "2026-12-27T17:06:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-27T14:17:27.223Z"
+      "lastLevelUp": "2026-12-27T18:17:27.155Z"
     },
     {
       "name": "Chieph Voodoo",
@@ -741,6 +741,26 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-27T18:17:27.155Z",
+      "approx": true,
+      "after": "2026-12-27T17:17:28.344Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 43,
+      "to": 44
+    },
+    {
+      "type": "level",
+      "at": "2026-12-27T18:17:27.155Z",
+      "approx": true,
+      "after": "2026-12-27T17:17:28.344Z",
+      "name": "John Warsøng",
+      "classId": 3,
+      "from": 13,
+      "to": 14
+    },
     {
       "type": "level",
       "at": "2026-12-27T14:17:27.223Z",
@@ -3240,42 +3260,6 @@
       "bis": {
         "have": 6,
         "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T20:07:24.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 226777,
-        "name": "Feralheart Hands",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 6,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T20:07:24.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 272430,
-        "name": "Swarming Idol",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 6,
-        "total": 17,
-        "gold": true
       }
     }
   ],
@@ -6743,7 +6727,7 @@
       "Bustin Supreme": 1,
       "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 43,
+      "Thisname Thingisdumb": 44,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 9,
@@ -6770,7 +6754,7 @@
       "Salty Seagirl": 8,
       "Torcula Thrombosed": 22,
       "Zak Cow": 13,
-      "John Warsøng": 13,
+      "John Warsøng": 14,
       "Chieph Voodoo": 1
     }
   }
