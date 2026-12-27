@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:17:26.638Z",
+  "updatedAt": "2026-12-27T06:17:37.933Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-27T04:17:26.072Z",
@@ -7023,7 +7023,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-26T04:17:31.623Z",
+      "checkedAt": "2026-12-27T06:17:37.933Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -7090,11 +7090,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 16687,
-          "name": "Magister's Leggings",
-          "quality": "RARE",
-          "inv": "LEGS",
-          "setId": 181
+          "id": 278389,
+          "name": "Wildweave Pants",
+          "quality": "EPIC",
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
@@ -7161,7 +7160,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power"
+          "enchant": "+65 Spell Power, Accuracy"
         },
         {
           "slot": "RANGED",
@@ -7239,76 +7238,6 @@
             {
               "count": 6,
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
-            }
-          ]
-        },
-        {
-          "id": 181,
-          "name": "Magister's Regalia",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16685,
-              "name": "Magister's Belt",
-              "equipped": false
-            },
-            {
-              "id": 16683,
-              "name": "Magister's Bindings",
-              "equipped": false
-            },
-            {
-              "id": 16686,
-              "name": "Magister's Crown",
-              "equipped": false
-            },
-            {
-              "id": 16684,
-              "name": "Magister's Gloves",
-              "equipped": false
-            },
-            {
-              "id": 16687,
-              "name": "Magister's Leggings",
-              "equipped": true
-            },
-            {
-              "id": 16689,
-              "name": "Magister's Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16688,
-              "name": "Magister's Robes",
-              "equipped": false
-            },
-            {
-              "id": 16682,
-              "name": "Magister's Boots",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
             }
           ]
         }
@@ -7551,9 +7480,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 16687,
-              "name": "Magister's Leggings",
-              "quality": "RARE"
+              "id": 278389,
+              "name": "Wildweave Pants",
+              "quality": "EPIC"
             }
           },
           {
@@ -8455,7 +8384,8 @@
                 "bis": false,
                 "source": "Tracker Stillwind - Hyjal Summit",
                 "icon": "inv_pants_07",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280453,
@@ -8495,8 +8425,7 @@
                 "bis": false,
                 "source": "Baron Rivendare - Stratholme",
                 "icon": "inv_pants_06",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13170,
@@ -21477,7 +21406,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-27T00:17:25.409Z",
+      "checkedAt": "2026-12-27T06:17:37.933Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -53048,6 +52977,16 @@
     }
   },
   "log": [
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 278389,
+      "item": "Wildweave Pants",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-27T05:26:18.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
