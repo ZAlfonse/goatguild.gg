@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:17:26.832Z",
+  "updatedAt": "2026-12-27T13:17:25.658Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-27T04:17:26.072Z",
@@ -21406,7 +21406,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-27T06:17:37.933Z",
+      "checkedAt": "2026-12-27T13:17:25.658Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21437,8 +21437,8 @@
         },
         {
           "slot": "NECK",
-          "id": 12059,
-          "name": "Conqueror's Medallion",
+          "id": 22150,
+          "name": "Beads of Ogre Might",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -21549,7 +21549,7 @@
           "name": "Destiny",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -21714,7 +21714,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 1,
-        "alt": 12,
+        "alt": 13,
         "total": 16,
         "slots": [
           {
@@ -21762,10 +21762,10 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12059,
-              "name": "Conqueror's Medallion",
+              "id": 22150,
+              "name": "Beads of Ogre Might",
               "quality": "RARE"
             }
           },
@@ -22356,7 +22356,8 @@
                 "bis": false,
                 "source": "Falrin's Vendetta",
                 "icon": "inv_jewelry_amulet_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 15411,
@@ -53079,6 +53080,16 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 22150,
+      "item": "Beads of Ogre Might",
+      "quality": "RARE",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-27T12:35:58.000Z"
+    },
+    {
       "name": "Zen Fuzz",
       "classId": 8,
       "id": 10033,
@@ -59205,7 +59216,7 @@
         1
       ],
       "Ten Zion": [
-        13,
+        14,
         1
       ],
       "Za Kk": [
