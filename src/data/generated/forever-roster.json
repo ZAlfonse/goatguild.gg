@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:17:27.181Z",
+  "updatedAt": "2026-12-28T02:17:23.307Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-27T05:26:18.000Z",
+      "lastLogin": "2026-12-28T02:16:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-27T21:41:56.000Z",
+      "lastLogin": "2026-12-28T01:21:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -702,7 +702,7 @@
       "level": 22,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-27T02:28:35.000Z",
+      "lastLogin": "2026-12-28T02:14:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-25",
       "lastLevelUp": null
@@ -741,6 +741,20 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-28T02:07:00.000Z",
+      "name": "Torcula Thrombosed",
+      "classId": 7,
+      "achievement": "Expert Leatherworker"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-28T02:07:00.000Z",
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "achievement": "Expert Leatherworker"
+    },
     {
       "type": "gear",
       "at": "2026-12-27T23:11:44.000Z",
@@ -3220,41 +3234,6 @@
         "id": 13142,
         "name": "Brigam Girdle",
         "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T22:47:03.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "item": {
-        "id": 13965,
-        "name": "Blackhand's Breadth",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T22:47:03.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "item": {
-        "id": 12940,
-        "name": "Dal'Rend's Sacred Charge",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Dal'Rend's Arms",
-        "equipped": 1,
-        "total": 2
       },
       "bis": {
         "have": 7,
