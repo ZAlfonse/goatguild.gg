@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-27T23:17:23.659Z",
+  "updatedAt": "2026-12-28T00:17:25.590Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-27T04:17:26.072Z",
+      "checkedAt": "2026-12-28T00:17:25.590Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -143,8 +143,8 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 280059,
-          "name": "Tuskblade Halberd",
+          "id": 11809,
+          "name": "Flame Wrath",
           "quality": "RARE",
           "inv": "TWOHWEAPON",
           "enchant": "Crusader"
@@ -246,7 +246,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-23",
         "have": 1,
-        "alt": 13,
+        "alt": 14,
         "total": 16,
         "slots": [
           {
@@ -632,10 +632,10 @@
                 "source": "Umbrinoth / The Barrow Deeps"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280059,
-              "name": "Tuskblade Halberd",
+              "id": 11809,
+              "name": "Flame Wrath",
               "quality": "RARE"
             }
           },
@@ -1609,7 +1609,8 @@
                 "bis": false,
                 "source": "Ambassador Flamelash / Blackrock Depths",
                 "icon": "inv_spear_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 278678,
@@ -59178,7 +59179,7 @@
     },
     "2026-12-27": {
       "Chieph Beef": [
-        14,
+        15,
         1
       ],
       "Mully Midrange": [
