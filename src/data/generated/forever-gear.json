@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T19:17:26.480Z",
+  "updatedAt": "2026-12-28T20:17:25.788Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-28T18:17:26.093Z",
@@ -26644,24 +26644,24 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-28T14:17:26.450Z",
+      "checkedAt": "2026-12-28T20:17:25.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Elemental Combat": 3,
-            "Enhancement": 37,
-            "Restoration": 11
+            "Elemental Combat": 12,
+            "Enhancement": 34,
+            "Restoration": 5
           }
         },
         {
           "active": false,
           "trees": {
-            "Elemental Combat": 12,
-            "Enhancement": 34,
-            "Restoration": 5
+            "Elemental Combat": 3,
+            "Enhancement": 37,
+            "Restoration": 11
           }
         }
       ],
@@ -26742,9 +26742,9 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 18302,
-          "name": "Band of Vigor",
-          "quality": "RARE",
+          "id": 19325,
+          "name": "Don Julio's Band",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -26777,9 +26777,9 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13285,
-          "name": "The Blackrock Slicer",
-          "quality": "RARE",
+          "id": 19323,
+          "name": "The Unstoppable Force",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
           "enchant": "Windfury 4"
         },
@@ -26920,7 +26920,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
         "updated": "2026-12-16",
         "have": 1,
-        "alt": 4,
+        "alt": 6,
         "total": 16,
         "slots": [
           {
@@ -27202,18 +27202,18 @@
                 "source": "Gharalis the Abyssal"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18302,
-              "name": "Band of Vigor",
-              "quality": "RARE"
+              "id": 19325,
+              "name": "Don Julio's Band",
+              "quality": "EPIC"
             }
           },
           {
             "label": "Ring",
-            "id": 19325,
-            "name": "Don Julio's Band",
-            "source": "Sold by Thanthaldis Snowgleam",
+            "id": 278981,
+            "name": "Signet of Darkhallow",
+            "source": "To be found",
             "alternatives": [
               {
                 "name": "Don Julio's Band",
@@ -27306,11 +27306,11 @@
                 "source": "Valdrus Blackthorne"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13285,
-              "name": "The Blackrock Slicer",
-              "quality": "RARE"
+              "id": 19323,
+              "name": "The Unstoppable Force",
+              "quality": "EPIC"
             }
           },
           {
@@ -27792,7 +27792,8 @@
                 "bis": false,
                 "source": "Sold by Thanthaldis Snowgleam",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278981,
@@ -27890,7 +27891,8 @@
                 "bis": false,
                 "source": "Sold by Thanthaldis Snowgleam",
                 "icon": "inv_hammer_13",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280206,
@@ -29576,7 +29578,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-28T15:17:29.156Z",
+      "checkedAt": "2026-12-28T20:17:25.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -29690,8 +29692,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 272438,
-          "name": "Weakness Analyzer",
+          "id": 19812,
+          "name": "Rune of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -29810,7 +29812,7 @@
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-22",
-        "have": 3,
+        "have": 2,
         "alt": 11,
         "total": 17,
         "slots": [
@@ -30145,10 +30147,10 @@
                 "source": "Blazeroar Alcaz Prison"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
-              "id": 272438,
-              "name": "Weakness Analyzer",
+              "id": 18471,
+              "name": "Royal Seal of Eldre'Thalas",
               "quality": "RARE"
             }
           },
@@ -30171,10 +30173,10 @@
                 "source": "Blazeroar Alcaz Prison"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 18471,
-              "name": "Royal Seal of Eldre'Thalas",
+              "id": 19812,
+              "name": "Rune of the Dawn",
               "quality": "RARE"
             }
           },
@@ -31392,8 +31394,7 @@
                 "bis": true,
                 "source": "Pix Xizzix 125 Tarnished Undermine Real",
                 "icon": "inv_misc_blizzcon09_graphicscard",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278304,
@@ -34301,7 +34302,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-28T04:17:25.204Z",
+      "checkedAt": "2026-12-28T20:17:25.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -34373,11 +34374,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 16681,
-          "name": "Beaststalker's Bindings",
+          "id": 226885,
+          "name": "Beastmaster's Bindings",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 186
+          "setId": 1669
         },
         {
           "slot": "HANDS",
@@ -34389,8 +34390,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 280015,
-          "name": "Venomvessel Ring",
+          "id": 272408,
+          "name": "Cutthroat's Signet",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -34427,13 +34428,12 @@
           "id": 279910,
           "name": "Beastslayer's Trident",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Lesser Mana Oil"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
-          "id": 280020,
-          "name": "Deep Jungle Rifle",
+          "id": 19107,
+          "name": "Bloodseeker",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -34446,58 +34446,58 @@
         },
         {
           "slot": "AMMO",
-          "id": 11630,
-          "name": "Rockshard Pellets",
-          "quality": "RARE",
+          "id": 11285,
+          "name": "Jagged Arrow",
+          "quality": "COMMON",
           "inv": "AMMO"
         }
       ],
       "sets": [
         {
-          "id": 186,
-          "name": "Beaststalker Armor",
+          "id": 1669,
+          "name": "Beastmaster Armor",
           "equipped": 1,
           "total": 8,
           "pieces": [
             {
-              "id": 16680,
-              "name": "Beaststalker's Belt",
+              "id": 226903,
+              "name": "Beastmaster's Boots",
               "equipped": false
             },
             {
-              "id": 16675,
-              "name": "Beaststalker's Boots",
+              "id": 226904,
+              "name": "Beastmaster's Chest",
               "equipped": false
             },
             {
-              "id": 16681,
-              "name": "Beaststalker's Bindings",
+              "id": 226902,
+              "name": "Beastmaster's Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226901,
+              "name": "Beastmaster's Helm",
+              "equipped": false
+            },
+            {
+              "id": 226900,
+              "name": "Beastmaster's Legs",
+              "equipped": false
+            },
+            {
+              "id": 226899,
+              "name": "Beastmaster's Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226898,
+              "name": "Beastmaster's Waist",
+              "equipped": false
+            },
+            {
+              "id": 226885,
+              "name": "Beastmaster's Bindings",
               "equipped": true
-            },
-            {
-              "id": 16677,
-              "name": "Beaststalker's Cap",
-              "equipped": false
-            },
-            {
-              "id": 16674,
-              "name": "Beaststalker's Tunic",
-              "equipped": false
-            },
-            {
-              "id": 16678,
-              "name": "Beaststalker's Pants",
-              "equipped": false
-            },
-            {
-              "id": 16679,
-              "name": "Beaststalker's Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16676,
-              "name": "Beaststalker's Gloves",
-              "equipped": false
             }
           ],
           "bonuses": [
@@ -34507,19 +34507,19 @@
             },
             {
               "count": 3,
-              "text": "+30 Attack Power."
+              "text": "Restores 8 mana per 5 sec."
             },
             {
               "count": 4,
-              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
               "text": "Your melee and ranged autoattacks have a 5% chance to energize you for 200 mana."
             },
             {
+              "count": 5,
+              "text": "When struck in combat, has a 8% chance to remove a Root effect from yourself. Can only occur once every 60 sec."
+            },
+            {
               "count": 6,
-              "text": "Restores 8 mana per 5 sec."
+              "text": "+40 Attack Power."
             }
           ]
         },
@@ -34706,10 +34706,10 @@
                 "source": "Tracker Stillwind (Hyjal Summit)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 16681,
-              "name": "Beaststalker's Bindings",
+              "id": 226885,
+              "name": "Beastmaster's Bindings",
               "quality": "RARE"
             }
           },
@@ -34836,10 +34836,10 @@
                 "source": "Stormpike Guard (Alliance) (Alterac Mountains): Requires Exalted, 68g Frostwolf Clan (Hor…"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 280015,
-              "name": "Venomvessel Ring",
+              "id": 272408,
+              "name": "Cutthroat's Signet",
               "quality": "RARE"
             }
           },
@@ -34968,8 +34968,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280020,
-              "name": "Deep Jungle Rifle",
+              "id": 19107,
+              "name": "Bloodseeker",
               "quality": "RARE"
             }
           }
@@ -35630,8 +35630,7 @@
                 "bis": false,
                 "source": "Drop",
                 "icon": "inv_bracer_17",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -36122,7 +36121,8 @@
                 "bis": false,
                 "source": "Pix Xizzix (Stranglethorn Vale): 75 currency",
                 "icon": "inv_jewelry_ring_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 260217,
@@ -36438,7 +36438,8 @@
                 "bis": false,
                 "source": "Quest (Alterac Valley)",
                 "icon": "inv_weapon_crossbow_07",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13023,
@@ -36465,8 +36466,7 @@
                 "bis": false,
                 "source": "Thunderhoof (The Shaper's Terrace)",
                 "icon": "inv_weapon_rifle_04",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 2099,
@@ -36501,7 +36501,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-28T06:17:28.424Z",
+      "checkedAt": "2026-12-28T20:17:25.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36559,11 +36559,10 @@
         },
         {
           "slot": "WAIST",
-          "id": 227018,
-          "name": "Girdle of The Five Thunders",
-          "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 1679
+          "id": 278616,
+          "name": "Winterhide Cinch",
+          "quality": "EPIC",
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -36620,9 +36619,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 11815,
-          "name": "Hand of Justice",
-          "quality": "RARE",
+          "id": 13544,
+          "name": "Spectral Essence",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -36637,7 +36636,8 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -36651,7 +36651,7 @@
         {
           "id": 1679,
           "name": "The Five Thunders",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -36685,9 +36685,9 @@
               "equipped": false
             },
             {
-              "id": 227018,
-              "name": "Girdle of The Five Thunders",
-              "equipped": true
+              "id": 227034,
+              "name": "Waist of The Five Thunders",
+              "equipped": false
             },
             {
               "id": 227017,
@@ -36955,9 +36955,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 227018,
-              "name": "Girdle of The Five Thunders",
-              "quality": "RARE"
+              "id": 278616,
+              "name": "Winterhide Cinch",
+              "quality": "EPIC"
             }
           },
           {
@@ -37111,9 +37111,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11815,
-              "name": "Hand of Justice",
-              "quality": "RARE"
+              "id": 13544,
+              "name": "Spectral Essence",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -37490,8 +37490,7 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_16",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 279497,
@@ -37509,7 +37508,8 @@
                 "bis": false,
                 "source": "Chillhowl",
                 "icon": "inv_belt_03",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               }
             ]
           },
@@ -37813,7 +37813,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-28T15:17:29.156Z",
+      "checkedAt": "2026-12-28T20:17:25.788Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -37873,11 +37873,10 @@
         },
         {
           "slot": "WAIST",
-          "id": 16696,
-          "name": "Devout Belt",
+          "id": 18740,
+          "name": "Thuzadin Sash",
           "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 182
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -37928,15 +37927,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 272439,
-          "name": "Serenity Field",
+          "id": 19990,
+          "name": "Blessed Prayer Beads",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 19990,
-          "name": "Blessed Prayer Beads",
+          "id": 272439,
+          "name": "Serenity Field",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -38101,76 +38100,6 @@
             {
               "count": 5,
               "text": "Reduces the cooldown of your Penance and Prayer of Mending spells by 1 sec."
-            }
-          ]
-        },
-        {
-          "id": 182,
-          "name": "Vestments of the Devout",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16696,
-              "name": "Devout Belt",
-              "equipped": true
-            },
-            {
-              "id": 16691,
-              "name": "Devout Sandals",
-              "equipped": false
-            },
-            {
-              "id": 16697,
-              "name": "Devout Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16693,
-              "name": "Devout Crown",
-              "equipped": false
-            },
-            {
-              "id": 16692,
-              "name": "Devout Gloves",
-              "equipped": false
-            },
-            {
-              "id": 16695,
-              "name": "Devout Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16694,
-              "name": "Devout Skirt",
-              "equipped": false
-            },
-            {
-              "id": 16690,
-              "name": "Devout Robe",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
             }
           ]
         }
@@ -38387,8 +38316,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 16696,
-              "name": "Devout Belt",
+              "id": 18740,
+              "name": "Thuzadin Sash",
               "quality": "RARE"
             }
           },
@@ -53071,6 +53000,46 @@
   },
   "log": [
     {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 19325,
+      "item": "Don Julio's Band",
+      "quality": "EPIC",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-28T20:15:12.000Z"
+    },
+    {
+      "name": "Turb Low",
+      "classId": 7,
+      "id": 19323,
+      "item": "The Unstoppable Force",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "listed": true,
+      "at": "2026-12-28T20:15:12.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 226885,
+      "item": "Beastmaster's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Beastmaster Armor",
+      "at": "2026-12-28T19:45:07.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 272408,
+      "item": "Cutthroat's Signet",
+      "quality": "RARE",
+      "slot": "FINGER_1",
+      "listed": true,
+      "at": "2026-12-28T19:45:07.000Z"
+    },
+    {
       "name": "Clo Vis",
       "classId": 1,
       "id": 13142,
@@ -59553,7 +59522,7 @@
         2
       ],
       "Turb Low": [
-        5,
+        7,
         1
       ],
       "Alder Stormhide": [
@@ -59561,8 +59530,8 @@
         1
       ],
       "Bloolust Jadebreaker": [
-        14,
-        3
+        13,
+        2
       ],
       "Krazykiller Forever": [
         14,

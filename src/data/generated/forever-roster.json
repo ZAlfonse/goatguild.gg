@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T19:17:26.480Z",
+  "updatedAt": "2026-12-28T20:17:25.788Z",
   "maxLevel": 60,
   "members": [
     {
@@ -30,7 +30,7 @@
       "level": 60,
       "classId": 7,
       "rank": 4,
-      "lastLogin": "2026-12-28T13:30:24.000Z",
+      "lastLogin": "2026-12-28T20:15:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:17:26.852Z"
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-28T14:37:02.000Z",
+      "lastLogin": "2026-12-28T19:49:22.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-28T05:18:25.000Z",
+      "lastLogin": "2026-12-28T19:47:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -315,7 +315,7 @@
       "level": 60,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-28T03:55:44.000Z",
+      "lastLogin": "2026-12-28T19:45:07.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:15:41.000Z"
@@ -435,7 +435,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-28T14:37:50.000Z",
+      "lastLogin": "2026-12-28T19:46:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -731,6 +731,74 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-28T20:15:12.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 19325,
+        "name": "Don Julio's Band",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T20:15:12.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "item": {
+        "id": 19323,
+        "name": "The Unstoppable Force",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-28T20:11:00.000Z",
+      "name": "Turb Low",
+      "classId": 7,
+      "achievement": "Master of Alterac Valley"
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T19:45:07.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 226885,
+        "name": "Beastmaster's Bindings",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Beastmaster Armor",
+        "equipped": 1,
+        "total": 8
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T19:45:07.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 272408,
+        "name": "Cutthroat's Signet",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-28T18:17:26.093Z",
@@ -3167,71 +3235,6 @@
         "have": 17,
         "total": 17
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T03:38:52.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "item": {
-        "id": 13373,
-        "name": "Band of Flesh",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 8,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T03:05:15.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 12640,
-        "name": "Lionheart Helm",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T02:03:55.000Z",
-      "name": "Obzedatt Azz",
-      "classId": 9,
-      "item": {
-        "id": 22408,
-        "name": "Ritssyn's Wand of Bad Mojo",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 15,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T01:17:24.630Z",
-      "approx": true,
-      "after": "2026-12-21T00:17:26.100Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 59,
-      "to": 60
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T01:17:24.630Z",
-      "approx": true,
-      "after": "2026-12-21T00:17:26.100Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 26,
-      "to": 27
     }
   ],
   "explored": [
