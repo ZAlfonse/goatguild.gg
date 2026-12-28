@@ -711,12 +711,15 @@ export interface RaidPanel {
   fires: { px: Px[]; delay: number }[];
   embers: Particle[];
   herd: HerdSpot | null;
+  // Onyxia only: one scratch in the tunnel rock per kill on record, in fives.
+  tally: { px: Px[]; marks: number } | null;
 }
 
 const VH = 64;
 const STEP_W = 14;
 const SLOT = 12;
 const GATE_FLOOR = 42;
+export const TALLY_MAX = 30; // two rows of three fives
 
 // Each raid is drawn on its own, starting just past the gate at x0; tabs switch between them.
 function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
@@ -727,6 +730,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const fires: { px: Px[]; delay: number }[] = [];
   const embers: Particle[] = [];
   let snowClip: Px | null = null;
+  let tally: RaidPanel['tally'] = null;
   let eyeDelay = 0;
   const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
   const floors: number[] = []; // floor under each boss slot
@@ -920,10 +924,26 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     b.hit = { x: cx, y: 13, w: CW, h: caveFloor - 13, f: 'transparent' };
     // Waiting at the door, or in the chamber once she's down
     herd = frontier === -1 ? { x: x0 + 20, floor: tunnel[4] } : doorway;
+    // The tally: every kill on record (each goat's count), scratched into the rock over the tunnel in fives,
+    // four strokes and a stepped slash across. Two rows of three fives fit between the gate and the chamber.
+    const kills = (raid.bosses[0]?.killers ?? []).reduce((n, g) => n + g.kills, 0);
+    if (open && kills > 0) {
+      const px: Px[] = [];
+      const marks = Math.min(kills, TALLY_MAX);
+      for (let k = 0; k < marks; k++) {
+        const group = Math.floor(k / 5);
+        const gx = x0 + 5 + (group % 3) * 10;
+        const gy = 20 + Math.floor(group / 3) * 6;
+        const m = k % 5;
+        if (m < 4) px.push({ x: gx + m * 2, y: gy, w: 1, h: 4, f: C.goldDark });
+        else for (let t = 0; t < 4; t++) px.push({ x: gx - 1 + t * 2, y: gy + t, w: 3, h: 1, f: C.gold }); // a stepped slash
+      }
+      tally = { px, marks };
+    }
     VW = end;
   }
 
-  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null, tally };
 }
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {

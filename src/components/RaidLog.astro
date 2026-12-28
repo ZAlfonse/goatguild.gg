@@ -184,7 +184,7 @@ const headline = kills.length === 0
     )}
     {raidsUpdatedAt && (
       <p class="text-[11px] text-gray-500 mt-4">
-        Raid order isn't known yet, so bosses are numbered in the order the herd first killed them. Last sync {timeLabel(Date.parse(raidsUpdatedAt))} PST.
+        Bosses are numbered by the herd's first kill, not Blizzard's list.{hasManualKills && ' The ones reported by the guild keep its order, since nobody wrote down which fell first.'} Last sync {timeLabel(Date.parse(raidsUpdatedAt))} PST.
       </p>
     )}
   </div>

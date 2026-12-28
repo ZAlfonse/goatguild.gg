@@ -11,7 +11,7 @@ import RaidLog from './RaidLog.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
-import { buildScene, RAID_HUE } from './raidScene';
+import { buildScene, RAID_HUE, TALLY_MAX } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
@@ -146,6 +146,21 @@ const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosse
   };
 });
 // The raid on show first: once open, the first one not cleared.
+// Onyxia's tally, scratched over the tunnel (raidScene.ts): every kill on record, and who has the most.
+const ony = foreverRaids.find(x => x.key === 'onyxias-lair')!;
+const onySlayers = ony.bosses[0]?.killers ?? [];
+const onyKills = onySlayers.reduce((n, g) => n + g.kills, 0);
+const onyMost = Math.max(0, ...onySlayers.map(g => g.kills));
+const onyTop = onySlayers.filter(g => g.kills === onyMost).map(g => g.name).sort();
+const spell = (n: number) => ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][n] ?? String(n);
+const onyTally = onyKills === 0 ? '' : [
+  `${onyKills} ${onyKills === 1 ? 'mark' : 'marks'} over the tunnel, one for each Onyxia kill on record.`,
+  `${spell(onySlayers.length)} ${onySlayers.length === 1 ? 'goat' : 'goats'} made them.`,
+  onyMost > 1 && onyTop.length < onySlayers.length
+    ? `${names(onyTop.map(name => ({ name })))} ${onyTop.length === 1 ? `has ${onyMost}` : `have ${onyMost} each`}.`
+    : '',
+  onyKills > TALLY_MAX ? `The wall ran out of room at ${TALLY_MAX}.` : '',
+].filter(Boolean).join(' ');
 const selected = (open && foreverRaids.find(x => x.bosses.length < x.totalBosses)?.key) || foreverRaids[0].key;
 const panelVW = Object.fromEntries(scene.panels.map(p => [p.key, p.VW]));
 
@@ -332,6 +347,13 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                   )}
                 </g>
               ))}
+              {p.tally && (
+                <g data-tally>
+                  <title>{onyTally}</title>
+                  <rect x={p.tally.px[0].x - 2} y="18" width="34" height="13" fill="transparent" />
+                  {p.tally.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                </g>
+              )}
               {p.fires.map(fi => (
                 <g class="raid-fire" style={`animation-delay: ${fi.delay}s`}>
                   {fi.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
@@ -403,6 +425,11 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
             </p>
         </div>
       ))}
+      {open && onyTally && (
+        <div data-raid-roster="onyxias-lair" hidden={selected !== 'onyxias-lair'} class="mb-5">
+          <p class="text-xs text-gray-400">{onyTally}</p>
+        </div>
+      )}
       {open ? (
         <>
           <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bosses down</p>
