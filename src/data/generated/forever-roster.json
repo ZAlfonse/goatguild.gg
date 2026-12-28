@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:17:26.186Z",
+  "updatedAt": "2026-12-28T06:17:28.424Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-27T23:06:56.000Z",
+      "lastLogin": "2026-12-28T05:18:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -345,13 +345,13 @@
     {
       "name": "Hilla Kelkin",
       "slug": "hilla-kelkin",
-      "level": 43,
+      "level": 44,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-26T06:43:47.000Z",
+      "lastLogin": "2026-12-28T05:29:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-18T15:17:27.645Z"
+      "lastLevelUp": "2026-12-28T05:29:55.000Z"
     },
     {
       "name": "Zen Fuzz",
@@ -394,26 +394,6 @@
       "rank": 4,
       "lastLogin": "2026-11-26T14:38:25.000Z",
       "faction": "HORDE",
-      "firstSeen": "2026-11-21",
-      "lastLevelUp": null
-    },
-    {
-      "name": "Bustin Supreme",
-      "slug": "bustin-supreme",
-      "level": 1,
-      "classId": 5,
-      "rank": 5,
-      "lastLogin": null,
-      "firstSeen": "2026-11-21",
-      "lastLevelUp": null
-    },
-    {
-      "name": "Rotted Mcrotface",
-      "slug": "rotted-mcrotface",
-      "level": 1,
-      "classId": 2,
-      "rank": 4,
-      "lastLogin": null,
       "firstSeen": "2026-11-21",
       "lastLevelUp": null
     },
@@ -699,13 +679,13 @@
     {
       "name": "Torcula Thrombosed",
       "slug": "torcula-thrombosed",
-      "level": 22,
+      "level": 23,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-12-28T04:03:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-25",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-28T06:17:28.424Z"
     },
     {
       "name": "Zak Cow",
@@ -738,9 +718,46 @@
       "lastLogin": null,
       "firstSeen": "2026-12-23",
       "lastLevelUp": null
+    },
+    {
+      "name": "Loreaccurate Charname",
+      "slug": "loreaccurate-charname",
+      "level": 6,
+      "classId": 5,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2026-12-28",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-28T06:17:28.424Z",
+      "approx": true,
+      "after": "2026-12-28T05:17:26.186Z",
+      "name": "Torcula Thrombosed",
+      "classId": 7,
+      "from": 22,
+      "to": 23
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-28T06:17:28.424Z",
+      "approx": true,
+      "after": "2026-12-28T05:17:26.186Z",
+      "name": "Loreaccurate Charname",
+      "classId": 5,
+      "level": 6
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T05:29:55.000Z",
+      "name": "Hilla Kelkin",
+      "classId": 7,
+      "from": 43,
+      "to": 44
+    },
     {
       "type": "gear",
       "at": "2026-12-28T04:26:45.000Z",
@@ -3205,42 +3222,6 @@
       "bis": {
         "have": 16,
         "total": 17
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-20T07:17:26.232Z",
-      "approx": true,
-      "after": "2026-12-20T06:25:02.405Z",
-      "name": "Damelia Shadowbourn",
-      "classId": 5,
-      "from": 32,
-      "to": 33
-    },
-    {
-      "type": "level",
-      "at": "2026-12-20T07:17:26.232Z",
-      "approx": true,
-      "after": "2026-12-20T06:25:02.405Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 25,
-      "to": 26
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T06:14:24.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "item": {
-        "id": 16667,
-        "name": "Coif of Elements",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "The Elements",
-        "equipped": 3,
-        "total": 8
       }
     }
   ],
@@ -6727,13 +6708,11 @@
       "Mobak Mohunt": 60,
       "Blump Trickel": 28,
       "Evil Zebra": 60,
-      "Hilla Kelkin": 43,
+      "Hilla Kelkin": 44,
       "Zen Fuzz": 56,
       "Damelia Shadowbourn": 34,
       "Ten Zion": 60,
       "Anz Zu": 13,
-      "Bustin Supreme": 1,
-      "Rotted Mcrotface": 1,
       "Mooney Blightbane": 35,
       "Thisname Thingisdumb": 45,
       "Guy Numberone": 9,
@@ -6760,10 +6739,11 @@
       "Evil Axolotl": 10,
       "Vaedric Blackveil": 10,
       "Salty Seagirl": 8,
-      "Torcula Thrombosed": 22,
+      "Torcula Thrombosed": 23,
       "Zak Cow": 13,
       "John Warsøng": 16,
-      "Chieph Voodoo": 1
+      "Chieph Voodoo": 1,
+      "Loreaccurate Charname": 6
     }
   }
 }

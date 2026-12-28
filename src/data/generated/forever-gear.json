@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:17:26.186Z",
+  "updatedAt": "2026-12-28T06:17:28.424Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-28T05:17:26.186Z",
@@ -36459,7 +36459,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-27T23:17:23.659Z",
+      "checkedAt": "2026-12-28T06:17:28.424Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36517,10 +36517,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 278616,
-          "name": "Winterhide Cinch",
-          "quality": "EPIC",
-          "inv": "WAIST"
+          "id": 227018,
+          "name": "Girdle of The Five Thunders",
+          "quality": "RARE",
+          "inv": "WAIST",
+          "setId": 1679
         },
         {
           "slot": "LEGS",
@@ -36594,8 +36595,7 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -36609,7 +36609,7 @@
         {
           "id": 1679,
           "name": "The Five Thunders",
-          "equipped": 2,
+          "equipped": 3,
           "total": 8,
           "pieces": [
             {
@@ -36643,9 +36643,9 @@
               "equipped": false
             },
             {
-              "id": 227034,
-              "name": "Waist of The Five Thunders",
-              "equipped": false
+              "id": 227018,
+              "name": "Girdle of The Five Thunders",
+              "equipped": true
             },
             {
               "id": 227017,
@@ -36913,9 +36913,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 278616,
-              "name": "Winterhide Cinch",
-              "quality": "EPIC"
+              "id": 227018,
+              "name": "Girdle of The Five Thunders",
+              "quality": "RARE"
             }
           },
           {
@@ -37448,7 +37448,8 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_belt_16",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 279497,
@@ -37466,8 +37467,7 @@
                 "bis": false,
                 "source": "Chillhowl",
                 "icon": "inv_belt_03",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               }
             ]
           },
