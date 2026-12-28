@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:17:27.732Z",
+  "updatedAt": "2026-12-28T22:17:32.101Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-28T14:47:51.000Z",
+      "lastLogin": "2026-12-28T21:20:19.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-28T03:56:03.000Z",
+      "lastLogin": "2026-12-28T21:56:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -411,13 +411,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 45,
+      "level": 47,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-28T21:02:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-27T22:17:24.868Z"
+      "lastLevelUp": "2026-12-28T22:17:32.101Z"
     },
     {
       "name": "Guy Numberone",
@@ -443,12 +443,13 @@
     {
       "name": "Vateau Dubois",
       "slug": "vateau-dubois",
-      "level": 9,
+      "level": 12,
       "classId": 2,
       "rank": 2,
-      "lastLogin": null,
+      "lastLogin": "2026-12-28T22:16:09.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-12",
-      "lastLevelUp": "2026-12-27T14:17:27.223Z"
+      "lastLevelUp": "2026-12-28T22:16:09.000Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -616,12 +617,12 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 9,
+      "level": 12,
       "classId": 8,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-27T14:17:27.223Z"
+      "lastLevelUp": "2026-12-28T22:17:32.101Z"
     },
     {
       "name": "Mully Moose",
@@ -679,13 +680,13 @@
     {
       "name": "Torcula Thrombosed",
       "slug": "torcula-thrombosed",
-      "level": 24,
+      "level": 25,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-12-28T21:05:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-25",
-      "lastLevelUp": "2026-12-28T18:17:26.093Z"
+      "lastLevelUp": "2026-12-28T22:17:32.101Z"
     },
     {
       "name": "Zak Cow",
@@ -712,25 +713,104 @@
     {
       "name": "Chieph Voodoo",
       "slug": "chieph-voodoo",
-      "level": 1,
+      "level": 5,
       "classId": 9,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-23",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-28T22:17:32.101Z"
     },
     {
       "name": "Loreaccurate Charname",
       "slug": "loreaccurate-charname",
-      "level": 8,
+      "level": 11,
       "classId": 5,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-28T20:56:53.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-28",
-      "lastLevelUp": "2026-12-28T18:17:26.093Z"
+      "lastLevelUp": "2026-12-28T22:17:32.101Z"
+    },
+    {
+      "name": "Caniac Swank",
+      "slug": "caniac-swank",
+      "level": 55,
+      "classId": 4,
+      "rank": 5,
+      "lastLogin": "2026-12-28T20:47:12.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-28",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-28T22:17:32.101Z",
+      "approx": true,
+      "after": "2026-12-28T21:17:27.732Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 45,
+      "to": 47
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T22:17:32.101Z",
+      "approx": true,
+      "after": "2026-12-28T21:17:27.732Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 9,
+      "to": 12
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T22:17:32.101Z",
+      "approx": true,
+      "after": "2026-12-28T21:17:27.732Z",
+      "name": "Torcula Thrombosed",
+      "classId": 7,
+      "from": 24,
+      "to": 25
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T22:17:32.101Z",
+      "approx": true,
+      "after": "2026-12-28T21:17:27.732Z",
+      "name": "Chieph Voodoo",
+      "classId": 9,
+      "from": 1,
+      "to": 5
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T22:17:32.101Z",
+      "approx": true,
+      "after": "2026-12-28T21:17:27.732Z",
+      "name": "Loreaccurate Charname",
+      "classId": 5,
+      "from": 8,
+      "to": 11
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-28T22:17:32.101Z",
+      "approx": true,
+      "after": "2026-12-28T21:17:27.732Z",
+      "name": "Caniac Swank",
+      "classId": 4,
+      "level": 55
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T22:16:09.000Z",
+      "name": "Vateau Dubois",
+      "classId": 2,
+      "from": 9,
+      "to": 12
+    },
     {
       "type": "achievement",
       "at": "2026-12-28T20:59:00.000Z",
@@ -3124,95 +3204,6 @@
         "have": 10,
         "total": 16
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T05:46:26.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "item": {
-        "id": 22339,
-        "name": "Rune Band of Wizardry",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T05:46:26.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "item": {
-        "id": 944,
-        "name": "Elemental Mage Staff",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T05:35:50.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 22267,
-        "name": "Spellweaver's Turban",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T05:17:42.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 13209,
-        "name": "Seal of the Dawn",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 14,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T05:17:28.217Z",
-      "approx": true,
-      "after": "2026-12-21T04:17:41.005Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 51,
-      "to": 52
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T05:17:28.217Z",
-      "approx": true,
-      "after": "2026-12-21T04:17:41.005Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 22,
-      "to": 23
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T04:25:10.000Z",
-      "name": "Mully Moose",
-      "classId": 11,
-      "from": 10,
-      "to": 11
     }
   ],
   "explored": [
@@ -4347,6 +4338,11 @@
       "at": "2026-12-09T15:56:00.000Z"
     },
     {
+      "name": "Vateau Dubois",
+      "zone": "Dustwallow Marsh",
+      "at": "2026-12-09T15:56:00.000Z"
+    },
+    {
       "name": "Dunka Dunka",
       "zone": "Dustwallow Marsh",
       "at": "2026-12-09T15:56:54.000Z"
@@ -4682,6 +4678,11 @@
       "at": "2026-12-11T01:54:00.000Z"
     },
     {
+      "name": "Vateau Dubois",
+      "zone": "Moonglade",
+      "at": "2026-12-11T01:54:00.000Z"
+    },
+    {
       "name": "Dunka Dunka",
       "zone": "Moonglade",
       "at": "2026-12-11T01:54:16.000Z"
@@ -4723,6 +4724,11 @@
     },
     {
       "name": "Goat Vanios",
+      "zone": "Mount Hyjal",
+      "at": "2026-12-13T17:02:00.000Z"
+    },
+    {
+      "name": "Vateau Dubois",
       "zone": "Mount Hyjal",
       "at": "2026-12-13T17:02:00.000Z"
     },
@@ -4775,6 +4781,11 @@
       "name": "Gar Jon",
       "zone": "Dustwallow Marsh",
       "at": "2026-12-16T23:02:04.000Z"
+    },
+    {
+      "name": "Vateau Dubois",
+      "zone": "Tirisfal Glades",
+      "at": "2026-12-17T00:53:00.000Z"
     },
     {
       "name": "Dunka Dunka",
@@ -4945,6 +4956,11 @@
       "name": "Mully Midrange",
       "zone": "Shen'dralas",
       "at": "2026-12-26T18:50:18.000Z"
+    },
+    {
+      "name": "Vateau Dubois",
+      "zone": "Teldrassil",
+      "at": "2026-12-27T00:05:00.000Z"
     },
     {
       "name": "Gar Jon",
@@ -6729,10 +6745,10 @@
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 45,
+      "Thisname Thingisdumb": 47,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
-      "Vateau Dubois": 9,
+      "Vateau Dubois": 12,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
       "Yeti Wintermane": 12,
@@ -6748,17 +6764,18 @@
       "Maya Hopf": 31,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 9,
+      "Gar Garblinks": 12,
       "Mully Moose": 16,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
       "Vaedric Blackveil": 10,
       "Salty Seagirl": 8,
-      "Torcula Thrombosed": 24,
+      "Torcula Thrombosed": 25,
       "Zak Cow": 13,
       "John Warsøng": 16,
-      "Chieph Voodoo": 1,
-      "Loreaccurate Charname": 8
+      "Chieph Voodoo": 5,
+      "Loreaccurate Charname": 11,
+      "Caniac Swank": 55
     }
   }
 }
