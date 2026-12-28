@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T04:17:25.204Z",
+  "updatedAt": "2026-12-28T05:17:26.186Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-28T04:17:25.204Z",
+      "checkedAt": "2026-12-28T05:17:26.186Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -106,8 +106,8 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 11669,
-          "name": "Naglering",
+          "id": 272408,
+          "name": "Cutthroat's Signet",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -127,8 +127,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19120,
-          "name": "Rune of the Guard Captain",
+          "id": 13544,
+          "name": "Spectral Essence",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -244,7 +244,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-23",
         "have": 2,
-        "alt": 13,
+        "alt": 11,
         "total": 16,
         "slots": [
           {
@@ -526,10 +526,10 @@
                 "source": "The Watchers (Exalted)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 11669,
-              "name": "Naglering",
+              "id": 272408,
+              "name": "Cutthroat's Signet",
               "quality": "RARE"
             }
           },
@@ -604,10 +604,10 @@
                 "source": "Del'lynar Songwood / The Barrow Deeps"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 19120,
-              "name": "Rune of the Guard Captain",
+              "id": 13544,
+              "name": "Spectral Essence",
               "quality": "UNCOMMON"
             }
           },
@@ -1354,8 +1354,7 @@
                 "bis": false,
                 "source": "Golem Lord Argelmach / Blackrock Depths",
                 "icon": "inv_jewelry_ring_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13373,
@@ -1483,8 +1482,7 @@
                 "bis": false,
                 "source": "Saving Sharpbeak / Job Opening: Guard Captain of Revantusk Village",
                 "icon": "inv_misc_coin_09",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 10455,
@@ -1667,7 +1665,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-27T23:17:23.659Z",
+      "checkedAt": "2026-12-28T05:17:26.186Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -15535,7 +15533,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-27T04:17:26.072Z",
+      "checkedAt": "2026-12-28T05:17:26.186Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -15622,7 +15620,8 @@
           "name": "Feralheart Bindings",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1667
+          "setId": 1667,
+          "enchant": "Healing Spells +16, Damage Spells +6"
         },
         {
           "slot": "HANDS",
@@ -15672,7 +15671,8 @@
           "id": 13360,
           "name": "Gift of the Elven Magi",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
+          "inv": "WEAPONMAINHAND",
+          "enchant": "Insight"
         },
         {
           "slot": "OFF_HAND",
@@ -21404,7 +21404,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-27T22:17:24.868Z",
+      "checkedAt": "2026-12-28T05:17:26.186Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21420,7 +21420,7 @@
           "active": false,
           "trees": {
             "Protection": 35,
-            "Retribution": 5
+            "Retribution": 16
           }
         }
       ],
@@ -21474,12 +21474,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 226972,
-          "name": "Soulforge Legplates",
-          "quality": "RARE",
-          "inv": "LEGS",
-          "setId": 1673,
-          "enchant": "Healing and Spell Damage +8"
+          "id": 278267,
+          "name": "Legguards of the Last Stand",
+          "quality": "EPIC",
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
@@ -21524,15 +21522,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 22321,
-          "name": "Heart of Wyrmthalak",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -21571,7 +21569,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 6,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -21595,9 +21593,9 @@
               "equipped": false
             },
             {
-              "id": 226972,
-              "name": "Soulforge Legplates",
-              "equipped": true
+              "id": 226996,
+              "name": "Soulforge Legs",
+              "equipped": false
             },
             {
               "id": 226969,
@@ -21877,9 +21875,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 226972,
-              "name": "Soulforge Legplates",
-              "quality": "RARE"
+              "id": 278267,
+              "name": "Legguards of the Last Stand",
+              "quality": "EPIC"
             }
           },
           {
@@ -24516,7 +24514,7 @@
           "list": "paladin/protection",
           "title": "Protection Paladin",
           "have": 2,
-          "alt": 6,
+          "alt": 7,
           "total": 16
         }
       }
@@ -29527,7 +29525,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-28T04:17:25.204Z",
+      "checkedAt": "2026-12-28T05:17:26.186Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -37773,7 +37771,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-27T05:17:26.638Z",
+      "checkedAt": "2026-12-28T05:17:26.186Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -37860,7 +37858,8 @@
           "name": "Virtuous Bracers",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1675
+          "setId": 1675,
+          "enchant": "Healing Spells +16, Damage Spells +6"
         },
         {
           "slot": "HANDS",
@@ -51987,6 +51986,11 @@
       "icon": "inv_throwingknife_04",
       "quality": "EPIC"
     },
+    "278267": {
+      "ilvl": 68,
+      "icon": "inv_pants_plate_15",
+      "quality": "EPIC"
+    },
     "278270": {
       "ilvl": 65,
       "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
@@ -53004,6 +53008,15 @@
     }
   },
   "log": [
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 278267,
+      "item": "Legguards of the Last Stand",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "at": "2026-12-28T04:26:45.000Z"
+    },
     {
       "name": "Chieph Beef",
       "classId": 11,
@@ -59237,6 +59250,92 @@
     "2026-12-27": {
       "Chieph Beef": [
         15,
+        2
+      ],
+      "Mully Midrange": [
+        15,
+        3
+      ],
+      "Clo Vis": [
+        16,
+        3
+      ],
+      "Torcula Sinus": [
+        14,
+        0
+      ],
+      "Evil Zebra": [
+        17,
+        1
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        17,
+        1
+      ],
+      "Fillibuster Picklelord": [
+        15,
+        1
+      ],
+      "Ten Zion": [
+        15,
+        1
+      ],
+      "Za Kk": [
+        12,
+        2
+      ],
+      "Turb Low": [
+        5,
+        1
+      ],
+      "Alder Stormhide": [
+        9,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        14,
+        3
+      ],
+      "Krazykiller Forever": [
+        12,
+        0
+      ],
+      "Mobak Mohunt": [
+        7,
+        0
+      ],
+      "Gar Jon": [
+        5,
+        0
+      ],
+      "Dunka Dunka": [
+        12,
+        3
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        9,
+        0
+      ],
+      "Obzedatt Azz": [
+        15,
+        3
+      ]
+    },
+    "2026-12-28": {
+      "Chieph Beef": [
+        13,
         2
       ],
       "Mully Midrange": [
