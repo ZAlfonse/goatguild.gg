@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:17:28.424Z",
+  "updatedAt": "2026-12-28T07:17:26.466Z",
   "maxLevel": 60,
   "members": [
     {
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-27T20:51:11.000Z",
+      "lastLogin": "2026-12-28T06:45:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-28T05:16:07.000Z",
+      "lastLogin": "2026-12-28T07:09:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -731,6 +731,96 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-28T07:09:28.000Z",
+      "name": "Mully Midrange",
+      "classId": 3,
+      "item": {
+        "id": 280897,
+        "name": "Wildstalker's Spaulders",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Wildstalker Armor",
+        "equipped": 2,
+        "total": 6
+      },
+      "bis": {
+        "have": 15,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T06:45:50.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 278303,
+        "name": "Shattering Star Girdle",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 14,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T06:45:50.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 278214,
+        "name": "Rootbreaker Boots",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 14,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T06:45:50.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 226870,
+        "name": "Handguards of Heroism",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Battlegear of Heroism",
+        "equipped": 2,
+        "total": 8
+      },
+      "bis": {
+        "have": 14,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T06:45:50.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "item": {
+        "id": 278222,
+        "name": "Beastbreaker",
+        "quality": "EPIC"
+      }
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-28T06:20:20.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "achievement": "Explore Burning Steppes"
+    },
     {
       "type": "level",
       "at": "2026-12-28T06:17:28.424Z",
@@ -3118,111 +3208,6 @@
         "have": 9,
         "total": 17
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T18:22:14.000Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "item": {
-        "id": 15062,
-        "name": "Devilsaur Leggings",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Devilsaur Armor",
-        "equipped": 2,
-        "total": 2
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T18:22:14.000Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "item": {
-        "id": 15063,
-        "name": "Devilsaur Gauntlets",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Devilsaur Armor",
-        "equipped": 2,
-        "total": 2
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T18:22:14.000Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "item": {
-        "id": 279910,
-        "name": "Beastslayer's Trident",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T18:22:14.000Z",
-      "name": "Mobak Mohunt",
-      "classId": 3,
-      "item": {
-        "id": 19107,
-        "name": "Bloodseeker",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T17:15:09.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 226970,
-        "name": "Soulforge Bracers",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Soulforge Armor",
-        "equipped": 1,
-        "total": 8
-      },
-      "bis": {
-        "have": 7,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T17:13:11.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 18386,
-        "name": "Padre's Trousers",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 16,
-        "total": 17
-      }
     }
   ],
   "explored": [
@@ -4975,6 +4960,26 @@
       "name": "Ketchup Tom",
       "zone": "Deadwind Pass",
       "at": "2026-12-27T16:17:11.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Winterspring",
+      "at": "2026-12-28T04:29:41.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Western Plaguelands",
+      "at": "2026-12-28T04:58:23.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Un'Goro Crater",
+      "at": "2026-12-28T05:49:59.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Burning Steppes",
+      "at": "2026-12-28T06:20:20.000Z"
     }
   ],
   "history": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:17:28.424Z",
+  "updatedAt": "2026-12-28T07:17:26.466Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-28T05:17:26.186Z",
@@ -1665,7 +1665,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-28T05:17:26.186Z",
+      "checkedAt": "2026-12-28T07:17:26.466Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1704,10 +1704,11 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 12927,
-          "name": "Truestrike Shoulders",
-          "quality": "RARE",
-          "inv": "SHOULDER"
+          "id": 280897,
+          "name": "Wildstalker's Spaulders",
+          "quality": "EPIC",
+          "inv": "SHOULDER",
+          "setId": 2101
         },
         {
           "slot": "CHEST",
@@ -1768,9 +1769,9 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 13098,
-          "name": "Painweaver Band",
-          "quality": "RARE",
+          "id": 278426,
+          "name": "Gloomrunner's Ring",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -1838,7 +1839,7 @@
         {
           "id": 2101,
           "name": "Wildstalker Armor",
-          "equipped": 1,
+          "equipped": 2,
           "total": 6,
           "pieces": [
             {
@@ -1849,7 +1850,7 @@
             {
               "id": 280897,
               "name": "Wildstalker's Spaulders",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 280896,
@@ -1995,8 +1996,8 @@
         "title": "Survival Hunter",
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
         "updated": "2026-12-23",
-        "have": 3,
-        "alt": 12,
+        "have": 4,
+        "alt": 11,
         "total": 16,
         "slots": [
           {
@@ -2070,11 +2071,11 @@
                 "source": "Creeg Bothunk (The Barrens), Darkspear Raiders: Requires Exalted, 17g"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 12927,
-              "name": "Truestrike Shoulders",
-              "quality": "RARE"
+              "id": 280897,
+              "name": "Wildstalker's Spaulders",
+              "quality": "EPIC"
             }
           },
           {
@@ -2306,9 +2307,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13098,
-              "name": "Painweaver Band",
-              "quality": "RARE"
+              "id": 278426,
+              "name": "Gloomrunner's Ring",
+              "quality": "EPIC"
             }
           },
           {
@@ -2730,7 +2731,8 @@
                 "bis": true,
                 "source": "The Weight of the World (Mount Hyjal)",
                 "icon": "inv_shoulder_l_mail_raidhunterhyjalc60_d_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 273902,
@@ -2820,8 +2822,7 @@
                 "bis": false,
                 "source": "Pyroguard Emberseer (Blackrock Spire)",
                 "icon": "inv_shoulder_10",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 275737,
@@ -3893,7 +3894,8 @@
                 "bis": false,
                 "source": "Old Gloomlurker (Hyjal Summit)",
                 "icon": "inv_jewelry_ring_08",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 272408,
@@ -3911,8 +3913,7 @@
                 "bis": false,
                 "source": "General Drakkisath (Blackrock Spire)",
                 "icon": "inv_jewelry_ring_18",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 22326,
@@ -31786,7 +31787,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-27T21:17:28.072Z",
+      "checkedAt": "2026-12-28T07:17:26.466Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -31796,6 +31797,13 @@
             "Arms": 4,
             "Fury": 15,
             "Protection": 32
+          }
+        },
+        {
+          "active": false,
+          "trees": {
+            "Arms": 18,
+            "Fury": 33
           }
         }
       ],
@@ -31838,9 +31846,9 @@
         },
         {
           "slot": "WAIST",
-          "id": 13142,
-          "name": "Brigam Girdle",
-          "quality": "RARE",
+          "id": 278303,
+          "name": "Shattering Star Girdle",
+          "quality": "EPIC",
           "inv": "WAIST"
         },
         {
@@ -31853,26 +31861,27 @@
         },
         {
           "slot": "FEET",
-          "id": 11787,
-          "name": "Shalehusk Boots",
-          "quality": "RARE",
+          "id": 278214,
+          "name": "Rootbreaker Boots",
+          "quality": "EPIC",
           "inv": "FEET",
           "enchant": "Stamina +5 and Armor +40"
         },
         {
           "slot": "WRIST",
-          "id": 280010,
-          "name": "Gargantuan Wristguards",
+          "id": 226865,
+          "name": "Wristguards of Heroism",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1778
         },
         {
           "slot": "HANDS",
-          "id": 16737,
-          "name": "Gauntlets of Valor",
-          "quality": "RARE",
+          "id": 226870,
+          "name": "Handguards of Heroism",
+          "quality": "EPIC",
           "inv": "HAND",
-          "setId": 189,
+          "setId": 1778,
           "enchant": "Stamina +5 and Armor +40"
         },
         {
@@ -31891,8 +31900,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 280065,
+          "name": "Behemoth Bones",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -31912,12 +31921,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 12940,
-          "name": "Dal'Rend's Sacred Charge",
-          "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "setId": 41,
-          "enchant": "Sharpened +6"
+          "id": 278222,
+          "name": "Beastbreaker",
+          "quality": "EPIC",
+          "inv": "WEAPON"
         },
         {
           "slot": "OFF_HAND",
@@ -31950,50 +31957,50 @@
       ],
       "sets": [
         {
-          "id": 189,
-          "name": "Battlegear of Valor",
-          "equipped": 1,
+          "id": 1778,
+          "name": "Battlegear of Heroism",
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
-              "id": 16736,
-              "name": "Belt of Valor",
+              "id": 226879,
+              "name": "Boots of Heroism",
               "equipped": false
             },
             {
-              "id": 16734,
-              "name": "Boots of Valor",
+              "id": 226880,
+              "name": "Chest of Heroism",
               "equipped": false
             },
             {
-              "id": 16735,
-              "name": "Bracers of Valor",
-              "equipped": false
-            },
-            {
-              "id": 16730,
-              "name": "Breastplate of Valor",
-              "equipped": false
-            },
-            {
-              "id": 16737,
-              "name": "Gauntlets of Valor",
+              "id": 226870,
+              "name": "Handguards of Heroism",
               "equipped": true
             },
             {
-              "id": 16731,
-              "name": "Helm of Valor",
+              "id": 226877,
+              "name": "Helm of Heroism",
               "equipped": false
             },
             {
-              "id": 16732,
-              "name": "Legplates of Valor",
+              "id": 226876,
+              "name": "Legs of Heroism",
               "equipped": false
             },
             {
-              "id": 16733,
-              "name": "Spaulders of Valor",
+              "id": 226875,
+              "name": "Shoulders of Heroism",
               "equipped": false
+            },
+            {
+              "id": 226874,
+              "name": "Waist of Heroism",
+              "equipped": false
+            },
+            {
+              "id": 226865,
+              "name": "Wristguards of Heroism",
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -32003,43 +32010,19 @@
             },
             {
               "count": 3,
-              "text": "+15 Strength."
+              "text": "Restores 15 health per 5 sec."
             },
             {
               "count": 4,
-              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
               "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
             },
             {
-              "count": 6,
-              "text": "Restores 15 health per 5 sec."
-            }
-          ]
-        },
-        {
-          "id": 41,
-          "name": "Dal'Rend's Arms",
-          "equipped": 1,
-          "total": 2,
-          "pieces": [
-            {
-              "id": 12940,
-              "name": "Dal'Rend's Sacred Charge",
-              "equipped": true
+              "count": 5,
+              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
             },
             {
-              "id": 12939,
-              "name": "Dal'Rend's Tribal Guardian",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+50 Attack Power."
+              "count": 6,
+              "text": "+20 Strength."
             }
           ]
         }
@@ -32049,8 +32032,8 @@
         "title": "Protection Warrior",
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-23",
-        "have": 0,
-        "alt": 12,
+        "have": 1,
+        "alt": 13,
         "total": 17,
         "slots": [
           {
@@ -32204,8 +32187,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 280010,
-              "name": "Gargantuan Wristguards",
+              "id": 226865,
+              "name": "Wristguards of Heroism",
               "quality": "RARE"
             }
           },
@@ -32228,11 +32211,11 @@
                 "source": "Sylvestris Dusksong - Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16737,
-              "name": "Gauntlets of Valor",
-              "quality": "RARE"
+              "id": 226870,
+              "name": "Handguards of Heroism",
+              "quality": "EPIC"
             }
           },
           {
@@ -32254,11 +32237,11 @@
                 "source": "100x Tarnished Undermine Real"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 13142,
-              "name": "Brigam Girdle",
-              "quality": "RARE"
+              "id": 278303,
+              "name": "Shattering Star Girdle",
+              "quality": "EPIC"
             }
           },
           {
@@ -32306,11 +32289,11 @@
                 "source": "Rank 9 PVP"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11787,
-              "name": "Shalehusk Boots",
-              "quality": "RARE"
+              "id": 278214,
+              "name": "Rootbreaker Boots",
+              "quality": "EPIC"
             }
           },
           {
@@ -32386,8 +32369,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -32410,10 +32393,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -32436,11 +32419,11 @@
                 "source": "Tracker Stillwind - Hyjal Summit"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12940,
-              "name": "Dal'Rend's Sacred Charge",
-              "quality": "RARE"
+              "id": 278222,
+              "name": "Beastbreaker",
+              "quality": "EPIC"
             }
           },
           {
@@ -33073,7 +33056,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_bracer_18",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 12936,
@@ -33091,8 +33075,7 @@
                 "bis": false,
                 "source": "Titanosaur",
                 "icon": "inv_bracer_14",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13400,
@@ -33179,7 +33162,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_gauntlets_26",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 226861,
@@ -33239,7 +33223,8 @@
                 "bis": true,
                 "source": "Anara Chillwind - Mount Hyjal",
                 "icon": "inv_belt_plate_raidwarriorhyjalc60_d_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278616,
@@ -33302,8 +33287,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_belt_33",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278513,
@@ -33477,7 +33461,8 @@
                 "bis": false,
                 "source": "Bandalar, Summit Guardian - Hyjal Summit",
                 "icon": "inv_boots_plate_02",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 272792,
@@ -33797,7 +33782,8 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -34011,8 +33997,7 @@
                 "bis": false,
                 "source": "Warchief Rend Blackhand - UBRS",
                 "icon": "inv_sword_43",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 17705,
@@ -34255,7 +34240,14 @@
               }
             ]
           }
-        ]
+        ],
+        "offSpec": {
+          "list": "warrior/fury",
+          "title": "Fury Warrior",
+          "have": 0,
+          "alt": 4,
+          "total": 17
+        }
       }
     },
     "Mobak Mohunt": {
@@ -51951,6 +51943,11 @@
       "icon": "inv_bracer_02",
       "quality": "EPIC"
     },
+    "278214": {
+      "ilvl": 65,
+      "icon": "inv_boots_plate_02",
+      "quality": "EPIC"
+    },
     "278216": {
       "ilvl": 70,
       "icon": "inv_shield_1h_raidhyjalc60_d_01",
@@ -51959,6 +51956,11 @@
     "278217": {
       "ilvl": 70,
       "icon": "inv_axe_2h_raidhyjalc60_d_01",
+      "quality": "EPIC"
+    },
+    "278222": {
+      "ilvl": 70,
+      "icon": "inv_mace_1h_raidhyjalc60_d_01",
       "quality": "EPIC"
     },
     "278223": {
@@ -53008,6 +53010,57 @@
     }
   },
   "log": [
+    {
+      "name": "Mully Midrange",
+      "classId": 3,
+      "id": 280897,
+      "item": "Wildstalker's Spaulders",
+      "quality": "EPIC",
+      "slot": "SHOULDER",
+      "set": "Wildstalker Armor",
+      "bis": true,
+      "at": "2026-12-28T07:09:28.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 278303,
+      "item": "Shattering Star Girdle",
+      "quality": "EPIC",
+      "slot": "WAIST",
+      "bis": true,
+      "at": "2026-12-28T06:45:50.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 278214,
+      "item": "Rootbreaker Boots",
+      "quality": "EPIC",
+      "slot": "FEET",
+      "listed": true,
+      "at": "2026-12-28T06:45:50.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 226870,
+      "item": "Handguards of Heroism",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "set": "Battlegear of Heroism",
+      "listed": true,
+      "at": "2026-12-28T06:45:50.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 278222,
+      "item": "Beastbreaker",
+      "quality": "EPIC",
+      "slot": "MAIN_HAND",
+      "at": "2026-12-28T06:45:50.000Z"
+    },
     {
       "name": "Ten Zion",
       "classId": 2,
@@ -59340,7 +59393,7 @@
       ],
       "Mully Midrange": [
         15,
-        3
+        4
       ],
       "Clo Vis": [
         16,
@@ -59391,8 +59444,8 @@
         3
       ],
       "Krazykiller Forever": [
-        12,
-        0
+        14,
+        1
       ],
       "Mobak Mohunt": [
         7,
