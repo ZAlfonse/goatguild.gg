@@ -133,6 +133,12 @@ const bossLabel = (b: Boss) => {
   const room = b.name && /sonya|darkhallow/i.test(b.name) ? ' In the Seat of the Raven.' : '';
   return open ? `${which}.${last}${room} ${b.frontier ? 'Next up.' : 'Still standing.'}` : `${which}. Behind the gate until Dec 9.`;
 };
+// Under Onyxia's scene: every goat with a synced kill, most kills first, then the most recent.
+const onyxia = foreverRaids.find(x => x.key === 'onyxias-lair')?.bosses[0];
+const slayers = (onyxia?.killers ?? [])
+  .map(k => ({ ...k, classId: r?.members.find(m => m.name === k.name)?.classId ?? null }))
+  .sort((a, b) => b.kills - a.kills || Date.parse(b.last) - Date.parse(a.last));
+const slayerKills = slayers.reduce((n, k) => n + k.kills, 0);
 // Under the scene: who is in each numbered slot of the raid on show.
 const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
@@ -312,6 +318,12 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                 </g>
               )}
               {p.scenery.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+              {p.tally && (
+                <g data-tally>
+                  <title>{`${p.tally.kills} ${p.tally.kills === 1 ? 'mark' : 'marks'} over the tunnel, one per kill on record.${p.tally.drawn < p.tally.kills ? ` The rock ran out after ${p.tally.drawn}.` : ''}`}</title>
+                  {p.tally.px.map(r => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} />)}
+                </g>
+              )}
               {p.bosses.map(b => (
                 <g data-frontier={b.frontier ? '' : undefined}>
                   <title>{bossLabel(b)}</title>
@@ -403,6 +415,23 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
             </p>
         </div>
       ))}
+      {open && slayers.length > 0 && (
+        <div data-raid-roster="onyxias-lair" hidden={selected !== 'onyxias-lair'} class="mb-5">
+          <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1.5">Dragon slayers</p>
+          <ol class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-xs mb-2">
+            {slayers.map(k => (
+              <li class="flex items-baseline gap-1.5 min-w-0" title={`${k.name}: ${k.kills} ${k.kills === 1 ? 'kill' : 'kills'}, last on ${short(ptDay(Date.parse(k.last)))}`}>
+                <span class="inline-block w-1.5 h-1.5 shrink-0 self-center" aria-hidden="true" style={`background: ${RAID_HUE['onyxias-lair']}`}></span>
+                <span class="truncate"><GoatName name={k.name} classId={k.classId} /></span>
+                <span class="text-[11px] text-gray-500 tabular-nums shrink-0">{k.kills > 1 ? `${k.kills} kills` : ''}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="text-[11px] text-gray-500">
+            {slayers.length} goats, {slayerKills} kills, a mark over the tunnel for each. She doesn't seem to keep count.
+          </p>
+        </div>
+      )}
       {open ? (
         <>
           <p class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bosses down</p>

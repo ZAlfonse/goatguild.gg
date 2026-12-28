@@ -711,6 +711,8 @@ export interface RaidPanel {
   fires: { px: Px[]; delay: number }[];
   embers: Particle[];
   herd: HerdSpot | null;
+  // Onyxia's Lair: one tally mark per kill on record, scratched into the rock over the tunnel.
+  tally: { px: Px[]; kills: number; drawn: number } | null;
 }
 
 const VH = 64;
@@ -768,6 +770,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
 
   let VW = x0;
   let herd: HerdSpot | null = null;
+  let tally: RaidPanel['tally'] = null;
   const doorway: HerdSpot = { x: x0 - 22, floor: GATE_FLOOR }; // inside the gate's arch
 
   if (raid.key === 'barrow-deeps') {
@@ -914,6 +917,22 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       const [fx, ff] = spots[k % spots.length];
       embers.push({ x: fx - 1 + Math.floor(r() * 3), y: ff - 4, dur: 1.6 + Math.round(r() * 14) / 10, delay: -Math.round(r() * 30) / 10, drift: Math.round(r() * 6) - 3 });
     }
+    // Tally marks over the tunnel mouth, one per kill in forever-raids.json, in fives: four strokes and a
+    // bar across. Two rows of three fives fit between the surface and the tunnel ceiling; kills past 30 are
+    // only counted in the tooltip.
+    const kills = raid.bosses[0]?.killers.reduce((n, k) => n + k.kills, 0) ?? 0;
+    if (open && kills > 0) {
+      const px: Px[] = [];
+      const ROWS = [20, 26];
+      const drawn = Math.min(kills, ROWS.length * 15);
+      for (let k = 0; k < drawn; k++) {
+        const row = Math.floor(k / 15), group = Math.floor((k % 15) / 5), m = k % 5;
+        const gx = x0 + 4 + group * 10, y = ROWS[row];
+        if (m < 4) px.push({ x: gx + m * 2, y, w: 1, h: 4, f: '#4a5480' });
+        else px.push({ x: gx - 1, y: y + 2, w: 9, h: 1, f: '#6b75a0' });
+      }
+      tally = { px, kills, drawn };
+    }
     addBoss(0, DRAGON, cx + 22, caveFloor, cx + 12, 2); // double size, set back from the tunnel
     const b = bosses.at(-1)!;
     // On a kill the banner goes in the chamber, between her and the tunnel
@@ -923,7 +942,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     VW = end;
   }
 
-  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null, tally };
 }
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {

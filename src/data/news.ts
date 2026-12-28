@@ -184,6 +184,13 @@ export interface GuildEvent {
 export const upcomingEvents: GuildEvent[] = [
   {
     title: 'WoW: Forever raid reset',
+    date: '2027-01-05',
+    time: '7:00 AM PST',
+    description: 'Lockout 4 ends.',
+    type: 'raid',
+  },
+  {
+    title: 'WoW: Forever raid reset',
     date: '2026-12-29',
     time: '7:00 AM PST',
     description: 'Lockout 3 ends. Ravus and Darlissa are next in Barrow Deeps.',
