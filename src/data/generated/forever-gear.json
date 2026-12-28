@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T03:17:26.779Z",
+  "updatedAt": "2026-12-28T04:17:25.204Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-28T00:17:25.590Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -25,19 +25,17 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 226801,
-          "name": "Feralheart Faceguard",
+          "id": 278273,
+          "name": "Roostkeeper's Visage",
           "quality": "EPIC",
-          "inv": "HEAD",
-          "setId": 1667
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
-          "id": 275736,
-          "name": "Horn of Ve'han",
-          "quality": "RARE",
-          "inv": "NECK",
-          "enchant": "Defense +5"
+          "id": 278538,
+          "name": "Oath of Elune",
+          "quality": "EPIC",
+          "inv": "NECK"
         },
         {
           "slot": "SHOULDER",
@@ -122,9 +120,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 272437,
-          "name": "Adaptive Combat Assistant",
-          "quality": "RARE",
+          "id": 278208,
+          "name": "Seed of Eternity",
+          "quality": "EPIC",
           "inv": "TRINKET"
         },
         {
@@ -168,7 +166,7 @@
         {
           "id": 1667,
           "name": "Feralheart Raiment",
-          "equipped": 7,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
@@ -187,9 +185,9 @@
               "equipped": true
             },
             {
-              "id": 226801,
-              "name": "Feralheart Faceguard",
-              "equipped": true
+              "id": 226819,
+              "name": "Feralheart Helm",
+              "equipped": false
             },
             {
               "id": 226818,
@@ -245,8 +243,8 @@
         "title": "Feral Tank Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-23",
-        "have": 1,
-        "alt": 14,
+        "have": 2,
+        "alt": 13,
         "total": 16,
         "slots": [
           {
@@ -270,8 +268,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 226801,
-              "name": "Feralheart Faceguard",
+              "id": 278273,
+              "name": "Roostkeeper's Visage",
               "quality": "EPIC"
             }
           },
@@ -296,9 +294,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 275736,
-              "name": "Horn of Ve'han",
-              "quality": "RARE"
+              "id": 278538,
+              "name": "Oath of Elune",
+              "quality": "EPIC"
             }
           },
           {
@@ -563,9 +561,9 @@
           },
           {
             "label": "Trinket",
-            "id": 10418,
-            "name": "Glimmering Mithril Insignia",
-            "source": "Did You Lose This? (Blacksmithing)",
+            "id": 278208,
+            "name": "Seed of Eternity",
+            "source": "Bandalar, Summit Guardian / Hyjal Summit",
             "alternatives": [
               {
                 "name": "Adaptive Combat Assistant",
@@ -580,18 +578,18 @@
                 "source": "Del'lynar Songwood / The Barrow Deeps"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 272437,
-              "name": "Adaptive Combat Assistant",
-              "quality": "RARE"
+              "id": 278208,
+              "name": "Seed of Eternity",
+              "quality": "EPIC"
             }
           },
           {
             "label": "Trinket",
-            "id": 278208,
-            "name": "Seed of Eternity",
-            "source": "Bandalar, Summit Guardian / Hyjal Summit",
+            "id": 10418,
+            "name": "Glimmering Mithril Insignia",
+            "source": "Did You Lose This? (Blacksmithing)",
             "alternatives": [
               {
                 "name": "Adaptive Combat Assistant",
@@ -692,7 +690,8 @@
                 "bis": false,
                 "source": "Sylvestris Dusksong / Hyjal Summit",
                 "icon": "inv_helmet_17",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 226801,
@@ -701,8 +700,7 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_helmet_27",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 252485,
@@ -762,8 +760,7 @@
                 "bis": false,
                 "source": "Work Well Done",
                 "icon": "inv_misc_horn_03",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278538,
@@ -772,7 +769,8 @@
                 "bis": false,
                 "source": "Anara Chillwind / Hyjal Summit",
                 "icon": "inv_jewelry_necklace_11",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 19491,
@@ -1390,7 +1388,8 @@
                 "bis": true,
                 "source": "Bandalar, Summit Guardian / Hyjal Summit",
                 "icon": "spell_lifegivingseed",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 22321,
@@ -1417,8 +1416,7 @@
                 "bis": false,
                 "source": "125 Tarnished Undermine Real",
                 "icon": "inv_engineering_90_lightningbox",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 19289,
@@ -4549,7 +4547,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-28T03:17:26.779Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -4694,15 +4692,15 @@
           "name": "Quel'Serrar",
           "quality": "EPIC",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader, Sharpened +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
-          "id": 12602,
-          "name": "Draconian Deflector",
-          "quality": "RARE",
+          "id": 1168,
+          "name": "Skullflame Shield",
+          "quality": "EPIC",
           "inv": "SHIELD",
-          "enchant": "Stamina +9"
+          "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
@@ -4804,7 +4802,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-23",
         "have": 3,
-        "alt": 14,
+        "alt": 13,
         "total": 17,
         "slots": [
           {
@@ -5216,11 +5214,11 @@
                 "source": "Amethrax - The Barrow Deeps"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12602,
-              "name": "Draconian Deflector",
-              "quality": "RARE"
+              "id": 1168,
+              "name": "Skullflame Shield",
+              "quality": "EPIC"
             }
           },
           {
@@ -6894,8 +6892,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_shield_20",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -9122,7 +9119,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-27T04:17:26.072Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -9268,7 +9265,7 @@
           "name": "Felstriker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Crusader, Instant Poison VI (172 |4Charge:Charges;)"
+          "enchant": "Crusader, Instant Poison VI (193 |4Charge:Charges;)"
         },
         {
           "slot": "OFF_HAND",
@@ -9276,7 +9273,7 @@
           "name": "Distracting Dagger",
           "quality": "RARE",
           "inv": "WEAPONOFFHAND",
-          "enchant": "Crusader, Deadly Poison IV (155 |4Charge:Charges;)"
+          "enchant": "Crusader, Deadly Poison IV (168 |4Charge:Charges;)"
         },
         {
           "slot": "RANGED",
@@ -9324,7 +9321,7 @@
           "bonuses": [
             {
               "count": 2,
-              "text": "10% chance of dealing 3 to 7 Nature damage on a successful melee attack."
+              "text": "10% chance of dealing 15 to 25 Nature damage on a successful melee attack."
             },
             {
               "count": 3,
@@ -27931,7 +27928,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-27T19:17:26.980Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -27975,9 +27972,9 @@
         },
         {
           "slot": "CHEST",
-          "id": 22272,
-          "name": "Forest's Embrace",
-          "quality": "RARE",
+          "id": 278541,
+          "name": "Vest of Unshackled Beasts",
+          "quality": "EPIC",
           "inv": "CHEST"
         },
         {
@@ -28153,7 +28150,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/bis-gear",
         "updated": "2026-12-17",
         "have": 1,
-        "alt": 7,
+        "alt": 8,
         "total": 16,
         "slots": [
           {
@@ -28279,11 +28276,11 @@
                 "source": "Deliana (Alliance) or Mokvar (Horde)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 22272,
-              "name": "Forest's Embrace",
-              "quality": "RARE"
+              "id": 278541,
+              "name": "Vest of Unshackled Beasts",
+              "quality": "EPIC"
             }
           },
           {
@@ -28808,7 +28805,8 @@
                 "bis": false,
                 "source": "Elder Minderel in Hyjal Summit",
                 "icon": "inv_chest_cloth_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278964,
@@ -29529,7 +29527,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-27T23:17:23.659Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -29657,9 +29655,9 @@
         },
         {
           "slot": "BACK",
-          "id": 272411,
-          "name": "Arcanoweave Cloak",
-          "quality": "RARE",
+          "id": 278270,
+          "name": "Decayer's Drape",
+          "quality": "EPIC",
           "inv": "CLOAK"
         },
         {
@@ -29763,8 +29761,8 @@
         "title": "Elemental Shaman",
         "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
         "updated": "2026-12-22",
-        "have": 2,
-        "alt": 12,
+        "have": 3,
+        "alt": 11,
         "total": 17,
         "slots": [
           {
@@ -29864,11 +29862,11 @@
                 "source": "Onyxia Onyxia's Lair"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 272411,
-              "name": "Arcanoweave Cloak",
-              "quality": "RARE"
+              "id": 278270,
+              "name": "Decayer's Drape",
+              "quality": "EPIC"
             }
           },
           {
@@ -30531,7 +30529,8 @@
                 "bis": true,
                 "source": "Ancient of Decay Hyjal Summit",
                 "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278539,
@@ -30549,8 +30548,7 @@
                 "bis": false,
                 "source": "Pix Xizzix 75 Tarnished Undermine Real",
                 "icon": "inv_misc_cape_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 17078,
@@ -34263,7 +34261,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-22T18:17:26.258Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -34278,9 +34276,9 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 11124,
-          "name": "Helm of Exile",
-          "quality": "RARE",
+          "id": 252605,
+          "name": "Black Dragonscale Helm",
+          "quality": "EPIC",
           "inv": "HEAD"
         },
         {
@@ -34292,9 +34290,9 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 17749,
-          "name": "Phytoskin Spaulders",
-          "quality": "RARE",
+          "id": 278421,
+          "name": "Spaulders of Lost Paths",
+          "quality": "EPIC",
           "inv": "SHOULDER"
         },
         {
@@ -34306,11 +34304,10 @@
         },
         {
           "slot": "CHEST",
-          "id": 287020,
-          "name": "Defias Enforcer's Chest",
-          "quality": "RARE",
-          "inv": "CHEST",
-          "setId": 2136
+          "id": 252483,
+          "name": "Dawn Armor",
+          "quality": "EPIC",
+          "inv": "CHEST"
         },
         {
           "slot": "WAIST",
@@ -34373,9 +34370,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 19992,
-          "name": "Devilsaur Tooth",
-          "quality": "RARE",
+          "id": 19120,
+          "name": "Rune of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -34390,12 +34387,13 @@
           "id": 279910,
           "name": "Beastslayer's Trident",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Lesser Mana Oil"
         },
         {
           "slot": "RANGED",
-          "id": 19107,
-          "name": "Bloodseeker",
+          "id": 280020,
+          "name": "Deep Jungle Rifle",
           "quality": "RARE",
           "inv": "RANGEDRIGHT"
         },
@@ -34408,9 +34406,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 11285,
-          "name": "Jagged Arrow",
-          "quality": "COMMON",
+          "id": 11630,
+          "name": "Rockshard Pellets",
+          "quality": "RARE",
           "inv": "AMMO"
         }
       ],
@@ -34486,57 +34484,6 @@
           ]
         },
         {
-          "id": 2136,
-          "name": "Defias Enforcer's Garb",
-          "equipped": 1,
-          "total": 5,
-          "pieces": [
-            {
-              "id": 287019,
-              "name": "Defias Enforcer's Mask",
-              "equipped": false
-            },
-            {
-              "id": 276741,
-              "name": "Defias Enforcer's Shoulderpads",
-              "equipped": false
-            },
-            {
-              "id": 287020,
-              "name": "Defias Enforcer's Chest",
-              "equipped": true
-            },
-            {
-              "id": 276746,
-              "name": "Defias Enforcer's Legguards",
-              "equipped": false
-            },
-            {
-              "id": 287021,
-              "name": "Defias Enforcer's Prowlers",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+10 Fire Resistance."
-            },
-            {
-              "count": 3,
-              "text": "+15 Stamina."
-            },
-            {
-              "count": 4,
-              "text": "Increased Swords +1."
-            },
-            {
-              "count": 5,
-              "text": "Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps."
-            }
-          ]
-        },
-        {
           "id": 143,
           "name": "Devilsaur Armor",
           "equipped": 2,
@@ -34567,7 +34514,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
         "updated": "2026-12-23",
         "have": 0,
-        "alt": 5,
+        "alt": 7,
         "total": 16,
         "slots": [
           {
@@ -34589,11 +34536,11 @@
                 "source": "Outlaw's Collar (Leatherworking)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 11124,
-              "name": "Helm of Exile",
-              "quality": "RARE"
+              "id": 252605,
+              "name": "Black Dragonscale Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -34643,9 +34590,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 17749,
-              "name": "Phytoskin Spaulders",
-              "quality": "RARE"
+              "id": 278421,
+              "name": "Spaulders of Lost Paths",
+              "quality": "EPIC"
             }
           },
           {
@@ -34693,11 +34640,11 @@
                 "source": "Khalith the Dreadspinner (The Barrow Deeps)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 287020,
-              "name": "Defias Enforcer's Chest",
-              "quality": "RARE"
+              "id": 252483,
+              "name": "Dawn Armor",
+              "quality": "EPIC"
             }
           },
           {
@@ -34929,9 +34876,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19992,
-              "name": "Devilsaur Tooth",
-              "quality": "RARE"
+              "id": 19120,
+              "name": "Rune of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -34981,8 +34928,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19107,
-              "name": "Bloodseeker",
+              "id": 280020,
+              "name": "Deep Jungle Rifle",
               "quality": "RARE"
             }
           }
@@ -35008,7 +34955,8 @@
                 "bis": false,
                 "source": "Black Dragonscale Helm (Leatherworking)",
                 "icon": "inv_helmet_09",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278488,
@@ -35455,7 +35403,8 @@
                 "bis": false,
                 "source": "Dawn Armor (Leatherworking)",
                 "icon": "inv_chest_leather_08",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278935,
@@ -36449,8 +36398,7 @@
                 "bis": false,
                 "source": "Quest (Alterac Valley)",
                 "icon": "inv_weapon_crossbow_07",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 13023,
@@ -36477,7 +36425,8 @@
                 "bis": false,
                 "source": "Thunderhoof (The Shaper's Terrace)",
                 "icon": "inv_weapon_rifle_04",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 2099,
@@ -42750,7 +42699,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-27T23:17:23.659Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -44902,7 +44851,7 @@
       }
     },
     "Obzedatt Azz": {
-      "checkedAt": "2026-12-27T20:45:14.260Z",
+      "checkedAt": "2026-12-28T04:17:25.204Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -45026,7 +44975,7 @@
           "name": "Parallax",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power"
+          "enchant": "+65 Spell Power, Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -52048,6 +51997,11 @@
       "icon": "inv_belt_cloth_raidpriesthyjalc60_d_01",
       "quality": "EPIC"
     },
+    "278273": {
+      "ilvl": 70,
+      "icon": "inv_helmet_17",
+      "quality": "EPIC"
+    },
     "278274": {
       "ilvl": 70,
       "icon": "inv_boots_cloth_07",
@@ -52141,6 +52095,11 @@
     "278414": {
       "ilvl": 65,
       "icon": "inv_pants_05",
+      "quality": "EPIC"
+    },
+    "278421": {
+      "ilvl": 65,
+      "icon": "inv_shoulder_12",
       "quality": "EPIC"
     },
     "278426": {
@@ -52258,9 +52217,19 @@
       "icon": "inv_gauntlets_31",
       "quality": "EPIC"
     },
+    "278538": {
+      "ilvl": 65,
+      "icon": "inv_jewelry_necklace_11",
+      "quality": "EPIC"
+    },
     "278539": {
       "ilvl": 65,
       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+      "quality": "EPIC"
+    },
+    "278541": {
+      "ilvl": 68,
+      "icon": "inv_chest_cloth_01",
       "quality": "EPIC"
     },
     "278542": {
@@ -53035,6 +53004,95 @@
     }
   },
   "log": [
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 278273,
+      "item": "Roostkeeper's Visage",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-28T04:06:25.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 278538,
+      "item": "Oath of Elune",
+      "quality": "EPIC",
+      "slot": "NECK",
+      "listed": true,
+      "at": "2026-12-28T04:06:25.000Z"
+    },
+    {
+      "name": "Chieph Beef",
+      "classId": 11,
+      "id": 278208,
+      "item": "Seed of Eternity",
+      "quality": "EPIC",
+      "slot": "TRINKET_1",
+      "bis": true,
+      "at": "2026-12-28T04:06:25.000Z"
+    },
+    {
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "id": 278541,
+      "item": "Vest of Unshackled Beasts",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "listed": true,
+      "at": "2026-12-28T04:05:01.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "id": 278270,
+      "item": "Decayer's Drape",
+      "quality": "EPIC",
+      "slot": "BACK",
+      "bis": true,
+      "at": "2026-12-28T04:01:24.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 252605,
+      "item": "Black Dragonscale Helm",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2026-12-28T03:55:44.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 278421,
+      "item": "Spaulders of Lost Paths",
+      "quality": "EPIC",
+      "slot": "SHOULDER",
+      "at": "2026-12-28T03:55:44.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 252483,
+      "item": "Dawn Armor",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "listed": true,
+      "at": "2026-12-28T03:55:44.000Z"
+    },
+    {
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "id": 280020,
+      "item": "Deep Jungle Rifle",
+      "quality": "RARE",
+      "slot": "RANGED",
+      "listed": true,
+      "at": "2026-12-28T03:55:44.000Z"
+    },
     {
       "name": "Mully Midrange",
       "classId": 3,
@@ -59179,14 +59237,14 @@
     "2026-12-27": {
       "Chieph Beef": [
         15,
-        1
+        2
       ],
       "Mully Midrange": [
         15,
         3
       ],
       "Clo Vis": [
-        17,
+        16,
         3
       ],
       "Torcula Sinus": [
@@ -59226,19 +59284,19 @@
         1
       ],
       "Alder Stormhide": [
-        8,
+        9,
         1
       ],
       "Bloolust Jadebreaker": [
         14,
-        2
+        3
       ],
       "Krazykiller Forever": [
         12,
         0
       ],
       "Mobak Mohunt": [
-        5,
+        7,
         0
       ],
       "Gar Jon": [

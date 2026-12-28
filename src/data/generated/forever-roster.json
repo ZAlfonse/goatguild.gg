@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T03:17:26.779Z",
+  "updatedAt": "2026-12-28T04:17:25.204Z",
   "maxLevel": 60,
   "members": [
     {
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-27T23:18:02.000Z",
+      "lastLogin": "2026-12-28T04:06:25.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-27T22:32:11.000Z",
+      "lastLogin": "2026-12-28T04:01:24.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-27T20:35:47.000Z",
+      "lastLogin": "2026-12-28T03:56:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-27T18:31:36.000Z",
+      "lastLogin": "2026-12-28T04:05:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -227,7 +227,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-28T02:36:37.000Z",
+      "lastLogin": "2026-12-28T04:11:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -315,7 +315,7 @@
       "level": 60,
       "classId": 3,
       "rank": 2,
-      "lastLogin": "2026-12-22T17:34:32.000Z",
+      "lastLogin": "2026-12-28T03:55:44.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T19:15:41.000Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-27T03:56:57.000Z",
+      "lastLogin": "2026-12-28T04:11:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -359,7 +359,7 @@
       "level": 56,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-27T22:31:05.000Z",
+      "lastLogin": "2026-12-28T04:11:39.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-27T14:17:27.223Z"
@@ -702,7 +702,7 @@
       "level": 22,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-28T02:14:44.000Z",
+      "lastLogin": "2026-12-28T04:03:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-25",
       "lastLevelUp": null
@@ -741,6 +741,139 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-28T04:06:25.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T04:06:25.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 278538,
+        "name": "Oath of Elune",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T04:06:25.000Z",
+      "name": "Chieph Beef",
+      "classId": 11,
+      "item": {
+        "id": 278208,
+        "name": "Seed of Eternity",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 15,
+        "total": 16,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T04:05:01.000Z",
+      "name": "Alder Stormhide",
+      "classId": 11,
+      "item": {
+        "id": 278541,
+        "name": "Vest of Unshackled Beasts",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 9,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T04:01:24.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 278270,
+        "name": "Decayer's Drape",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 14,
+        "total": 17,
+        "gold": true
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T03:55:44.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T03:55:44.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 278421,
+        "name": "Spaulders of Lost Paths",
+        "quality": "EPIC"
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T03:55:44.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 252483,
+        "name": "Dawn Armor",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T03:55:44.000Z",
+      "name": "Mobak Mohunt",
+      "classId": 3,
+      "item": {
+        "id": 280020,
+        "name": "Deep Jungle Rifle",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 7,
+        "total": 16
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-28T02:07:00.000Z",
@@ -3113,131 +3246,6 @@
         "name": "The Elements",
         "equipped": 3,
         "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T05:57:10.000Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "item": {
-        "id": 13965,
-        "name": "Blackhand's Breadth",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T05:09:20.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 13960,
-        "name": "Heart of the Fiend",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T05:09:20.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 272439,
-        "name": "Serenity Field",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T05:09:20.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 15805,
-        "name": "Penelope's Rose",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T04:47:21.000Z",
-      "name": "Oom Athurman",
-      "classId": 11,
-      "item": {
-        "id": 272439,
-        "name": "Serenity Field",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 16,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-20T03:17:26.278Z",
-      "approx": true,
-      "after": "2026-12-20T02:17:26.073Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "from": 57,
-      "to": 58
-    },
-    {
-      "type": "level",
-      "at": "2026-12-20T02:59:29.000Z",
-      "name": "Zen Fuzz",
-      "classId": 8,
-      "from": 50,
-      "to": 51
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T23:06:34.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 13968,
-        "name": "Eye of the Beast",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-19T22:47:03.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "item": {
-        "id": 13142,
-        "name": "Brigam Girdle",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 7,
-        "total": 17
       }
     }
   ],
