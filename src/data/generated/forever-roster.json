@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T17:17:22.217Z",
+  "updatedAt": "2026-12-28T18:17:26.093Z",
   "maxLevel": 60,
   "members": [
     {
@@ -8,7 +8,7 @@
       "level": 60,
       "classId": 8,
       "rank": 1,
-      "lastLogin": "2026-12-27T19:08:47.000Z",
+      "lastLogin": "2026-12-28T17:31:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-21T01:17:24.630Z"
@@ -19,7 +19,7 @@
       "level": 60,
       "classId": 11,
       "rank": 0,
-      "lastLogin": "2026-12-28T05:05:58.000Z",
+      "lastLogin": "2026-12-28T17:26:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -227,7 +227,7 @@
       "level": 60,
       "classId": 1,
       "rank": 1,
-      "lastLogin": "2026-12-28T15:37:19.000Z",
+      "lastLogin": "2026-12-28T18:06:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-24T04:17:19.964Z"
@@ -679,13 +679,13 @@
     {
       "name": "Torcula Thrombosed",
       "slug": "torcula-thrombosed",
-      "level": 23,
+      "level": 24,
       "classId": 7,
       "rank": 5,
       "lastLogin": "2026-12-28T16:37:28.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-25",
-      "lastLevelUp": "2026-12-28T06:17:28.424Z"
+      "lastLevelUp": "2026-12-28T18:17:26.093Z"
     },
     {
       "name": "Zak Cow",
@@ -722,15 +722,56 @@
     {
       "name": "Loreaccurate Charname",
       "slug": "loreaccurate-charname",
-      "level": 6,
+      "level": 8,
       "classId": 5,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-28",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-28T18:17:26.093Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-28T18:17:26.093Z",
+      "approx": true,
+      "after": "2026-12-28T17:17:22.217Z",
+      "name": "Torcula Thrombosed",
+      "classId": 7,
+      "from": 23,
+      "to": 24
+    },
+    {
+      "type": "level",
+      "at": "2026-12-28T18:17:26.093Z",
+      "approx": true,
+      "after": "2026-12-28T17:17:22.217Z",
+      "name": "Loreaccurate Charname",
+      "classId": 5,
+      "from": 6,
+      "to": 8
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-28T18:06:23.000Z",
+      "name": "Clo Vis",
+      "classId": 1,
+      "item": {
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Battleplate of Glory",
+        "equipped": 1,
+        "total": 6
+      },
+      "bis": {
+        "have": 15,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-28T15:37:19.000Z",
@@ -3191,42 +3232,6 @@
       "classId": 9,
       "from": 26,
       "to": 27
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-21T01:17:24.630Z",
-      "approx": true,
-      "after": "2026-12-21T00:17:26.100Z",
-      "name": "Obzedatt Azz",
-      "classId": 9,
-      "level": 60
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T23:11:55.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "item": {
-        "id": 20134,
-        "name": "Skyfury Helm",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-20T22:55:20.000Z",
-      "name": "Mully Midrange",
-      "classId": 3,
-      "item": {
-        "id": 22321,
-        "name": "Heart of Wyrmthalak",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -6763,11 +6768,11 @@
       "Evil Axolotl": 10,
       "Vaedric Blackveil": 10,
       "Salty Seagirl": 8,
-      "Torcula Thrombosed": 23,
+      "Torcula Thrombosed": 24,
       "Zak Cow": 13,
       "John Warsøng": 16,
       "Chieph Voodoo": 1,
-      "Loreaccurate Charname": 6
+      "Loreaccurate Charname": 8
     }
   }
 }
