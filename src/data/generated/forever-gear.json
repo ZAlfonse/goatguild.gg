@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:17:27.249Z",
+  "updatedAt": "2026-12-28T10:17:28.519Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-28T05:17:26.186Z",
@@ -21405,7 +21405,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-28T05:17:26.186Z",
+      "checkedAt": "2026-12-28T10:17:28.519Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21475,10 +21475,12 @@
         },
         {
           "slot": "LEGS",
-          "id": 278267,
-          "name": "Legguards of the Last Stand",
-          "quality": "EPIC",
-          "inv": "LEGS"
+          "id": 226972,
+          "name": "Soulforge Legplates",
+          "quality": "RARE",
+          "inv": "LEGS",
+          "setId": 1673,
+          "enchant": "Healing and Spell Damage +8"
         },
         {
           "slot": "FEET",
@@ -21570,7 +21572,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 5,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
@@ -21594,9 +21596,9 @@
               "equipped": false
             },
             {
-              "id": 226996,
-              "name": "Soulforge Legs",
-              "equipped": false
+              "id": 226972,
+              "name": "Soulforge Legplates",
+              "equipped": true
             },
             {
               "id": 226969,
@@ -21876,9 +21878,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 278267,
-              "name": "Legguards of the Last Stand",
-              "quality": "EPIC"
+              "id": 226972,
+              "name": "Soulforge Legplates",
+              "quality": "RARE"
             }
           },
           {
@@ -24515,7 +24517,7 @@
           "list": "paladin/protection",
           "title": "Protection Paladin",
           "have": 2,
-          "alt": 7,
+          "alt": 6,
           "total": 16
         }
       }
