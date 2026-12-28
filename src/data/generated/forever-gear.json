@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T20:17:25.788Z",
+  "updatedAt": "2026-12-28T21:17:27.732Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-28T18:17:26.093Z",
+      "checkedAt": "2026-12-28T21:17:27.732Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -21459,15 +21459,15 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-28T12:17:26.038Z",
+      "checkedAt": "2026-12-28T21:17:27.732Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Holy": 14,
-            "Protection": 6,
+            "Holy": 12,
+            "Protection": 8,
             "Retribution": 31
           }
         },
@@ -21482,18 +21482,19 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
-          "id": 22150,
-          "name": "Beads of Ogre Might",
-          "quality": "RARE",
+          "id": 18205,
+          "name": "Eskhandar's Collar",
+          "quality": "EPIC",
           "inv": "NECK",
-          "enchant": "Strength +5"
+          "setId": 261
         },
         {
           "slot": "SHOULDER",
@@ -21555,11 +21556,10 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
-          "quality": "RARE",
-          "inv": "HAND",
-          "enchant": "Fishing +2"
+          "id": 278537,
+          "name": "Great-Horn Gauntlets",
+          "quality": "EPIC",
+          "inv": "HAND"
         },
         {
           "slot": "FINGER_1",
@@ -21577,16 +21577,16 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 260308,
-          "name": "Hyjal Postal Clasp",
-          "quality": "UNCOMMON",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -21599,11 +21599,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "Fishing Lure +100"
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -21690,6 +21690,48 @@
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
+        },
+        {
+          "id": 261,
+          "name": "Spirit of Eskhandar",
+          "equipped": 1,
+          "total": 4,
+          "pieces": [
+            {
+              "id": 18203,
+              "name": "Eskhandar's Right Claw",
+              "equipped": false
+            },
+            {
+              "id": 18202,
+              "name": "Eskhandar's Left Claw",
+              "equipped": false
+            },
+            {
+              "id": 18204,
+              "name": "Eskhandar's Pelt",
+              "equipped": false
+            },
+            {
+              "id": 18205,
+              "name": "Eskhandar's Collar",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+30 Attack Power against Humanoids."
+            },
+            {
+              "count": 3,
+              "text": "Improves your chance to get a critical strike by 1.0%. This effect is doubled at Night."
+            },
+            {
+              "count": 4,
+              "text": "1% chance on a melee hit to call forth the spirit of Eskhandar to protect you in battle for 2 min."
+            }
+          ]
         }
       ],
       "bis": {
@@ -21697,8 +21739,8 @@
         "title": "Retribution Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
-        "have": 0,
-        "alt": 11,
+        "have": 1,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -21720,11 +21762,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -21746,11 +21788,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 22150,
-              "name": "Beads of Ogre Might",
-              "quality": "RARE"
+              "id": 18205,
+              "name": "Eskhandar's Collar",
+              "quality": "EPIC"
             }
           },
           {
@@ -21876,11 +21918,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
-              "quality": "RARE"
+              "id": 278537,
+              "name": "Great-Horn Gauntlets",
+              "quality": "EPIC"
             }
           },
           {
@@ -22015,32 +22057,6 @@
           },
           {
             "label": "Trinket",
-            "id": 19289,
-            "name": "Darkmoon Card: Maelstrom",
-            "source": "Elementals Deck",
-            "alternatives": [
-              {
-                "name": "Hand of Justice",
-                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
-              },
-              {
-                "name": "Blackhand's Breadth",
-                "source": "For The Horde! General Drakkisath's Demise"
-              },
-              {
-                "name": "Highborne Research Tablet",
-                "source": "Your Final Reward"
-              }
-            ],
-            "status": "alt",
-            "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
             "id": 22321,
             "name": "Heart of Wyrmthalak",
             "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
@@ -22058,11 +22074,37 @@
                 "source": "Your Final Reward"
               }
             ],
+            "status": "bis",
+            "current": {
+              "id": 22321,
+              "name": "Heart of Wyrmthalak",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 19289,
+            "name": "Darkmoon Card: Maelstrom",
+            "source": "Elementals Deck",
+            "alternatives": [
+              {
+                "name": "Hand of Justice",
+                "source": "Emperor Dagran Thaurissan (Blackrock Depths)"
+              },
+              {
+                "name": "Blackhand's Breadth",
+                "source": "For The Horde! General Drakkisath's Demise"
+              },
+              {
+                "name": "Highborne Research Tablet",
+                "source": "Your Final Reward"
+              }
+            ],
             "status": "missing",
             "current": {
-              "id": 260308,
-              "name": "Hyjal Postal Clasp",
-              "quality": "UNCOMMON"
+              "id": 13209,
+              "name": "Seal of the Dawn",
+              "quality": "RARE"
             }
           },
           {
@@ -22084,11 +22126,11 @@
                 "source": "Gharalis the Abyssal (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -22144,7 +22186,8 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278280,
@@ -22339,8 +22382,7 @@
                 "bis": false,
                 "source": "Falrin's Vendetta",
                 "icon": "inv_jewelry_amulet_05",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 15411,
@@ -23201,7 +23243,8 @@
                 "bis": false,
                 "source": "Sylvestris Dusksong (Hyjal Summit)",
                 "icon": "inv_gauntlets_31",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278971,
@@ -24089,7 +24132,8 @@
                 "bis": true,
                 "source": "Overlord Wyrmthalak (Lower Blackrock Spire)",
                 "icon": "inv_misc_gem_bloodstone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -24107,8 +24151,7 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 260205,
@@ -24324,7 +24367,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278478,
@@ -24564,14 +24608,14 @@
         "offSpec": {
           "list": "paladin/protection",
           "title": "Protection Paladin",
-          "have": 1,
+          "have": 2,
           "alt": 5,
           "total": 16
         }
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-28T18:17:26.093Z",
+      "checkedAt": "2026-12-28T21:17:27.732Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -53000,6 +53044,26 @@
   },
   "log": [
     {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 18205,
+      "item": "Eskhandar's Collar",
+      "quality": "EPIC",
+      "slot": "NECK",
+      "set": "Spirit of Eskhandar",
+      "at": "2026-12-28T20:58:04.000Z"
+    },
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 278537,
+      "item": "Great-Horn Gauntlets",
+      "quality": "EPIC",
+      "slot": "HANDS",
+      "listed": true,
+      "at": "2026-12-28T20:58:04.000Z"
+    },
+    {
       "name": "Turb Low",
       "classId": 7,
       "id": 19325,
@@ -59514,8 +59578,8 @@
         1
       ],
       "Ten Zion": [
-        11,
-        0
+        13,
+        1
       ],
       "Za Kk": [
         12,
