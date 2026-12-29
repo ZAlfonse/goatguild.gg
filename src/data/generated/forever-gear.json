@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T20:17:25.688Z",
+  "updatedAt": "2026-12-29T21:17:25.897Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-29T05:17:20.154Z",
@@ -1666,7 +1666,7 @@
       }
     },
     "Mully Midrange": {
-      "checkedAt": "2026-12-29T17:17:25.612Z",
+      "checkedAt": "2026-12-29T21:17:25.897Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/242/7074546-avatar.jpg",
       "talents": [
@@ -1830,9 +1830,9 @@
         },
         {
           "slot": "AMMO",
-          "id": 19317,
-          "name": "Ice Threaded Bullet",
-          "quality": "UNCOMMON",
+          "id": 13377,
+          "name": "Miniature Cannon Balls",
+          "quality": "RARE",
           "inv": "AMMO"
         }
       ],
@@ -4547,7 +4547,7 @@
       }
     },
     "Clo Vis": {
-      "checkedAt": "2026-12-28T18:17:26.093Z",
+      "checkedAt": "2026-12-29T21:17:25.897Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/75/6783563-avatar.jpg",
       "talents": [
@@ -4609,10 +4609,11 @@
         },
         {
           "slot": "WAIST",
-          "id": 13142,
-          "name": "Brigam Girdle",
+          "id": 226866,
+          "name": "Waistguard of Heroism",
           "quality": "RARE",
-          "inv": "WAIST"
+          "inv": "WAIST",
+          "setId": 1778
         },
         {
           "slot": "LEGS",
@@ -4691,7 +4692,7 @@
           "name": "Quel'Serrar",
           "quality": "EPIC",
           "inv": "WEAPONMAINHAND",
-          "enchant": "Crusader"
+          "enchant": "Crusader, Sharpened +8"
         },
         {
           "slot": "OFF_HAND",
@@ -4727,7 +4728,7 @@
         {
           "id": 1778,
           "name": "Battlegear of Heroism",
-          "equipped": 4,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -4761,9 +4762,9 @@
               "equipped": true
             },
             {
-              "id": 226874,
-              "name": "Waist of Heroism",
-              "equipped": false
+              "id": 226866,
+              "name": "Waistguard of Heroism",
+              "equipped": true
             },
             {
               "id": 226865,
@@ -5063,8 +5064,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13142,
-              "name": "Brigam Girdle",
+              "id": 226866,
+              "name": "Waistguard of Heroism",
               "quality": "RARE"
             }
           },
@@ -6110,8 +6111,7 @@
                 "bis": false,
                 "source": "General Drakkisath",
                 "icon": "inv_belt_33",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 278513,
@@ -6129,7 +6129,8 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_belt_34",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 13502,
