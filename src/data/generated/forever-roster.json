@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T00:17:26.356Z",
+  "updatedAt": "2026-12-29T01:17:27.017Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-28T19:49:22.000Z",
+      "lastLogin": "2026-12-29T01:16:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-28T23:14:18.000Z",
+      "lastLogin": "2026-12-29T00:55:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-28T22:22:38.000Z",
+      "lastLogin": "2026-12-29T01:03:38.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -435,7 +435,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-28T19:46:01.000Z",
+      "lastLogin": "2026-12-29T00:36:40.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -695,7 +695,7 @@
       "level": 13,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-24T16:12:49.000Z",
+      "lastLogin": "2026-12-29T00:33:27.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -745,6 +745,62 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-29T01:16:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 13346,
+        "name": "Robes of the Exalted",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T01:16:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 278257,
+        "name": "Spiritbound Wristguards",
+        "quality": "EPIC"
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T01:16:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 276404,
+        "name": "Masterwork Crimson Hammer",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T01:16:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 15805,
+        "name": "Penelope's Rose",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 4,
+        "total": 17
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-28T22:17:32.101Z",
@@ -3155,50 +3211,6 @@
       "item": {
         "id": 18681,
         "name": "Burial Shawl",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T19:01:57.170Z",
-      "approx": true,
-      "after": "2026-12-21T18:17:25.545Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "from": 15,
-      "to": 16
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T08:59:29.044Z",
-      "approx": true,
-      "after": "2026-12-21T08:17:27.609Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 27,
-      "to": 28
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-21T08:59:29.044Z",
-      "approx": true,
-      "after": "2026-12-21T08:17:27.609Z",
-      "name": "Mully Maelstrom",
-      "classId": 7,
-      "level": 7
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-21T05:46:26.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "item": {
-        "id": 18307,
-        "name": "Riptide Shoes",
         "quality": "RARE"
       },
       "bis": {
