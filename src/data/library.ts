@@ -325,6 +325,20 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-ravus-darlissa-corners',
+    shelf: 'barrow-deeps',
+    title: 'Tank Ravus and Darlissa in opposite back corners, and pick a charm bait',
+    text: "Within about 15 yards of each other both go Love Crazed, swinging 50% faster for 300 more a hit, and Passion Nova reaches 30 yards, so both guides want them 40 yards or more apart. A charmed player who comes within 15 yards of their boss dies to Heartbreak; one guide says the charm takes whoever is furthest from the boss, so a chosen goat standing far from both draws it, and it breaks after about 12 seconds of damage. Out With a Bang leaves a Shadow pool for the rest of the fight, so marked goats drop it at the walls.",
+    standing: 'reported',
+    sources: [
+      { label: 'Talents Forever: Ravus and Darlissa', url: 'https://talentsforever.com/raids/barrow-deeps/ravus-and-darlissa' },
+      { label: 'Classic WoW Forever: Ravus and Darlissa', url: 'https://classicwowforever.com/boss-guides/ravus-and-darlissa/' },
+      HOTFIXES_DEC_16,
+    ],
+    dated: '2026-12-29',
+    added: '2026-12-29',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",

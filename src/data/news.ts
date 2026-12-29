@@ -28,6 +28,24 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 3 recap: shown once lockout 4 starts (Dec 29, 7:00 am PST) and pinned through it. Onyxia kills from
+  // generated/forever-raids.json as of the Dec 29 sync at 3:17 am PST (each goat's `last`, converted to PST); no
+  // Barrow Deeps or Hyjal kills were synced or entered by hand during the lockout. Roster as of Dec 29.
+  ...(lockout >= 4 ? [{
+    id: 'forever-lockout-3',
+    title: 'The third lockout: one dragon, many times',
+    date: '2026-12-29',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "The third lockout ended Tuesday, Dec 29, at 7:00 am PST. No Barrow Deeps or Hyjal Summit kills reached the site, so Ravus and Darlissa are still next. Onyxia fell to 13 goats instead: Clo Vis at 8:16 am on reset morning, Alder Stormhide and Mully Midrange later that day, Fillibuster Picklelord on Dec 23, Krazykiller Forever and Torcula Sinus on Christmas Eve, Oom Athurman on Dec 26, then Ten Zion, Obzedatt Azz, and Turb Low on Dec 28, and Bloolust Jadebreaker, Dunka Dunka, and Gar Jon together at 7:30 pm that evening. Eight of them were new to the dragon, so 14 goats have the kill. Nobody reached 60 this week. The cap still holds 19, and Zen Fuzz is next at 57.",
+    pinned: lockout === 4,
+    game: 'forever' as const,
+    stats: [
+      { value: '13', label: 'goats killed Onyxia' },
+      { value: '6 → 14', label: 'goats with Onyxia' },
+      { value: '6 of 22', label: 'bosses down' },
+    ],
+  }] : []),
   // Lockout 2 recap: shown once lockout 3 starts (Dec 22, 7:00 am PST) and pinned through it. Onyxia kills
   // from generated/forever-raids.json (times converted to PST), Barrow Deeps from MANUAL_KILLS, dings from
   // auto-news.json and the roster as of Dec 22.
@@ -182,6 +200,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2027-01-05',
+    time: '7:00 AM PST',
+    description: 'Lockout 4 ends. Ravus and Darlissa are still waiting.',
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raid reset',
     date: '2026-12-29',
