@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:17:21.097Z",
+  "updatedAt": "2026-12-29T23:17:26.669Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-29T05:17:47.000Z",
+      "lastLogin": "2026-12-29T23:16:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-29T04:32:06.000Z",
+      "lastLogin": "2026-12-29T22:40:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -161,8 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-29T21:25:46.000Z",
-      "faction": "HORDE",
+      "lastLogin": null,
       "firstSeen": "2026-12-20",
       "lastLevelUp": null
     },
@@ -205,7 +204,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-29T05:07:12.000Z",
+      "lastLogin": "2026-12-29T22:50:34.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -216,7 +215,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-29T16:29:31.000Z",
+      "lastLogin": "2026-12-29T22:23:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -414,7 +413,7 @@
       "level": 48,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-29T22:07:14.000Z",
+      "lastLogin": "2026-12-29T22:29:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
       "lastLevelUp": "2026-12-29T20:17:25.688Z"
@@ -457,7 +456,7 @@
       "level": 55,
       "classId": 4,
       "rank": 5,
-      "lastLogin": "2026-12-29T19:54:24.000Z",
+      "lastLogin": "2026-12-29T22:20:00.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
       "lastLevelUp": null
@@ -631,7 +630,7 @@
       "level": 14,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-29T03:08:54.000Z",
+      "lastLogin": "2026-12-29T23:06:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
       "lastLevelUp": "2026-12-29T06:17:37.892Z"
@@ -745,6 +744,20 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-29T22:38:06.000Z",
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "achievement": "Explore Eastern Plaguelands"
+    },
+    {
+      "type": "achievement",
+      "at": "2026-12-29T22:28:55.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "achievement": "Explore Western Plaguelands"
+    },
     {
       "type": "level",
       "at": "2026-12-29T20:17:25.688Z",
@@ -3167,26 +3180,6 @@
       "name": "Clo Magus",
       "classId": 8,
       "level": 21
-    },
-    {
-      "type": "level",
-      "at": "2026-12-22T07:17:27.805Z",
-      "approx": true,
-      "after": "2026-12-22T06:17:28.885Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "from": 23,
-      "to": 25
-    },
-    {
-      "type": "level",
-      "at": "2026-12-22T07:17:27.805Z",
-      "approx": true,
-      "after": "2026-12-22T06:17:28.885Z",
-      "name": "Zen Undead",
-      "classId": 5,
-      "from": 5,
-      "to": 7
     }
   ],
   "explored": [
@@ -5259,6 +5252,91 @@
       "name": "Maya Hopf",
       "zone": "The Barrens",
       "at": "2026-12-29T03:41:07.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Swamp of Sorrows",
+      "at": "2026-12-29T20:08:03.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Blasted Lands",
+      "at": "2026-12-29T20:13:23.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Deadwind Pass",
+      "at": "2026-12-29T20:19:16.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Duskwood",
+      "at": "2026-12-29T20:29:45.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Westfall",
+      "at": "2026-12-29T20:36:47.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Elwynn Forest",
+      "at": "2026-12-29T20:47:13.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Redridge Mountains",
+      "at": "2026-12-29T20:53:54.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Badlands",
+      "at": "2026-12-29T21:00:46.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Dun Morogh",
+      "at": "2026-12-29T21:26:27.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Loch Modan",
+      "at": "2026-12-29T21:26:54.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Wetlands",
+      "at": "2026-12-29T21:44:48.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Arathi Highlands",
+      "at": "2026-12-29T21:49:11.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Hillsbrad Foothills",
+      "at": "2026-12-29T21:56:21.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Silverpine Forest",
+      "at": "2026-12-29T22:01:35.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "The Hinterlands",
+      "at": "2026-12-29T22:13:31.000Z"
+    },
+    {
+      "name": "Bloolust Jadebreaker",
+      "zone": "Western Plaguelands",
+      "at": "2026-12-29T22:28:55.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Eastern Plaguelands",
+      "at": "2026-12-29T22:38:06.000Z"
     }
   ],
   "history": {

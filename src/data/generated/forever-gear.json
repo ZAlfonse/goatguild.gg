@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:17:21.097Z",
+  "updatedAt": "2026-12-29T23:17:26.669Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-29T05:17:20.154Z",
@@ -15629,22 +15629,22 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-29T17:17:25.612Z",
+      "checkedAt": "2026-12-29T23:17:26.669Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Balance": 21,
-            "Restoration": 30
+            "Balance": 16,
+            "Restoration": 35
           }
         },
         {
           "active": false,
           "trees": {
-            "Balance": 16,
-            "Restoration": 35
+            "Balance": 21,
+            "Restoration": 30
           }
         }
       ],
@@ -29649,7 +29649,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2026-12-29T06:17:37.892Z",
+      "checkedAt": "2026-12-29T23:17:26.669Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -31970,7 +31970,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-29T05:17:20.154Z",
+      "checkedAt": "2026-12-29T23:17:26.669Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -32083,8 +32083,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 280065,
+          "name": "Behemoth Bones",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -32216,7 +32216,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-23",
         "have": 1,
-        "alt": 12,
+        "alt": 13,
         "total": 17,
         "slots": [
           {
@@ -32552,8 +32552,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 280065,
+              "name": "Behemoth Bones",
               "quality": "RARE"
             }
           },
@@ -32576,10 +32576,10 @@
                 "source": "Elementals Deck"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -33965,7 +33965,8 @@
                 "bis": false,
                 "source": "Blackmaw Behemoth",
                 "icon": "inv_misc_bone_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 11815,
@@ -34427,7 +34428,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 0,
-          "alt": 5,
+          "alt": 4,
           "total": 17
         }
       }
@@ -36632,7 +36633,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-29T05:17:20.154Z",
+      "checkedAt": "2026-12-29T23:17:26.669Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36767,8 +36768,7 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -36776,13 +36776,6 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
-        },
-        {
-          "slot": "TABARD",
-          "id": 5976,
-          "name": "Guild Tabard",
-          "quality": "COMMON",
-          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -45308,8 +45301,8 @@
                 "source": "The Defilers The League of Arathor Honored"
               },
               {
-                "name": "Magician's Cord",
-                "source": "Pix Xizzix Stranglethorn Vale"
+                "name": "Highlander's Cloth Girdle",
+                "source": "The Defilers The League of Arathor Honored"
               }
             ],
             "status": "bis",
@@ -46101,6 +46094,15 @@
                 "quality": "EPIC"
               },
               {
+                "id": 271953,
+                "name": "Theramore Shoulderpads",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Darkspear Raiders Theramore Expeditionary Force Exalted",
+                "icon": "inv_shoulder_02",
+                "quality": "EPIC"
+              },
+              {
                 "id": 226912,
                 "name": "Deathmist Mantle",
                 "rank": "Other option",
@@ -46112,6 +46114,15 @@
               {
                 "id": 20176,
                 "name": "Defiler's Epaulets",
+                "rank": "Other option",
+                "bis": false,
+                "source": "The Defilers The League of Arathor Exalted",
+                "icon": "inv_shoulder_24",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20061,
+                "name": "Highlander's Epaulets",
                 "rank": "Other option",
                 "bis": false,
                 "source": "The Defilers The League of Arathor Exalted",
@@ -46307,6 +46318,15 @@
                 "bis": false,
                 "source": "Grunnda Wolfheart Gaelden Hammersmith Alterac Valley, Honored",
                 "icon": "inv_misc_cape_16",
+                "quality": "RARE"
+              },
+              {
+                "id": 19086,
+                "name": "Stormpike Sage's Cloak",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Grunnda Wolfheart Gaelden Hammersmith Alterac Valley, Honored",
+                "icon": "inv_misc_cape_18",
                 "quality": "RARE"
               },
               {
@@ -46978,6 +46998,15 @@
                 "quality": "RARE"
               },
               {
+                "id": 20047,
+                "name": "Highlander's Cloth Girdle",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Defilers The League of Arathor Honored",
+                "icon": "inv_belt_17",
+                "quality": "RARE"
+              },
+              {
                 "id": 272393,
                 "name": "Magician's Cord",
                 "rank": "Optional Pre-raid Realistic",
@@ -47034,6 +47063,15 @@
               {
                 "id": 19090,
                 "name": "Frostwolf Cloth Belt",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Grunnda Wolfheart Gaelden Hammersmith Alterac Valley, Honored",
+                "icon": "inv_belt_04",
+                "quality": "RARE"
+              },
+              {
+                "id": 19094,
+                "name": "Stormpike Cloth Girdle",
                 "rank": "Other option",
                 "bis": false,
                 "source": "Grunnda Wolfheart Gaelden Hammersmith Alterac Valley, Honored",
@@ -47234,6 +47272,15 @@
               {
                 "id": 22747,
                 "name": "Outrider's Silk Leggings",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Warsong Outriders Silverwing Sentinels Exalted",
+                "icon": "inv_pants_cloth_05",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22752,
+                "name": "Sentinel's Silk Leggings",
                 "rank": "Other option",
                 "bis": false,
                 "source": "Warsong Outriders Silverwing Sentinels Exalted",
@@ -47561,6 +47608,15 @@
                 "quality": "RARE"
               },
               {
+                "id": 20054,
+                "name": "Highlander's Cloth Boots",
+                "rank": "Other option",
+                "bis": false,
+                "source": "The Defilers The League of Arathor Revered",
+                "icon": "inv_boots_cloth_07",
+                "quality": "RARE"
+              },
+              {
                 "id": 13391,
                 "name": "The Postmaster's Treads",
                 "rank": "Other option",
@@ -47807,6 +47863,15 @@
                 "quality": "RARE"
               },
               {
+                "id": 19522,
+                "name": "Lorekeeper's Ring",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Warsong Outriders Silverwing Sentinels Honored",
+                "icon": "inv_jewelry_ring_28",
+                "quality": "RARE"
+              },
+              {
                 "id": 13392,
                 "name": "The Postmaster's Seal",
                 "rank": "Other option",
@@ -48041,6 +48106,15 @@
                 "quality": "EPIC"
               },
               {
+                "id": 20069,
+                "name": "Ironbark Staff",
+                "rank": "Great Pre-raid Technical",
+                "bis": false,
+                "source": "The Defilers The League of Arathor Exalted",
+                "icon": "inv_wand_04",
+                "quality": "EPIC"
+              },
+              {
                 "id": 278671,
                 "name": "Parallax",
                 "rank": "Good",
@@ -48127,6 +48201,15 @@
                 "quality": "RARE"
               },
               {
+                "id": 19102,
+                "name": "Crackling Staff",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Grunnda Wolfheart Gaelden Hammersmith Alterac Valley, Revered",
+                "icon": "inv_staff_20",
+                "quality": "RARE"
+              },
+              {
                 "id": 13161,
                 "name": "Trindlehaven Staff",
                 "rank": "Other option",
@@ -48203,6 +48286,15 @@
                 "quality": "EPIC"
               },
               {
+                "id": 20070,
+                "name": "Sageclaw",
+                "rank": "Good",
+                "bis": false,
+                "source": "The Defilers The League of Arathor Exalted",
+                "icon": "inv_sword_13",
+                "quality": "EPIC"
+              },
+              {
                 "id": 18372,
                 "name": "Blade of the New Moon",
                 "rank": "Optional Pre-raid Realistic",
@@ -48232,6 +48324,15 @@
               {
                 "id": 272083,
                 "name": "Darkspear Insurgent's Spellblade",
+                "rank": "Other option",
+                "bis": false,
+                "source": "Darkspear Raiders Theramore Expeditionary Force Revered",
+                "icon": "inv_weapon_shortblade_18",
+                "quality": "RARE"
+              },
+              {
+                "id": 271928,
+                "name": "Clever Expeditionary's Spellblade",
                 "rank": "Other option",
                 "bis": false,
                 "source": "Darkspear Raiders Theramore Expeditionary Force Revered",
@@ -48467,7 +48568,7 @@
       }
     },
     "Caniac Swank": {
-      "checkedAt": "2026-12-29T20:17:25.688Z",
+      "checkedAt": "2026-12-29T23:17:26.669Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/236/29392876-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/236/29392876-avatar.jpg",
       "talents": [
@@ -62685,7 +62786,7 @@
         3
       ],
       "Krazykiller Forever": [
-        13,
+        14,
         1
       ],
       "Mobak Mohunt": [
