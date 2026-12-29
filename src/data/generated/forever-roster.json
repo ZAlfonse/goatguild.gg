@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T05:17:20.154Z",
+  "updatedAt": "2026-12-29T06:17:37.892Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-29T03:09:09.000Z",
+      "lastLogin": "2026-12-29T05:17:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -552,13 +552,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 25,
+      "level": 26,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-28T16:30:52.000Z",
+      "lastLogin": "2026-12-29T05:17:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-22T07:17:27.805Z"
+      "lastLevelUp": "2026-12-29T05:17:57.000Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -584,13 +584,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 31,
+      "level": 32,
       "classId": 9,
       "rank": 4,
       "lastLogin": "2026-12-29T04:16:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2026-12-24T18:48:10.122Z"
+      "lastLevelUp": "2026-12-29T06:17:37.892Z"
     },
     {
       "name": "Zen Undead",
@@ -617,24 +617,24 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 13,
+      "level": 14,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-29T03:08:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-29T02:17:31.100Z"
+      "lastLevelUp": "2026-12-29T06:17:37.892Z"
     },
     {
       "name": "Mully Moose",
       "slug": "mully-moose",
-      "level": 16,
+      "level": 19,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-29T03:33:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
-      "lastLevelUp": "2026-12-25T03:17:40.979Z"
+      "lastLevelUp": "2026-12-29T06:17:37.892Z"
     },
     {
       "name": "Mully Maelstrom",
@@ -692,13 +692,13 @@
     {
       "name": "Zak Cow",
       "slug": "zak-cow",
-      "level": 16,
+      "level": 18,
       "classId": 11,
       "rank": 5,
       "lastLogin": "2026-12-29T04:03:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-29T02:17:31.100Z"
+      "lastLevelUp": "2026-12-29T06:17:37.892Z"
     },
     {
       "name": "John Warsøng",
@@ -745,6 +745,74 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-29T06:17:37.892Z",
+      "approx": true,
+      "after": "2026-12-29T05:17:20.154Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 31,
+      "to": 32
+    },
+    {
+      "type": "level",
+      "at": "2026-12-29T06:17:37.892Z",
+      "approx": true,
+      "after": "2026-12-29T05:17:20.154Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 13,
+      "to": 14
+    },
+    {
+      "type": "level",
+      "at": "2026-12-29T06:17:37.892Z",
+      "approx": true,
+      "after": "2026-12-29T05:17:20.154Z",
+      "name": "Mully Moose",
+      "classId": 11,
+      "from": 16,
+      "to": 19
+    },
+    {
+      "type": "level",
+      "at": "2026-12-29T06:17:37.892Z",
+      "approx": true,
+      "after": "2026-12-29T05:17:20.154Z",
+      "name": "Zak Cow",
+      "classId": 11,
+      "from": 16,
+      "to": 18
+    },
+    {
+      "type": "level",
+      "at": "2026-12-29T05:17:57.000Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 25,
+      "to": 26
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T05:17:47.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 280963,
+        "name": "Spiritcaller Headdress",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "The Spiritcaller's Storm",
+        "equipped": 1,
+        "total": 6
+      },
+      "bis": {
+        "have": 14,
+        "total": 17
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-29T05:13:52.000Z",
@@ -3125,64 +3193,6 @@
         "have": 13,
         "total": 17
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T05:35:28.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 252484,
-        "name": "Timbermaw Tunic",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 11,
-        "total": 16
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-22T04:44:00.000Z",
-      "name": "Mully Mindbend",
-      "classId": 5,
-      "achievement": "Novice Priest"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-22T03:17:27.230Z",
-      "approx": true,
-      "after": "2026-12-22T02:17:24.346Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 28,
-      "to": 29
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-22T03:17:27.230Z",
-      "approx": true,
-      "after": "2026-12-22T02:17:24.346Z",
-      "name": "Zak Cow",
-      "classId": 11,
-      "level": 1
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-22T03:17:27.230Z",
-      "approx": true,
-      "after": "2026-12-22T02:17:24.346Z",
-      "name": "John Warsøng",
-      "classId": 3,
-      "level": 7
-    },
-    {
-      "type": "level",
-      "at": "2026-12-22T03:03:06.000Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "from": 17,
-      "to": 20
     }
   ],
   "explored": [
@@ -6999,20 +7009,20 @@
       "Lionhart Tayrona": 16,
       "Tur Bleezy": 10,
       "Mully Magix": 5,
-      "Mully Mindbend": 25,
+      "Mully Mindbend": 26,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 13,
-      "Maya Hopf": 31,
+      "Maya Hopf": 32,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 13,
-      "Mully Moose": 16,
+      "Gar Garblinks": 14,
+      "Mully Moose": 19,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
       "Vaedric Blackveil": 10,
       "Salty Seagirl": 8,
       "Torcula Thrombosed": 25,
-      "Zak Cow": 16,
+      "Zak Cow": 18,
       "John Warsøng": 16,
       "Chieph Voodoo": 8,
       "Loreaccurate Charname": 11,
