@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:17:28.633Z",
+  "updatedAt": "2026-12-29T04:17:27.249Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-28T21:17:27.732Z",
@@ -7075,7 +7075,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-28T22:17:32.101Z",
+      "checkedAt": "2026-12-29T04:17:27.249Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -7194,9 +7194,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 12846,
+          "name": "Argent Dawn Commission",
+          "quality": "COMMON",
           "inv": "TRINKET"
         },
         {
@@ -7300,7 +7300,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 14,
+        "alt": 13,
         "total": 16,
         "slots": [
           {
@@ -7660,11 +7660,11 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 12846,
+              "name": "Argent Dawn Commission",
+              "quality": "COMMON"
             }
           },
           {
@@ -8790,8 +8790,7 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak",
                 "icon": "inv_qiraj_jewelglyphed",
-                "quality": "UNCOMMON",
-                "worn": true
+                "quality": "UNCOMMON"
               },
               {
                 "id": 260205,
@@ -9166,7 +9165,7 @@
           "list": "mage/frost",
           "title": "Frost Mage",
           "have": 1,
-          "alt": 12,
+          "alt": 11,
           "total": 16
         }
       }
@@ -15587,22 +15586,22 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-29T00:17:26.356Z",
+      "checkedAt": "2026-12-29T04:17:27.249Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Balance": 16,
-            "Restoration": 35
+            "Balance": 21,
+            "Restoration": 30
           }
         },
         {
           "active": false,
           "trees": {
-            "Balance": 21,
-            "Restoration": 30
+            "Balance": 16,
+            "Restoration": 35
           }
         }
       ],
@@ -15624,11 +15623,11 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 226785,
-          "name": "Feralheart Mantle",
-          "quality": "RARE",
+          "id": 280976,
+          "name": "Grovekeeper Pauldrons",
+          "quality": "EPIC",
           "inv": "SHOULDER",
-          "setId": 1667
+          "setId": 2112
         },
         {
           "slot": "SHIRT",
@@ -15753,9 +15752,65 @@
       ],
       "sets": [
         {
+          "id": 2112,
+          "name": "Grovekeeper Raiment",
+          "equipped": 1,
+          "total": 6,
+          "pieces": [
+            {
+              "id": 280977,
+              "name": "Grovekeeper Cover",
+              "equipped": false
+            },
+            {
+              "id": 280976,
+              "name": "Grovekeeper Pauldrons",
+              "equipped": true
+            },
+            {
+              "id": 280974,
+              "name": "Grovekeeper Chestguard",
+              "equipped": false
+            },
+            {
+              "id": 280965,
+              "name": "Grovekeeper Handguards",
+              "equipped": false
+            },
+            {
+              "id": 280971,
+              "name": "Grovekeeper Legguards",
+              "equipped": false
+            },
+            {
+              "id": 280967,
+              "name": "Grovekeeper Boots",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Increases Spirit by 10."
+            },
+            {
+              "count": 3,
+              "text": "Increases the range of your Rebirth spell by 15 yards and reduces its Mana cost by 50%."
+            },
+            {
+              "count": 4,
+              "text": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+            },
+            {
+              "count": 5,
+              "text": "Reduces the cooldown of your Swiftmend spell by 3.0 sec."
+            }
+          ]
+        },
+        {
           "id": 1667,
           "name": "Feralheart Raiment",
-          "equipped": 6,
+          "equipped": 5,
           "total": 8,
           "pieces": [
             {
@@ -15784,9 +15839,9 @@
               "equipped": true
             },
             {
-              "id": 226785,
-              "name": "Feralheart Mantle",
-              "equipped": true
+              "id": 226817,
+              "name": "Feralheart Shoulders",
+              "equipped": false
             },
             {
               "id": 226816,
@@ -15832,8 +15887,8 @@
         "title": "Restoration Druid",
         "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
         "updated": "2026-12-24",
-        "have": 1,
-        "alt": 16,
+        "have": 2,
+        "alt": 15,
         "total": 17,
         "slots": [
           {
@@ -15907,11 +15962,11 @@
                 "source": "Umbrinoth (The Barrow Deeps)"
               }
             ],
-            "status": "alt",
+            "status": "bis",
             "current": {
-              "id": 226785,
-              "name": "Feralheart Mantle",
-              "quality": "RARE"
+              "id": 280976,
+              "name": "Grovekeeper Pauldrons",
+              "quality": "EPIC"
             }
           },
           {
@@ -16448,7 +16503,8 @@
                 "bis": true,
                 "source": "Kathris (Hyjal Summit)",
                 "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 279487,
@@ -16484,8 +16540,7 @@
                 "bis": false,
                 "source": "T0.5 Questline",
                 "icon": "inv_shoulder_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14139,
@@ -17805,7 +17860,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-29T02:17:31.100Z",
+      "checkedAt": "2026-12-29T04:17:27.249Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -17923,8 +17978,8 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 274444,
-          "name": "Greater Insignia of the Horde",
+          "id": 20534,
+          "name": "Abyss Shard",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -18099,7 +18154,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-24",
         "have": 1,
-        "alt": 14,
+        "alt": 15,
         "total": 16,
         "slots": [
           {
@@ -18459,10 +18514,10 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 274444,
-              "name": "Greater Insignia of the Horde",
+              "id": 20534,
+              "name": "Abyss Shard",
               "quality": "RARE"
             }
           },
@@ -20892,7 +20947,8 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_misc_gem_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 249469,
@@ -21458,7 +21514,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-29T00:17:26.356Z",
+      "checkedAt": "2026-12-29T04:17:27.249Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21481,11 +21537,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 12640,
-          "name": "Lionheart Helm",
-          "quality": "EPIC",
-          "inv": "HEAD",
-          "enchant": "Haste +1%"
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -21555,10 +21610,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 278537,
-          "name": "Great-Horn Gauntlets",
-          "quality": "EPIC",
-          "inv": "HAND"
+          "id": 13071,
+          "name": "Plated Fist of Hakoo",
+          "quality": "RARE",
+          "inv": "HAND",
+          "enchant": "Fishing +2"
         },
         {
           "slot": "FINGER_1",
@@ -21576,8 +21632,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13209,
-          "name": "Seal of the Dawn",
+          "id": 13965,
+          "name": "Blackhand's Breadth",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -21598,11 +21654,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 647,
-          "name": "Destiny",
-          "quality": "EPIC",
-          "inv": "TWOHWEAPON",
-          "enchant": "Crusader"
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -21739,7 +21794,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 1,
-        "alt": 12,
+        "alt": 10,
         "total": 16,
         "slots": [
           {
@@ -21761,11 +21816,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 12640,
-              "name": "Lionheart Helm",
-              "quality": "EPIC"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -21917,11 +21972,11 @@
                 "source": "Sylvestris Dusksong (Hyjal Summit)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 278537,
-              "name": "Great-Horn Gauntlets",
-              "quality": "EPIC"
+              "id": 13071,
+              "name": "Plated Fist of Hakoo",
+              "quality": "RARE"
             }
           },
           {
@@ -22099,10 +22154,10 @@
                 "source": "Your Final Reward"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13209,
-              "name": "Seal of the Dawn",
+              "id": 13965,
+              "name": "Blackhand's Breadth",
               "quality": "RARE"
             }
           },
@@ -22125,11 +22180,11 @@
                 "source": "Gharalis the Abyssal (Hyjal Summit)"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 647,
-              "name": "Destiny",
-              "quality": "EPIC"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -22185,8 +22240,7 @@
                 "bis": false,
                 "source": "Blacksmithing",
                 "icon": "inv_helmet_36",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 278280,
@@ -23242,8 +23296,7 @@
                 "bis": false,
                 "source": "Sylvestris Dusksong (Hyjal Summit)",
                 "icon": "inv_gauntlets_31",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 278971,
@@ -24150,7 +24203,8 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 260205,
@@ -24366,8 +24420,7 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 278478,
@@ -55026,6 +55079,17 @@
   },
   "log": [
     {
+      "name": "Oom Athurman",
+      "classId": 11,
+      "id": 280976,
+      "item": "Grovekeeper Pauldrons",
+      "quality": "EPIC",
+      "slot": "SHOULDER",
+      "set": "Grovekeeper Raiment",
+      "bis": true,
+      "at": "2026-12-29T03:29:30.000Z"
+    },
+    {
       "name": "Obzedatt Azz",
       "classId": 9,
       "id": 17078,
@@ -61676,7 +61740,7 @@
         4
       ],
       "Torcula Sinus": [
-        14,
+        13,
         0
       ],
       "Evil Zebra": [
@@ -61693,14 +61757,14 @@
       ],
       "Oom Athurman": [
         17,
-        1
+        2
       ],
       "Fillibuster Picklelord": [
-        15,
+        16,
         1
       ],
       "Ten Zion": [
-        13,
+        11,
         1
       ],
       "Za Kk": [

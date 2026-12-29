@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:17:28.633Z",
+  "updatedAt": "2026-12-29T04:17:27.249Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-28T21:20:19.000Z",
+      "lastLogin": "2026-12-29T03:25:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -216,7 +216,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-29T00:15:05.000Z",
+      "lastLogin": "2026-12-29T03:29:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-07T23:31:22.000Z"
@@ -260,7 +260,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-29T00:12:05.000Z",
+      "lastLogin": "2026-12-29T03:38:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-29T01:36:24.000Z",
+      "lastLogin": "2026-12-29T03:27:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-28T23:54:47.000Z",
+      "lastLogin": "2026-12-29T03:50:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -587,7 +587,7 @@
       "level": 31,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-29T01:44:35.000Z",
+      "lastLogin": "2026-12-29T04:16:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-24T18:48:10.122Z"
@@ -631,7 +631,7 @@
       "level": 16,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-28T20:59:31.000Z",
+      "lastLogin": "2026-12-29T03:33:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
       "lastLevelUp": "2026-12-25T03:17:40.979Z"
@@ -695,7 +695,7 @@
       "level": 16,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-29T00:33:27.000Z",
+      "lastLogin": "2026-12-29T04:03:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-29T02:17:31.100Z"
@@ -745,6 +745,34 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-29T03:41:07.000Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "achievement": "Explore The Barrens"
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T03:29:30.000Z",
+      "name": "Oom Athurman",
+      "classId": 11,
+      "item": {
+        "id": 280976,
+        "name": "Grovekeeper Pauldrons",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Grovekeeper Raiment",
+        "equipped": 1,
+        "total": 6
+      },
+      "bis": {
+        "have": 17,
+        "total": 17,
+        "gold": true
+      }
+    },
     {
       "type": "level",
       "at": "2026-12-29T02:17:31.100Z",
@@ -3165,26 +3193,6 @@
         "total": 16,
         "gold": true
       }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T23:17:26.494Z",
-      "approx": true,
-      "after": "2026-12-21T22:17:27.534Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 28,
-      "to": 29
-    },
-    {
-      "type": "level",
-      "at": "2026-12-21T23:17:26.494Z",
-      "approx": true,
-      "after": "2026-12-21T22:17:27.534Z",
-      "name": "Jeaph Redeemed",
-      "classId": 2,
-      "from": 16,
-      "to": 17
     }
   ],
   "explored": [
@@ -5217,6 +5225,11 @@
       "name": "Krazykiller Forever",
       "zone": "Tirisfal Glades",
       "at": "2026-12-28T20:34:48.000Z"
+    },
+    {
+      "name": "Maya Hopf",
+      "zone": "The Barrens",
+      "at": "2026-12-29T03:41:07.000Z"
     }
   ],
   "history": {
