@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T04:17:27.249Z",
+  "updatedAt": "2026-12-29T05:17:20.154Z",
   "goats": {
     "Chieph Beef": {
-      "checkedAt": "2026-12-28T21:17:27.732Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/255/3832831-avatar.jpg",
       "talents": [
@@ -127,9 +127,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 13544,
-          "name": "Spectral Essence",
-          "quality": "UNCOMMON",
+          "id": 272437,
+          "name": "Adaptive Combat Assistant",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -244,7 +244,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
         "updated": "2026-12-23",
         "have": 2,
-        "alt": 11,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -604,11 +604,11 @@
                 "source": "Del'lynar Songwood / The Barrow Deeps"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13544,
-              "name": "Spectral Essence",
-              "quality": "UNCOMMON"
+              "id": 272437,
+              "name": "Adaptive Combat Assistant",
+              "quality": "RARE"
             }
           },
           {
@@ -1415,7 +1415,8 @@
                 "bis": false,
                 "source": "125 Tarnished Undermine Real",
                 "icon": "inv_engineering_90_lightningbox",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19289,
@@ -7075,7 +7076,7 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2026-12-29T04:17:27.249Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
@@ -7149,10 +7150,11 @@
         },
         {
           "slot": "FEET",
-          "id": 10137,
-          "name": "High Councillor's Boots of the Elder",
-          "quality": "UNCOMMON",
-          "inv": "FEET"
+          "id": 14631,
+          "name": "Necropile Boots",
+          "quality": "RARE",
+          "inv": "FEET",
+          "setId": 122
         },
         {
           "slot": "WRIST",
@@ -7194,9 +7196,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 12846,
-          "name": "Argent Dawn Commission",
-          "quality": "COMMON",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -7212,7 +7214,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power, Accuracy"
+          "enchant": "+65 Spell Power"
         },
         {
           "slot": "RANGED",
@@ -7223,6 +7225,57 @@
         }
       ],
       "sets": [
+        {
+          "id": 122,
+          "name": "Necropile Raiment",
+          "equipped": 1,
+          "total": 5,
+          "pieces": [
+            {
+              "id": 14631,
+              "name": "Necropile Boots",
+              "equipped": true
+            },
+            {
+              "id": 14629,
+              "name": "Necropile Cuffs",
+              "equipped": false
+            },
+            {
+              "id": 14632,
+              "name": "Necropile Leggings",
+              "equipped": false
+            },
+            {
+              "id": 14633,
+              "name": "Necropile Mantle",
+              "equipped": false
+            },
+            {
+              "id": 14626,
+              "name": "Necropile Robe",
+              "equipped": false
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "Improves your chance to hit by 0.5%."
+            },
+            {
+              "count": 3,
+              "text": "Harmful spell casts have a chance to steal 28 life from the target enemy."
+            },
+            {
+              "count": 4,
+              "text": "+5 All Resistances."
+            },
+            {
+              "count": 5,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
         {
           "id": 1671,
           "name": "Sorcerer's Regalia",
@@ -7300,7 +7353,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
         "updated": "2026-12-18",
         "have": 0,
-        "alt": 13,
+        "alt": 14,
         "total": 16,
         "slots": [
           {
@@ -7558,9 +7611,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 10137,
-              "name": "High Councillor's Boots of the Elder",
-              "quality": "UNCOMMON"
+              "id": 14631,
+              "name": "Necropile Boots",
+              "quality": "RARE"
             }
           },
           {
@@ -7660,11 +7713,11 @@
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 12846,
-              "name": "Argent Dawn Commission",
-              "quality": "COMMON"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -8790,7 +8843,8 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak",
                 "icon": "inv_qiraj_jewelglyphed",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               },
               {
                 "id": 260205,
@@ -9165,7 +9219,7 @@
           "list": "mage/frost",
           "title": "Frost Mage",
           "have": 1,
-          "alt": 11,
+          "alt": 12,
           "total": 16
         }
       }
@@ -17860,7 +17914,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-29T04:17:27.249Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -17876,11 +17930,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 16698,
-          "name": "Dreadmist Mask",
-          "quality": "RARE",
+          "id": 226909,
+          "name": "Deathmist Mask",
+          "quality": "EPIC",
           "inv": "HEAD",
-          "setId": 183
+          "setId": 1681
         },
         {
           "slot": "NECK",
@@ -18010,7 +18064,7 @@
         {
           "id": 1681,
           "name": "Deathmist Raiment",
-          "equipped": 6,
+          "equipped": 7,
           "total": 8,
           "pieces": [
             {
@@ -18029,9 +18083,9 @@
               "equipped": true
             },
             {
-              "id": 226925,
-              "name": "Deathmist Helm",
-              "equipped": false
+              "id": 226909,
+              "name": "Deathmist Mask",
+              "equipped": true
             },
             {
               "id": 226910,
@@ -18076,76 +18130,6 @@
               "text": "Increases damage and healing done by magical spells and effects by up to 23."
             }
           ]
-        },
-        {
-          "id": 183,
-          "name": "Dreadmist Raiment",
-          "equipped": 1,
-          "total": 8,
-          "pieces": [
-            {
-              "id": 16702,
-              "name": "Dreadmist Belt",
-              "equipped": false
-            },
-            {
-              "id": 16703,
-              "name": "Dreadmist Bracers",
-              "equipped": false
-            },
-            {
-              "id": 16699,
-              "name": "Dreadmist Leggings",
-              "equipped": false
-            },
-            {
-              "id": 16701,
-              "name": "Dreadmist Mantle",
-              "equipped": false
-            },
-            {
-              "id": 16700,
-              "name": "Dreadmist Robe",
-              "equipped": false
-            },
-            {
-              "id": 16704,
-              "name": "Dreadmist Sandals",
-              "equipped": false
-            },
-            {
-              "id": 16698,
-              "name": "Dreadmist Mask",
-              "equipped": true
-            },
-            {
-              "id": 16705,
-              "name": "Dreadmist Wraps",
-              "equipped": false
-            }
-          ],
-          "bonuses": [
-            {
-              "count": 2,
-              "text": "+8 All Resistances."
-            },
-            {
-              "count": 3,
-              "text": "Increases damage and healing done by magical spells and effects by up to 18."
-            },
-            {
-              "count": 4,
-              "text": "When struck in combat has a 2% chance of causing the attacker to flee in terror for 2 sec. Can only occur once every 60 sec."
-            },
-            {
-              "count": 5,
-              "text": "Your spellcasts have a 5% chance to heal you for 270 to 330."
-            },
-            {
-              "count": 6,
-              "text": "Restores 8 mana per 5 sec."
-            }
-          ]
         }
       ],
       "bis": {
@@ -18178,9 +18162,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 16698,
-              "name": "Dreadmist Mask",
-              "quality": "RARE"
+              "id": 226909,
+              "name": "Deathmist Mask",
+              "quality": "EPIC"
             }
           },
           {
@@ -18676,7 +18660,8 @@
                 "bis": false,
                 "source": "Saving the Best for Last Saving the Best for Last",
                 "icon": "inv_helmet_29",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 276877,
@@ -18788,8 +18773,7 @@
                 "bis": false,
                 "source": "Darkmaster Gandling Scholomance",
                 "icon": "inv_helmet_29",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 16686,
@@ -24667,7 +24651,7 @@
       }
     },
     "Za Kk": {
-      "checkedAt": "2026-12-28T21:17:27.732Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/90/3696474-avatar.jpg",
       "talents": [
@@ -26740,7 +26724,7 @@
       }
     },
     "Turb Low": {
-      "checkedAt": "2026-12-28T20:17:25.788Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6923/209/3838417-avatar.jpg",
       "talents": [
@@ -31236,7 +31220,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2026-12-28T23:17:26.255Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -31398,8 +31382,8 @@
         },
         {
           "slot": "AMMO",
-          "id": 2516,
-          "name": "Light Shot",
+          "id": 2519,
+          "name": "Heavy Shot",
           "quality": "COMMON",
           "inv": "AMMO"
         }
@@ -35898,7 +35882,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-29T01:17:27.017Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36042,6 +36026,13 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
+        },
+        {
+          "slot": "TABARD",
+          "id": 5976,
+          "name": "Guild Tabard",
+          "quality": "COMMON",
+          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -37210,7 +37201,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-29T01:17:27.017Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -37233,10 +37224,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 18727,
-          "name": "Crimson Felt Hat",
-          "quality": "RARE",
-          "inv": "HEAD"
+          "id": 280918,
+          "name": "Halo of Conviction",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "setId": 2104
         },
         {
           "slot": "NECK",
@@ -37310,15 +37302,15 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 275974,
-          "name": "Tracker's Signet of Resolve",
+          "id": 13178,
+          "name": "Rosewine Circle",
           "quality": "RARE",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 13178,
-          "name": "Rosewine Circle",
+          "id": 275974,
+          "name": "Tracker's Signet of Resolve",
           "quality": "RARE",
           "inv": "FINGER"
         },
@@ -37447,13 +37439,13 @@
         {
           "id": 2104,
           "name": "Vestments of Conviction",
-          "equipped": 1,
+          "equipped": 2,
           "total": 6,
           "pieces": [
             {
               "id": 280918,
               "name": "Halo of Conviction",
-              "equipped": false
+              "equipped": true
             },
             {
               "id": 280917,
@@ -37507,7 +37499,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
         "updated": "2026-12-16",
         "have": 3,
-        "alt": 9,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -37529,11 +37521,11 @@
                 "source": "Ancient of Decay (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18727,
-              "name": "Crimson Felt Hat",
-              "quality": "RARE"
+              "id": 280918,
+              "name": "Halo of Conviction",
+              "quality": "EPIC"
             }
           },
           {
@@ -37983,7 +37975,8 @@
                 "bis": false,
                 "source": "Corrupted Helm of the Sentinel: Onyxia (Onyxia's Lair)",
                 "icon": "inv_helm_cloth_raidpriesthyjalc60_d_01",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278247,
@@ -39007,13 +39000,13 @@
           "list": "priest/shadow",
           "title": "Shadow Priest",
           "have": 0,
-          "alt": 2,
+          "alt": 1,
           "total": 17
         }
       }
     },
     "Ketchup Tom": {
-      "checkedAt": "2026-12-29T00:17:26.356Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/67/75766595-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/67/75766595-avatar.jpg",
       "talents": [
@@ -42066,7 +42059,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-29T00:17:26.356Z",
+      "checkedAt": "2026-12-29T05:17:20.154Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -42091,7 +42084,8 @@
           "id": 20037,
           "name": "Arcane Crystal Pendant",
           "quality": "RARE",
-          "inv": "NECK"
+          "inv": "NECK",
+          "enchant": "+6 Spell Power"
         },
         {
           "slot": "SHOULDER",
@@ -50366,6 +50360,11 @@
       "icon": "inv_ammo_bullet_02",
       "quality": "COMMON"
     },
+    "2519": {
+      "ilvl": 15,
+      "icon": "inv_ammo_bullet_02",
+      "quality": "COMMON"
+    },
     "3456": {
       "ilvl": 30,
       "icon": "ability_hunter_beastcall",
@@ -51569,6 +51568,11 @@
     "14624": {
       "ilvl": 61,
       "icon": "inv_chest_chain_15",
+      "quality": "RARE"
+    },
+    "14631": {
+      "ilvl": 61,
+      "icon": "inv_boots_05",
       "quality": "RARE"
     },
     "14923": {
@@ -53084,6 +53088,11 @@
     "226908": {
       "ilvl": 60,
       "icon": "inv_boots_05",
+      "quality": "EPIC"
+    },
+    "226909": {
+      "ilvl": 60,
+      "icon": "inv_helmet_29",
       "quality": "EPIC"
     },
     "226910": {
@@ -54851,6 +54860,11 @@
       "icon": "inv_shoulder_r_cloth_raidpriesthyjalc60_d_01",
       "quality": "EPIC"
     },
+    "280918": {
+      "ilvl": 70,
+      "icon": "inv_helm_cloth_raidpriesthyjalc60_d_01",
+      "quality": "EPIC"
+    },
     "280925": {
       "ilvl": 70,
       "icon": "inv_glove_plate_raidpaladinhyjalc60_d_01",
@@ -55078,6 +55092,38 @@
     }
   },
   "log": [
+    {
+      "name": "Dunka Dunka",
+      "classId": 5,
+      "id": 280918,
+      "item": "Halo of Conviction",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "set": "Vestments of Conviction",
+      "listed": true,
+      "at": "2026-12-29T05:13:52.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 226909,
+      "item": "Deathmist Mask",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "set": "Deathmist Raiment",
+      "listed": true,
+      "at": "2026-12-29T04:55:30.000Z"
+    },
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 14631,
+      "item": "Necropile Boots",
+      "quality": "RARE",
+      "slot": "FEET",
+      "set": "Necropile Raiment",
+      "at": "2026-12-29T04:34:12.000Z"
+    },
     {
       "name": "Oom Athurman",
       "classId": 11,
@@ -61797,6 +61843,96 @@
       ],
       "Dunka Dunka": [
         12,
+        3
+      ],
+      "Ketchup Tom": [
+        0,
+        0
+      ],
+      "Zen Fuzz": [
+        9,
+        0
+      ],
+      "Obzedatt Azz": [
+        15,
+        3
+      ],
+      "Caniac Swank": [
+        4,
+        0
+      ]
+    },
+    "2026-12-29": {
+      "Chieph Beef": [
+        14,
+        2
+      ],
+      "Mully Midrange": [
+        15,
+        4
+      ],
+      "Clo Vis": [
+        15,
+        4
+      ],
+      "Torcula Sinus": [
+        14,
+        0
+      ],
+      "Evil Zebra": [
+        16,
+        1
+      ],
+      "Lia Valentine": [
+        3,
+        0
+      ],
+      "Zet Blade": [
+        7,
+        0
+      ],
+      "Oom Athurman": [
+        17,
+        2
+      ],
+      "Fillibuster Picklelord": [
+        16,
+        1
+      ],
+      "Ten Zion": [
+        11,
+        1
+      ],
+      "Za Kk": [
+        12,
+        2
+      ],
+      "Turb Low": [
+        7,
+        1
+      ],
+      "Alder Stormhide": [
+        9,
+        1
+      ],
+      "Bloolust Jadebreaker": [
+        4,
+        0
+      ],
+      "Krazykiller Forever": [
+        13,
+        1
+      ],
+      "Mobak Mohunt": [
+        7,
+        0
+      ],
+      "Gar Jon": [
+        5,
+        0
+      ],
+      "Dunka Dunka": [
+        13,
         3
       ],
       "Ketchup Tom": [
