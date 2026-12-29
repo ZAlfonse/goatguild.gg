@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:17:28.021Z",
+  "updatedAt": "2026-12-29T20:17:25.688Z",
   "maxLevel": 60,
   "members": [
     {
@@ -411,13 +411,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 47,
+      "level": 48,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-29T13:20:01.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-28T22:17:32.101Z"
+      "lastLevelUp": "2026-12-29T20:17:25.688Z"
     },
     {
       "name": "Guy Numberone",
@@ -450,6 +450,17 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
       "lastLevelUp": "2026-12-29T02:17:31.100Z"
+    },
+    {
+      "name": "Caniac Swank",
+      "slug": "caniac-swank",
+      "level": 55,
+      "classId": 4,
+      "rank": 5,
+      "lastLogin": "2026-12-29T19:54:24.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-28",
+      "lastLevelUp": null
     },
     {
       "name": "Lunch Mcbox",
@@ -512,7 +523,7 @@
       "level": 55,
       "classId": 2,
       "rank": 5,
-      "lastLogin": "2026-12-29T04:24:19.000Z",
+      "lastLogin": "2026-12-29T19:52:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
       "lastLevelUp": "2026-12-27T22:17:24.868Z"
@@ -531,13 +542,13 @@
     {
       "name": "Tur Bleezy",
       "slug": "tur-bleezy",
-      "level": 10,
+      "level": 12,
       "classId": 1,
       "rank": 5,
       "lastLogin": "2026-12-29T12:37:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-29T20:17:25.688Z"
     },
     {
       "name": "Mully Magix",
@@ -731,20 +742,29 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
       "lastLevelUp": "2026-12-28T22:17:32.101Z"
-    },
-    {
-      "name": "Caniac Swank",
-      "slug": "caniac-swank",
-      "level": 55,
-      "classId": 4,
-      "rank": 5,
-      "lastLogin": "2026-12-28T20:47:12.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-28",
-      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-29T20:17:25.688Z",
+      "approx": true,
+      "after": "2026-12-29T19:17:28.021Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "type": "level",
+      "at": "2026-12-29T20:17:25.688Z",
+      "approx": true,
+      "after": "2026-12-29T19:17:28.021Z",
+      "name": "Tur Bleezy",
+      "classId": 1,
+      "from": 10,
+      "to": 12
+    },
     {
       "type": "level",
       "at": "2026-12-29T06:17:37.892Z",
@@ -3167,32 +3187,6 @@
       "classId": 5,
       "from": 5,
       "to": 7
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T06:31:31.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 278213,
-        "name": "Stormroot Bindings",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T06:31:31.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 278552,
-        "name": "Grips of Influence",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
     }
   ],
   "explored": [
@@ -3225,6 +3219,11 @@
       "name": "Alder Stormhide",
       "zone": "Moonglade",
       "at": "2026-11-05T02:43:13.000Z"
+    },
+    {
+      "name": "Caniac Swank",
+      "zone": "Durotar",
+      "at": "2026-11-05T06:21:00.000Z"
     },
     {
       "name": "Hobo Magemon",
@@ -4932,6 +4931,11 @@
       "at": "2026-12-13T17:02:20.000Z"
     },
     {
+      "name": "Caniac Swank",
+      "zone": "Tirisfal Glades",
+      "at": "2026-12-14T02:45:37.000Z"
+    },
+    {
       "name": "Ten Zien",
       "zone": "Deadwind Pass",
       "at": "2026-12-14T12:38:00.000Z"
@@ -5092,6 +5096,11 @@
       "at": "2026-12-21T19:35:04.000Z"
     },
     {
+      "name": "Caniac Swank",
+      "zone": "Searing Gorge",
+      "at": "2026-12-23T18:06:29.000Z"
+    },
+    {
       "name": "Chieph Damage",
       "zone": "Winterspring",
       "at": "2026-12-24T02:01:00.000Z"
@@ -5202,6 +5211,11 @@
       "at": "2026-12-27T05:47:42.000Z"
     },
     {
+      "name": "Caniac Swank",
+      "zone": "Un'Goro Crater",
+      "at": "2026-12-27T11:05:45.000Z"
+    },
+    {
       "name": "Ketchup Tom",
       "zone": "Deadwind Pass",
       "at": "2026-12-27T16:17:11.000Z"
@@ -5225,6 +5239,11 @@
       "name": "Krazykiller Forever",
       "zone": "Burning Steppes",
       "at": "2026-12-28T06:20:20.000Z"
+    },
+    {
+      "name": "Caniac Swank",
+      "zone": "Moonglade",
+      "at": "2026-12-28T18:47:11.000Z"
     },
     {
       "name": "Krazykiller Forever",
@@ -7001,10 +7020,11 @@
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 47,
+      "Thisname Thingisdumb": 48,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 13,
+      "Caniac Swank": 55,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
       "Yeti Wintermane": 12,
@@ -7012,7 +7032,7 @@
       "Ten Zien": 20,
       "Ketchup Tom": 55,
       "Lionhart Tayrona": 16,
-      "Tur Bleezy": 10,
+      "Tur Bleezy": 12,
       "Mully Magix": 5,
       "Mully Mindbend": 26,
       "Harvey Birdshaman": 6,
@@ -7030,8 +7050,7 @@
       "Zak Cow": 18,
       "John Warsøng": 16,
       "Chieph Voodoo": 8,
-      "Loreaccurate Charname": 11,
-      "Caniac Swank": 55
+      "Loreaccurate Charname": 11
     }
   }
 }
