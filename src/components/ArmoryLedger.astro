@@ -7,6 +7,7 @@ import GoatName from './GoatName.astro';
 import { gearLog, itemInfo, iconUrl, qualityHex, wowheadItem, SLOT_NAME, BIS_GOLD } from '../data/foreverGear';
 import { foreverRoster as r, classKey, etDay } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
+import { RAIDS_OPEN, lockoutOf } from '../data/foreverRaids';
 
 const pieces = gearLog().filter(e => !e.baseline);
 const hexOf = (id: number | null) => CLASS_HEX[classKey(id) ?? ''] ?? '#c9ccd6';
@@ -57,6 +58,16 @@ const TOP = 14; // room for the count above the tallest stack
 const H = TOP + maxStack * (BH + GAP) + 16;
 const W = Math.max(shown.length, 1) * COL + 4;
 const FLOOR = H - 16;
+
+// Epics per raid lockout (Tuesday 7:00 am PST resets), from the opening to now. The current one says "so far".
+const opened = Date.parse(RAIDS_OPEN);
+const nowLockout = Date.now() >= opened ? lockoutOf(Date.now()) : 0;
+const epicsBy = Array.from({ length: nowLockout }, (_, i) => {
+  const k = i + 1;
+  const list = pieces.filter(e => (e.quality === 'EPIC' || e.quality === 'LEGENDARY') && Date.parse(e.at) >= opened && lockoutOf(Date.parse(e.at)) === k);
+  return { k, n: list.length, goats: new Set(list.map(e => e.name)).size, current: k === nowLockout };
+});
+const epicMax = Math.max(1, ...epicsBy.map(l => l.n));
 
 const latest = pieces.slice(0, 8);
 const tagFor = (e: (typeof pieces)[number]) => (e.bis ? 'BiS' : e.listed ? 'Listed' : e.set ? 'Set' : 'Epic');
@@ -141,6 +152,26 @@ const tagFor = (e: (typeof pieces)[number]) => (e.bis ? 'BiS' : e.listed ? 'List
             })}
           </ul>
         </div>
+      </div>
+    )}
+    {epicsBy.length > 1 && (
+      <div class="panel-inset p-4 mt-5" aria-label="Epics put on per raid lockout">
+        <h4 class="font-pixel text-[11px] uppercase tracking-wider text-goat-moon mb-3">Epics by lockout</h4>
+        <ul class="space-y-2">
+          {epicsBy.map(l => (
+            <li class="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 text-xs">
+              <span class={l.current ? 'text-goat-gold' : 'text-gray-400'}>Lockout <span class="tabular-nums">{l.k}</span></span>
+              <span class="pixel-track h-2.5 block">
+                <span class="block pixel-fill" style={`width: ${(l.n / epicMax) * 100}%; background: ${l.current ? '#FFC20E' : '#a335ee'}`}></span>
+              </span>
+              <span class="text-gray-300 tabular-nums text-right whitespace-nowrap">
+                {l.n === 0 && l.current
+                  ? <span class="text-gray-500">None yet</span>
+                  : <>{`${l.n} on ${l.goats} ${l.goats === 1 ? 'goat' : 'goats'}`}{l.current && <span class="text-gray-500">, so far</span>}</>}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     )}
     <p class="text-[11px] text-gray-500 mt-4">Counts BiS pieces, listed alternatives, set pieces, and epics put on at the cap. What a goat was already wearing when the count began isn't included.</p>

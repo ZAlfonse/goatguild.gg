@@ -28,6 +28,24 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 3 recap: shown once lockout 4 starts (Dec 29, 7:00 am PST) and pinned through it. Onyxia kills from
+  // generated/forever-raids.json (each goat's last kill and count, times in PST), epics from the forever-gear.json
+  // log (non-baseline EPIC entries per lockout), dings and the next goat from the roster as of Dec 29.
+  ...(lockout >= 4 ? [{
+    id: 'forever-lockout-3',
+    title: 'The third lockout: fourteen dragon slayers',
+    date: '2026-12-29',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "The third lockout ended Tuesday, Dec 29, at 7:00 am PST. Onyxia fell to 13 goats, everyone who has ever killed her except Chieph Beef. Eight were first kills: Alder Stormhide, Fillibuster Picklelord, Krazykiller Forever, Oom Athurman, Ten Zion, Turb Low, and Dunka Dunka and Gar Jon, who got theirs at 7:30 pm on Dec 28 in the same second as Bloolust Jadebreaker. Barrow Deeps and Hyjal Summit have no new kills on record, so the board still reads 6 of 22. Nobody reached 60, which leaves 19 at the cap and Zen Fuzz next at 57. The goats at the cap put on 52 epics, up from 29 the lockout before. Onyxia is starting to recognize people.",
+    pinned: lockout === 4,
+    game: 'forever' as const,
+    stats: [
+      { value: '6 → 14', label: 'goats with Onyxia' },
+      { value: '29 → 52', label: 'epics per lockout' },
+      { value: '6 of 22', label: 'bosses down' },
+    ],
+  }] : []),
   // Lockout 2 recap: shown once lockout 3 starts (Dec 22, 7:00 am PST) and pinned through it. Onyxia kills
   // from generated/forever-raids.json (times converted to PST), Barrow Deeps from MANUAL_KILLS, dings from
   // auto-news.json and the roster as of Dec 22.
@@ -182,6 +200,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2027-01-05',
+    time: '7:00 AM PST',
+    description: 'Lockout 4 ends. Ravus and Darlissa are still next in Barrow Deeps.',
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raid reset',
     date: '2026-12-29',
