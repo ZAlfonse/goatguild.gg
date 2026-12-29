@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:17:25.612Z",
+  "updatedAt": "2026-12-29T18:17:24.268Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-29T05:17:20.154Z",
@@ -21499,7 +21499,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-29T16:17:24.892Z",
+      "checkedAt": "2026-12-29T18:17:24.268Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21639,10 +21639,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 647,
+          "name": "Destiny",
+          "quality": "EPIC",
+          "inv": "TWOHWEAPON",
+          "enchant": "Crusader"
         },
         {
           "slot": "RANGED",
@@ -21779,7 +21780,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 0,
-        "alt": 10,
+        "alt": 11,
         "total": 16,
         "slots": [
           {
@@ -22165,11 +22166,11 @@
                 "source": "Gharalis the Abyssal (Hyjal Summit)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 647,
+              "name": "Destiny",
+              "quality": "EPIC"
             }
           },
           {
@@ -24404,7 +24405,8 @@
                 "bis": false,
                 "source": "World Drop - BoE",
                 "icon": "inv_sword_19",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278478,
@@ -42818,7 +42820,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-29T05:17:20.154Z",
+      "checkedAt": "2026-12-29T18:17:24.268Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -42828,6 +42830,10 @@
             "Arcane": 16,
             "Frost": 35
           }
+        },
+        {
+          "active": false,
+          "trees": {}
         }
       ],
       "items": [
@@ -62670,7 +62676,7 @@
         1
       ],
       "Ten Zion": [
-        10,
+        11,
         0
       ],
       "Za Kk": [
