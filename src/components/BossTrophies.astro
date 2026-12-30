@@ -1,0 +1,51 @@
+---
+// The hero's trophy wall: one skull per boss in each WoW: Forever raid, hung from a beam in the raid's color.
+// A killed boss is bone with a gold plaque; one still standing is a dark shape with its eyes lit. The skulls
+// follow Blizzard's order (`named`), like the raid record on a goat's page. From foreverRaids.ts.
+import { RAID_HUE } from './raidScene';
+import { foreverRaids } from '../data/foreverRaids';
+
+const raids = foreverRaids.map(raid => {
+  const names = [...raid.named, ...raid.bosses.map(b => b.name).filter(n => !raid.named.includes(n))];
+  const skulls = Array.from({ length: raid.totalBosses }, (_, i) => ({
+    name: names[i] ?? 'Not named yet',
+    down: raid.bosses.some(b => b.name === names[i]),
+  }));
+  return { ...raid, hue: RAID_HUE[raid.key], skulls, down: Math.min(raid.bosses.length, raid.totalBosses) };
+});
+const CELL = 12; // skull is 9 wide, with room either side
+---
+
+<a href="#raids" data-sky-avoid class="trophies inline-flex flex-wrap items-end justify-center gap-x-5 gap-y-4 max-w-[700px] bg-midnight-900/70 px-4 py-3 panel" style="--panel: rgb(11 14 28 / 0.7)">
+  {raids.map(r => {
+    const w = Math.max(r.skulls.length * CELL, 12);
+    return (
+      <span class="inline-flex flex-col items-center gap-1.5 max-w-full">
+        <svg viewBox={`0 0 ${w} 17`} width={w * 2} height="34" class="max-w-full h-auto" shape-rendering="crispEdges" role="img" aria-label={`${r.name}: ${r.down} of ${r.totalBosses} bosses down`}>
+          <rect width={w} height="2" fill={r.hue} />
+          <rect y="2" width={w} height="1" fill="#000" opacity="0.4" />
+          {r.skulls.map((s, i) => (
+            <g transform={`translate(${i * CELL + 1.5} 3)`}>
+              <title>{`${s.name}: ${s.down ? 'down' : 'still standing'}`}</title>
+              <rect x="4" width="1" height="1" fill="#6b7390" />
+              <path d="M2 1h5v1h1v1h1v4h-1v1h-1v2h-5v-2h-1v-1h-1v-4h1v-1h1z" fill={s.down ? '#e8dcc0' : '#262c52'} />
+              {s.down && <path d="M7 2h1v1h1v4h-1v1h-1z" fill="#b8a888" />}
+              <path d="M2 4h2v2h-2zM5 4h2v2h-2z" fill={s.down ? '#0b0e1c' : r.hue} class={s.down ? undefined : 'trophy-eyes'} style={`animation-delay: ${-i * 1.7}s`} />
+              <path d="M3 8h1v2h-1zM5 8h1v2h-1z" fill="#0b0e1c" />
+              {s.down && <path d="M1 11h7v2h-7z" fill="#FFC20E" />}
+              {s.down && <path d="M1 13h7v1h-7z" fill="#B5850A" />}
+            </g>
+          ))}
+        </svg>
+        <span class="text-xs font-medium text-gray-200">{r.name} <span class="tabular-nums text-goat-gold">{r.down}/{r.totalBosses}</span></span>
+      </span>
+    );
+  })}
+</a>
+
+<style>
+  .trophies:focus-visible { outline: 2px dashed theme('colors.goat.moon'); outline-offset: 4px; }
+  .trophy-eyes { animation: trophy-blink 8s infinite; }
+  @keyframes trophy-blink { 0%, 94%, 100% { opacity: 1; } 95%, 98% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .trophy-eyes { animation: none; } }
+</style>

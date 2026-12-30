@@ -1,0 +1,81 @@
+---
+// The gear rack: one pixel piece per slot on wooden shelves, filled from the bottom by how much of the herd at
+// the cap has that slot covered. Gold is ranked BiS, bone is a listed alternative, dark is still to find.
+// From herdBis() in foreverGear.ts. A slot only counts goats whose spec list has it (two each for rings, trinkets).
+import { herdBis, BIS_GOLD } from '../data/foreverGear';
+
+// 12x12 masks, one string per row
+const ART: Record<string, string[]> = {
+  Head: ['............', '...######...', '..########..', '.##########.', '.##########.', '.##..##..##.', '.##..##..##.', '.####..####.', '.####..####.', '..###..###..', '..##....##..', '............'],
+  Neck: ['.##......##.', '.#........#.', '.#........#.', '.##......##.', '..#......#..', '..##....##..', '...##..##...', '....####....', '....####....', '...######...', '....####....', '.....##.....'],
+  Shoulders: ['............', '............', '.###....###.', '#####..#####', '############', '############', '####.##.####', '###..##..###', '##...##...##', '............', '............', '............'],
+  Back: ['...######...', '..##.##.##..', '..########..', '..########..', '.##########.', '.##########.', '.##########.', '.##########.', '############', '############', '##.###.###.#', '#...#...#...'],
+  Chest: ['............', '.###....###.', '#####..#####', '############', '############', '##.######.##', '...######...', '...######...', '...######...', '..########..', '..########..', '............'],
+  Wrists: ['............', '.####..####.', '.####..####.', '..##....##..', '.####..####.', '.####..####.', '.####..####.', '..##....##..', '.####..####.', '.####..####.', '............', '............'],
+  Hands: ['............', '...#.#.#....', '..##.#.##...', '..##.#.##...', '..######.##.', '..#########.', '..########..', '..#######...', '...#####....', '............', '..#######...', '..#######...'],
+  Waist: ['............', '............', '............', '....####....', '#####..#####', '####.##.####', '####.##.####', '#####..#####', '....####....', '............', '............', '............'],
+  Legs: ['............', '..########..', '..########..', '..########..', '..###..###..', '..###..###..', '..###..###..', '..###..###..', '..###..###..', '..###..###..', '..###..###..', '............'],
+  Feet: ['............', '..####......', '..####......', '..####......', '..####......', '..####......', '..#####.....', '..########..', '..#########.', '..#########.', '............', '..#########.'],
+  Ring: ['.....##.....', '....####....', '.....##.....', '...######...', '..##....##..', '.##......##.', '.##......##.', '.##......##.', '.##......##.', '..##....##..', '...######...', '............'],
+  Trinket: ['....####....', '.....##.....', '...######...', '..########..', '.###....###.', '.##..##..##.', '.##.####.##.', '.##..##..##.', '.###....###.', '..########..', '...######...', '............'],
+  'Main hand': ['.........##.', '........###.', '.......###..', '......###...', '.....###....', '.#..###.....', '.#####......', '..###.......', '..####......', '.##..#......', '##..........', '............'],
+  'Off hand': ['............', '.####..####.', '.##########.', '.####..####.', '.####..####.', '.##......##.', '.####..####.', '..###..###..', '..###..###..', '...######...', '....####....', '.....##.....'],
+  Ranged: ['..####......', '..#..##.....', '..#...##....', '..#....##...', '..#.....#...', '##########..', '##########..', '..#.....#...', '..#....##...', '..#...##....', '..#..##.....', '..####......'],
+};
+const pathOf = (rows: string[]) =>
+  rows.flatMap((row, y) => [...row.matchAll(/#+/g)].map(m => `M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z`)).join('');
+
+const goats = herdBis();
+const slots = Object.keys(ART).map(label => {
+  const all = goats.flatMap(g => g.bis.slots.filter(s => s.label === label));
+  const bis = all.filter(s => s.status === 'bis').length;
+  const on = all.filter(s => s.status !== 'missing').length;
+  // Heights within the drawn part of the piece, so a full bar means a full piece
+  const rows = ART[label].map((r, y) => (r.includes('#') ? y : -1)).filter(y => y >= 0);
+  const top = rows[0];
+  const h = rows.at(-1)! + 1 - top;
+  const px = (n: number) => (all.length ? Math.round((n / all.length) * h * 4) / 4 : 0);
+  return { label, bis, on, total: all.length, floor: top + h, onH: px(on), bisH: px(bis), d: pathOf(ART[label]) };
+}).filter(s => s.total > 0);
+
+const ranked = [...slots].sort((a, b) => b.on / b.total - a.on / a.total);
+const best = ranked[0];
+const worst = ranked.at(-1);
+const headline = best && worst && best !== worst
+  ? `Best covered: ${best.label.toLowerCase()}, ${best.on} of ${best.total}. Furthest to go: ${worst.label.toLowerCase()}, ${worst.on} of ${worst.total}.`
+  : '';
+---
+
+{slots.length > 0 && (
+  <div class="panel panel-gold p-5 md:p-6 mb-6" id="gear-rack">
+    <h3 class="section-title text-lg">The rack</h3>
+    <p class="text-sm text-gray-400 mt-1 mb-5">{headline}</p>
+    <ul class="grid grid-cols-5 lg:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] gap-y-4" style={`--n: ${slots.length}`}>
+      {slots.map((s, i) => (
+        <li class="min-w-0 text-center" title={`${s.label}: ${s.on} of ${s.total} covered, ${s.bis} BiS`}>
+          <svg viewBox="0 0 12 12" class="block w-12 h-12 mx-auto" shape-rendering="crispEdges" role="img" aria-label={`${s.label}: ${s.on} of ${s.total} covered, ${s.bis} BiS`}>
+            <clipPath id={`rack-${i}`}><path d={s.d} /></clipPath>
+            <path d={s.d} fill="#2d3559" />
+            <g clip-path={`url(#rack-${i})`}>
+              <rect y={s.floor - s.onH} width="12" height={s.onH} fill="#d8caa8" />
+              <rect y={s.floor - s.bisH} width="12" height={s.bisH} fill={BIS_GOLD} />
+              <rect x="9" width="3" height="12" fill="#000" opacity="0.18" />
+            </g>
+          </svg>
+          <span class="rack-shelf block h-2 mt-1" aria-hidden="true"></span>
+          <span class="block text-[11px] text-gray-400 mt-1.5 leading-tight">{s.label}</span>
+          <span class="block text-xs tabular-nums text-gray-200">{s.on}/{s.total}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="text-[11px] text-gray-500 mt-4 flex flex-wrap gap-x-4 gap-y-1">
+      <span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5" style={`background: ${BIS_GOLD}`}></span>BiS</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5" style="background: #d8caa8"></span>Listed alternative</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5" style="background: #2d3559"></span>Still to find</span>
+    </p>
+  </div>
+)}
+
+<style>
+  .rack-shelf { background: #7a5230; box-shadow: inset 0 2px 0 #9c6b40, inset 0 -2px 0 #4f3420; }
+</style>

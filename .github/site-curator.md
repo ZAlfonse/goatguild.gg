@@ -7,9 +7,10 @@ they can always close it.
 
 ## Current focus: WoW: Forever
 
-**The whole guild is leveling in WoW: Forever right now.** Retail (Horde, Mal'Ganis US) is on the
-back burner. Forever content belongs front and center: the hero, the leveling board
-(`ForeverLeveling.astro`), Forever blue posts, the `/wow-forever` page. Retail keeps its
+**The guild is raiding and gearing in WoW: Forever right now.** Retail (Horde, Mal'Ganis US) is on the
+back burner. The homepage leads with raid progress (`RaidGate.astro`), then gear (`GearRack.astro`,
+`BisSummit.astro`, `ArmoryLedger.astro`), then news. Leveling (`ForeverLeveling.astro` and friends) sits below those for the
+goats still on their way to 60; don't move it back up. Retail keeps its
 collapsed section near the bottom of the homepage. Don't promote retail raids or Mythic
 progression back up the page unless the generated data shows the guild is raiding retail again
 (new kills in `raider.json` / `auto-news.json`). If that happens, say so in your summary.

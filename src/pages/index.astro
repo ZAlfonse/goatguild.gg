@@ -17,23 +17,21 @@ import RaidGate from '../components/RaidGate.astro';
 import OpenReserves from '../components/OpenReserves.astro';
 import LastStretch from '../components/LastStretch.astro';
 import ArmoryLedger from '../components/ArmoryLedger.astro';
+import BossTrophies from '../components/BossTrophies.astro';
+import GearRack from '../components/GearRack.astro';
 import StarredSky from '../components/StarredSky.astro';
 
 import { guild } from '../data/guild';
 import { currentTier, midnightS1Tier, twwTier, achievements } from '../data/progression';
 import { allNews, newsGame } from '../data/news';
-import { foreverRoster, nameClass, classKey, hrefFor } from '../data/foreverRoster';
+import { foreverRoster, classKey } from '../data/foreverRoster';
 import { CLASS_HEX } from '../data/classSprites';
 
-// Hero roll call: everyone at the WoW: Forever level cap, in the order they arrived
+// Everyone at the WoW: Forever level cap, in the order they arrived
 const summitGoats = foreverRoster?.summit ?? [];
 // ...and a cairn on the hero peak with one stone per goat, in their class colors
 const cairn = summitGoats.map(m => CLASS_HEX[classKey(m.classId) ?? ''] ?? '#c9ccd6');
-// ...and whoever is closest behind them. Only named when it's a small group, so it stays a short line.
-const belowCap = (foreverRoster?.members ?? []).filter(m => m.level < foreverRoster!.maxLevel);
-const nextLevel = belowCap[0]?.level ?? 0;
-const nextUp = belowCap.filter(m => m.level === nextLevel);
-const showNextUp = summitGoats.length > 0 && nextUp.length > 0 && nextUp.length <= 4;
+const climbing = (foreverRoster?.members ?? []).filter(m => m.level < foreverRoster!.maxLevel).length;
 
 const pinnedNews = allNews.filter(n => n.pinned);
 // The news column follows the herd into Forever; retail posts wait in the Retail section.
@@ -160,32 +158,11 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         {guild.description}
       </p>
 
-      {summitGoats.length > 0 && (
-        <!-- Kept to the middle of the sky so the summit (goat, cairn, tree) on the right stays in view -->
-        <div class={`inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-w-2xl bg-midnight-900/70 px-4 py-2.5 ${showNextUp ? 'mb-3' : 'mb-8'} panel text-sm`} style="--panel: rgb(11 14 28 / 0.7)">
-          <span class="inline-flex items-center gap-2 font-pixel text-[10px] uppercase tracking-wider text-goat-moon">
-            <svg viewBox="0 0 7 9" width="14" height="18" shape-rendering="crispEdges" aria-hidden="true">
-              <rect x="0" y="0" width="1" height="9" fill="#9C5A3C" />
-              <rect x="1" y="0" width="5" height="1" fill="#FFC20E" />
-              <rect x="1" y="1" width="6" height="2" fill="#FFC20E" />
-              <rect x="1" y="3" width="4" height="1" fill="#FFC20E" />
-              <rect x="5" y="3" width="1" height="1" fill="#B5850A" />
-            </svg>
-            At level {foreverRoster!.maxLevel}
-          </span>
-          {summitGoats.map((m, i) => (
-            <span class="font-medium"><a href={hrefFor(m.name)} class={`hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>{i < summitGoats.length - 1 && <span class="text-gray-600 ml-3" aria-hidden="true">/</span>}</span>
-          ))}
-        </div>
-      )}
-      {showNextUp && (
-        <p class="text-xs md:text-sm text-gray-400 mb-8">
-          <span class="font-pixel text-[10px] uppercase tracking-wider text-gray-500 mr-2">Next up at <span class="font-body font-semibold tabular-nums text-gray-300">{nextLevel}</span></span>
-          {nextUp.map((m, i) => (
-            <span class="font-medium"><a href={hrefFor(m.name)} class={`hover:underline decoration-2 underline-offset-4 ${nameClass(m.classId)}`}>{m.name}</a>{i < nextUp.length - 1 && <span class="text-gray-600">, </span>}</span>
-          ))}
-        </p>
-      )}
+      <!-- A skull per boss, by raid. Kept to the middle of the sky so the summit (goat, cairn, tree) on the right stays in view -->
+      <div class="mb-3"><BossTrophies /></div>
+      <p class="text-xs md:text-sm text-gray-400 mb-8">
+        {summitGoats.length > 0 && <><span class="tabular-nums">{summitGoats.length}</span> {summitGoats.length === 1 ? 'goat' : 'goats'} at level {foreverRoster!.maxLevel}.</>}
+      </p>
 
       {guild.recruitmentStatus !== 'Closed' && (
         <p class="text-gray-300 mb-8 text-sm md:text-base">
@@ -197,8 +174,8 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
         <a href={guild.discordLink} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
           Join the Discord
         </a>
-        <a href="/wow-forever" class="btn">
-          See the roster
+        <a href="/raid-team" class="btn">
+          See the raid team
         </a>
       </div>
     </div>
@@ -220,41 +197,18 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
     <!-- Raid nights taking reserves, from GoatBot; hidden when none are open -->
     <OpenReserves />
 
-    <!-- WoW: Forever raids open Dec 9 -->
+    <!-- WoW: Forever raids: progress, who has a seat, the kill log -->
     <RaidGate />
 
-    <!-- The climb to 60 and beyond -->
-    <section id="leveling" class="reveal">
+    <!-- Gear at the cap: BiS progress and the latest pieces -->
+    <section id="gear" class="reveal">
       <h2 class="section-title text-2xl md:text-3xl mb-2">
-        The climb to 60 and beyond
+        Gear
       </h2>
-      <p class="text-gray-400 mb-6">Everyone's leveling in WoW: Forever. The goats at 60 have moved on to gear.</p>
-      <ModuleTabs label="The climbs" variant="cards" tabs={[
-        { id: 'to-60', label: 'To 60', icon: 'mountain', note: `${foreverRoster?.members.length ?? 0} goats, ${summitGoats.length} at the top` },
-        { id: 'after-60', label: 'After 60', icon: 'tower', note: `${summitGoats.length} on the gear spire` },
-      ]}>
-        <div slot="to-60">
-          <SummitWatch />
-          <LastStretch />
-        </div>
-        <div slot="after-60">
-          <BisSummit />
-          <ArmoryLedger />
-        </div>
-      </ModuleTabs>
-      <ForeverLeveling />
-    </section>
-
-    <!-- Secondary modules, one at a time -->
-    <section id="herd" class="reveal">
-      <ModuleTabs label="More from the herd" tabs={[
-        { id: 'pasture', label: "Who's around" },
-        { id: 'rope-teams', label: 'Climbing in step' },
-        { id: 'field-notes', label: 'Field notes', src: '/fragments/field-notes/' },
-      ]}>
-        <HerdPasture slot="pasture" />
-        <RopeTeams slot="rope-teams" />
-      </ModuleTabs>
+      <p class="text-gray-400 mb-6">What the goats at 60 are wearing, and what's left on their lists.</p>
+      <GearRack />
+      <BisSummit />
+      <ArmoryLedger />
     </section>
 
     <div class="grid lg:grid-cols-3 gap-10">
@@ -279,12 +233,37 @@ const nextRaidIsUpcoming = guild.nextRaidDate >= new Date().toISOString().slice(
       </section>
     </div>
 
-    <!-- Retail: on the back burner while the guild levels in Forever -->
+    <!-- The goats still on their way to 60 -->
+    <section id="leveling" class="reveal">
+      <h2 class="section-title text-2xl md:text-3xl mb-2">
+        Still climbing
+      </h2>
+      <p class="text-gray-400 mb-6"><span class="tabular-nums">{climbing}</span> {climbing === 1 ? 'goat is' : 'goats are'} below 60. The raids will keep.</p>
+      <SummitWatch />
+      <LastStretch />
+      <div class="mt-6">
+        <ForeverLeveling />
+      </div>
+    </section>
+
+    <!-- Secondary modules, one at a time -->
+    <section id="herd" class="reveal">
+      <ModuleTabs label="More from the herd" tabs={[
+        { id: 'pasture', label: "Who's around" },
+        { id: 'rope-teams', label: 'Climbing in step' },
+        { id: 'field-notes', label: 'Field notes', src: '/fragments/field-notes/' },
+      ]}>
+        <HerdPasture slot="pasture" />
+        <RopeTeams slot="rope-teams" />
+      </ModuleTabs>
+    </section>
+
+    <!-- Retail: on the back burner while the guild raids in Forever -->
     <section id="retail" class="reveal">
       <h2 class="section-title text-2xl mb-2">
         Retail
       </h2>
-      <p class="text-gray-400 mb-5">On hold while we level in Forever. Raider.io keeps tracking {guild.server} either way.</p>
+      <p class="text-gray-400 mb-5">On hold while we raid in Forever. Raider.io keeps tracking {guild.server} either way.</p>
 
       <details id="progression" class="pixel-details panel mb-5">
         <summary>

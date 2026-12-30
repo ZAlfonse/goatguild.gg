@@ -8,7 +8,7 @@ export const guild = {
   nowPlaying: 'WoW: Forever',
   curatorName: 'Billidan Stormrage',
   tagline: 'Baaaaaaaaaaahhhhhhhhhhhhhh.',
-  description: 'Translation: Currently leveling in WoW: Forever.',
+  description: 'Translation: Currently raiding in WoW: Forever.',
   recruitmentStatus: 'Open', // 'Open', 'Closed', 'Limited'
   recruitmentNote: 'Open to all classes. Hooves optional.',
   discordLink: 'https://discord.gg/goatguild', // Update with your Discord
