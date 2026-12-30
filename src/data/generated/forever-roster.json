@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:17:28.004Z",
+  "updatedAt": "2026-12-30T20:17:29.516Z",
   "maxLevel": 60,
   "members": [
     {
@@ -260,7 +260,7 @@
       "level": 30,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-29T03:38:46.000Z",
+      "lastLogin": "2026-12-30T19:34:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-10T05:54:45.000Z"
@@ -290,13 +290,13 @@
     {
       "name": "Tommy Masala",
       "slug": "tommy-masala",
-      "level": 31,
+      "level": 32,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-29T04:39:42.000Z",
+      "lastLogin": "2026-12-30T19:30:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-24T04:17:26.716Z"
+      "lastLevelUp": "2026-12-30T19:30:16.000Z"
     },
     {
       "name": "Glorg Mcgrubb",
@@ -650,12 +650,12 @@
     {
       "name": "Mully Maelstrom",
       "slug": "mully-maelstrom",
-      "level": 8,
+      "level": 10,
       "classId": 7,
       "rank": 5,
       "lastLogin": null,
       "firstSeen": "2026-12-21",
-      "lastLevelUp": "2026-12-23T16:17:28.127Z"
+      "lastLevelUp": "2026-12-30T20:17:29.516Z"
     },
     {
       "name": "Evil Axolotl",
@@ -695,7 +695,7 @@
       "level": 20,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-30T19:17:25.000Z",
+      "lastLogin": "2026-12-30T19:45:52.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
@@ -756,6 +756,24 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-30T20:17:29.516Z",
+      "approx": true,
+      "after": "2026-12-30T19:17:28.004Z",
+      "name": "Mully Maelstrom",
+      "classId": 7,
+      "from": 8,
+      "to": 10
+    },
+    {
+      "type": "level",
+      "at": "2026-12-30T19:30:16.000Z",
+      "name": "Tommy Masala",
+      "classId": 8,
+      "from": 31,
+      "to": 32
+    },
     {
       "type": "level",
       "at": "2026-12-30T16:10:49.219Z",
@@ -3129,24 +3147,6 @@
         "total": 17,
         "gold": true
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T13:54:39.000Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "item": {
-        "id": 2245,
-        "name": "Helm of Narv",
-        "quality": "EPIC"
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-23T11:23:00.000Z",
-      "name": "Turb Low",
-      "classId": 7,
-      "achievement": "Journeyman Alchemist"
     }
   ],
   "explored": [
@@ -7107,7 +7107,7 @@
       "Kerry Goldhand": 30,
       "Tensor Fang": 25,
       "Fillibuster Picklelord": 60,
-      "Tommy Masala": 31,
+      "Tommy Masala": 32,
       "Glorg Mcgrubb": 12,
       "Mobak Mohunt": 60,
       "Blump Trickel": 28,
@@ -7140,7 +7140,7 @@
       "Clo Magus": 24,
       "Gar Garblinks": 16,
       "Mully Moose": 19,
-      "Mully Maelstrom": 8,
+      "Mully Maelstrom": 10,
       "Evil Axolotl": 10,
       "Vaedric Blackveil": 10,
       "Salty Seagirl": 8,
