@@ -11,7 +11,7 @@ import RaidLog from './RaidLog.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
-import { buildScene, RAID_HUE } from './raidScene';
+import { buildScene, killAt, RAID_HUE } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
@@ -120,7 +120,7 @@ const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
 type Boss = (typeof scene.panels)[number]['bosses'][number];
 const bossLabel = (b: Boss) => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const boss = raid.bosses[b.index];
+  const boss = killAt(raid, b.index);
   if (boss) {
     const k = boss.killers.length;
     const who = boss.manual ? ' Reported by the guild.' : ` ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
@@ -136,7 +136,7 @@ const bossLabel = (b: Boss) => {
 // Under the scene: who is in each numbered slot of the raid on show.
 const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const kill = raid.bosses[b.index];
+  const kill = killAt(raid, b.index);
   return {
     n: b.index + 1,
     name: b.name,
@@ -198,7 +198,11 @@ const archTransform = (g: (typeof inArch)[number]) =>
   g.flip
     ? `translate(${GX + g.dx + SPRITE_W * ARCH_K} ${g.floor - SPRITE_H * ARCH_K}) scale(${-ARCH_K} ${ARCH_K})`
     : `translate(${GX + g.dx} ${g.floor - SPRITE_H * ARCH_K}) scale(${ARCH_K})`;
-const herdClasses = [...new Set([...herd, ...atGate, ...inArch].map(g => g.cls))];
+// A last boss killed out of order (raidScene.ts `ahead`): up to two of her killers stand in her room, still.
+const aheadGoats = (names: string[]) => names.slice(0, 2)
+  .map(name => ({ name, cls: classKey(r?.members.find(m => m.name === name)?.classId ?? null) ?? 'none' }));
+const aheadClasses = scene.panels.flatMap(p => p.ahead ? aheadGoats(p.ahead.names).map(g => g.cls) : []);
+const herdClasses = [...new Set([...herd, ...atGate, ...inArch].map(g => g.cls).concat(aheadClasses))];
 // Goats on the gate and in the arch have their own tooltips, so only the ones drawn nowhere are counted here.
 const unseen = herdExtra - atGate.length - inArch.length;
 const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at 60` : name;
@@ -353,6 +357,14 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                   ))}
                 </g>
               )}
+              {p.ahead && aheadGoats(p.ahead.names).map((g, k) => (
+                <g data-ahead-goat>
+                  <title>{`${g.name}, already in the Seat of the Raven. ${p.ahead!.names.length === 1 ? 'The only goat' : `One of ${p.ahead!.names.length} goats`} with her kill on record.`}</title>
+                  <g transform={`translate(${p.ahead!.x + k * 6 + SPRITE_PX_W} ${p.ahead!.floor - k - SPRITE_H * HERD_K}) scale(${-HERD_K} ${HERD_K})`}>
+                    <use href={`#raid-goat-${g.cls}`} />
+                  </g>
+                </g>
+              ))}
               <rect x={GX + 30} y={VH - 1} width={p.VW - GX - 32} height="1" fill={RAID_HUE[p.key]} />
             </g>
           ))}
@@ -392,10 +404,8 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
                 <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
               ))}.
-              {raid.bosses.some(b => b.manual) && raid.named.length === raid.totalBosses
-                ? ' Kills come first. The ones reported by the guild keep the Dec 16 list\'s order, since nobody wrote down which fell first. The earlier posts agree with that order, but none says it is the way in.'
-                : raid.named.length === raid.totalBosses
-                ? ' Kills come first, in the order the herd got them. The rest follow the Dec 16 list. The earlier posts agree with its order, but none says it is the way in.'
+              {raid.named.length === raid.totalBosses
+                ? ' Every boss keeps its place in the Dec 16 list and goes dark on its own kill, whatever order the kills came in. The earlier posts agree with that order, but none says it is the way in.'
                 : ' Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.'}
             </p>
           <p class="text-[11px] text-gray-500 mt-1">

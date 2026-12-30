@@ -342,11 +342,29 @@ const sameBoss = (a: string, b: string) => {
   const y = b.toLowerCase();
   return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
 };
-// Who stands in slot i: kills first, in first-kill order, then the named bosses still standing.
+// Once Blizzard has named every boss in a raid, each keeps its slot in that list and lights up on its own
+// kill, whatever order the kills came in (Clo Vis took Sonya Darkhallow, last on the list, with nothing
+// before her synced). Until then: kills first, in first-kill order, then the named bosses still standing.
+const fullList = (raid: ForeverRaid) => raid.named.length === raid.totalBosses;
 const slotName = (raid: ForeverRaid, i: number): string | null => {
   const killed = raid.bosses;
+  if (fullList(raid)) return raid.named[i] ?? null;
   const standing = raid.named.filter(n => !killed.some(k => sameBoss(k.name, n)));
   return (i < killed.length ? killed[i].name : standing[i - killed.length]) ?? null;
+};
+/** The kill in slot i, if any. */
+export const killAt = (raid: ForeverRaid, i: number) => {
+  if (!fullList(raid)) return raid.bosses[i];
+  const name = raid.named[i];
+  // By name, not by sprite: Sylvestris Dusksong and Anara Chillwind share a shape. One name may carry a title
+  // the other lacks ("Gharalis" in the list, "Gharalis the Abyssal" in a kill).
+  const n = name?.toLowerCase();
+  return n ? raid.bosses.find(k => { const m = k.name.toLowerCase(); return m === n || m.startsWith(n + ' ') || n.startsWith(m + ' '); }) : undefined;
+};
+/** The first slot still standing, or -1 once the raid is cleared. */
+export const frontierOf = (raid: ForeverRaid) => {
+  for (let i = 0; i < raid.totalBosses; i++) if (!killAt(raid, i)) return i;
+  return -1;
 };
 const maskFor = (name: string | null) => {
   const n = name?.toLowerCase();
@@ -711,6 +729,8 @@ export interface RaidPanel {
   fires: { px: Px[]; delay: number }[];
   embers: Particle[];
   herd: HerdSpot | null;
+  // A last boss killed ahead of the bosses before it: where whoever killed her stands, in her room.
+  ahead: (HerdSpot & { names: string[] }) | null;
 }
 
 const VH = 64;
@@ -728,12 +748,12 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const embers: Particle[] = [];
   let snowClip: Px | null = null;
   let eyeDelay = 0;
-  const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
+  const frontier = frontierOf(raid); // -1: cleared
   const floors: number[] = []; // floor under each boss slot
   const slotX: number[] = [];
 
   const addBoss = (i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
-    const dead = i < raid.bosses.length;
+    const dead = !!killAt(raid, i);
     const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
     eyeDelay += 1.7;
     const looms = open && i === frontier && raid.key !== 'onyxias-lair';
@@ -768,6 +788,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
 
   let VW = x0;
   let herd: HerdSpot | null = null;
+  let ahead: RaidPanel['ahead'] = null;
   const doorway: HerdSpot = { x: x0 - 22, floor: GATE_FLOOR }; // inside the gate's arch
 
   if (raid.key === 'barrow-deeps') {
@@ -796,13 +817,16 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
         const room = chamber(cx, f, EYE[raid.key]);
         scenery.push(...ground(cx, CHAMBER_W, f, VH), ...room.scenery);
         const left = cx + 12;
-        const her = name && /sonya|darkhallow/i.test(name) && i >= raid.bosses.length ? sonya(left, f) : null;
+        const her = name && /sonya|darkhallow/i.test(name) && !killAt(raid, i) ? sonya(left, f) : null;
         addBoss(i, mask, left, f, cx + 22);
         const b = bosses.at(-1)!;
         b.hit = { x: cx, y: 18, w: CHAMBER_W, h: f - 18, f: 'transparent' };
         b.label = { x: b.label!.x, y: f + 7 };
         b.anim.push(...room.flames);
         if (b.dead) scenery.push(...cache(cx + 7, f));
+        // Killed with bosses before her still standing: her killers wait in the room, away from the herd.
+        const kill = killAt(raid, i);
+        if (kill && frontier !== -1 && kill.killers.length) ahead = { x: cx + 23, floor: f, names: kill.killers.map(k => k.name) };
         if (her) {
           b.props.push(...her.behind, ...her.blades);
           b.anim.push(her.avatarEyes, ...her.knives);
@@ -923,7 +947,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     VW = end;
   }
 
-  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null };
+  return { key: raid.key, VW: VW + 2, back, scenery, bosses, snow, snowClip, fires, embers, herd: open ? herd : null, ahead: open ? ahead : null };
 }
 
 export function buildScene(opts: { days: string[]; today: string; open: boolean; raids: ForeverRaid[] }) {

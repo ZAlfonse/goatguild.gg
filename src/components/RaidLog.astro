@@ -18,12 +18,21 @@ const timeLabel = (ms: number) => pt(ms, { weekday: 'short', month: 'short', day
 const classOf = (name: string) => foreverRoster?.members.find(m => m.name === name)?.classId ?? null;
 const hexOf = (name: string) => CLASS_HEX[classKey(classOf(name)) ?? ''] ?? '#c9ccd6';
 
-// Every kill, with its place in its raid (first-kill order, since the real order isn't known yet).
+// Every kill, with its place in its raid: its slot in Blizzard's list once every boss is named (raidScene.ts),
+// otherwise first-kill order.
+const fullList = (raid: (typeof foreverRaids)[number]) => raid.named.length === raid.totalBosses;
+const slotOf = (raid: (typeof foreverRaids)[number], i: number) => {
+  if (!fullList(raid)) return i + 1;
+  const n = raid.bosses[i].name.toLowerCase();
+  const at = raid.named.findIndex(x => { const m = x.toLowerCase(); return m === n || n.startsWith(m + ' ') || m.startsWith(n + ' '); });
+  return at >= 0 ? at + 1 : i + 1;
+};
+const allListed = foreverRaids.every(r => r.totalBosses === 1 || fullList(r));
 const kills = foreverRaids.flatMap(raid =>
   raid.bosses.slice(0, raid.totalBosses).map((b, i) => ({
     raid,
     boss: b,
-    n: i + 1,
+    n: slotOf(raid, i),
     at: Date.parse(b.firstKill),
     goats: [...b.killers].sort((a, c) => a.last.localeCompare(c.last) || a.name.localeCompare(c.name)),
   })),
@@ -133,7 +142,7 @@ const headline = kills.length === 0
                         <span class="text-xs text-gray-500 shrink-0 hidden sm:inline">{x.raid.name}</span>
                       </span>
                       <span class="text-xs text-gray-400 tabular-nums shrink-0">
-                        {x.raid.totalBosses === 1 ? 'Cleared' : `${x.n} of ${x.raid.totalBosses}`}
+                        {x.raid.totalBosses === 1 ? 'Cleared' : allListed && x.n === x.raid.totalBosses ? 'Last boss' : `Boss ${x.n} of ${x.raid.totalBosses}`}
                       </span>
                     </div>
                     <div class="flex items-center justify-between gap-3 mt-1.5">
@@ -184,7 +193,7 @@ const headline = kills.length === 0
     )}
     {raidsUpdatedAt && (
       <p class="text-[11px] text-gray-500 mt-4">
-        Raid order isn't known yet, so bosses are numbered in the order the herd first killed them. Last sync {timeLabel(Date.parse(raidsUpdatedAt))} PST.
+        {allListed ? 'Bosses are numbered by their place in Blizzard\'s Dec 16 list, which is likely, not certainly, the way in.' : 'Raid order isn\'t known yet, so bosses are numbered in the order the herd first killed them.'} Last sync {timeLabel(Date.parse(raidsUpdatedAt))} PST.
       </p>
     )}
   </div>

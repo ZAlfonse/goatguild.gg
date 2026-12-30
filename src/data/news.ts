@@ -28,6 +28,27 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 3 recap, and the first night of lockout 4: shown once lockout 4 starts (Dec 29, 7:00 am PST) and
+  // pinned through it. Onyxia kills from generated/forever-raids.json (each goat's latest kill, in PST) and the
+  // Dec 25 curator log, which saw Clo Vis, Mully Midrange, Fillibuster Picklelord, and Torcula Sinus kill her
+  // in lockout 3 before their Dec 29 kills replaced it. Obzedatt Azz left the roster on Dec 29 and Obzedatt Cake
+  // joined it the same day: same class, level 60, and the same two kills at the same minute, so one goat.
+  // Conqueror of the Deeps is from the roster's achievement feed (Dec 29, 8:32 pm PST).
+  ...(lockout >= 4 ? [{
+    id: 'forever-lockout-3',
+    title: 'The third lockout, and the Seat of the Raven',
+    date: '2026-12-29',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "The third lockout ended Tuesday, Dec 29, at 7:00 am PST. Onyxia fell to thirteen goats in it, eight of them for the first time: Alder Stormhide, Krazykiller Forever, Fillibuster Picklelord, Oom Athurman, Ten Zion, Turb Low, Dunka Dunka, and Gar Jon. Obzedatt Azz killed her too, and came back as Obzedatt Cake, kills intact. Nothing in Barrow Deeps or Hyjal Summit made the record. Lockout 4 had a better first evening. At 8:32 pm Clo Vis killed Sonya Darkhallow, last of the eight on Blizzard's list and the first Barrow Deeps kill the sync has seen, and earned Conqueror of the Deeps in the same minute. The sync has nothing on Ravus and Darlissa or Del'lynar Songwood, so they stay standing here until it does.",
+    pinned: lockout === 4,
+    game: 'forever' as const,
+    stats: [
+      { value: '7 of 22', label: 'bosses down' },
+      { value: '6 → 14', label: 'goats with Onyxia' },
+      { value: '6 of 8', label: 'Barrow Deeps' },
+    ],
+  }] : []),
   // Lockout 2 recap: shown once lockout 3 starts (Dec 22, 7:00 am PST) and pinned through it. Onyxia kills
   // from generated/forever-raids.json (times converted to PST), Barrow Deeps from MANUAL_KILLS, dings from
   // auto-news.json and the roster as of Dec 22.
@@ -167,8 +188,19 @@ export const news: NewsPost[] = [
   },
 ];
 
+// Corrections to automatic posts the generator can't make itself. It counts synced kills only, so it called
+// Sonya Darkhallow the first Barrow Deeps kill and "1 of 8", missing the five reported on Dec 17
+// (MANUAL_KILLS), and it dates by UTC, not Pacific. Keyed by the post id, which the generator keeps stable.
+const AUTO_FIXES: Record<string, Partial<NewsPost>> = {
+  'forever-raid-2026-12-30-barrow-deeps-1': {
+    title: 'Sonya Darkhallow, Barrow Deeps',
+    date: '2026-12-29',
+    summary: 'Clo Vis, Dec 29 at 8:32 pm PST. The first Barrow Deeps kill the sync has picked up. Six of eight down, counting the five reported on Dec 17.',
+  },
+};
+
 // Manual + automatic posts, newest first
-export const allNews: NewsPost[] = [...news, ...(autoNews as NewsPost[])].sort((a, b) =>
+export const allNews: NewsPost[] = [...news, ...(autoNews as NewsPost[]).map(p => ({ ...p, ...AUTO_FIXES[p.id] }))].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
@@ -182,6 +214,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2027-01-05',
+    time: '7:00 AM PST',
+    description: "Lockout 4 ends. Ravus and Darlissa and Del'lynar Songwood are the two Barrow Deeps bosses with no kill on record.",
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raid reset',
     date: '2026-12-29',
