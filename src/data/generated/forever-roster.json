@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:17:24.803Z",
+  "updatedAt": "2026-12-30T06:17:25.932Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-29T22:50:34.000Z",
+      "lastLogin": "2026-12-30T05:53:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-29T23:20:47.000Z",
+      "lastLogin": "2026-12-30T05:27:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -359,7 +359,7 @@
       "level": 58,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-29T18:11:18.000Z",
+      "lastLogin": "2026-12-30T06:09:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-30T04:17:27.730Z"
@@ -446,7 +446,7 @@
       "level": 14,
       "classId": 2,
       "rank": 2,
-      "lastLogin": "2026-12-30T03:16:14.000Z",
+      "lastLogin": "2026-12-30T05:50:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
       "lastLevelUp": "2026-12-30T04:17:27.730Z"
@@ -566,7 +566,7 @@
       "level": 26,
       "classId": 5,
       "rank": 3,
-      "lastLogin": "2026-12-29T22:02:13.000Z",
+      "lastLogin": "2026-12-30T05:58:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
       "lastLevelUp": "2026-12-29T05:17:57.000Z"
@@ -631,7 +631,7 @@
       "level": 15,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-29T23:06:58.000Z",
+      "lastLogin": "2026-12-30T05:50:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
       "lastLevelUp": "2026-12-30T04:17:27.730Z"
@@ -749,13 +749,28 @@
       "level": 20,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-30T01:06:53.000Z",
+      "lastLogin": "2026-12-30T06:01:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2026-12-30T05:27:41.000Z",
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "item": {
+        "id": 278934,
+        "name": "Dreadspun Legwraps",
+        "quality": "EPIC"
+      },
+      "bis": {
+        "have": 16,
+        "total": 16
+      }
+    },
     {
       "type": "gear",
       "at": "2026-12-30T05:03:55.000Z",
@@ -3143,26 +3158,6 @@
         "id": 278928,
         "name": "Manaflow Bracers",
         "quality": "EPIC"
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T04:56:44.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 226971,
-        "name": "Soulforge Belt",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Soulforge Armor",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 13,
-        "total": 16
       }
     }
   ],

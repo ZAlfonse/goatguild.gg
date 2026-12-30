@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:17:24.803Z",
+  "updatedAt": "2026-12-30T06:17:25.932Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-30T05:17:24.803Z",
@@ -17919,7 +17919,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-30T00:17:28.258Z",
+      "checkedAt": "2026-12-30T06:17:25.932Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -17943,8 +17943,8 @@
         },
         {
           "slot": "NECK",
-          "id": 16309,
-          "name": "Drakefire Amulet",
+          "id": 22149,
+          "name": "Beads of Ogre Mojo",
           "quality": "RARE",
           "inv": "NECK"
         },
@@ -17981,12 +17981,10 @@
         },
         {
           "slot": "LEGS",
-          "id": 226910,
-          "name": "Deathmist Leggings",
-          "quality": "RARE",
-          "inv": "LEGS",
-          "setId": 1681,
-          "enchant": "Spell Power +6 and Armor +40"
+          "id": 278934,
+          "name": "Dreadspun Legwraps",
+          "quality": "EPIC",
+          "inv": "LEGS"
         },
         {
           "slot": "FEET",
@@ -18003,7 +18001,8 @@
           "name": "Deathmist Bracers",
           "quality": "RARE",
           "inv": "WRIST",
-          "setId": 1681
+          "setId": 1681,
+          "enchant": "+16 Spell Power"
         },
         {
           "slot": "HANDS",
@@ -18030,16 +18029,16 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 270225,
-          "name": "Jewel of the Guard Captain",
-          "quality": "UNCOMMON",
+          "id": 20534,
+          "name": "Abyss Shard",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 20534,
-          "name": "Abyss Shard",
-          "quality": "RARE",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -18069,7 +18068,7 @@
         {
           "id": 1681,
           "name": "Deathmist Raiment",
-          "equipped": 7,
+          "equipped": 6,
           "total": 8,
           "pieces": [
             {
@@ -18093,9 +18092,9 @@
               "equipped": true
             },
             {
-              "id": 226910,
-              "name": "Deathmist Leggings",
-              "equipped": true
+              "id": 226924,
+              "name": "Deathmist Legs",
+              "equipped": false
             },
             {
               "id": 226912,
@@ -18143,7 +18142,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-24",
         "have": 1,
-        "alt": 14,
+        "alt": 15,
         "total": 16,
         "slots": [
           {
@@ -18191,10 +18190,10 @@
                 "source": "1200 Tickets - Orb of the Darkmoon"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 16309,
-              "name": "Drakefire Amulet",
+              "id": 22149,
+              "name": "Beads of Ogre Mojo",
               "quality": "RARE"
             }
           },
@@ -18375,9 +18374,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 226910,
-              "name": "Deathmist Leggings",
-              "quality": "RARE"
+              "id": 278934,
+              "name": "Dreadspun Legwraps",
+              "quality": "EPIC"
             }
           },
           {
@@ -18479,9 +18478,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 20534,
+              "name": "Abyss Shard",
+              "quality": "RARE"
             }
           },
           {
@@ -18505,9 +18504,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 20534,
-              "name": "Abyss Shard",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -18887,7 +18886,8 @@
                 "bis": false,
                 "source": "Falrin's Vendetta",
                 "icon": "inv_jewelry_amulet_05",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 15856,
@@ -20200,7 +20200,8 @@
                 "bis": false,
                 "source": "Khalith the Dreadspinner The Barrow Deeps",
                 "icon": "inv_pants_13",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278389,
@@ -20290,8 +20291,7 @@
                 "bis": false,
                 "source": "Anthion's Parting Words Anthion's Parting Words",
                 "icon": "inv_pants_08",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 14144,
@@ -35880,7 +35880,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-29T23:17:26.669Z",
+      "checkedAt": "2026-12-30T06:17:25.932Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -41995,7 +41995,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-29T18:17:24.268Z",
+      "checkedAt": "2026-12-30T06:17:25.932Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -42008,7 +42008,11 @@
         },
         {
           "active": false,
-          "trees": {}
+          "trees": {
+            "Arcane": 36,
+            "Fire": 12,
+            "Frost": 3
+          }
         }
       ],
       "items": [
@@ -42043,10 +42047,11 @@
         },
         {
           "slot": "CHEST",
-          "id": 15824,
-          "name": "Astoria Robes",
-          "quality": "UNCOMMON",
-          "inv": "ROBE"
+          "id": 14152,
+          "name": "Robe of the Archmage",
+          "quality": "EPIC",
+          "inv": "ROBE",
+          "enchant": "All Stats +3"
         },
         {
           "slot": "WAIST",
@@ -42072,10 +42077,11 @@
         },
         {
           "slot": "WRIST",
-          "id": 13958,
-          "name": "Wyrmthalak's Shackles",
+          "id": 226929,
+          "name": "Sorcerer's Bindings",
           "quality": "RARE",
-          "inv": "WRIST"
+          "inv": "WRIST",
+          "setId": 1671
         },
         {
           "slot": "HANDS",
@@ -42143,6 +42149,76 @@
         }
       ],
       "sets": [
+        {
+          "id": 1671,
+          "name": "Sorcerer's Regalia",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 226943,
+              "name": "Sorcerer's Boots",
+              "equipped": false
+            },
+            {
+              "id": 226944,
+              "name": "Sorcerer's Chest",
+              "equipped": false
+            },
+            {
+              "id": 226942,
+              "name": "Sorcerer's Gloves",
+              "equipped": false
+            },
+            {
+              "id": 226941,
+              "name": "Sorcerer's Helm",
+              "equipped": false
+            },
+            {
+              "id": 226940,
+              "name": "Sorcerer's Legs",
+              "equipped": false
+            },
+            {
+              "id": 226939,
+              "name": "Sorcerer's Shoulders",
+              "equipped": false
+            },
+            {
+              "id": 226938,
+              "name": "Sorcerer's Waist",
+              "equipped": false
+            },
+            {
+              "id": 226929,
+              "name": "Sorcerer's Bindings",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "Restores 8 mana per 5 sec."
+            },
+            {
+              "count": 4,
+              "text": "Your spellcasts have a 5% chance to energize you for 200 mana."
+            },
+            {
+              "count": 5,
+              "text": "When struck in combat has a 2% chance of freezing the attacker in place for 3 sec. Can only occur once every 60 sec."
+            },
+            {
+              "count": 6,
+              "text": "Increases damage and healing done by magical spells and effects by up to 23."
+            }
+          ]
+        },
         {
           "id": 181,
           "name": "Magister's Regalia",
@@ -42219,8 +42295,8 @@
         "title": "Frost Mage",
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-19",
-        "have": 0,
-        "alt": 9,
+        "have": 1,
+        "alt": 10,
         "total": 17,
         "slots": [
           {
@@ -42346,11 +42422,11 @@
                 "source": "Impaan the Imprisoner - Blackmaw Hold"
               }
             ],
-            "status": "missing",
+            "status": "bis",
             "current": {
-              "id": 15824,
-              "name": "Astoria Robes",
-              "quality": "UNCOMMON"
+              "id": 14152,
+              "name": "Robe of the Archmage",
+              "quality": "EPIC"
             }
           },
           {
@@ -42372,10 +42448,10 @@
                 "source": "Warsong Gulch Exalted Reputation"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 13958,
-              "name": "Wyrmthalak's Shackles",
+              "id": 226929,
+              "name": "Sorcerer's Bindings",
               "quality": "RARE"
             }
           },
@@ -43048,7 +43124,8 @@
                 "bis": true,
                 "source": "Tailoring - Pattern: Robe of the Archmage",
                 "icon": "inv_chest_cloth_38",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 280450,
@@ -43162,7 +43239,8 @@
                 "bis": false,
                 "source": "An Earnest Proposition & An Earnest Proposition - T0.5 Quest Chain",
                 "icon": "inv_jewelry_ring_23",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 19595,
@@ -44149,7 +44227,14 @@
               }
             ]
           }
-        ]
+        ],
+        "offSpec": {
+          "list": "mage/arcane",
+          "title": "Arcane Mage",
+          "have": 0,
+          "alt": 12,
+          "total": 17
+        }
       }
     },
     "Caniac Swank": {
@@ -55128,6 +55213,37 @@
   },
   "log": [
     {
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "id": 14152,
+      "item": "Robe of the Archmage",
+      "quality": "EPIC",
+      "slot": "CHEST",
+      "bis": true,
+      "at": "2026-12-30T06:09:49.000Z"
+    },
+    {
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "id": 226929,
+      "item": "Sorcerer's Bindings",
+      "quality": "RARE",
+      "slot": "WRIST",
+      "set": "Sorcerer's Regalia",
+      "listed": true,
+      "at": "2026-12-30T06:09:49.000Z"
+    },
+    {
+      "name": "Fillibuster Picklelord",
+      "classId": 9,
+      "id": 278934,
+      "item": "Dreadspun Legwraps",
+      "quality": "EPIC",
+      "slot": "LEGS",
+      "listed": true,
+      "at": "2026-12-30T05:27:41.000Z"
+    },
+    {
       "name": "Clo Vis",
       "classId": 1,
       "id": 278992,
@@ -62114,7 +62230,7 @@
         2
       ],
       "Fillibuster Picklelord": [
-        15,
+        16,
         1
       ],
       "Ten Zion": [
@@ -62158,8 +62274,8 @@
         0
       ],
       "Zen Fuzz": [
-        9,
-        0
+        11,
+        1
       ],
       "Caniac Swank": [
         4,
