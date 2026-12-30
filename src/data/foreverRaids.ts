@@ -119,6 +119,7 @@ const file = Object.values(files)[0] ?? null;
 // Kills Blizzard's API doesn't report. As of Dec 19, 2026 Forever records Onyxia in the boss-kill statistics
 // but nothing from Barrow Deeps (no statistic, achievement, or encounter, for any goat at the cap), so those
 // kills are entered here from what the guild reports. A synced kill of the same boss replaces the entry.
+// The first synced Barrow Deeps kill arrived Dec 30: Sonya Darkhallow, Clo Vis only. None of these five yet.
 // firstKill is noon Pacific on the day, so it lands on the right Pacific date; the time isn't shown.
 const MANUAL_KILLS: Partial<Record<ForeverRaid['key'], { name: string; day: string }[]>> = {
   'barrow-deeps': [
@@ -132,8 +133,24 @@ const MANUAL_KILLS: Partial<Record<ForeverRaid['key'], { name: string; day: stri
 };
 const noonPT = (day: string) => `${day}T20:00:00.000Z`;
 
+// Characters renamed since their kills were synced: old name -> new. The sync keys killers by name, so a
+// renamed goat shows up twice. Obzedatt Azz left the roster on Dec 29 as Obzedatt Cake joined it, same class,
+// both at 60, with the same two Onyxia kills to the second.
+const RENAMED: Record<string, string> = { 'Obzedatt Azz': 'Obzedatt Cake' };
+const mergeRenamed = (b: RaidBoss): RaidBoss => {
+  const killers: RaidKiller[] = [];
+  for (const k of b.killers) {
+    const name = RENAMED[k.name] ?? k.name;
+    const had = killers.find(x => x.name === name);
+    if (!had) killers.push({ ...k, name });
+    else if (k.last > had.last) Object.assign(had, { kills: Math.max(had.kills, k.kills), last: k.last });
+    else had.kills = Math.max(had.kills, k.kills);
+  }
+  return { ...b, killers };
+};
+
 const bossesFor = (key: ForeverRaid['key']): RaidBoss[] => {
-  const synced = file?.raids?.[key]?.bosses ?? [];
+  const synced = (file?.raids?.[key]?.bosses ?? []).map(mergeRenamed);
   const manual = (MANUAL_KILLS[key] ?? [])
     .filter(m => !synced.some(b => b.name === m.name))
     .map(m => ({ name: m.name, id: null, firstKill: noonPT(m.day), killers: [], manual: true }));

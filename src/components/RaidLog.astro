@@ -174,7 +174,7 @@ const headline = kills.length === 0
             <p class="text-xs text-gray-500 mt-2">And {tally.length - top.length} more with at least one.</p>
           )}
           {hasManualKills && (
-            <p class="text-xs text-gray-500 mt-2">Blizzard's data doesn't include Barrow Deeps kills yet, so they aren't counted here.</p>
+            <p class="text-xs text-gray-500 mt-2">Kills reported by the guild come without names, so they aren't counted here.</p>
           )}
           {!hasManualKills && most > 0 && top.filter(g => g.n === most).length === tally.length && tally.length > 1 && (
             <p class="text-xs text-gray-500 mt-2">Everyone with a kill has the same kills. Very orderly.</p>

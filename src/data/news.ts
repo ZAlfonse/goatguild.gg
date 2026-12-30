@@ -28,6 +28,26 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // Lockout 3 recap: shown once lockout 4 starts (Dec 29, 7:00 am PST) and pinned through it. Onyxia kills from
+  // generated/forever-raids.json (times converted to PST; Mully Midrange, Fillibuster Picklelord, and Torcula
+  // Sinus have killed her again since, so their lockout 3 kills are from the Dec 25 curator log). Obzedatt Azz
+  // was renamed Obzedatt Cake on Dec 29 (RENAMED in foreverRaids.ts). No Barrow Deeps or Hyjal kill on record in
+  // the lockout, and no dings: 19 at the cap before and after.
+  ...(lockout >= 4 ? [{
+    id: 'forever-lockout-3',
+    title: 'The third lockout: Onyxia, thirteen times',
+    date: '2026-12-29',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "The third lockout ended Tuesday, Dec 29, at 7:00 am PST. It belonged to one dragon. Clo Vis killed Onyxia an hour and sixteen minutes in, and Alder Stormhide later that morning. Krazykiller Forever, Mully Midrange, Fillibuster Picklelord, and Torcula Sinus had her by Dec 25, Oom Athurman on Dec 26, and Ten Zion on Dec 28. That evening, between 5:22 and 7:30 pm, Obzedatt Cake, Turb Low, Bloolust Jadebreaker, Dunka Dunka, and Gar Jon closed out the week. Eight of the thirteen were first kills, so 14 goats have the dragon now. Barrow Deeps and Hyjal Summit had nothing new on record, and nobody reached 60. Obzedatt Azz goes by Obzedatt Cake now. The kills came along.",
+    pinned: lockout === 4,
+    game: 'forever' as const,
+    stats: [
+      { value: '13', label: 'Onyxia kills' },
+      { value: '6 → 14', label: 'goats with Onyxia' },
+      { value: '19', label: 'goats at 60' },
+    ],
+  }] : []),
   // Lockout 2 recap: shown once lockout 3 starts (Dec 22, 7:00 am PST) and pinned through it. Onyxia kills
   // from generated/forever-raids.json (times converted to PST), Barrow Deeps from MANUAL_KILLS, dings from
   // auto-news.json and the roster as of Dec 22.
@@ -167,8 +187,29 @@ export const news: NewsPost[] = [
   },
 ];
 
+// Corrections to automatic posts. The generator counts only synced kills, so the first synced Barrow Deeps kill
+// came out as "First kill in Barrow Deeps, 1 of 8", after five hand-entered ones (MANUAL_KILLS). Time from
+// generated/forever-raids.json and the achievement from the roster's activity feed, both converted to PST.
+const AUTO_FIXES: Record<string, Partial<NewsPost>> = {
+  'forever-raid-2026-12-30-barrow-deeps-1': {
+    title: 'Sonya Darkhallow is down',
+    date: '2026-12-29',
+    summary: "Clo Vis killed Sonya Darkhallow in the Seat of the Raven at 8:32 pm PST on Dec 29, the last boss on Blizzard's list for Barrow Deeps. It's the first Barrow Deeps kill the sync has picked up, so Clo Vis is the only goat it can name. The same minute, Clo Vis earned Conqueror of the Deeps, which the Dec 17 hotfixes say Del'lynar Songwood and Sonya count toward. Neither Ravus and Darlissa nor Del'lynar Songwood is on record yet, so on this site both are still standing. Seven of 22 bosses down.",
+    pinned: lockout === 4,
+    game: 'forever',
+    stats: [
+      { value: '6 of 8', label: 'Barrow Deeps on record' },
+      { value: '7 of 22', label: 'bosses down' },
+      { value: '8:32 pm', label: 'Dec 29, PST' },
+    ],
+  },
+};
+
 // Manual + automatic posts, newest first
-export const allNews: NewsPost[] = [...news, ...(autoNews as NewsPost[])].sort((a, b) =>
+export const allNews: NewsPost[] = [
+  ...news,
+  ...(autoNews as NewsPost[]).map(p => (AUTO_FIXES[p.id] ? { ...p, ...AUTO_FIXES[p.id] } : p)),
+].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
@@ -182,6 +223,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2027-01-05',
+    time: '7:00 AM PST',
+    description: "Lockout 4 ends. Barrow Deeps has two bosses left on record: Ravus and Darlissa, and Del'lynar Songwood.",
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raid reset',
     date: '2026-12-29',
