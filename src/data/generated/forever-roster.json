@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T15:17:33.837Z",
+  "updatedAt": "2026-12-30T16:10:49.219Z",
   "maxLevel": 60,
   "members": [
     {
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-30T15:05:31.000Z",
+      "lastLogin": "2026-12-30T15:58:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -443,13 +443,13 @@
     {
       "name": "Vateau Dubois",
       "slug": "vateau-dubois",
-      "level": 14,
+      "level": 15,
       "classId": 2,
       "rank": 2,
       "lastLogin": "2026-12-30T05:50:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
-      "lastLevelUp": "2026-12-30T04:17:27.730Z"
+      "lastLevelUp": "2026-12-30T16:10:49.219Z"
     },
     {
       "name": "Caniac Swank",
@@ -563,13 +563,13 @@
     {
       "name": "Mully Mindbend",
       "slug": "mully-mindbend",
-      "level": 26,
+      "level": 27,
       "classId": 5,
       "rank": 3,
       "lastLogin": "2026-12-30T05:58:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-07",
-      "lastLevelUp": "2026-12-29T05:17:57.000Z"
+      "lastLevelUp": "2026-12-30T16:10:49.219Z"
     },
     {
       "name": "Harvey Birdshaman",
@@ -628,13 +628,13 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 15,
+      "level": 16,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-30T05:50:32.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-30T04:17:27.730Z"
+      "lastLevelUp": "2026-12-30T16:10:49.219Z"
     },
     {
       "name": "Mully Moose",
@@ -690,6 +690,17 @@
       "lastLevelUp": null
     },
     {
+      "name": "Zhakra Riftwalker",
+      "slug": "zhakra-riftwalker",
+      "level": 20,
+      "classId": 9,
+      "rank": 5,
+      "lastLogin": "2026-12-30T06:01:58.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-29",
+      "lastLevelUp": null
+    },
+    {
       "name": "Torcula Thrombosed",
       "slug": "torcula-thrombosed",
       "level": 25,
@@ -742,20 +753,39 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
       "lastLevelUp": "2026-12-28T22:17:32.101Z"
-    },
-    {
-      "name": "Zhakra Riftwalker",
-      "slug": "zhakra-riftwalker",
-      "level": 20,
-      "classId": 9,
-      "rank": 5,
-      "lastLogin": "2026-12-30T06:01:58.000Z",
-      "faction": "HORDE",
-      "firstSeen": "2026-12-29",
-      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-30T16:10:49.219Z",
+      "approx": true,
+      "after": "2026-12-30T15:17:33.837Z",
+      "name": "Vateau Dubois",
+      "classId": 2,
+      "from": 14,
+      "to": 15
+    },
+    {
+      "type": "level",
+      "at": "2026-12-30T16:10:49.219Z",
+      "approx": true,
+      "after": "2026-12-30T15:17:33.837Z",
+      "name": "Mully Mindbend",
+      "classId": 5,
+      "from": 26,
+      "to": 27
+    },
+    {
+      "type": "level",
+      "at": "2026-12-30T16:10:49.219Z",
+      "approx": true,
+      "after": "2026-12-30T15:17:33.837Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 15,
+      "to": 16
+    },
     {
       "type": "gear",
       "at": "2026-12-30T15:05:31.000Z",
@@ -3117,48 +3147,6 @@
       "name": "Turb Low",
       "classId": 7,
       "achievement": "Journeyman Alchemist"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T06:28:31.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 1443,
-        "name": "Jeweled Amulet of Cainwyn",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T06:16:45.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 278964,
-        "name": "Darlissa's Embrace",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 13,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T05:00:03.000Z",
-      "name": "Za Kk",
-      "classId": 8,
-      "item": {
-        "id": 278934,
-        "name": "Dreadspun Legwraps",
-        "quality": "EPIC"
-      }
     }
   ],
   "explored": [
@@ -7123,7 +7111,7 @@
       "Thisname Thingisdumb": 49,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
-      "Vateau Dubois": 14,
+      "Vateau Dubois": 15,
       "Caniac Swank": 55,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
@@ -7134,24 +7122,24 @@
       "Lionhart Tayrona": 16,
       "Tur Bleezy": 12,
       "Mully Magix": 5,
-      "Mully Mindbend": 26,
+      "Mully Mindbend": 27,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 13,
       "Maya Hopf": 32,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 15,
+      "Gar Garblinks": 16,
       "Mully Moose": 19,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
       "Vaedric Blackveil": 10,
       "Salty Seagirl": 8,
+      "Zhakra Riftwalker": 20,
       "Torcula Thrombosed": 25,
       "Zak Cow": 18,
       "John Warsøng": 16,
       "Chieph Voodoo": 8,
-      "Loreaccurate Charname": 11,
-      "Zhakra Riftwalker": 20
+      "Loreaccurate Charname": 11
     }
   }
 }
