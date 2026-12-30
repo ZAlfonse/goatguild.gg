@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T23:17:26.669Z",
+  "updatedAt": "2026-12-30T00:17:28.258Z",
   "maxLevel": 60,
   "members": [
     {
@@ -156,13 +156,14 @@
       "lastLevelUp": null
     },
     {
-      "name": "Obzedatt Azz",
-      "slug": "obzedatt-azz",
+      "name": "Obzedatt Cake",
+      "slug": "obzedatt-cake",
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": null,
-      "firstSeen": "2026-12-20",
+      "lastLogin": "2026-12-30T00:09:38.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-29",
       "lastLevelUp": null
     },
     {
@@ -281,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-29T04:55:30.000Z",
+      "lastLogin": "2026-12-29T23:20:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -380,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-29T18:02:50.000Z",
+      "lastLogin": "2026-12-29T23:43:20.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -410,13 +411,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 48,
+      "level": 49,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-29T22:29:48.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-29T20:17:25.688Z"
+      "lastLevelUp": "2026-12-30T00:17:28.258Z"
     },
     {
       "name": "Guy Numberone",
@@ -741,9 +742,155 @@
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
       "lastLevelUp": "2026-12-28T22:17:32.101Z"
+    },
+    {
+      "name": "Zhakra Riftwalker",
+      "slug": "zhakra-riftwalker",
+      "level": 20,
+      "classId": 9,
+      "rank": 5,
+      "lastLogin": "2026-12-30T00:15:55.000Z",
+      "faction": "HORDE",
+      "firstSeen": "2026-12-29",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-30T00:17:28.258Z",
+      "approx": true,
+      "after": "2026-12-29T23:17:26.669Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 48,
+      "to": 49
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-30T00:15:55.000Z",
+      "name": "Zhakra Riftwalker",
+      "classId": 9,
+      "level": 20
+    },
+    {
+      "type": "joined",
+      "at": "2026-12-30T00:09:38.000Z",
+      "name": "Obzedatt Cake",
+      "classId": 9,
+      "level": 60
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T23:43:20.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 226987,
+        "name": "Soulforge Pauldrons",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Soulforge Armor",
+        "equipped": 5,
+        "total": 8
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T23:43:20.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 226986,
+        "name": "Soulforge Waistguard",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Soulforge Armor",
+        "equipped": 5,
+        "total": 8
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T23:43:20.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 226991,
+        "name": "Soulforge Sabatons",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Soulforge Armor",
+        "equipped": 5,
+        "total": 8
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T23:43:20.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 226985,
+        "name": "Soulforge Wristguards",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Soulforge Armor",
+        "equipped": 5,
+        "total": 8
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T23:43:20.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 226990,
+        "name": "Soulforge Handguards",
+        "quality": "EPIC"
+      },
+      "set": {
+        "name": "Soulforge Armor",
+        "equipped": 5,
+        "total": 8
+      },
+      "bis": {
+        "have": 10,
+        "total": 16
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-29T23:43:20.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 1169,
+        "name": "Blackskull Shield",
+        "quality": "EPIC"
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-29T22:38:06.000Z",
@@ -3064,122 +3211,6 @@
         "name": "Ring of Feral Hunger",
         "quality": "EPIC"
       }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:13:48.000Z",
-      "name": "Chieph Beef",
-      "classId": 11,
-      "item": {
-        "id": 278958,
-        "name": "Greatbear Legguards",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 15,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-23T00:17:27.508Z",
-      "approx": true,
-      "after": "2026-12-22T23:17:33.455Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 29,
-      "to": 30
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T23:30:21.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 13392,
-        "name": "The Postmaster's Seal",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "The Postmaster",
-        "equipped": 1,
-        "total": 5
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T22:40:44.000Z",
-      "name": "Evil Zebra",
-      "classId": 4,
-      "item": {
-        "id": 2100,
-        "name": "Precisely Calibrated Boomstick",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 17,
-        "total": 17
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T22:11:15.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 19325,
-        "name": "Don Julio's Band",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 11,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-22T20:42:03.000Z",
-      "name": "Bloolust Jadebreaker",
-      "classId": 7,
-      "item": {
-        "id": 16672,
-        "name": "Gauntlets of Elements",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "The Elements",
-        "equipped": 2,
-        "total": 8
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-22T20:17:28.817Z",
-      "approx": true,
-      "after": "2026-12-22T19:17:27.291Z",
-      "name": "Zen Undead",
-      "classId": 5,
-      "from": 7,
-      "to": 8
-    },
-    {
-      "type": "level",
-      "at": "2026-12-22T20:17:28.817Z",
-      "approx": true,
-      "after": "2026-12-22T19:17:27.291Z",
-      "name": "Gar Garblinks",
-      "classId": 8,
-      "from": 2,
-      "to": 3
-    },
-    {
-      "type": "joined",
-      "at": "2026-12-22T20:17:28.817Z",
-      "approx": true,
-      "after": "2026-12-22T19:17:27.291Z",
-      "name": "Clo Magus",
-      "classId": 8,
-      "level": 21
     }
   ],
   "explored": [
@@ -3247,11 +3278,6 @@
       "name": "Pryme Priest",
       "zone": "Durotar",
       "at": "2026-11-06T00:17:05.000Z"
-    },
-    {
-      "name": "Obzedatt Azz",
-      "zone": "Durotar",
-      "at": "2026-11-06T00:26:58.000Z"
     },
     {
       "name": "Thisname Thingisdumb",
@@ -3489,11 +3515,6 @@
       "at": "2026-11-15T07:29:23.000Z"
     },
     {
-      "name": "Obzedatt Azz",
-      "zone": "Thousand Needles",
-      "at": "2026-11-15T11:10:25.000Z"
-    },
-    {
       "name": "Vaedric Blackveil",
       "zone": "Stonetalon Mountains",
       "at": "2026-11-15T21:45:00.000Z"
@@ -3577,11 +3598,6 @@
       "name": "Yeti Wintermane",
       "zone": "Moonglade",
       "at": "2026-11-18T21:35:38.000Z"
-    },
-    {
-      "name": "Obzedatt Azz",
-      "zone": "Arathi Highlands",
-      "at": "2026-11-20T20:25:36.000Z"
     },
     {
       "name": "Gar Garblinks",
@@ -3929,11 +3945,6 @@
       "at": "2026-11-27T05:47:10.000Z"
     },
     {
-      "name": "Obzedatt Azz",
-      "zone": "Searing Gorge",
-      "at": "2026-11-27T23:36:25.000Z"
-    },
-    {
       "name": "Gar Garblinks",
       "zone": "Badlands",
       "at": "2026-11-28T05:48:00.000Z"
@@ -3997,11 +4008,6 @@
       "name": "Ketchup Tom",
       "zone": "Silverpine Forest",
       "at": "2026-11-29T05:50:41.000Z"
-    },
-    {
-      "name": "Obzedatt Azz",
-      "zone": "Un'Goro Crater",
-      "at": "2026-11-29T15:46:26.000Z"
     },
     {
       "name": "Pryme Priest",
@@ -4372,16 +4378,6 @@
       "name": "Fillibuster Picklelord",
       "zone": "Moonglade",
       "at": "2026-12-05T03:08:52.000Z"
-    },
-    {
-      "name": "Obzedatt Azz",
-      "zone": "Moonglade",
-      "at": "2026-12-05T18:21:14.000Z"
-    },
-    {
-      "name": "Obzedatt Azz",
-      "zone": "Mount Hyjal",
-      "at": "2026-12-05T19:10:11.000Z"
     },
     {
       "name": "Ketchup Tom",
@@ -4894,11 +4890,6 @@
       "at": "2026-12-13T15:37:47.000Z"
     },
     {
-      "name": "Obzedatt Azz",
-      "zone": "Burning Steppes",
-      "at": "2026-12-13T16:19:15.000Z"
-    },
-    {
       "name": "Gar Garblinks",
       "zone": "Mount Hyjal",
       "at": "2026-12-13T17:02:00.000Z"
@@ -4982,11 +4973,6 @@
       "name": "Dunka Dunka",
       "zone": "Tirisfal Glades",
       "at": "2026-12-17T00:53:36.000Z"
-    },
-    {
-      "name": "Obzedatt Azz",
-      "zone": "Felwood",
-      "at": "2026-12-17T02:19:41.000Z"
     },
     {
       "name": "Mobak Mohunt",
@@ -7075,7 +7061,7 @@
       "Thomans Zu": 24,
       "Krazykiller Forever": 60,
       "De Bank": 1,
-      "Obzedatt Azz": 60,
+      "Obzedatt Cake": 60,
       "Pryme Priest": 21,
       "Alder Stormhide": 60,
       "Zari Spiritwalker": 10,
@@ -7098,7 +7084,7 @@
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 48,
+      "Thisname Thingisdumb": 49,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 13,
@@ -7128,7 +7114,8 @@
       "Zak Cow": 18,
       "John Warsøng": 16,
       "Chieph Voodoo": 8,
-      "Loreaccurate Charname": 11
+      "Loreaccurate Charname": 11,
+      "Zhakra Riftwalker": 20
     }
   }
 }
