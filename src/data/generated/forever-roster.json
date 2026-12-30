@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T03:17:26.346Z",
+  "updatedAt": "2026-12-30T04:17:27.730Z",
   "maxLevel": 60,
   "members": [
     {
@@ -85,7 +85,7 @@
       "level": 60,
       "classId": 7,
       "rank": 2,
-      "lastLogin": "2026-12-29T23:16:31.000Z",
+      "lastLogin": "2026-12-30T03:17:45.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-12T12:17:16.739Z"
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-29T21:25:20.000Z",
+      "lastLogin": "2026-12-30T03:50:41.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -356,13 +356,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 57,
+      "level": 58,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-29T18:11:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-29T02:17:31.100Z"
+      "lastLevelUp": "2026-12-30T04:17:27.730Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -443,13 +443,13 @@
     {
       "name": "Vateau Dubois",
       "slug": "vateau-dubois",
-      "level": 13,
+      "level": 14,
       "classId": 2,
       "rank": 2,
       "lastLogin": "2026-12-30T03:16:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
-      "lastLevelUp": "2026-12-29T02:17:31.100Z"
+      "lastLevelUp": "2026-12-30T04:17:27.730Z"
     },
     {
       "name": "Caniac Swank",
@@ -520,13 +520,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 55,
+      "level": 56,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-29T19:52:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-27T22:17:24.868Z"
+      "lastLevelUp": "2026-12-30T04:17:27.730Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -628,13 +628,13 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 14,
+      "level": 15,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-29T23:06:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-29T06:17:37.892Z"
+      "lastLevelUp": "2026-12-30T04:17:27.730Z"
     },
     {
       "name": "Mully Moose",
@@ -756,6 +756,76 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-30T04:17:27.730Z",
+      "approx": true,
+      "after": "2026-12-30T03:17:26.346Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 57,
+      "to": 58
+    },
+    {
+      "type": "level",
+      "at": "2026-12-30T04:17:27.730Z",
+      "approx": true,
+      "after": "2026-12-30T03:17:26.346Z",
+      "name": "Vateau Dubois",
+      "classId": 2,
+      "from": 13,
+      "to": 14
+    },
+    {
+      "type": "level",
+      "at": "2026-12-30T04:17:27.730Z",
+      "approx": true,
+      "after": "2026-12-30T03:17:26.346Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 55,
+      "to": 56
+    },
+    {
+      "type": "level",
+      "at": "2026-12-30T04:17:27.730Z",
+      "approx": true,
+      "after": "2026-12-30T03:17:26.346Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 14,
+      "to": 15
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-30T03:17:45.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 18723,
+        "name": "Animated Chain Necklace",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 17
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2026-12-30T03:17:45.000Z",
+      "name": "Bloolust Jadebreaker",
+      "classId": 7,
+      "item": {
+        "id": 19047,
+        "name": "Wisdom of the Timbermaw",
+        "quality": "RARE"
+      },
+      "bis": {
+        "have": 6,
+        "total": 17
+      }
+    },
     {
       "type": "achievement",
       "at": "2026-12-30T00:27:06.000Z",
@@ -3108,104 +3178,6 @@
         "name": "Spirit of Eskhandar",
         "equipped": 1,
         "total": 4
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:35:14.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 226789,
-        "name": "Feralheart Girdle",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:35:14.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 15065,
-        "name": "Warbear Woolies",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 4,
-        "total": 16,
-        "gold": true
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:35:14.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 226788,
-        "name": "Feralheart Bands",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      },
-      "bis": {
-        "have": 4,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:35:14.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 226793,
-        "name": "Feralheart Fists",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Feralheart Raiment",
-        "equipped": 3,
-        "total": 8
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:35:14.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 19106,
-        "name": "Ice Barbed Spear",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 4,
-        "total": 16
-      }
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T03:14:33.000Z",
-      "name": "Gar Jon",
-      "classId": 7,
-      "item": {
-        "id": 278616,
-        "name": "Winterhide Cinch",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 5,
-        "total": 16
       }
     }
   ],
@@ -7095,7 +7067,7 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 44,
-      "Zen Fuzz": 57,
+      "Zen Fuzz": 58,
       "Damelia Shadowbourn": 35,
       "Ten Zion": 60,
       "Anz Zu": 13,
@@ -7103,14 +7075,14 @@
       "Thisname Thingisdumb": 49,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
-      "Vateau Dubois": 13,
+      "Vateau Dubois": 14,
       "Caniac Swank": 55,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 55,
+      "Ketchup Tom": 56,
       "Lionhart Tayrona": 16,
       "Tur Bleezy": 12,
       "Mully Magix": 5,
@@ -7120,7 +7092,7 @@
       "Maya Hopf": 32,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 14,
+      "Gar Garblinks": 15,
       "Mully Moose": 19,
       "Mully Maelstrom": 8,
       "Evil Axolotl": 10,
