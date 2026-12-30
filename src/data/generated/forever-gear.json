@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:17:28.599Z",
+  "updatedAt": "2026-12-30T15:17:33.837Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-30T05:17:24.803Z",
@@ -21502,7 +21502,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-30T14:17:28.599Z",
+      "checkedAt": "2026-12-30T15:17:33.837Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21556,11 +21556,10 @@
         },
         {
           "slot": "CHEST",
-          "id": 252484,
-          "name": "Timbermaw Tunic",
-          "quality": "EPIC",
-          "inv": "CHEST",
-          "enchant": "All Stats +3"
+          "id": 14975,
+          "name": "Exalted Harness of the Champion",
+          "quality": "UNCOMMON",
+          "inv": "CHEST"
         },
         {
           "slot": "WAIST",
@@ -21611,9 +21610,9 @@
         },
         {
           "slot": "FINGER_2",
-          "id": 275975,
-          "name": "Tracker's Signet of Vigilance",
-          "quality": "RARE",
+          "id": 278927,
+          "name": "Purified Loop",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -21625,9 +21624,9 @@
         },
         {
           "slot": "TRINKET_2",
-          "id": 22321,
-          "name": "Heart of Wyrmthalak",
-          "quality": "RARE",
+          "id": 260308,
+          "name": "Hyjal Postal Clasp",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
@@ -21787,7 +21786,7 @@
         "title": "Protection Paladin",
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/protection/bis-gear",
         "updated": "2026-12-19",
-        "have": 2,
+        "have": 1,
         "alt": 8,
         "total": 16,
         "slots": [
@@ -21916,9 +21915,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 252484,
-              "name": "Timbermaw Tunic",
-              "quality": "EPIC"
+              "id": 14975,
+              "name": "Exalted Harness of the Champion",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -22098,35 +22097,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 275975,
-              "name": "Tracker's Signet of Vigilance",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Trinket",
-            "id": 22321,
-            "name": "Heart of Wyrmthalak",
-            "source": "Overlord Wyrmthalak (LBRS)",
-            "alternatives": [
-              {
-                "name": "The Lion Horn of Stormwind",
-                "source": "World BOE"
-              },
-              {
-                "name": "Adaptive Combat Assistant",
-                "source": "125x Tarnished Undermine Real"
-              },
-              {
-                "name": "Defender's Grip Stabilizer",
-                "source": "125x Tarnished Undermine Real"
-              }
-            ],
-            "status": "bis",
-            "current": {
-              "id": 22321,
-              "name": "Heart of Wyrmthalak",
-              "quality": "RARE"
+              "id": 278927,
+              "name": "Purified Loop",
+              "quality": "EPIC"
             }
           },
           {
@@ -22153,6 +22126,32 @@
               "id": 13965,
               "name": "Blackhand's Breadth",
               "quality": "RARE"
+            }
+          },
+          {
+            "label": "Trinket",
+            "id": 278208,
+            "name": "Seed of Eternity",
+            "source": null,
+            "alternatives": [
+              {
+                "name": "The Lion Horn of Stormwind",
+                "source": "World BOE"
+              },
+              {
+                "name": "Adaptive Combat Assistant",
+                "source": "125x Tarnished Undermine Real"
+              },
+              {
+                "name": "Defender's Grip Stabilizer",
+                "source": "125x Tarnished Undermine Real"
+              }
+            ],
+            "status": "missing",
+            "current": {
+              "id": 260308,
+              "name": "Hyjal Postal Clasp",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -23397,8 +23396,7 @@
                 "bis": true,
                 "source": "Overlord Wyrmthalak (LBRS)",
                 "icon": "inv_misc_gem_bloodstone_01",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 20512,
@@ -23698,8 +23696,8 @@
         "offSpec": {
           "list": "paladin/retribution",
           "title": "Retribution Paladin",
-          "have": 1,
-          "alt": 6,
+          "have": 0,
+          "alt": 5,
           "total": 16
         }
       }
@@ -27112,7 +27110,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-30T05:17:24.803Z",
+      "checkedAt": "2026-12-30T15:17:33.837Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -50671,6 +50669,11 @@
       "icon": "inv_bracer_14",
       "quality": "UNCOMMON"
     },
+    "14975": {
+      "ilvl": 65,
+      "icon": "inv_chest_plate10",
+      "quality": "UNCOMMON"
+    },
     "15056": {
       "ilvl": 57,
       "icon": "inv_chest_leather_08",
@@ -53506,6 +53509,11 @@
       "icon": "inv_jewelry_ring_09",
       "quality": "EPIC"
     },
+    "278927": {
+      "ilvl": 68,
+      "icon": "inv_jewelry_ring_29",
+      "quality": "EPIC"
+    },
     "278928": {
       "ilvl": 68,
       "icon": "inv_bracer_12",
@@ -54258,6 +54266,15 @@
     }
   },
   "log": [
+    {
+      "name": "Ten Zion",
+      "classId": 2,
+      "id": 278927,
+      "item": "Purified Loop",
+      "quality": "EPIC",
+      "slot": "FINGER_2",
+      "at": "2026-12-30T15:05:31.000Z"
+    },
     {
       "name": "Zen Fuzz",
       "classId": 8,
@@ -61280,8 +61297,8 @@
         1
       ],
       "Ten Zion": [
-        10,
-        2
+        9,
+        1
       ],
       "Za Kk": [
         12,
