@@ -1,9 +1,22 @@
 {
-  "updatedAt": "2026-12-30T04:17:27.730Z",
+  "updatedAt": "2026-12-30T05:17:24.803Z",
   "raids": {
     "barrow-deeps": {
       "name": "Barrow Deeps",
-      "bosses": []
+      "bosses": [
+        {
+          "name": "Sonya Darkhallow",
+          "id": null,
+          "firstKill": "2026-12-30T04:32:24.000Z",
+          "killers": [
+            {
+              "name": "Clo Vis",
+              "kills": 1,
+              "last": "2026-12-30T04:32:24.000Z"
+            }
+          ]
+        }
+      ]
     },
     "hyjal-summit": {
       "name": "Hyjal Summit",
