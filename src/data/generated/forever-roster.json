@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:17:29.516Z",
+  "updatedAt": "2026-12-30T21:17:27.440Z",
   "maxLevel": 60,
   "members": [
     {
@@ -598,7 +598,7 @@
       "level": 32,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-29T21:08:31.000Z",
+      "lastLogin": "2026-12-30T21:06:21.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
       "lastLevelUp": "2026-12-29T06:17:37.892Z"
@@ -653,7 +653,8 @@
       "level": 10,
       "classId": 7,
       "rank": 5,
-      "lastLogin": null,
+      "lastLogin": "2026-12-30T20:23:56.000Z",
+      "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-30T20:17:29.516Z"
     },
@@ -695,7 +696,7 @@
       "level": 20,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-30T19:45:52.000Z",
+      "lastLogin": "2026-12-30T20:30:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
@@ -756,6 +757,13 @@
     }
   ],
   "activity": [
+    {
+      "type": "achievement",
+      "at": "2026-12-30T20:22:00.000Z",
+      "name": "Mully Maelstrom",
+      "classId": 7,
+      "achievement": "Journeyman Leatherworker"
+    },
     {
       "type": "level",
       "at": "2026-12-30T20:17:29.516Z",
@@ -3126,27 +3134,6 @@
       "classId": 3,
       "from": 7,
       "to": 9
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T16:08:32.000Z",
-      "name": "Dunka Dunka",
-      "classId": 5,
-      "item": {
-        "id": 280913,
-        "name": "Handguards of Conviction",
-        "quality": "EPIC"
-      },
-      "set": {
-        "name": "Vestments of Conviction",
-        "equipped": 1,
-        "total": 6
-      },
-      "bis": {
-        "have": 6,
-        "total": 17,
-        "gold": true
-      }
     }
   ],
   "explored": [
@@ -3194,6 +3181,11 @@
       "name": "Hobo Magemon",
       "zone": "Durotar",
       "at": "2026-11-05T17:57:58.000Z"
+    },
+    {
+      "name": "Mully Maelstrom",
+      "zone": "Durotar",
+      "at": "2026-11-05T18:09:00.000Z"
     },
     {
       "name": "Mully Mindbend",
@@ -3651,6 +3643,11 @@
       "at": "2026-11-21T18:20:52.000Z"
     },
     {
+      "name": "Mully Maelstrom",
+      "zone": "Moonglade",
+      "at": "2026-11-21T18:26:00.000Z"
+    },
+    {
       "name": "Mully Mindbend",
       "zone": "Moonglade",
       "at": "2026-11-21T18:26:00.000Z"
@@ -3824,6 +3821,11 @@
       "name": "Gar Jon",
       "zone": "Wetlands",
       "at": "2026-11-25T00:44:36.000Z"
+    },
+    {
+      "name": "Mully Maelstrom",
+      "zone": "Mount Hyjal",
+      "at": "2026-11-25T02:37:00.000Z"
     },
     {
       "name": "Mully Mindbend",
@@ -5134,6 +5136,11 @@
       "name": "Jeaph Redeemed",
       "zone": "Silverpine Forest",
       "at": "2026-12-26T17:32:13.000Z"
+    },
+    {
+      "name": "Mully Maelstrom",
+      "zone": "Shen'dralas",
+      "at": "2026-12-26T18:50:00.000Z"
     },
     {
       "name": "Mully Mindbend",
