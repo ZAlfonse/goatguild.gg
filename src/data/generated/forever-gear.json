@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T00:17:28.258Z",
+  "updatedAt": "2026-12-30T00:42:43.879Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-29T05:17:20.154Z",
@@ -9214,7 +9214,7 @@
       }
     },
     "Evil Zebra": {
-      "checkedAt": "2026-12-29T02:17:31.100Z",
+      "checkedAt": "2026-12-30T00:42:43.879Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/243/11876851-avatar.jpg",
       "talents": [
@@ -9334,9 +9334,9 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 18587,
-          "name": "Goblin Jumper Cables XL",
-          "quality": "COMMON",
+          "id": 11815,
+          "name": "Hand of Justice",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -9505,7 +9505,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
         "updated": "2026-12-24",
         "have": 1,
-        "alt": 15,
+        "alt": 16,
         "total": 17,
         "slots": [
           {
@@ -9841,8 +9841,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 11815,
+              "name": "Hand of Justice",
               "quality": "RARE"
             }
           },
@@ -9865,11 +9865,11 @@
                 "source": "Blackmaw Behemoth (Blackmaw Hold)"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 18587,
-              "name": "Goblin Jumper Cables XL",
-              "quality": "COMMON"
+              "id": 13965,
+              "name": "Blackhand's Breadth",
+              "quality": "RARE"
             }
           },
           {
@@ -11169,7 +11169,8 @@
                 "bis": false,
                 "source": "Emperor Dagran Thaurissan (Blackrock Depths)",
                 "icon": "inv_jewelry_talisman_01",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 280065,
@@ -11671,7 +11672,7 @@
           "list": "rogue/subtlety",
           "title": "Subtlety Rogue",
           "have": 0,
-          "alt": 11,
+          "alt": 12,
           "total": 17
         }
       }
@@ -15629,7 +15630,7 @@
       }
     },
     "Oom Athurman": {
-      "checkedAt": "2026-12-29T23:17:26.669Z",
+      "checkedAt": "2026-12-30T00:42:43.879Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/74/5631306-avatar.jpg",
       "talents": [
@@ -27098,7 +27099,7 @@
       }
     },
     "Alder Stormhide": {
-      "checkedAt": "2026-12-29T22:17:21.097Z",
+      "checkedAt": "2026-12-30T00:42:43.879Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6796/48/5341744-avatar.jpg",
       "talents": [
@@ -61769,7 +61770,7 @@
         1
       ],
       "Evil Zebra": [
-        16,
+        17,
         1
       ],
       "Lia Valentine": [
