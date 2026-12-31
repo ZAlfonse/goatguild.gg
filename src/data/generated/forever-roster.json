@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:17:27.812Z",
+  "updatedAt": "2026-12-31T23:17:21.546Z",
   "maxLevel": 60,
   "members": [
     {
@@ -140,7 +140,7 @@
       "level": 60,
       "classId": 1,
       "rank": 3,
-      "lastLogin": "2026-12-31T17:04:49.000Z",
+      "lastLogin": "2026-12-31T22:30:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-16T04:55:08.000Z"
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-31T03:06:38.000Z",
+      "lastLogin": "2026-12-31T22:42:23.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-31T22:14:24.000Z",
+      "lastLogin": "2026-12-31T23:01:06.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -348,7 +348,7 @@
       "level": 44,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-28T05:29:55.000Z",
+      "lastLogin": "2026-12-31T22:47:35.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-28T05:29:55.000Z"
@@ -457,7 +457,7 @@
       "level": 56,
       "classId": 4,
       "rank": 5,
-      "lastLogin": "2026-12-31T20:05:34.000Z",
+      "lastLogin": "2026-12-31T22:32:18.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
       "lastLevelUp": "2026-12-31T15:17:40.625Z"
@@ -628,13 +628,13 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 16,
+      "level": 17,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-31T04:49:16.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-30T16:10:49.219Z"
+      "lastLevelUp": "2026-12-31T23:17:21.546Z"
     },
     {
       "name": "Mully Moose",
@@ -757,6 +757,16 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-31T23:17:21.546Z",
+      "approx": true,
+      "after": "2026-12-31T22:17:27.812Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 16,
+      "to": 17
+    },
     {
       "type": "achievement",
       "at": "2026-12-31T21:29:00.000Z",
@@ -3117,21 +3127,6 @@
       "classId": 11,
       "from": 9,
       "to": 10
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T23:00:28.000Z",
-      "name": "Obzedatt Azz",
-      "classId": 9,
-      "item": {
-        "id": 278671,
-        "name": "Parallax",
-        "quality": "EPIC"
-      },
-      "bis": {
-        "have": 15,
-        "total": 16
-      }
     }
   ],
   "explored": [
@@ -5389,6 +5384,16 @@
       "name": "Krazykiller Forever",
       "zone": "Teldrassil",
       "at": "2026-12-31T16:29:58.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Stranglethorn Vale",
+      "at": "2026-12-31T20:16:11.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "zone": "Searing Gorge",
+      "at": "2026-12-31T20:35:16.000Z"
     }
   ],
   "history": {
@@ -7214,7 +7219,7 @@
       "Maya Hopf": 32,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 16,
+      "Gar Garblinks": 17,
       "Mully Moose": 19,
       "Mully Maelstrom": 10,
       "Evil Axolotl": 10,
