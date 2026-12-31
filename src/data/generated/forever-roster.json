@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:17:21.821Z",
+  "updatedAt": "2026-12-31T15:17:40.625Z",
   "maxLevel": 60,
   "members": [
     {
@@ -356,13 +356,13 @@
     {
       "name": "Zen Fuzz",
       "slug": "zen-fuzz",
-      "level": 58,
+      "level": 59,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-31T06:00:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
-      "lastLevelUp": "2026-12-30T04:17:27.730Z"
+      "lastLevelUp": "2026-12-31T15:17:40.625Z"
     },
     {
       "name": "Damelia Shadowbourn",
@@ -454,13 +454,13 @@
     {
       "name": "Caniac Swank",
       "slug": "caniac-swank",
-      "level": 55,
+      "level": 56,
       "classId": 4,
       "rank": 5,
       "lastLogin": "2026-12-31T06:33:49.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
-      "lastLevelUp": null
+      "lastLevelUp": "2026-12-31T15:17:40.625Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -542,13 +542,13 @@
     {
       "name": "Tur Bleezy",
       "slug": "tur-bleezy",
-      "level": 12,
+      "level": 14,
       "classId": 1,
       "rank": 5,
       "lastLogin": "2026-12-31T12:35:55.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-29T20:17:25.688Z"
+      "lastLevelUp": "2026-12-31T15:17:40.625Z"
     },
     {
       "name": "Mully Magix",
@@ -757,6 +757,36 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-31T15:17:40.625Z",
+      "approx": true,
+      "after": "2026-12-31T14:17:21.821Z",
+      "name": "Zen Fuzz",
+      "classId": 8,
+      "from": 58,
+      "to": 59
+    },
+    {
+      "type": "level",
+      "at": "2026-12-31T15:17:40.625Z",
+      "approx": true,
+      "after": "2026-12-31T14:17:21.821Z",
+      "name": "Caniac Swank",
+      "classId": 4,
+      "from": 55,
+      "to": 56
+    },
+    {
+      "type": "level",
+      "at": "2026-12-31T15:17:40.625Z",
+      "approx": true,
+      "after": "2026-12-31T14:17:21.821Z",
+      "name": "Tur Bleezy",
+      "classId": 1,
+      "from": 12,
+      "to": 14
+    },
     {
       "type": "gear",
       "at": "2026-12-31T04:19:47.000Z",
@@ -3110,42 +3140,6 @@
       "name": "Oom Athurman",
       "classId": 11,
       "achievement": "Experienced Spelunker"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-23T20:49:30.000Z",
-      "name": "Ten Zion",
-      "classId": 2,
-      "item": {
-        "id": 16728,
-        "name": "Lightforge Legplates",
-        "quality": "RARE"
-      },
-      "set": {
-        "name": "Lightforge Armor",
-        "equipped": 2,
-        "total": 8
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-23T20:17:27.634Z",
-      "approx": true,
-      "after": "2026-12-23T19:17:37.839Z",
-      "name": "Evil Axolotl",
-      "classId": 4,
-      "from": 6,
-      "to": 9
-    },
-    {
-      "type": "level",
-      "at": "2026-12-23T20:17:27.634Z",
-      "approx": true,
-      "after": "2026-12-23T19:17:37.839Z",
-      "name": "Zak Cow",
-      "classId": 11,
-      "from": 3,
-      "to": 9
     }
   ],
   "explored": [
@@ -7158,7 +7152,7 @@
       "Blump Trickel": 28,
       "Evil Zebra": 60,
       "Hilla Kelkin": 44,
-      "Zen Fuzz": 58,
+      "Zen Fuzz": 59,
       "Damelia Shadowbourn": 35,
       "Ten Zion": 60,
       "Anz Zu": 13,
@@ -7167,7 +7161,7 @@
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 15,
-      "Caniac Swank": 55,
+      "Caniac Swank": 56,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
       "Yeti Wintermane": 12,
@@ -7175,7 +7169,7 @@
       "Ten Zien": 20,
       "Ketchup Tom": 57,
       "Lionhart Tayrona": 16,
-      "Tur Bleezy": 12,
+      "Tur Bleezy": 14,
       "Mully Magix": 5,
       "Mully Mindbend": 27,
       "Harvey Birdshaman": 6,
