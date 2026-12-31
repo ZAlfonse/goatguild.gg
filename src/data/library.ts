@@ -325,6 +325,19 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-sonya-avatar',
+    shelf: 'barrow-deeps',
+    title: "Hold cooldowns for Sonya Darkhallow's Avatar, not her last stretch",
+    text: "Late in the fight she summons the Avatar of Vengeance and takes 99% less damage until it dies, so every cooldown and every player goes onto the Avatar, with one tank holding it beside her. Kami-labs, reading logs, puts the job at roughly 230,000 damage in about a minute after the Dec 16 hotfix. When it shows up, they disagree: Method says right after the third dark phase at 25%, the logs say about 20%.",
+    standing: 'reported',
+    sources: [
+      { label: 'Method: Sonya Darkhallow guide', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow' },
+      { label: 'Kami-labs: the last three Barrow Deeps bosses', url: 'https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/' },
+    ],
+    dated: '2026-12-18',
+    added: '2026-12-31',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",

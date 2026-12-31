@@ -120,7 +120,7 @@ const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
 type Boss = (typeof scene.panels)[number]['bosses'][number];
 const bossLabel = (b: Boss) => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const boss = raid.bosses[b.index];
+  const boss = raid.bosses[b.kill];
   if (boss) {
     const k = boss.killers.length;
     const who = boss.manual ? ' Reported by the guild.' : ` ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
@@ -136,7 +136,7 @@ const bossLabel = (b: Boss) => {
 // Under the scene: who is in each numbered slot of the raid on show.
 const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const kill = raid.bosses[b.index];
+  const kill = raid.bosses[b.kill];
   return {
     n: b.index + 1,
     name: b.name,
@@ -397,6 +397,8 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
                 : raid.named.length === raid.totalBosses
                 ? ' Kills come first, in the order the herd got them. The rest follow the Dec 16 list. The earlier posts agree with its order, but none says it is the way in.'
                 : ' Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.'}
+              {raid.named.length === raid.totalBosses && raid.totalBosses > 1 && raid.bosses.some(b => b.name === raid.named.at(-1)) && raid.bosses.length < raid.totalBosses
+                && ` ${raid.named.at(-1)} keeps the last room anyway. The sync has that kill, and nothing yet on the ones between.`}
             </p>
           <p class="text-[11px] text-gray-500 mt-1">
               The <a href={OPTIONAL_BOSS.url} target="_blank" rel="noopener noreferrer" class="link">{OPTIONAL_BOSS.short}</a> also mention {OPTIONAL_BOSS.name}, an optional fight left out of the cuts. Which raid, they don't say. He waits in the arch for now.

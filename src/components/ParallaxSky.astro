@@ -25,11 +25,13 @@ interface Props {
   cairn?: string[];
   /** Winter Veil: a winter hat on the goat and a small lit tree on its ridge. On by default while the holiday runs. */
   winter?: boolean;
+  /** New Year's: a few pixel fireworks over the far mountains. On by default Dec 31 and Jan 1. */
+  fireworks?: boolean;
   class?: string;
 }
-import { isWinterVeil } from '../data/seasons';
+import { isWinterVeil, isNewYear } from '../data/seasons';
 
-const { artHeight = 180, goatAt = 0.83, moonAt = 0.79, moonHigh = 0.2, seed = 7, snow = false, flag = false, cairn = [], winter = isWinterVeil(), class: className = '' } = Astro.props;
+const { artHeight = 180, goatAt = 0.83, moonAt = 0.79, moonHigh = 0.2, seed = 7, snow = false, flag = false, cairn = [], winter = isWinterVeil(), fireworks = isNewYear(), class: className = '' } = Astro.props;
 
 const W = 320;
 const H = artHeight;
@@ -234,6 +236,25 @@ const flagFrames = [
   ['#####', '######', '#######', '#####'],
 ].map(rows => rows.map((row, y) => ({ x: flagDir > 0 ? flagX + 1 : flagX - row.length, y: flagTop + y, w: row.length })));
 
+// --- New Year's fireworks: each burst is three frames (a spark, a ring of eight, a wider fading ring),
+// shown in turn and then a long dark pause, so they go off one at a time. Kept clear of the moon. ---
+const burstColors = ['#FFC20E', '#FFA3B1', '#FFE7A8', '#e8ecff'];
+const ring = (r: number) => [[0, -r], [r, 0], [0, r], [-r, 0]].concat(
+  [[1, -1], [1, 1], [-1, 1], [-1, -1]].map(([a, b]) => [a * Math.round(r * 0.7), b * Math.round(r * 0.7)]));
+const bursts = fireworks
+  ? [[0.14, 0.2], [0.33, 0.1], [0.5, 0.24], [0.62, 0.12], [0.24, 0.32]]
+      .map(([fx, fy], i) => ({ x: Math.round(W * fx), y: Math.round(H * fy), c: burstColors[i % burstColors.length], delay: i * 1.9 }))
+      .filter(b => Math.abs(b.x - moonX) > moonR + 14 || Math.abs(b.y - moonY) > moonR + 14)
+      .map(b => ({
+        ...b,
+        frames: [
+          [[0, 0, 1, 1], [0, 3, 1, 2]], // the spark, and its trail below
+          ring(3).map(([dx, dy]) => [dx, dy, 1, 1]).concat([[0, 0, 1, 1]]),
+          ring(6).map(([dx, dy]) => [dx, dy, 1, dy > 0 ? 2 : 1]), // the lower ones start to fall
+        ],
+      }))
+  : [];
+
 // --- Clouds: a few flat pixel clouds ---
 const cloudShapes = [
   ['....######......', '..##########....', '################'],
@@ -277,6 +298,15 @@ const svgProps = {
       <path d={discRows(moonR + 6)} fill="#FFE7A8" opacity="0.06" data-sky-avoid />
       <path d={discRows(moonR + 3)} fill="#FFE7A8" opacity="0.1" />
       <path d={discRows(moonR)} fill="#FFE7A8" />
+      {bursts.map(b => (
+        <g fill={b.c}>
+          {b.frames.map((frame, k) => (
+            <g class={`burst burst-${k}`} style={`animation-delay:${b.delay}s`}>
+              {frame.map(([dx, dy, w, h]) => <rect x={b.x + dx} y={b.y + dy} width={w} height={h} />)}
+            </g>
+          ))}
+        </g>
+      ))}
       {craters.map(c => <path d={(() => { let d = ''; for (let dy = -c.r; dy <= c.r; dy++) { const h = Math.floor(Math.sqrt(c.r * c.r - dy * dy) + 0.3); d += `M${c.x - h} ${c.y + dy}h${h * 2 + 1}v1h${-(h * 2 + 1)}z`; } return d; })()} fill="#E9C77A" />)}
     </svg>
   </div>
@@ -395,8 +425,19 @@ const svgProps = {
   /* Winter Veil lights on the ridge tree, each lit in turn */
   .tree-light { animation: tree-light 3.5s steps(1) infinite; }
   @keyframes tree-light { 0% { opacity: 1; } 40% { opacity: 0.25; } 70% { opacity: 1; } }
+  /* New Year's fireworks: spark, ring, wide ring, then dark for the rest of the loop */
+  .burst { opacity: 0; animation: 9.5s steps(1) infinite; }
+  .burst-0 { animation-name: burst-a; }
+  .burst-1 { animation-name: burst-b; }
+  .burst-2 { animation-name: burst-c; }
+  @keyframes burst-a { 0% { opacity: 1; } 4% { opacity: 0; } }
+  @keyframes burst-b { 0%, 4% { opacity: 0; } 4.01% { opacity: 1; } 9% { opacity: 0; } }
+  @keyframes burst-c { 0%, 9% { opacity: 0; } 9.01% { opacity: 0.7; } 15% { opacity: 0.35; } 20% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .tree-light { animation: none; }
+    /* Held still as rings, dim */
+    .burst { animation: none; }
+    .burst-1 { opacity: 0.45; }
     .sparkle, .cloud-drift svg, .flag-frame-0 { animation: none; }
     .snowfall { animation: none !important; }
     .flag-frame-1 { animation: none; opacity: 0; }

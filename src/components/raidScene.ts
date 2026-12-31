@@ -342,11 +342,23 @@ const sameBoss = (a: string, b: string) => {
   const y = b.toLowerCase();
   return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
 };
-// Who stands in slot i: kills first, in first-kill order, then the named bosses still standing.
-const slotName = (raid: ForeverRaid, i: number): string | null => {
-  const killed = raid.bosses;
-  const standing = raid.named.filter(n => !killed.some(k => sameBoss(k.name, n)));
-  return (i < killed.length ? killed[i].name : standing[i - killed.length]) ?? null;
+// Who stands in each slot: kills first, in first-kill order, then the named bosses still standing. Once
+// Blizzard has named them all, the last name on its list keeps the last slot (her chamber, his glade) whether
+// she's down or not, so a kill out of order (Sonya Darkhallow on Dec 29, with two before her unrecorded)
+// leaves a gap in the line rather than someone else in her room.
+// `kill` is the boss's index in raid.bosses, or -1 while it stands.
+const slotOrder = (raid: ForeverRaid): { name: string | null; kill: number }[] => {
+  const killed = raid.bosses.map((b, kill) => ({ name: b.name as string | null, kill }));
+  const final = raid.totalBosses > 1 && raid.named.length === raid.totalBosses ? raid.named.at(-1)! : null;
+  const standing = raid.named.filter(n => !raid.bosses.some(k => sameBoss(k.name, n)));
+  const slots = [...killed, ...standing.map(name => ({ name: name as string | null, kill: -1 }))]
+    .filter(s => !(final && s.name && sameBoss(s.name, final)));
+  if (final) {
+    const k = raid.bosses.findIndex(b => sameBoss(b.name, final));
+    slots.splice(raid.totalBosses - 1, 0, { name: k >= 0 ? raid.bosses[k].name : final, kill: k });
+  }
+  while (slots.length < raid.totalBosses) slots.push({ name: null, kill: -1 });
+  return slots.slice(0, raid.totalBosses);
 };
 const maskFor = (name: string | null) => {
   const n = name?.toLowerCase();
@@ -685,6 +697,7 @@ export interface DayStep {
 export interface BossSpot {
   raid: ForeverRaid['key'];
   index: number;
+  kill: number; // index in raid.bosses, or -1 while it stands
   name: string | null; // a kill's name, or one Blizzard has given; null while it's a placeholder
   aura: Px[]; // the next boss standing looms a little
   props: Px[]; // bits of its encounter, standing only
@@ -728,12 +741,15 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const embers: Particle[] = [];
   let snowClip: Px | null = null;
   let eyeDelay = 0;
-  const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
+  const order = slotOrder(raid);
+  const slotName = (_: ForeverRaid, i: number) => order[i]?.name ?? null;
+  const firstStanding = order.findIndex(s => s.kill < 0);
+  const frontier = raid.bosses.length < raid.totalBosses ? firstStanding : -1; // -1: cleared
   const floors: number[] = []; // floor under each boss slot
   const slotX: number[] = [];
 
   const addBoss = (i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
-    const dead = i < raid.bosses.length;
+    const dead = (order[i]?.kill ?? -1) >= 0;
     const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
     eyeDelay += 1.7;
     const looms = open && i === frontier && raid.key !== 'onyxias-lair';
@@ -748,6 +764,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
     bosses.push({
       raid: raid.key,
       index: i,
+      kill: order[i]?.kill ?? -1,
       name: slotName(raid, i),
       aura,
       props: [],
@@ -796,7 +813,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
         const room = chamber(cx, f, EYE[raid.key]);
         scenery.push(...ground(cx, CHAMBER_W, f, VH), ...room.scenery);
         const left = cx + 12;
-        const her = name && /sonya|darkhallow/i.test(name) && i >= raid.bosses.length ? sonya(left, f) : null;
+        const her = name && /sonya|darkhallow/i.test(name) && order[i].kill < 0 ? sonya(left, f) : null;
         addBoss(i, mask, left, f, cx + 22);
         const b = bosses.at(-1)!;
         b.hit = { x: cx, y: 18, w: CHAMBER_W, h: f - 18, f: 'transparent' };
