@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:17:18.296Z",
+  "updatedAt": "2026-12-31T22:17:27.812Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -17908,7 +17908,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2026-12-31T18:17:20.366Z",
+      "checkedAt": "2026-12-31T22:17:27.812Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -18018,8 +18018,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 274444,
-          "name": "Greater Insignia of the Horde",
+          "id": 20534,
+          "name": "Abyss Shard",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -18131,7 +18131,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-24",
         "have": 1,
-        "alt": 14,
+        "alt": 15,
         "total": 16,
         "slots": [
           {
@@ -18467,9 +18467,9 @@
             ],
             "status": "alt",
             "current": {
-              "id": 270225,
-              "name": "Jewel of the Guard Captain",
-              "quality": "UNCOMMON"
+              "id": 20534,
+              "name": "Abyss Shard",
+              "quality": "RARE"
             }
           },
           {
@@ -18491,11 +18491,11 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 274444,
-              "name": "Greater Insignia of the Horde",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -20924,7 +20924,8 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_misc_gem_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 249469,
@@ -21490,7 +21491,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2026-12-31T04:17:25.746Z",
+      "checkedAt": "2026-12-31T22:17:27.812Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21608,15 +21609,15 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 13965,
-          "name": "Blackhand's Breadth",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak",
           "quality": "RARE",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 22321,
-          "name": "Heart of Wyrmthalak",
+          "id": 13209,
+          "name": "Seal of the Dawn",
           "quality": "RARE",
           "inv": "TRINKET"
         },
@@ -21771,7 +21772,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
         "updated": "2026-12-21",
         "have": 1,
-        "alt": 13,
+        "alt": 12,
         "total": 16,
         "slots": [
           {
@@ -22131,10 +22132,10 @@
                 "source": "Your Final Reward"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 13965,
-              "name": "Blackhand's Breadth",
+              "id": 13209,
+              "name": "Seal of the Dawn",
               "quality": "RARE"
             }
           },
@@ -24182,8 +24183,7 @@
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_misc_armorkit_09",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 260205,
@@ -36642,7 +36642,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2026-12-31T05:17:35.680Z",
+      "checkedAt": "2026-12-31T22:17:27.812Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36777,7 +36777,8 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Windfury 4"
         },
         {
           "slot": "RANGED",
@@ -36785,13 +36786,6 @@
           "name": "Totem of Charged Flames",
           "quality": "UNCOMMON",
           "inv": "RELIC"
-        },
-        {
-          "slot": "TABARD",
-          "id": 5976,
-          "name": "Guild Tabard",
-          "quality": "COMMON",
-          "inv": "TABARD"
         }
       ],
       "sets": [
@@ -42764,7 +42758,7 @@
       }
     },
     "Zen Fuzz": {
-      "checkedAt": "2026-12-31T18:49:25.881Z",
+      "checkedAt": "2026-12-31T22:17:27.812Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6931/242/13111538-avatar.jpg",
       "talents": [
@@ -42772,16 +42766,12 @@
           "active": true,
           "trees": {
             "Arcane": 16,
-            "Frost": 35
+            "Frost": 34
           }
         },
         {
           "active": false,
-          "trees": {
-            "Arcane": 36,
-            "Fire": 12,
-            "Frost": 3
-          }
+          "trees": {}
         }
       ],
       "items": [
@@ -45000,14 +44990,7 @@
               }
             ]
           }
-        ],
-        "offSpec": {
-          "list": "mage/arcane",
-          "title": "Arcane Mage",
-          "have": 0,
-          "alt": 15,
-          "total": 17
-        }
+        ]
       }
     },
     "Caniac Swank": {
@@ -65327,11 +65310,11 @@
         2
       ],
       "Fillibuster Picklelord": [
-        15,
+        16,
         1
       ],
       "Ten Zion": [
-        14,
+        13,
         1
       ],
       "Za Kk": [
