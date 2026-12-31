@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:17:26.979Z",
+  "updatedAt": "2026-12-31T04:17:25.746Z",
   "maxLevel": 60,
   "members": [
     {
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-30T23:25:08.000Z",
+      "lastLogin": "2026-12-31T03:19:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2026-12-30T15:58:21.000Z",
+      "lastLogin": "2026-12-31T03:54:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -411,13 +411,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 49,
+      "level": 50,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2026-12-31T02:02:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-30T00:17:28.258Z"
+      "lastLevelUp": "2026-12-31T04:17:25.746Z"
     },
     {
       "name": "Guy Numberone",
@@ -435,7 +435,7 @@
       "level": 60,
       "classId": 5,
       "rank": 1,
-      "lastLogin": "2026-12-30T04:41:14.000Z",
+      "lastLogin": "2026-12-31T03:18:02.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T04:17:24.238Z"
@@ -446,7 +446,7 @@
       "level": 15,
       "classId": 2,
       "rank": 2,
-      "lastLogin": "2026-12-30T05:50:43.000Z",
+      "lastLogin": "2026-12-31T03:30:03.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
       "lastLevelUp": "2026-12-30T16:10:49.219Z"
@@ -631,7 +631,7 @@
       "level": 16,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-30T23:19:22.000Z",
+      "lastLogin": "2026-12-31T03:30:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
       "lastLevelUp": "2026-12-30T16:10:49.219Z"
@@ -696,7 +696,7 @@
       "level": 20,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-31T02:17:13.000Z",
+      "lastLogin": "2026-12-31T04:16:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
@@ -747,16 +747,34 @@
     {
       "name": "Loreaccurate Charname",
       "slug": "loreaccurate-charname",
-      "level": 11,
+      "level": 12,
       "classId": 5,
       "rank": 5,
-      "lastLogin": "2026-12-30T01:20:00.000Z",
+      "lastLogin": "2026-12-31T03:32:04.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
-      "lastLevelUp": "2026-12-28T22:17:32.101Z"
+      "lastLevelUp": "2026-12-31T03:32:04.000Z"
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-31T04:17:25.746Z",
+      "approx": true,
+      "after": "2026-12-31T03:17:26.979Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 49,
+      "to": 50
+    },
+    {
+      "type": "level",
+      "at": "2026-12-31T03:32:04.000Z",
+      "name": "Loreaccurate Charname",
+      "classId": 5,
+      "from": 11,
+      "to": 12
+    },
     {
       "type": "level",
       "at": "2026-12-31T00:17:28.070Z",
@@ -3114,26 +3132,6 @@
       "classId": 5,
       "from": 8,
       "to": 10
-    },
-    {
-      "type": "level",
-      "at": "2026-12-23T16:17:28.127Z",
-      "approx": true,
-      "after": "2026-12-23T15:17:27.239Z",
-      "name": "Mully Maelstrom",
-      "classId": 7,
-      "from": 7,
-      "to": 8
-    },
-    {
-      "type": "level",
-      "at": "2026-12-23T16:17:28.127Z",
-      "approx": true,
-      "after": "2026-12-23T15:17:27.239Z",
-      "name": "Zak Cow",
-      "classId": 11,
-      "from": 1,
-      "to": 3
     }
   ],
   "explored": [
@@ -7130,7 +7128,7 @@
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 49,
+      "Thisname Thingisdumb": 50,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
       "Vateau Dubois": 15,
@@ -7161,7 +7159,7 @@
       "Zak Cow": 18,
       "John Warsøng": 16,
       "Chieph Voodoo": 8,
-      "Loreaccurate Charname": 11
+      "Loreaccurate Charname": 12
     }
   }
 }
