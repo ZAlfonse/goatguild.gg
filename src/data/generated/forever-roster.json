@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:17:22.019Z",
+  "updatedAt": "2026-12-31T00:17:28.070Z",
   "maxLevel": 60,
   "members": [
     {
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-30T21:51:27.000Z",
+      "lastLogin": "2026-12-30T23:55:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
@@ -183,7 +183,7 @@
       "level": 60,
       "classId": 11,
       "rank": 4,
-      "lastLogin": "2026-12-30T14:50:23.000Z",
+      "lastLogin": "2026-12-30T23:34:31.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-19T15:17:22.270Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-30T22:13:23.000Z",
+      "lastLogin": "2026-12-30T23:25:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -337,7 +337,7 @@
       "level": 60,
       "classId": 4,
       "rank": 4,
-      "lastLogin": "2026-12-30T05:02:28.000Z",
+      "lastLogin": "2026-12-30T23:35:13.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-05T09:17:19.621Z"
@@ -520,13 +520,13 @@
     {
       "name": "Ketchup Tom",
       "slug": "ketchup-tom",
-      "level": 56,
+      "level": 57,
       "classId": 2,
       "rank": 5,
       "lastLogin": "2026-12-30T04:23:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-27",
-      "lastLevelUp": "2026-12-30T04:17:27.730Z"
+      "lastLevelUp": "2026-12-31T00:17:28.070Z"
     },
     {
       "name": "Lionhart Tayrona",
@@ -631,7 +631,7 @@
       "level": 16,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-30T05:50:32.000Z",
+      "lastLogin": "2026-12-30T23:19:22.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
       "lastLevelUp": "2026-12-30T16:10:49.219Z"
@@ -757,6 +757,16 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2026-12-31T00:17:28.070Z",
+      "approx": true,
+      "after": "2026-12-30T23:17:22.019Z",
+      "name": "Ketchup Tom",
+      "classId": 2,
+      "from": 56,
+      "to": 57
+    },
     {
       "type": "achievement",
       "at": "2026-12-30T20:22:00.000Z",
@@ -3124,16 +3134,6 @@
       "classId": 11,
       "from": 1,
       "to": 3
-    },
-    {
-      "type": "level",
-      "at": "2026-12-23T16:17:28.127Z",
-      "approx": true,
-      "after": "2026-12-23T15:17:27.239Z",
-      "name": "John Warsøng",
-      "classId": 3,
-      "from": 7,
-      "to": 9
     }
   ],
   "explored": [
@@ -7135,7 +7135,7 @@
       "Yeti Wintermane": 12,
       "Tug Tumper": 41,
       "Ten Zien": 20,
-      "Ketchup Tom": 56,
+      "Ketchup Tom": 57,
       "Lionhart Tayrona": 16,
       "Tur Bleezy": 12,
       "Mully Magix": 5,
