@@ -76,6 +76,9 @@ const HOTFIXES_DEC_9: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 9'
 const HOTFIXES_DEC_8: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 8', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040' };
 const HOTFIXES_DEC_7: Source = { label: 'Blizzard: WoW: Forever hotfixes, Dec 7', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040' };
 
+const METHOD_BD = (boss: string, slug: string): Source => ({ label: `Method: ${boss} guide`, url: `https://www.method.gg/wow-forever/raids/the-barrow-deeps/${slug}` });
+const KAMI_BD_LAST: Source = { label: 'Kami Labs: the last three Barrow Deeps bosses', url: 'https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/' };
+
 const SEEDED = '2026-12-05';
 const RAID_OVERVIEW: Source = { label: 'Blizzard: Forever raid overview', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24303009' };
 const RAIDS_LIVE: Source = { label: 'Blizzard: Forever raids go live December 9', url: 'https://worldofwarcraft.blizzard.com/en-us/news/24320506' };
@@ -324,6 +327,36 @@ export const tomes: Tome[] = [
   },
 
   // ---- Barrow Deeps ----
+  {
+    id: 'bd-ravus-apart',
+    shelf: 'barrow-deeps',
+    title: 'Tank Ravus and Darlissa at opposite ends and bait the charm with melee',
+    text: "Near each other they both attack faster and hit harder, and each one's Passion Nova reaches 30 yards, so the tanks drag them well apart and the ranged stand in the middle. Primal Attraction charms the farthest non-tank, who walks to the boss and dies on arrival; melee on the far side of each boss are the ones it picks, and a stun or slow buys the walker time. Out With a Bang leaves a puddle after 6 seconds, so carry it to the wall. The guides disagree on what breaks the charm: half the player's health, or half the bosses'.",
+    standing: 'reported',
+    sources: [METHOD_BD('Ravus and Darlissa', 'ravus-and-darlissa'), KAMI_BD_LAST, HOTFIXES_DEC_17],
+    dated: '2026-12-17',
+    added: '2026-12-31',
+  },
+  {
+    id: 'bd-dellynar-orb',
+    shelf: 'barrow-deeps',
+    title: "Split two soak groups for Del'lynar Songwood's Arcane Orb",
+    text: "The orb flies at the tank, and every player it passes on the way takes a charge off the raid-wide hit, up to three. Anyone it touched takes 500% more from it for 30 seconds, so two groups take turns and the tanks swap after each orb. At 10% he stuns the raid for 12 seconds and leaves, so top everyone up before you push him there.",
+    standing: 'reported',
+    sources: [METHOD_BD("Del'lynar Songwood", 'dellynar-songwood'), KAMI_BD_LAST],
+    dated: '2026-12-17',
+    added: '2026-12-31',
+  },
+  {
+    id: 'bd-umbrinoth-after-sonya',
+    shelf: 'barrow-deeps',
+    title: 'Keep the group in the Seat of the Raven after Sonya Darkhallow dies',
+    text: "Two guides put Umbrinoth after her, and one says her body is raised to open the way to him. Blizzard called him an optional fight it won't tune down, without saying where he is. Save consumables and time for one more pull before anyone hearths.",
+    standing: 'reported',
+    sources: [KAMI_BD_LAST, METHOD_BD('Sonya Darkhallow', 'sonya-darkhallow'), { label: 'Blizzard: additional raid adjustments, Dec 16', url: 'https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302' }],
+    dated: '2026-12-18',
+    added: '2026-12-31',
+  },
   {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
