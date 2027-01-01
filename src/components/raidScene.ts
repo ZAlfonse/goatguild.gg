@@ -4,7 +4,7 @@
 // with glowing eyes; a kill puts the eyes out and plants a gold banner. The Barrow Deeps end in Sonya
 // Darkhallow's chamber, the last of the eight Blizzard listed on Dec 16.
 
-import type { ForeverRaid } from '../data/foreverRaids';
+import type { ForeverRaid, RaidBoss } from '../data/foreverRaids';
 
 export type Px = { x: number; y: number; w: number; h: number; f: string };
 
@@ -342,11 +342,24 @@ const sameBoss = (a: string, b: string) => {
   const y = b.toLowerCase();
   return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
 };
-// Who stands in slot i: kills first, in first-kill order, then the named bosses still standing.
-const slotName = (raid: ForeverRaid, i: number): string | null => {
+// Who stands in slot i, and their kill if they're down. Once Blizzard has named every boss in a raid, the
+// slots follow its list and a kill lights the slot with that name, so a boss killed out of order (Sonya
+// Darkhallow, Dec 29, with two of the list's bosses before her still standing) stays in her own room.
+// Until then: kills first, in first-kill order, then the named bosses still standing.
+export const slotOf = (raid: ForeverRaid, i: number): { name: string | null; kill: RaidBoss | undefined } => {
   const killed = raid.bosses;
+  if (raid.named.length === raid.totalBosses) {
+    const name = raid.named[i] ?? null;
+    return { name, kill: name ? killed.find(k => sameBoss(k.name, name)) : undefined };
+  }
   const standing = raid.named.filter(n => !killed.some(k => sameBoss(k.name, n)));
-  return (i < killed.length ? killed[i].name : standing[i - killed.length]) ?? null;
+  return i < killed.length ? { name: killed[i].name, kill: killed[i] } : { name: standing[i - killed.length] ?? null, kill: undefined };
+};
+const slotName = (raid: ForeverRaid, i: number) => slotOf(raid, i).name;
+// Where a killed boss sits in its raid, 1-based.
+export const slotNumber = (raid: ForeverRaid, boss: RaidBoss) => {
+  for (let i = 0; i < raid.totalBosses; i++) if (slotOf(raid, i).kill === boss) return i + 1;
+  return null;
 };
 const maskFor = (name: string | null) => {
   const n = name?.toLowerCase();
@@ -728,12 +741,13 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const embers: Particle[] = [];
   let snowClip: Px | null = null;
   let eyeDelay = 0;
-  const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
+  const downAt = Array.from({ length: raid.totalBosses }, (_, i) => !!slotOf(raid, i).kill);
+  const frontier = downAt.indexOf(false); // the first slot still standing; -1: cleared
   const floors: number[] = []; // floor under each boss slot
   const slotX: number[] = [];
 
   const addBoss = (i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
-    const dead = i < raid.bosses.length;
+    const dead = downAt[i];
     const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
     eyeDelay += 1.7;
     const looms = open && i === frontier && raid.key !== 'onyxias-lair';
@@ -796,7 +810,7 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
         const room = chamber(cx, f, EYE[raid.key]);
         scenery.push(...ground(cx, CHAMBER_W, f, VH), ...room.scenery);
         const left = cx + 12;
-        const her = name && /sonya|darkhallow/i.test(name) && i >= raid.bosses.length ? sonya(left, f) : null;
+        const her = name && /sonya|darkhallow/i.test(name) && !downAt[i] ? sonya(left, f) : null;
         addBoss(i, mask, left, f, cx + 22);
         const b = bosses.at(-1)!;
         b.hit = { x: cx, y: 18, w: CHAMBER_W, h: f - 18, f: 'transparent' };

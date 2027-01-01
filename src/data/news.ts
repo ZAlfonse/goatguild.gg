@@ -28,6 +28,42 @@ export const newsGame = (post: NewsPost): 'forever' | 'retail' =>
   post.game ?? (post.id.startsWith('forever-') ? 'forever' : 'retail');
 
 export const news: NewsPost[] = [
+  // The first synced Barrow Deeps kill (generated/forever-raids.json): Sonya Darkhallow, Clo Vis, Dec 30 04:32
+  // UTC, which is Dec 29, 8:32 pm PST, in lockout 4. It takes the auto post's id, so it replaces that post
+  // (see allNews): the auto template counts synced kills only and called this "1 of 8" and the first kill.
+  // Pinned for the rest of lockout 4 (to Jan 5, 7:00 am PST).
+  ...(lockout >= 4 ? [{
+    id: 'forever-raid-2026-12-30-barrow-deeps-1',
+    title: 'Sonya Darkhallow: last on the list, first in the sync',
+    date: '2026-12-29',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "Clo Vis killed Sonya Darkhallow at 8:32 pm PST on Tuesday, Dec 29, the evening of the reset. She is the last boss on Blizzard's list for Barrow Deeps, and the first kill there the sync has picked up. It has nothing for Ravus and Darlissa or Del'lynar Songwood, the two before her on the list, so on this site they are still standing. The Seat of the Raven has its cache out, and the herd waits at Ravus and Darlissa. Barrow Deeps is six of eight, and the raids are seven of 22.",
+    pinned: lockout === 4,
+    game: 'forever' as const,
+    stats: [
+      { value: '6 of 8', label: 'Barrow Deeps' },
+      { value: '7 of 22', label: 'bosses down' },
+      { value: '8:32 pm', label: 'Dec 29, PST' },
+    ],
+  }] : []),
+  // Lockout 3 recap: shown once lockout 4 starts (Dec 29, 7:00 am PST). Onyxia kills from
+  // generated/forever-raids.json (each goat's latest kill, converted to PST) and the Dec 25 log for the goats
+  // whose latest kill is in lockout 4. Roster as of Jan 1. Not pinned: the Sonya post has the pin this week.
+  ...(lockout >= 4 ? [{
+    id: 'forever-lockout-3',
+    title: 'The third lockout: fourteen goats, one dragon',
+    date: '2026-12-29',
+    author: 'Billidan Stormrage',
+    category: 'raid' as const,
+    summary: "The third lockout ended Tuesday, Dec 29, at 7:00 am PST. It was all Onyxia. Fourteen goats killed her, and eight of them had never done it before: Alder Stormhide, Fillibuster Picklelord, Krazykiller Forever, Oom Athurman, Ten Zion, Turb Low, Dunka Dunka, and Gar Jon. Seven of the kills came on Dec 28, the last three together at 7:30 pm. Barrow Deeps stayed at five and Hyjal Summit at none. Nobody reached 60. Obzedatt Azz left the roster and Obzedatt Cake joined it at 60 on Dec 29, with the same two Onyxia kills, to the second. Of the 19 goats at the cap, 14 have the dragon.",
+    game: 'forever' as const,
+    stats: [
+      { value: '6 of 22', label: 'bosses down' },
+      { value: '8', label: 'new dragon slayers' },
+      { value: '14 of 19', label: 'goats at 60 with Onyxia' },
+    ],
+  }] : []),
   // Lockout 2 recap: shown once lockout 3 starts (Dec 22, 7:00 am PST) and pinned through it. Onyxia kills
   // from generated/forever-raids.json (times converted to PST), Barrow Deeps from MANUAL_KILLS, dings from
   // auto-news.json and the roster as of Dec 22.
@@ -167,8 +203,9 @@ export const news: NewsPost[] = [
   },
 ];
 
-// Manual + automatic posts, newest first
-export const allNews: NewsPost[] = [...news, ...(autoNews as NewsPost[])].sort((a, b) =>
+// Manual + automatic posts, newest first. A hand-written post with an auto post's id replaces it.
+const handIds = new Set(news.map(n => n.id));
+export const allNews: NewsPost[] = [...news, ...(autoNews as NewsPost[]).filter(n => !handIds.has(n.id))].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
@@ -182,6 +219,13 @@ export interface GuildEvent {
 }
 
 export const upcomingEvents: GuildEvent[] = [
+  {
+    title: 'WoW: Forever raid reset',
+    date: '2027-01-05',
+    time: '7:00 AM PST',
+    description: 'Lockout 4 ends. Ravus and Darlissa and Del\'lynar Songwood are still on the list.',
+    type: 'raid',
+  },
   {
     title: 'WoW: Forever raid reset',
     date: '2026-12-29',

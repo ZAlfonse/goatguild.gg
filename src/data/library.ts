@@ -356,6 +356,36 @@ export const tomes: Tome[] = [
     dated: '2026-12-01',
     added: SEEDED,
   },
+  {
+    id: 'bd-ravus-bait',
+    shelf: 'barrow-deeps',
+    title: 'Post a bait past each of Ravus and Darlissa',
+    text: "About every 40 seconds each one charms the non-tank standing farthest from it with Primal Attraction and walks them in. If they arrive, they die and that boss gets Love Crazed: 50% faster attacks and 300 more physical damage. Put one melee on the far side of each boss so the charm lands on someone close, and bring them to half health, or stun or slow them, to break it. The guide admits the targeting doesn't always pick the farthest player.",
+    standing: 'rumor',
+    sources: [{ label: 'Method: Ravus and Darlissa', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/ravus-and-darlissa' }],
+    dated: '2026-12-17',
+    added: '2027-01-01',
+  },
+  {
+    id: 'bd-sonya-avatar',
+    shelf: 'barrow-deeps',
+    title: "Hold cooldowns and Sapper Charges for Sonya's Avatar of Vengeance",
+    text: "The Avatar arrives 30 seconds after her third Darkness (25%), whatever her health, and she takes 99% less damage while it lives. Kill it within about a minute, ignoring the invulnerable Shadow Spheres, and she is stunned for 10 seconds: that's the window to spend everything on her. She goes berserk at 6:30.",
+    standing: 'datamined',
+    sources: [{ label: 'Umbral Market: Sonya Darkhallow (client 1.60.1, logged kills)', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow' }],
+    dated: '2026-12-31',
+    added: '2027-01-01',
+  },
+  {
+    id: 'bd-sonya-grounding',
+    shelf: 'barrow-deeps',
+    title: "Drop a Grounding Totem in the tank's group for Shadow Strike",
+    text: "A second after each Forceful Kick (the first at about 0:16, then roughly every 21 seconds), Sonya's Shadow Strike hits the tank with a bleed and 95% less armor for 14 seconds, which is why guides swap on every kick. One guide says a Grounding Totem eats the Strike, so one tank can hold her. Nobody else has said so yet.",
+    standing: 'rumor',
+    sources: [{ label: 'Umbral Market: Sonya Darkhallow', url: 'https://umbralmarket.com/forever/guides/barrow-deeps/sonya-darkhallow' }],
+    dated: '2026-12-31',
+    added: '2027-01-01',
+  },
 
   // ---- Hyjal Summit ----
   {
