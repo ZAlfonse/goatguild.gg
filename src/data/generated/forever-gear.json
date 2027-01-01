@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:17:21.568Z",
+  "updatedAt": "2027-01-01T20:17:22.893Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -21617,7 +21617,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2027-01-01T17:17:21.571Z",
+      "checkedAt": "2027-01-01T20:17:22.893Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21640,11 +21640,10 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 12640,
-          "name": "Lionheart Helm",
-          "quality": "EPIC",
-          "inv": "HEAD",
-          "enchant": "Haste +1%"
+          "id": 19972,
+          "name": "Lucky Fishing Hat",
+          "quality": "UNCOMMON",
+          "inv": "HEAD"
         },
         {
           "slot": "NECK",
@@ -21712,11 +21711,11 @@
         },
         {
           "slot": "HANDS",
-          "id": 287012,
-          "name": "Krol'dok Warplate Gauntlets",
+          "id": 13071,
+          "name": "Plated Fist of Hakoo",
           "quality": "RARE",
           "inv": "HAND",
-          "setId": 2135
+          "enchant": "Fishing +2"
         },
         {
           "slot": "FINGER_1",
@@ -21756,18 +21755,10 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 13006,
-          "name": "Mass of McGowan",
-          "quality": "RARE",
-          "inv": "WEAPONMAINHAND"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 13375,
-          "name": "Crest of Retribution",
-          "quality": "RARE",
-          "inv": "SHIELD",
-          "enchant": "Mithril Spike (16-20)"
+          "id": 19022,
+          "name": "Nat Pagle's Extreme Angler FC-5000",
+          "quality": "UNCOMMON",
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -21858,7 +21849,7 @@
         {
           "id": 2135,
           "name": "Krol'dok Battlegear",
-          "equipped": 4,
+          "equipped": 3,
           "total": 5,
           "pieces": [
             {
@@ -21884,7 +21875,7 @@
             {
               "id": 287012,
               "name": "Krol'dok Warplate Gauntlets",
-              "equipped": true
+              "equipped": false
             }
           ],
           "bonuses": [
@@ -21956,7 +21947,7 @@
         "updated": "2026-12-30",
         "have": 2,
         "alt": 5,
-        "total": 17,
+        "total": 16,
         "slots": [
           {
             "label": "Head",
@@ -21979,9 +21970,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 12640,
-              "name": "Lionheart Helm",
-              "quality": "EPIC"
+              "id": 19972,
+              "name": "Lucky Fishing Hat",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -22135,8 +22126,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 287012,
-              "name": "Krol'dok Warplate Gauntlets",
+              "id": 13071,
+              "name": "Plated Fist of Hakoo",
               "quality": "RARE"
             }
           },
@@ -22343,35 +22334,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13006,
-              "name": "Mass of McGowan",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Off hand",
-            "id": 278216,
-            "name": "Bulwark of Lost Seasons",
-            "source": "Ancient of Decay - Hyjal Summit",
-            "alternatives": [
-              {
-                "name": "Crystalline Rampart",
-                "source": "Amethrax - The Barrow Deeps"
-              },
-              {
-                "name": "Premier Grand Marshal's Aegis",
-                "source": "Rank 14 PVP"
-              },
-              {
-                "name": "Evergreen Shield",
-                "source": "Blacksmithing"
-              }
-            ],
-            "status": "missing",
-            "current": {
-              "id": 13375,
-              "name": "Crest of Retribution",
-              "quality": "RARE"
+              "id": 19022,
+              "name": "Nat Pagle's Extreme Angler FC-5000",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -23963,120 +23928,6 @@
             ]
           },
           {
-            "label": "Off hand",
-            "slots": 1,
-            "options": [
-              {
-                "id": 278216,
-                "name": "Bulwark of Lost Seasons",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Ancient of Decay - Hyjal Summit",
-                "icon": "inv_shield_1h_raidhyjalc60_d_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 278658,
-                "name": "Crystalline Rampart",
-                "rank": "Alternative BiS",
-                "bis": false,
-                "source": "Amethrax - The Barrow Deeps",
-                "icon": "inv_shield_1h_raidbarrowc60_d_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 272838,
-                "name": "Premier Grand Marshal's Aegis",
-                "rank": "Alternative BiS",
-                "bis": false,
-                "source": "Rank 14 PVP",
-                "icon": "inv_shield_05",
-                "quality": "EPIC"
-              },
-              {
-                "id": 279262,
-                "name": "Evergreen Shield",
-                "rank": "Alternative BiS",
-                "bis": false,
-                "source": "Blacksmithing",
-                "icon": "inv_shield_1h_raidhyjalc60_d_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 278992,
-                "name": "Barrow Bastion",
-                "rank": "Alternative BiS",
-                "bis": false,
-                "source": "Trash - The Barrow Deeps",
-                "icon": "inv_shield_1h_raidbarrowc60_d_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 19321,
-                "name": "The Immovable Object",
-                "rank": "Alternative BiS",
-                "bis": false,
-                "source": "Exalted with Stormpike Guard",
-                "icon": "spell_frost_chillingarmor",
-                "quality": "EPIC"
-              },
-              {
-                "id": 1169,
-                "name": "Blackskull Shield",
-                "rank": "Offensive BiS",
-                "bis": false,
-                "source": "World BOE",
-                "icon": "spell_shadow_grimward",
-                "quality": "EPIC"
-              },
-              {
-                "id": 12602,
-                "name": "Draconian Deflector",
-                "rank": "Great",
-                "bis": false,
-                "source": "General Drakkisath (UBRS)",
-                "icon": "inv_shield_20",
-                "quality": "RARE"
-              },
-              {
-                "id": 22336,
-                "name": "Draconian Aegis of the Legion",
-                "rank": "Great",
-                "bis": false,
-                "source": "Lord Valthalak (UBRS)",
-                "icon": "inv_shield_02",
-                "quality": "RARE"
-              },
-              {
-                "id": 1168,
-                "name": "Skullflame Shield",
-                "rank": "Great",
-                "bis": false,
-                "source": "World BOE",
-                "icon": "inv_shield_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 18696,
-                "name": "Intricately Runed Shield",
-                "rank": "Good",
-                "bis": false,
-                "source": "Ras Frostwhisper (Scholomance)",
-                "icon": "inv_shield_02",
-                "quality": "RARE"
-              },
-              {
-                "id": 280063,
-                "name": "Bloodfur Bulwark",
-                "rank": "Good",
-                "bis": false,
-                "source": "Withermaw (Blackmaw Hold)",
-                "icon": "inv_shield_13",
-                "quality": "RARE"
-              }
-            ]
-          },
-          {
             "label": "Ranged",
             "slots": 1,
             "options": [
@@ -24133,7 +23984,7 @@
           "list": "paladin/retribution",
           "title": "Retribution Paladin",
           "have": 1,
-          "alt": 4,
+          "alt": 3,
           "total": 16
         }
       }
