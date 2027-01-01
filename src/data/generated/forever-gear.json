@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:17:20.859Z",
+  "updatedAt": "2027-01-01T23:17:19.013Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -21617,7 +21617,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2027-01-01T22:17:20.859Z",
+      "checkedAt": "2027-01-01T23:17:19.013Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21640,10 +21640,11 @@
       "items": [
         {
           "slot": "HEAD",
-          "id": 19972,
-          "name": "Lucky Fishing Hat",
-          "quality": "UNCOMMON",
-          "inv": "HEAD"
+          "id": 12640,
+          "name": "Lionheart Helm",
+          "quality": "EPIC",
+          "inv": "HEAD",
+          "enchant": "Haste +1%"
         },
         {
           "slot": "NECK",
@@ -21719,9 +21720,9 @@
         },
         {
           "slot": "FINGER_1",
-          "id": 282080,
-          "name": "Flame Seared Signet",
-          "quality": "UNCOMMON",
+          "id": 278927,
+          "name": "Purified Loop",
+          "quality": "EPIC",
           "inv": "FINGER"
         },
         {
@@ -21755,10 +21756,18 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 19022,
-          "name": "Nat Pagle's Extreme Angler FC-5000",
-          "quality": "UNCOMMON",
-          "inv": "TWOHWEAPON"
+          "id": 13006,
+          "name": "Mass of McGowan",
+          "quality": "RARE",
+          "inv": "WEAPONMAINHAND"
+        },
+        {
+          "slot": "OFF_HAND",
+          "id": 1169,
+          "name": "Blackskull Shield",
+          "quality": "EPIC",
+          "inv": "SHIELD",
+          "enchant": "Thorium Spike (20-30)"
         },
         {
           "slot": "RANGED",
@@ -21946,8 +21955,8 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/protection/bis-gear",
         "updated": "2026-12-30",
         "have": 2,
-        "alt": 5,
-        "total": 16,
+        "alt": 7,
+        "total": 17,
         "slots": [
           {
             "label": "Head",
@@ -21970,9 +21979,9 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19972,
-              "name": "Lucky Fishing Hat",
-              "quality": "UNCOMMON"
+              "id": 12640,
+              "name": "Lionheart Helm",
+              "quality": "EPIC"
             }
           },
           {
@@ -22230,8 +22239,8 @@
             ],
             "status": "alt",
             "current": {
-              "id": 19325,
-              "name": "Don Julio's Band",
+              "id": 278927,
+              "name": "Purified Loop",
               "quality": "EPIC"
             }
           },
@@ -22254,11 +22263,11 @@
                 "source": "Exalted with Stormpike Guard"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 282080,
-              "name": "Flame Seared Signet",
-              "quality": "UNCOMMON"
+              "id": 19325,
+              "name": "Don Julio's Band",
+              "quality": "EPIC"
             }
           },
           {
@@ -22334,9 +22343,35 @@
             ],
             "status": "missing",
             "current": {
-              "id": 19022,
-              "name": "Nat Pagle's Extreme Angler FC-5000",
-              "quality": "UNCOMMON"
+              "id": 13006,
+              "name": "Mass of McGowan",
+              "quality": "RARE"
+            }
+          },
+          {
+            "label": "Off hand",
+            "id": 278216,
+            "name": "Bulwark of Lost Seasons",
+            "source": "Ancient of Decay - Hyjal Summit",
+            "alternatives": [
+              {
+                "name": "Crystalline Rampart",
+                "source": "Amethrax - The Barrow Deeps"
+              },
+              {
+                "name": "Premier Grand Marshal's Aegis",
+                "source": "Rank 14 PVP"
+              },
+              {
+                "name": "Evergreen Shield",
+                "source": "Blacksmithing"
+              }
+            ],
+            "status": "alt",
+            "current": {
+              "id": 1169,
+              "name": "Blackskull Shield",
+              "quality": "EPIC"
             }
           },
           {
@@ -23531,7 +23566,8 @@
                 "bis": false,
                 "source": "Well of Sorrow - The Barrow Deeps",
                 "icon": "inv_jewelry_ring_29",
-                "quality": "EPIC"
+                "quality": "EPIC",
+                "worn": true
               },
               {
                 "id": 278395,
@@ -23928,6 +23964,121 @@
             ]
           },
           {
+            "label": "Off hand",
+            "slots": 1,
+            "options": [
+              {
+                "id": 278216,
+                "name": "Bulwark of Lost Seasons",
+                "rank": "BiS",
+                "bis": true,
+                "source": "Ancient of Decay - Hyjal Summit",
+                "icon": "inv_shield_1h_raidhyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 278658,
+                "name": "Crystalline Rampart",
+                "rank": "Alternative BiS",
+                "bis": false,
+                "source": "Amethrax - The Barrow Deeps",
+                "icon": "inv_shield_1h_raidbarrowc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 272838,
+                "name": "Premier Grand Marshal's Aegis",
+                "rank": "Alternative BiS",
+                "bis": false,
+                "source": "Rank 14 PVP",
+                "icon": "inv_shield_05",
+                "quality": "EPIC"
+              },
+              {
+                "id": 279262,
+                "name": "Evergreen Shield",
+                "rank": "Alternative BiS",
+                "bis": false,
+                "source": "Blacksmithing",
+                "icon": "inv_shield_1h_raidhyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 278992,
+                "name": "Barrow Bastion",
+                "rank": "Alternative BiS",
+                "bis": false,
+                "source": "Trash - The Barrow Deeps",
+                "icon": "inv_shield_1h_raidbarrowc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 19321,
+                "name": "The Immovable Object",
+                "rank": "Alternative BiS",
+                "bis": false,
+                "source": "Exalted with Stormpike Guard",
+                "icon": "spell_frost_chillingarmor",
+                "quality": "EPIC"
+              },
+              {
+                "id": 1169,
+                "name": "Blackskull Shield",
+                "rank": "Offensive BiS",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "spell_shadow_grimward",
+                "quality": "EPIC",
+                "worn": true
+              },
+              {
+                "id": 12602,
+                "name": "Draconian Deflector",
+                "rank": "Great",
+                "bis": false,
+                "source": "General Drakkisath (UBRS)",
+                "icon": "inv_shield_20",
+                "quality": "RARE"
+              },
+              {
+                "id": 22336,
+                "name": "Draconian Aegis of the Legion",
+                "rank": "Great",
+                "bis": false,
+                "source": "Lord Valthalak (UBRS)",
+                "icon": "inv_shield_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 1168,
+                "name": "Skullflame Shield",
+                "rank": "Great",
+                "bis": false,
+                "source": "World BOE",
+                "icon": "inv_shield_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 18696,
+                "name": "Intricately Runed Shield",
+                "rank": "Good",
+                "bis": false,
+                "source": "Ras Frostwhisper (Scholomance)",
+                "icon": "inv_shield_02",
+                "quality": "RARE"
+              },
+              {
+                "id": 280063,
+                "name": "Bloodfur Bulwark",
+                "rank": "Good",
+                "bis": false,
+                "source": "Withermaw (Blackmaw Hold)",
+                "icon": "inv_shield_13",
+                "quality": "RARE"
+              }
+            ]
+          },
+          {
             "label": "Ranged",
             "slots": 1,
             "options": [
@@ -23984,7 +24135,7 @@
           "list": "paladin/retribution",
           "title": "Retribution Paladin",
           "have": 1,
-          "alt": 3,
+          "alt": 4,
           "total": 16
         }
       }
@@ -29007,7 +29158,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2027-01-01T19:17:21.568Z",
+      "checkedAt": "2027-01-01T23:17:19.013Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -35992,7 +36143,7 @@
       }
     },
     "Gar Jon": {
-      "checkedAt": "2027-01-01T21:17:24.173Z",
+      "checkedAt": "2027-01-01T23:17:19.013Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/113/5465969-avatar.jpg",
       "talents": [
@@ -36127,8 +36278,7 @@
           "id": 280056,
           "name": "Flameslash Crescent",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Windfury 4"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -37304,7 +37454,7 @@
       }
     },
     "Dunka Dunka": {
-      "checkedAt": "2026-12-31T05:17:35.680Z",
+      "checkedAt": "2027-01-01T23:17:19.013Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/176/27272368-avatar.jpg",
       "talents": [
@@ -50416,7 +50566,7 @@
       }
     },
     "Thisname Thingisdumb": {
-      "checkedAt": "2027-01-01T21:17:24.173Z",
+      "checkedAt": "2027-01-01T23:17:19.013Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/233/23140073-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/233/23140073-avatar.jpg",
       "talents": [
@@ -64863,7 +65013,7 @@
         1
       ],
       "Ten Zion": [
-        7,
+        9,
         2
       ],
       "Za Kk": [
