@@ -11,7 +11,7 @@ import RaidLog from './RaidLog.astro';
 import { foreverRoster as r, classKey } from '../data/foreverRoster';
 import { herdBis, onList } from '../data/foreverGear';
 import { CLASS_HEX, renderSprite, SPRITE_W, SPRITE_H } from '../data/classSprites';
-import { buildScene, RAID_HUE } from './raidScene';
+import { buildScene, RAID_HUE, killInSlot, inListOrder } from './raidScene';
 import { foreverRaids, bossesDown, bossesTotal, RAIDS_OPEN as OPENS, NAMED_SOURCE, OPTIONAL_BOSS } from '../data/foreverRaids';
 import bluePosts from '../data/generated/blue-posts.json';
 
@@ -120,11 +120,15 @@ const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
 type Boss = (typeof scene.panels)[number]['bosses'][number];
 const bossLabel = (b: Boss) => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const boss = raid.bosses[b.index];
+  const boss = killInSlot(raid, b.index);
   if (boss) {
     const k = boss.killers.length;
     const who = boss.manual ? ' Reported by the guild.' : ` ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
-    return `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}.${who}`;
+    // Down while someone ahead of it on the list still stands, as far as the data knows.
+    const early = inListOrder(raid) && Array.from({ length: b.index }, (_, j) => j).some(j => !killInSlot(raid, j))
+      ? ' Some of the bosses ahead of it on the list have no kill on record.'
+      : '';
+    return `${boss.name}, ${raid.name}. First kill ${short(ptDay(Date.parse(boss.firstKill)))}.${who}${early}`;
   }
   const which = raid.totalBosses === 1 ? raid.name : b.name ? `${b.name}, ${raid.name}` : `${raid.name}, boss ${b.index + 1} of ${raid.totalBosses}. Not named yet`;
   // The last name on a complete list stands in a chamber of its own (raidScene.ts).
@@ -136,7 +140,7 @@ const bossLabel = (b: Boss) => {
 // Under the scene: who is in each numbered slot of the raid on show.
 const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const kill = raid.bosses[b.index];
+  const kill = killInSlot(raid, b.index);
   return {
     n: b.index + 1,
     name: b.name,
@@ -392,11 +396,12 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
                 <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
               ))}.
-              {raid.bosses.some(b => b.manual) && raid.named.length === raid.totalBosses
-                ? ' Kills come first. The ones reported by the guild keep the Dec 16 list\'s order, since nobody wrote down which fell first. The earlier posts agree with that order, but none says it is the way in.'
-                : raid.named.length === raid.totalBosses
-                ? ' Kills come first, in the order the herd got them. The rest follow the Dec 16 list. The earlier posts agree with its order, but none says it is the way in.'
+              {inListOrder(raid)
+                ? ' Every boss keeps its place on the Dec 16 list, killed or not. The earlier posts agree with that order, but none says it is the way in.'
                 : ' Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.'}
+              {raid.key === 'barrow-deeps' && killInSlot(raid, raid.totalBosses - 1) && [5, 6].some(j => !killInSlot(raid, j))
+                ? ' The sync picked up Sonya Darkhallow on Dec 29 and nothing between her and the Well of Sorrow. If Ravus and Darlissa or Del\'lynar Songwood fell on the way, nobody has told the site.'
+                : ''}
             </p>
           <p class="text-[11px] text-gray-500 mt-1">
               The <a href={OPTIONAL_BOSS.url} target="_blank" rel="noopener noreferrer" class="link">{OPTIONAL_BOSS.short}</a> also mention {OPTIONAL_BOSS.name}, an optional fight left out of the cuts. Which raid, they don't say. He waits in the arch for now.

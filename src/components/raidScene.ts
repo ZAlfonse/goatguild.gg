@@ -342,11 +342,24 @@ const sameBoss = (a: string, b: string) => {
   const y = b.toLowerCase();
   return x === y || NAMED.some(([re]) => re.test(x) && re.test(y));
 };
-// Who stands in slot i: kills first, in first-kill order, then the named bosses still standing.
+// Once Blizzard has named every boss in a raid, each keeps its place on the list (the Dec 16 order), killed
+// or not, so a boss killed out of turn falls where it stands: Sonya in her own chamber, not in slot 6.
+export const inListOrder = (raid: ForeverRaid) => raid.named.length === raid.totalBosses;
+// Who stands in slot i. In list order: the name in that place. Otherwise kills first, in first-kill order,
+// then the named bosses still standing.
 const slotName = (raid: ForeverRaid, i: number): string | null => {
+  if (inListOrder(raid)) return raid.named[i] ?? null;
   const killed = raid.bosses;
   const standing = raid.named.filter(n => !killed.some(k => sameBoss(k.name, n)));
   return (i < killed.length ? killed[i].name : standing[i - killed.length]) ?? null;
+};
+// The guild's kill of the boss in slot i, if there is one.
+export const killInSlot = (raid: ForeverRaid, i: number) =>
+  inListOrder(raid) ? raid.bosses.find(k => sameBoss(k.name, raid.named[i])) : raid.bosses[i];
+// The next boss standing: the first slot without a kill, or -1 once the raid is cleared.
+const frontierOf = (raid: ForeverRaid) => {
+  for (let i = 0; i < raid.totalBosses; i++) if (!killInSlot(raid, i)) return i;
+  return -1;
 };
 const maskFor = (name: string | null) => {
   const n = name?.toLowerCase();
@@ -443,7 +456,8 @@ const cache = (x: number, floor: number): Px[] => [
   { x, y: floor - 4, w: 5, h: 1, f: C.goldDark },
   { x: x + 2, y: floor - 2, w: 1, h: 1, f: C.gold },
 ];
-function chamber(cx: number, floor: number, eye: string) {
+// Once she's down, the raven's eye goes dark and the braziers burn gold.
+function chamber(cx: number, floor: number, eye: string, down = false) {
   const scenery: Px[] = [
     // a vaulted ceiling, stepping up to the middle, and a doorway post on the way in
     { x: cx, y: 0, w: CHAMBER_W, h: 6, f: C.hill },
@@ -457,10 +471,10 @@ function chamber(cx: number, floor: number, eye: string) {
     // The Seat of the Raven (named in the Dec 18 hotfixes): a raven, wings open, cut into the vault
     ...RAVEN.flatMap((row, y) => [...row].flatMap((c, x) => c === 'X'
       ? [{ x: cx + Math.floor((CHAMBER_W - row.length) / 2) + x, y: 1 + y, w: 1, h: 1, f: C.treadHi }] : [])),
-    { x: cx + Math.floor(CHAMBER_W / 2) - 1, y: 1, w: 1, h: 1, f: eye }, // its eye, in the raid's color
+    { x: cx + Math.floor(CHAMBER_W / 2) - 1, y: 1, w: 1, h: 1, f: down ? C.tread : eye }, // its eye, in the raid's color
   ];
   const flames: Anim[] = [cx + 5, cx + CHAMBER_W - 6].map((x, k) => ({
-    px: [{ x, y: floor - 7, w: 1, h: 2, f: eye }, { x: x - 1, y: floor - 6, w: 3, h: 1, f: '#6F9BC4' }],
+    px: [{ x, y: floor - 7, w: 1, h: 2, f: down ? C.gold : eye }, { x: x - 1, y: floor - 6, w: 3, h: 1, f: down ? C.goldDark : '#6F9BC4' }],
     kind: 'pulse', delay: k * 1.3,
   }));
   return { scenery, flames };
@@ -728,12 +742,12 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
   const embers: Particle[] = [];
   let snowClip: Px | null = null;
   let eyeDelay = 0;
-  const frontier = raid.bosses.length < raid.totalBosses ? raid.bosses.length : -1; // -1: cleared
+  const frontier = frontierOf(raid); // -1: cleared
   const floors: number[] = []; // floor under each boss slot
   const slotX: number[] = [];
 
   const addBoss = (i: number, mask: string[], left: number, floor: number, bx: number, k = 1) => {
-    const dead = i < raid.bosses.length;
+    const dead = !!killInSlot(raid, i);
     const sp = sprite(mask, left, floor, dead, EYE[raid.key], SIL[raid.key], k);
     eyeDelay += 1.7;
     const looms = open && i === frontier && raid.key !== 'onyxias-lair';
@@ -793,10 +807,10 @@ function raidPanel(raid: ForeverRaid, x0: number, open: boolean): RaidPanel {
       const name = slotName(raid, i);
       const mask = maskFor(name) ?? SPRITES[i % SPRITES.length];
       if (last) {
-        const room = chamber(cx, f, EYE[raid.key]);
+        const room = chamber(cx, f, EYE[raid.key], !!killInSlot(raid, i));
         scenery.push(...ground(cx, CHAMBER_W, f, VH), ...room.scenery);
         const left = cx + 12;
-        const her = name && /sonya|darkhallow/i.test(name) && i >= raid.bosses.length ? sonya(left, f) : null;
+        const her = name && /sonya|darkhallow/i.test(name) && !killInSlot(raid, i) ? sonya(left, f) : null;
         addBoss(i, mask, left, f, cx + 22);
         const b = bosses.at(-1)!;
         b.hit = { x: cx, y: 18, w: CHAMBER_W, h: f - 18, f: 'transparent' };

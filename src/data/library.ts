@@ -325,6 +325,16 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-sonya-avatar',
+    shelf: 'barrow-deeps',
+    title: 'Save the damage cooldowns for Sonya\'s Avatar of Vengeance',
+    text: "From 25% she summons an Avatar of Vengeance, and while it lives she takes 99% less damage. Its Spirits of Vengeance can't be killed, hit harder the longer they stay, and vanish when the Avatar dies, so every cooldown held from the pull shortens the phase where raids wipe to Shadow Sphere. The same guide tanks her a short step off a wall, so Forceful Kick's knockback stops at the stone and the other tank taunts at once: Shadow Strike leaves the kicked one with 95% less armor for 14 seconds.",
+    standing: 'rumor',
+    sources: [{ label: 'Method: Sonya Darkhallow guide', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow' }],
+    dated: '2026-12-18',
+    added: '2027-01-01',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",
