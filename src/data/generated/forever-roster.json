@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:17:28.141Z",
+  "updatedAt": "2027-01-01T05:17:23.895Z",
   "maxLevel": 60,
   "members": [
     {
@@ -107,7 +107,7 @@
       "level": 60,
       "classId": 8,
       "rank": 4,
-      "lastLogin": "2026-12-31T04:44:09.000Z",
+      "lastLogin": "2027-01-01T05:05:36.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-30T04:17:17.728Z"
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2027-01-01T04:15:16.000Z",
+      "lastLogin": "2027-01-01T04:38:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2027-01-01T03:12:12.000Z",
+      "lastLogin": "2027-01-01T04:33:53.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -282,7 +282,7 @@
       "level": 60,
       "classId": 9,
       "rank": 5,
-      "lastLogin": "2026-12-31T23:01:06.000Z",
+      "lastLogin": "2027-01-01T05:06:57.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -359,7 +359,7 @@
       "level": 59,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-31T22:17:13.000Z",
+      "lastLogin": "2027-01-01T04:19:30.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-31T15:17:40.625Z"
@@ -381,7 +381,7 @@
       "level": 60,
       "classId": 2,
       "rank": 4,
-      "lastLogin": "2027-01-01T02:17:37.000Z",
+      "lastLogin": "2027-01-01T04:21:09.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-08T20:17:23.646Z"
@@ -631,7 +631,7 @@
       "level": 20,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2027-01-01T04:09:18.000Z",
+      "lastLogin": "2027-01-01T04:37:14.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
       "lastLevelUp": "2027-01-01T03:13:08.000Z"
@@ -642,7 +642,7 @@
       "level": 19,
       "classId": 11,
       "rank": 5,
-      "lastLogin": "2026-12-30T21:36:50.000Z",
+      "lastLogin": "2027-01-01T04:35:54.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-19",
       "lastLevelUp": "2026-12-29T06:17:37.892Z"
@@ -653,7 +653,7 @@
       "level": 10,
       "classId": 7,
       "rank": 5,
-      "lastLogin": "2026-12-30T21:34:17.000Z",
+      "lastLogin": "2027-01-01T04:37:47.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-21",
       "lastLevelUp": "2026-12-30T20:17:29.516Z"
@@ -757,6 +757,70 @@
     }
   ],
   "activity": [
+    {
+      "type": "gear",
+      "at": "2027-01-01T04:21:09.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 287014,
+        "name": "Krol'dok Warplate Pauldrons",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Krol'dok Battlegear",
+        "equipped": 4,
+        "total": 5
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2027-01-01T04:21:09.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 275005,
+        "name": "Krol'dok Warplate Chest",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Krol'dok Battlegear",
+        "equipped": 4,
+        "total": 5
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2027-01-01T04:21:09.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 287013,
+        "name": "Krol'dok Warplate Legplates",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Krol'dok Battlegear",
+        "equipped": 4,
+        "total": 5
+      }
+    },
+    {
+      "type": "gear",
+      "at": "2027-01-01T04:21:09.000Z",
+      "name": "Ten Zion",
+      "classId": 2,
+      "item": {
+        "id": 287012,
+        "name": "Krol'dok Warplate Gauntlets",
+        "quality": "RARE"
+      },
+      "set": {
+        "name": "Krol'dok Battlegear",
+        "equipped": 4,
+        "total": 5
+      }
+    },
     {
       "type": "achievement",
       "at": "2027-01-01T03:52:00.000Z",
@@ -3045,43 +3109,6 @@
       "classId": 8,
       "from": 10,
       "to": 13
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T08:17:26.622Z",
-      "approx": true,
-      "after": "2026-12-24T07:17:28.811Z",
-      "name": "Mully Moose",
-      "classId": 11,
-      "from": 11,
-      "to": 13
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T08:17:26.622Z",
-      "approx": true,
-      "after": "2026-12-24T07:17:28.811Z",
-      "name": "Zak Cow",
-      "classId": 11,
-      "from": 10,
-      "to": 12
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T08:17:26.622Z",
-      "approx": true,
-      "after": "2026-12-24T07:17:28.811Z",
-      "name": "John Warsøng",
-      "classId": 3,
-      "from": 11,
-      "to": 12
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-24T05:44:00.000Z",
-      "name": "John Warsøng",
-      "classId": 3,
-      "achievement": "Journeyman Engineer"
     }
   ],
   "explored": [
@@ -5382,56 +5409,6 @@
     }
   ],
   "history": {
-    "2026-12-01": {
-      "Za Kk": 44,
-      "Chieph Beef": 60,
-      "Turb Low": 46,
-      "Malanyr Malafjar": 23,
-      "Mako Blade": 27,
-      "Zet Blade": 58,
-      "Lia Valentine": 58,
-      "Bloolust Jadebreaker": 53,
-      "Bone Danger": 25,
-      "Torcula Sinus": 60,
-      "Goat Vanios": 25,
-      "Thomans Zu": 24,
-      "Krazykiller Forever": 50,
-      "Pryme Priest": 21,
-      "Alder Stormhide": 46,
-      "Zari Spiritwalker": 10,
-      "Gar Jon": 47,
-      "Oom Athurman": 50,
-      "Clo Vis": 60,
-      "Hobo Magemon": 34,
-      "Mully Midrange": 60,
-      "Kerry Goldhand": 29,
-      "Tensor Fang": 25,
-      "Fillibuster Picklelord": 49,
-      "Tommy Masala": 10,
-      "Glorg Mcgrubb": 12,
-      "Mobak Mohunt": 47,
-      "Blump Trickel": 27,
-      "Evil Zebra": 55,
-      "Hilla Kelkin": 36,
-      "Zen Fuzz": 36,
-      "Damelia Shadowbourn": 23,
-      "Ten Zion": 51,
-      "Anz Zu": 13,
-      "Bustin Supreme": 1,
-      "Rotted Mcrotface": 1,
-      "Mooney Blightbane": 34,
-      "Guy Numberone": 9,
-      "Dunka Dunka": 42,
-      "Lunch Mcbox": 31,
-      "Jeaph Redeemed": 13,
-      "Yeti Wintermane": 12,
-      "Tug Tumper": 40,
-      "Ten Zien": 10,
-      "Ketchup Tom": 32,
-      "Lionhart Tayrona": 16,
-      "Harvey Birdshaman": 6,
-      "De Bank": 1
-    },
     "2026-12-02": {
       "Za Kk": 45,
       "Chieph Beef": 60,
@@ -7147,6 +7124,77 @@
       "Loreaccurate Charname": 12
     },
     "2026-12-31": {
+      "Za Kk": 60,
+      "Chieph Beef": 60,
+      "Turb Low": 60,
+      "Malanyr Malafjar": 23,
+      "Mako Blade": 39,
+      "Zet Blade": 60,
+      "Lia Valentine": 60,
+      "Bloolust Jadebreaker": 60,
+      "Bone Danger": 25,
+      "Torcula Sinus": 60,
+      "Goat Vanios": 25,
+      "Thomans Zu": 24,
+      "Krazykiller Forever": 60,
+      "De Bank": 1,
+      "Obzedatt Cake": 60,
+      "Pryme Priest": 21,
+      "Alder Stormhide": 60,
+      "Zari Spiritwalker": 10,
+      "Gar Jon": 60,
+      "Oom Athurman": 60,
+      "Clo Vis": 60,
+      "Hobo Magemon": 34,
+      "Mully Midrange": 60,
+      "Kerry Goldhand": 30,
+      "Tensor Fang": 25,
+      "Fillibuster Picklelord": 60,
+      "Tommy Masala": 32,
+      "Glorg Mcgrubb": 12,
+      "Mobak Mohunt": 60,
+      "Blump Trickel": 28,
+      "Evil Zebra": 60,
+      "Hilla Kelkin": 44,
+      "Zen Fuzz": 59,
+      "Damelia Shadowbourn": 35,
+      "Ten Zion": 60,
+      "Anz Zu": 13,
+      "Mooney Blightbane": 35,
+      "Thisname Thingisdumb": 50,
+      "Guy Numberone": 9,
+      "Dunka Dunka": 60,
+      "Vateau Dubois": 19,
+      "Caniac Swank": 57,
+      "Lunch Mcbox": 32,
+      "Jeaph Redeemed": 22,
+      "Yeti Wintermane": 12,
+      "Tug Tumper": 41,
+      "Ten Zien": 20,
+      "Ketchup Tom": 57,
+      "Lionhart Tayrona": 16,
+      "Tur Bleezy": 14,
+      "Mully Magix": 5,
+      "Mully Mindbend": 27,
+      "Harvey Birdshaman": 6,
+      "Chieph Damage": 13,
+      "Maya Hopf": 32,
+      "Zen Undead": 10,
+      "Clo Magus": 24,
+      "Gar Garblinks": 20,
+      "Mully Moose": 19,
+      "Mully Maelstrom": 10,
+      "Evil Axolotl": 10,
+      "Vaedric Blackveil": 10,
+      "Salty Seagirl": 8,
+      "Zhakra Riftwalker": 20,
+      "Torcula Thrombosed": 25,
+      "Zak Cow": 18,
+      "John Warsøng": 16,
+      "Chieph Voodoo": 8,
+      "Loreaccurate Charname": 12
+    },
+    "2027-01-01": {
       "Za Kk": 60,
       "Chieph Beef": 60,
       "Turb Low": 60,
