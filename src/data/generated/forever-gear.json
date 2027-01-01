@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:17:19.463Z",
+  "updatedAt": "2027-01-01T19:17:21.568Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -29156,7 +29156,7 @@
       }
     },
     "Bloolust Jadebreaker": {
-      "checkedAt": "2027-01-01T14:17:19.925Z",
+      "checkedAt": "2027-01-01T19:17:21.568Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/71/4018759-avatar.jpg",
       "talents": [
@@ -33942,7 +33942,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2026-12-31T16:17:40.522Z",
+      "checkedAt": "2027-01-01T19:17:21.568Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -34058,8 +34058,8 @@
         },
         {
           "slot": "BACK",
-          "id": 280062,
-          "name": "Cloak of the Fleshborer",
+          "id": 280045,
+          "name": "Regal Direhorn Drape",
           "quality": "RARE",
           "inv": "CLOAK"
         },
@@ -34068,8 +34068,7 @@
           "id": 279910,
           "name": "Beastslayer's Trident",
           "quality": "RARE",
-          "inv": "TWOHWEAPON",
-          "enchant": "Lesser Mana Oil"
+          "inv": "TWOHWEAPON"
         },
         {
           "slot": "RANGED",
@@ -34297,8 +34296,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 280062,
-              "name": "Cloak of the Fleshborer",
+              "id": 280045,
+              "name": "Regal Direhorn Drape",
               "quality": "RARE"
             }
           },
@@ -47066,7 +47065,7 @@
       }
     },
     "Obzedatt Cake": {
-      "checkedAt": "2027-01-01T15:17:19.355Z",
+      "checkedAt": "2027-01-01T19:17:21.568Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/37/5273893-avatar.jpg",
       "talents": [
@@ -57146,6 +57145,11 @@
     "280032": {
       "ilvl": 63,
       "icon": "inv_misc_eye_01",
+      "quality": "RARE"
+    },
+    "280045": {
+      "ilvl": 63,
+      "icon": "inv_misc_cape_18",
       "quality": "RARE"
     },
     "280056": {
