@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:19:22.309Z",
+  "updatedAt": "2027-01-01T03:17:18.409Z",
   "maxLevel": 60,
   "members": [
     {
@@ -161,7 +161,7 @@
       "level": 60,
       "classId": 9,
       "rank": 4,
-      "lastLogin": "2026-12-31T22:42:23.000Z",
+      "lastLogin": "2027-01-01T02:45:46.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-29",
       "lastLevelUp": null
@@ -205,7 +205,7 @@
       "level": 60,
       "classId": 7,
       "rank": 1,
-      "lastLogin": "2026-12-31T21:59:27.000Z",
+      "lastLogin": "2027-01-01T03:14:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-12-14T00:17:25.307Z"
@@ -249,7 +249,7 @@
       "level": 60,
       "classId": 3,
       "rank": 3,
-      "lastLogin": "2026-12-30T21:41:22.000Z",
+      "lastLogin": "2027-01-01T03:12:12.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-11-21",
       "lastLevelUp": "2026-11-25T04:17:17.147Z"
@@ -414,7 +414,7 @@
       "level": 50,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2026-12-31T02:02:02.000Z",
+      "lastLogin": "2027-01-01T02:24:29.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
       "lastLevelUp": "2026-12-31T04:17:25.746Z"
@@ -443,24 +443,24 @@
     {
       "name": "Vateau Dubois",
       "slug": "vateau-dubois",
-      "level": 15,
+      "level": 19,
       "classId": 2,
       "rank": 2,
       "lastLogin": "2027-01-01T01:23:42.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
-      "lastLevelUp": "2026-12-30T16:10:49.219Z"
+      "lastLevelUp": "2027-01-01T03:17:18.409Z"
     },
     {
       "name": "Caniac Swank",
       "slug": "caniac-swank",
-      "level": 56,
+      "level": 57,
       "classId": 4,
       "rank": 5,
       "lastLogin": "2027-01-01T00:49:50.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-28",
-      "lastLevelUp": "2026-12-31T15:17:40.625Z"
+      "lastLevelUp": "2027-01-01T03:17:18.409Z"
     },
     {
       "name": "Lunch Mcbox",
@@ -628,13 +628,13 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 17,
+      "level": 20,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2027-01-01T01:30:17.000Z",
+      "lastLogin": "2027-01-01T03:13:08.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2026-12-31T23:17:21.546Z"
+      "lastLevelUp": "2027-01-01T03:13:08.000Z"
     },
     {
       "name": "Mully Moose",
@@ -757,6 +757,34 @@
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2027-01-01T03:17:18.409Z",
+      "approx": true,
+      "after": "2027-01-01T02:19:22.309Z",
+      "name": "Vateau Dubois",
+      "classId": 2,
+      "from": 15,
+      "to": 19
+    },
+    {
+      "type": "level",
+      "at": "2027-01-01T03:17:18.409Z",
+      "approx": true,
+      "after": "2027-01-01T02:19:22.309Z",
+      "name": "Caniac Swank",
+      "classId": 4,
+      "from": 56,
+      "to": 57
+    },
+    {
+      "type": "level",
+      "at": "2027-01-01T03:13:08.000Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 17,
+      "to": 20
+    },
     {
       "type": "achievement",
       "at": "2027-01-01T00:21:46.000Z",
@@ -3067,41 +3095,6 @@
       "name": "Chieph Damage",
       "classId": 8,
       "achievement": "Explore Durotar"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-24T04:29:47.000Z",
-      "name": "Alder Stormhide",
-      "classId": 11,
-      "item": {
-        "id": 22403,
-        "name": "Nacreous Shell Necklace",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 8,
-        "total": 16
-      }
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T04:17:26.716Z",
-      "approx": true,
-      "after": "2026-12-24T03:19:20.502Z",
-      "name": "Tommy Masala",
-      "classId": 8,
-      "from": 30,
-      "to": 31
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T04:17:26.716Z",
-      "approx": true,
-      "after": "2026-12-24T03:19:20.502Z",
-      "name": "Ketchup Tom",
-      "classId": 2,
-      "from": 51,
-      "to": 52
     }
   ],
   "explored": [
@@ -7207,8 +7200,8 @@
       "Thisname Thingisdumb": 50,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
-      "Vateau Dubois": 15,
-      "Caniac Swank": 56,
+      "Vateau Dubois": 19,
+      "Caniac Swank": 57,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
       "Yeti Wintermane": 12,
@@ -7224,7 +7217,7 @@
       "Maya Hopf": 32,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 17,
+      "Gar Garblinks": 20,
       "Mully Moose": 19,
       "Mully Maelstrom": 10,
       "Evil Axolotl": 10,
