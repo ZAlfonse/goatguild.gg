@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:43:30.264Z",
+  "updatedAt": "2027-01-02T00:17:33.335Z",
   "maxLevel": 60,
   "members": [
     {
@@ -411,13 +411,13 @@
     {
       "name": "Thisname Thingisdumb",
       "slug": "thisname-thingisdumb",
-      "level": 50,
+      "level": 51,
       "classId": 8,
       "rank": 5,
-      "lastLogin": "2027-01-01T22:53:04.000Z",
+      "lastLogin": "2027-01-01T23:55:33.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-24",
-      "lastLevelUp": "2026-12-31T04:17:25.746Z"
+      "lastLevelUp": "2027-01-01T23:55:33.000Z"
     },
     {
       "name": "Guy Numberone",
@@ -443,13 +443,13 @@
     {
       "name": "Vateau Dubois",
       "slug": "vateau-dubois",
-      "level": 19,
+      "level": 20,
       "classId": 2,
       "rank": 2,
       "lastLogin": "2027-01-01T17:54:58.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-12",
-      "lastLevelUp": "2027-01-01T03:17:18.409Z"
+      "lastLevelUp": "2027-01-02T00:17:33.335Z"
     },
     {
       "name": "Caniac Swank",
@@ -595,13 +595,13 @@
     {
       "name": "Maya Hopf",
       "slug": "maya-hopf",
-      "level": 33,
+      "level": 34,
       "classId": 9,
       "rank": 4,
       "lastLogin": "2027-01-01T06:20:05.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-06",
-      "lastLevelUp": "2027-01-01T14:17:19.925Z"
+      "lastLevelUp": "2027-01-02T00:17:33.335Z"
     },
     {
       "name": "Zen Undead",
@@ -628,13 +628,13 @@
     {
       "name": "Gar Garblinks",
       "slug": "gar-garblinks",
-      "level": 20,
+      "level": 21,
       "classId": 8,
       "rank": 5,
       "lastLogin": "2027-01-01T21:06:43.000Z",
       "faction": "HORDE",
       "firstSeen": "2026-12-16",
-      "lastLevelUp": "2027-01-01T03:13:08.000Z"
+      "lastLevelUp": "2027-01-02T00:17:33.335Z"
     },
     {
       "name": "Mully Moose",
@@ -765,9 +765,85 @@
       "faction": "HORDE",
       "firstSeen": "2027-01-01",
       "lastLevelUp": null
+    },
+    {
+      "name": "Wuberdanger Chuddington",
+      "slug": "wuberdanger-chuddington",
+      "level": 1,
+      "classId": 9,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2027-01-01",
+      "lastLevelUp": null
+    },
+    {
+      "name": "Malort Thunderhog",
+      "slug": "malort-thunderhog",
+      "level": 3,
+      "classId": 9,
+      "rank": 5,
+      "lastLogin": null,
+      "firstSeen": "2027-01-01",
+      "lastLevelUp": null
     }
   ],
   "activity": [
+    {
+      "type": "level",
+      "at": "2027-01-02T00:17:33.335Z",
+      "approx": true,
+      "after": "2027-01-01T23:43:30.264Z",
+      "name": "Vateau Dubois",
+      "classId": 2,
+      "from": 19,
+      "to": 20
+    },
+    {
+      "type": "level",
+      "at": "2027-01-02T00:17:33.335Z",
+      "approx": true,
+      "after": "2027-01-01T23:43:30.264Z",
+      "name": "Maya Hopf",
+      "classId": 9,
+      "from": 33,
+      "to": 34
+    },
+    {
+      "type": "level",
+      "at": "2027-01-02T00:17:33.335Z",
+      "approx": true,
+      "after": "2027-01-01T23:43:30.264Z",
+      "name": "Gar Garblinks",
+      "classId": 8,
+      "from": 20,
+      "to": 21
+    },
+    {
+      "type": "joined",
+      "at": "2027-01-02T00:17:33.335Z",
+      "approx": true,
+      "after": "2027-01-01T23:43:30.264Z",
+      "name": "Wuberdanger Chuddington",
+      "classId": 9,
+      "level": 1
+    },
+    {
+      "type": "joined",
+      "at": "2027-01-02T00:17:33.335Z",
+      "approx": true,
+      "after": "2027-01-01T23:43:30.264Z",
+      "name": "Malort Thunderhog",
+      "classId": 9,
+      "level": 3
+    },
+    {
+      "type": "level",
+      "at": "2027-01-01T23:55:33.000Z",
+      "name": "Thisname Thingisdumb",
+      "classId": 8,
+      "from": 50,
+      "to": 51
+    },
     {
       "type": "joined",
       "at": "2027-01-01T20:17:22.893Z",
@@ -3060,65 +3136,6 @@
       "name": "Zen Fuzz",
       "classId": 8,
       "achievement": "Journeyman Alchemist"
-    },
-    {
-      "type": "gear",
-      "at": "2026-12-24T20:00:55.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "item": {
-        "id": 18499,
-        "name": "Barrier Shield",
-        "quality": "RARE"
-      },
-      "bis": {
-        "have": 10,
-        "total": 17
-      }
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-24T19:54:00.000Z",
-      "name": "Krazykiller Forever",
-      "classId": 1,
-      "achievement": "Conqueror of the Lair"
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T18:48:10.122Z",
-      "approx": true,
-      "after": "2026-12-24T18:17:26.261Z",
-      "name": "Maya Hopf",
-      "classId": 9,
-      "from": 30,
-      "to": 31
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T18:48:10.122Z",
-      "approx": true,
-      "after": "2026-12-24T18:17:26.261Z",
-      "name": "Mully Moose",
-      "classId": 11,
-      "from": 13,
-      "to": 15
-    },
-    {
-      "type": "level",
-      "at": "2026-12-24T18:48:10.122Z",
-      "approx": true,
-      "after": "2026-12-24T18:17:26.261Z",
-      "name": "Zak Cow",
-      "classId": 11,
-      "from": 12,
-      "to": 13
-    },
-    {
-      "type": "achievement",
-      "at": "2026-12-24T16:08:03.000Z",
-      "name": "Zak Cow",
-      "classId": 11,
-      "achievement": "Explore Mulgore"
     }
   ],
   "explored": [
@@ -7262,10 +7279,10 @@
       "Ten Zion": 60,
       "Anz Zu": 13,
       "Mooney Blightbane": 35,
-      "Thisname Thingisdumb": 50,
+      "Thisname Thingisdumb": 51,
       "Guy Numberone": 9,
       "Dunka Dunka": 60,
-      "Vateau Dubois": 19,
+      "Vateau Dubois": 20,
       "Caniac Swank": 57,
       "Lunch Mcbox": 32,
       "Jeaph Redeemed": 22,
@@ -7279,10 +7296,10 @@
       "Mully Mindbend": 27,
       "Harvey Birdshaman": 6,
       "Chieph Damage": 13,
-      "Maya Hopf": 33,
+      "Maya Hopf": 34,
       "Zen Undead": 10,
       "Clo Magus": 24,
-      "Gar Garblinks": 20,
+      "Gar Garblinks": 21,
       "Mully Moose": 19,
       "Mully Maelstrom": 10,
       "Evil Axolotl": 10,
@@ -7294,7 +7311,9 @@
       "John Warsøng": 16,
       "Chieph Voodoo": 8,
       "Loreaccurate Charname": 12,
-      "Mully Wuber": 20
+      "Mully Wuber": 20,
+      "Wuberdanger Chuddington": 1,
+      "Malort Thunderhog": 3
     }
   }
 }
