@@ -120,7 +120,7 @@ const latest = (raid: (typeof foreverRaids)[number]) => raid.bosses.at(-1);
 type Boss = (typeof scene.panels)[number]['bosses'][number];
 const bossLabel = (b: Boss) => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const boss = raid.bosses[b.index];
+  const boss = b.kill;
   if (boss) {
     const k = boss.killers.length;
     const who = boss.manual ? ' Reported by the guild.' : ` ${k} ${k === 1 ? 'goat has' : 'goats have'} the kill.`;
@@ -136,7 +136,7 @@ const bossLabel = (b: Boss) => {
 // Under the scene: who is in each numbered slot of the raid on show.
 const rosterRows = (key: string) => scene.panels.find(p => p.key === key)!.bosses.map(b => {
   const raid = foreverRaids.find(r => r.key === b.raid)!;
-  const kill = raid.bosses[b.index];
+  const kill = b.kill;
   return {
     n: b.index + 1,
     name: b.name,
@@ -392,10 +392,8 @@ const herdTitle = (name: string) => unseen > 0 ? `${name}, and ${unseen} more at
               {raid.named.length} of {raid.totalBosses} named by Blizzard in its <a href={NAMED_SOURCE.url} target="_blank" rel="noopener noreferrer" class="link">Dec 10 raid adjustments</a>{(raid.alsoNamedIn ?? []).map((s, k, all) => (
                 <>{k === all.length - 1 ? ' and ' : ', '}<a href={s.url} target="_blank" rel="noopener noreferrer" class="link">{s.short}</a></>
               ))}.
-              {raid.bosses.some(b => b.manual) && raid.named.length === raid.totalBosses
-                ? ' Kills come first. The ones reported by the guild keep the Dec 16 list\'s order, since nobody wrote down which fell first. The earlier posts agree with that order, but none says it is the way in.'
-                : raid.named.length === raid.totalBosses
-                ? ' Kills come first, in the order the herd got them. The rest follow the Dec 16 list. The earlier posts agree with its order, but none says it is the way in.'
+              {raid.named.length === raid.totalBosses && raid.totalBosses > 1
+                ? ' Every boss keeps its place on the Dec 16 list, killed or not. The earlier posts agree with that order, but none says it is the way in, and the herd has not always taken it.'
                 : ' Kills come first, in the order the herd got them. The rest follow the order of the posts, which may not be the way in.'}
             </p>
           <p class="text-[11px] text-gray-500 mt-1">
