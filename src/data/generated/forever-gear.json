@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:17:24.401Z",
+  "updatedAt": "2027-01-02T06:28:02.037Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -18042,7 +18042,7 @@
       }
     },
     "Fillibuster Picklelord": {
-      "checkedAt": "2027-01-02T02:17:32.963Z",
+      "checkedAt": "2027-01-02T06:28:02.037Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/164/8013220-avatar.jpg",
       "talents": [
@@ -18152,16 +18152,16 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 274444,
-          "name": "Greater Insignia of the Horde",
-          "quality": "RARE",
+          "id": 270225,
+          "name": "Jewel of the Guard Captain",
+          "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
         {
           "slot": "TRINKET_2",
-          "id": 17905,
-          "name": "Frostwolf Insignia Rank 2",
-          "quality": "UNCOMMON",
+          "id": 20534,
+          "name": "Abyss Shard",
+          "quality": "RARE",
           "inv": "TRINKET"
         },
         {
@@ -18176,7 +18176,8 @@
           "id": 20536,
           "name": "Soul Harvester",
           "quality": "RARE",
-          "inv": "TWOHWEAPON"
+          "inv": "TWOHWEAPON",
+          "enchant": "Revelation, Spellstone 3"
         },
         {
           "slot": "RANGED",
@@ -18264,7 +18265,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
         "updated": "2026-12-24",
         "have": 1,
-        "alt": 13,
+        "alt": 15,
         "total": 16,
         "slots": [
           {
@@ -18598,11 +18599,11 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 274444,
-              "name": "Greater Insignia of the Horde",
-              "quality": "RARE"
+              "id": 270225,
+              "name": "Jewel of the Guard Captain",
+              "quality": "UNCOMMON"
             }
           },
           {
@@ -18624,11 +18625,11 @@
                 "source": "Anara Chillwind Hyjal Summit"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
-              "id": 17905,
-              "name": "Frostwolf Insignia Rank 2",
-              "quality": "UNCOMMON"
+              "id": 20534,
+              "name": "Abyss Shard",
+              "quality": "RARE"
             }
           },
           {
@@ -21057,7 +21058,8 @@
                 "bis": false,
                 "source": "Trolls of a Feather",
                 "icon": "inv_misc_gem_02",
-                "quality": "RARE"
+                "quality": "RARE",
+                "worn": true
               },
               {
                 "id": 249469,
@@ -21106,7 +21108,8 @@
                 "bis": false,
                 "source": "Job Opening: Guard Captain of Revantusk Village Saving Sharpbeak The Hinterlands",
                 "icon": "inv_qiraj_jewelglyphed",
-                "quality": "UNCOMMON"
+                "quality": "UNCOMMON",
+                "worn": true
               },
               {
                 "id": 278990,
@@ -65107,7 +65110,7 @@
         2
       ],
       "Fillibuster Picklelord": [
-        14,
+        16,
         1
       ],
       "Ten Zion": [
