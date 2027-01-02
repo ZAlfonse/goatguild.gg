@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:17:33.335Z",
+  "updatedAt": "2027-01-02T01:17:19.932Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -21617,7 +21617,7 @@
       }
     },
     "Ten Zion": {
-      "checkedAt": "2027-01-01T23:17:19.013Z",
+      "checkedAt": "2027-01-02T01:17:19.932Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6925/4/15363844-avatar.jpg",
       "talents": [
@@ -21679,11 +21679,10 @@
         },
         {
           "slot": "WAIST",
-          "id": 226986,
-          "name": "Soulforge Waistguard",
+          "id": 276742,
+          "name": "Girdle of Extracted Answers",
           "quality": "RARE",
-          "inv": "WAIST",
-          "setId": 1673
+          "inv": "WAIST"
         },
         {
           "slot": "LEGS",
@@ -21712,23 +21711,23 @@
         },
         {
           "slot": "HANDS",
-          "id": 13071,
-          "name": "Plated Fist of Hakoo",
+          "id": 287012,
+          "name": "Krol'dok Warplate Gauntlets",
           "quality": "RARE",
           "inv": "HAND",
-          "enchant": "Fishing +2"
+          "setId": 2135
         },
         {
           "slot": "FINGER_1",
-          "id": 278927,
-          "name": "Purified Loop",
+          "id": 279512,
+          "name": "Ring of Feral Hunger",
           "quality": "EPIC",
           "inv": "FINGER"
         },
         {
           "slot": "FINGER_2",
-          "id": 19325,
-          "name": "Don Julio's Band",
+          "id": 278927,
+          "name": "Purified Loop",
           "quality": "EPIC",
           "inv": "FINGER"
         },
@@ -21763,9 +21762,9 @@
         },
         {
           "slot": "OFF_HAND",
-          "id": 1169,
-          "name": "Blackskull Shield",
-          "quality": "EPIC",
+          "id": 13375,
+          "name": "Crest of Retribution",
+          "quality": "RARE",
           "inv": "SHIELD",
           "enchant": "Thorium Spike (20-30)"
         },
@@ -21788,7 +21787,7 @@
         {
           "id": 1673,
           "name": "Soulforge Armor",
-          "equipped": 3,
+          "equipped": 2,
           "total": 8,
           "pieces": [
             {
@@ -21822,9 +21821,9 @@
               "equipped": false
             },
             {
-              "id": 226986,
-              "name": "Soulforge Waistguard",
-              "equipped": true
+              "id": 226994,
+              "name": "Soulforge Waist",
+              "equipped": false
             },
             {
               "id": 226985,
@@ -21858,7 +21857,7 @@
         {
           "id": 2135,
           "name": "Krol'dok Battlegear",
-          "equipped": 3,
+          "equipped": 4,
           "total": 5,
           "pieces": [
             {
@@ -21884,7 +21883,7 @@
             {
               "id": 287012,
               "name": "Krol'dok Warplate Gauntlets",
-              "equipped": false
+              "equipped": true
             }
           ],
           "bonuses": [
@@ -21955,7 +21954,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/paladin/protection/bis-gear",
         "updated": "2026-12-30",
         "have": 2,
-        "alt": 7,
+        "alt": 4,
         "total": 17,
         "slots": [
           {
@@ -22135,8 +22134,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 13071,
-              "name": "Plated Fist of Hakoo",
+              "id": 287012,
+              "name": "Krol'dok Warplate Gauntlets",
               "quality": "RARE"
             }
           },
@@ -22159,10 +22158,10 @@
                 "source": "Umbrinoth - The Barrow Deeps"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 226986,
-              "name": "Soulforge Waistguard",
+              "id": 276742,
+              "name": "Girdle of Extracted Answers",
               "quality": "RARE"
             }
           },
@@ -22263,10 +22262,10 @@
                 "source": "Exalted with Stormpike Guard"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 19325,
-              "name": "Don Julio's Band",
+              "id": 279512,
+              "name": "Ring of Feral Hunger",
               "quality": "EPIC"
             }
           },
@@ -22367,11 +22366,11 @@
                 "source": "Blacksmithing"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 1169,
-              "name": "Blackskull Shield",
-              "quality": "EPIC"
+              "id": 13375,
+              "name": "Crest of Retribution",
+              "quality": "RARE"
             }
           },
           {
@@ -23258,8 +23257,7 @@
                 "bis": false,
                 "source": "Tier 0.5 Questline",
                 "icon": "inv_belt_11",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               }
             ]
           },
@@ -23585,8 +23583,7 @@
                 "bis": false,
                 "source": "Exalted with Stormpike Guard",
                 "icon": "inv_jewelry_ring_35",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 278311,
@@ -24028,8 +24025,7 @@
                 "bis": false,
                 "source": "World BOE",
                 "icon": "spell_shadow_grimward",
-                "quality": "EPIC",
-                "worn": true
+                "quality": "EPIC"
               },
               {
                 "id": 12602,
@@ -33944,7 +33940,7 @@
       }
     },
     "Mobak Mohunt": {
-      "checkedAt": "2027-01-01T19:17:21.568Z",
+      "checkedAt": "2027-01-02T01:17:19.932Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6933/236/10287852-avatar.jpg",
       "talents": [
@@ -50566,7 +50562,7 @@
       }
     },
     "Thisname Thingisdumb": {
-      "checkedAt": "2027-01-02T00:17:33.335Z",
+      "checkedAt": "2027-01-02T01:17:19.932Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/233/23140073-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/233/23140073-avatar.jpg",
       "talents": [
@@ -65013,7 +65009,7 @@
         1
       ],
       "Ten Zion": [
-        9,
+        6,
         2
       ],
       "Za Kk": [
