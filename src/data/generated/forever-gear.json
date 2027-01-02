@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:17:19.081Z",
+  "updatedAt": "2027-01-02T06:17:24.401Z",
   "goats": {
     "Chieph Beef": {
       "checkedAt": "2026-12-31T05:17:35.680Z",
@@ -7066,32 +7066,32 @@
       }
     },
     "Torcula Sinus": {
-      "checkedAt": "2027-01-01T05:17:23.895Z",
+      "checkedAt": "2027-01-02T06:17:24.401Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6794/244/5128436-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 17,
-            "Frost": 34
+            "Arcane": 32,
+            "Fire": 16,
+            "Frost": 3
           }
         },
         {
           "active": false,
           "trees": {
-            "Arcane": 32,
-            "Fire": 16,
-            "Frost": 3
+            "Arcane": 17,
+            "Frost": 34
           }
         }
       ],
       "items": [
         {
           "slot": "HEAD",
-          "id": 22267,
-          "name": "Spellweaver's Turban",
-          "quality": "RARE",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "quality": "EPIC",
           "inv": "HEAD"
         },
         {
@@ -7206,7 +7206,7 @@
           "name": "Key to the Kingdom",
           "quality": "EPIC",
           "inv": "TWOHWEAPON",
-          "enchant": "+65 Spell Power"
+          "enchant": "+65 Spell Power, Accuracy"
         },
         {
           "slot": "RANGED",
@@ -7340,12 +7340,12 @@
         }
       ],
       "bis": {
-        "list": "mage/frost",
-        "title": "Frost Mage",
-        "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
-        "updated": "2026-12-30",
-        "have": 1,
-        "alt": 12,
+        "list": "mage/arcane",
+        "title": "Arcane Mage",
+        "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
+        "updated": "2026-12-18",
+        "have": 0,
+        "alt": 14,
         "total": 16,
         "slots": [
           {
@@ -7355,12 +7355,12 @@
             "source": "Onyxia - Onyxia's Lair Corrupted Helm of the Warden",
             "alternatives": [
               {
-                "name": "Crown of the Hollow Queen",
-                "source": "Chillhowl - The Barrow Deeps"
-              },
-              {
                 "name": "Tempestwing Circlet",
                 "source": "Sylvestris Dusksong - Hyjal Summit"
+              },
+              {
+                "name": "Crown of the Hollow Queen",
+                "source": "Chillhowl - The Barrow Deeps"
               },
               {
                 "name": "Sorcerer's Crown",
@@ -7369,20 +7369,20 @@
             ],
             "status": "alt",
             "current": {
-              "id": 22267,
-              "name": "Spellweaver's Turban",
-              "quality": "RARE"
+              "id": 278280,
+              "name": "Tempestwing Circlet",
+              "quality": "EPIC"
             }
           },
           {
             "label": "Neck",
-            "id": 278546,
-            "name": "Shockseed Amulet",
-            "source": "Sylvestris Dusksong - Hyjal Summit",
+            "id": 278495,
+            "name": "King's Covenant",
+            "source": "The Wild King - Hyjal Summit",
             "alternatives": [
               {
-                "name": "King's Covenant",
-                "source": "The Wild King - Hyjal Summit"
+                "name": "Shockseed Amulet",
+                "source": "Sylvestris Dusksong - Hyjal Summit"
               },
               {
                 "name": "Nacreous Shell Necklace",
@@ -7393,7 +7393,7 @@
                 "source": "Balnazzar - Stratholme"
               }
             ],
-            "status": "missing",
+            "status": "alt",
             "current": {
               "id": 279833,
               "name": "Courier's Clasp",
@@ -7415,8 +7415,8 @@
                 "source": "Nythus the Dreambound - Hyjal Summit"
               },
               {
-                "name": "Frozen Shoulderpads",
-                "source": "Elder Minderel (Hyjal Summit)"
+                "name": "Sorcerer's Mantle",
+                "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain"
               }
             ],
             "status": "alt",
@@ -7428,14 +7428,10 @@
           },
           {
             "label": "Back",
-            "id": 280205,
-            "name": "Cloak of Wild Majesty",
-            "source": "The Wild King - Hyjal Summit",
+            "id": 278270,
+            "name": "Decayer's Drape",
+            "source": "Ancient of Decay - Hyjal Summit",
             "alternatives": [
-              {
-                "name": "Decayer's Drape",
-                "source": "Ancient of Decay - Hyjal Summit"
-              },
               {
                 "name": "Astral Veil",
                 "source": "Time-Lost Battalion - Hyjal Summit"
@@ -7443,6 +7439,10 @@
               {
                 "name": "Arcanoweave Cloak",
                 "source": "75 Tarnished Undermine Real"
+              },
+              {
+                "name": "Spritecaster Cape",
+                "source": "Houndmaster Grebmar - Blackrock Depths"
               }
             ],
             "status": "alt",
@@ -7454,21 +7454,21 @@
           },
           {
             "label": "Chest",
-            "id": 14152,
-            "name": "Robe of the Archmage",
-            "source": "Tailoring - Pattern: Robe of the Archmage",
+            "id": 280450,
+            "name": "Manaflare Robes",
+            "source": "The Wild King - Hyjal Summit Corrupted Chestguard of the Warden",
             "alternatives": [
-              {
-                "name": "Manaflare Robes",
-                "source": "The Wild King - Hyjal Summit Corrupted Chestguard of the Warden"
-              },
               {
                 "name": "Vest of Unshackled Beasts",
                 "source": "Elder Minderel - Hyjal Summit"
               },
               {
-                "name": "Robes of Dark Summons",
-                "source": "Impaan the Imprisoner - Blackmaw Hold"
+                "name": "Robe of the Archmage",
+                "source": "Tailoring - Pattern: Robe of the Archmage"
+              },
+              {
+                "name": "Robe of Withered Boughs",
+                "source": "Ancient of Decay - Hyjal Summit"
               }
             ],
             "status": "alt",
@@ -7485,16 +7485,16 @@
             "source": "The Wild King - Hyjal Summit",
             "alternatives": [
               {
-                "name": "Manaflow Bracers",
-                "source": "Well of Sorrow - The Barrow Deeps"
-              },
-              {
                 "name": "Moonwake Bands",
                 "source": "Bandalar, Summit Guardian - Hyjal Summit"
               },
               {
                 "name": "Sorcerer's Bindings",
                 "source": "An Earnest Proposition & An Earnest Proposition - T0.5 Quest Chain"
+              },
+              {
+                "name": "Dryad's Wrist Bindings",
+                "source": "Warsong Gulch Exalted Reputation"
               }
             ],
             "status": "alt",
@@ -7558,14 +7558,10 @@
           },
           {
             "label": "Legs",
-            "id": 280453,
-            "name": "Manaflare Pants",
-            "source": "Sonya Darkhallow - The Barrow Deeps Corrupted Leggings of the Warden",
+            "id": 278520,
+            "name": "Moonscribe Trousers",
+            "source": "Time-Lost Battalion - Hyjal Summit",
             "alternatives": [
-              {
-                "name": "Moonscribe Trousers",
-                "source": "Time-Lost Battalion - Hyjal Summit"
-              },
               {
                 "name": "Dreadspun Legwraps",
                 "source": "Khalith the Dreadspinner - The Barrow Deeps"
@@ -7573,6 +7569,10 @@
               {
                 "name": "Wildweave Pants",
                 "source": "Tracker Stillwind - Hyjal Summit"
+              },
+              {
+                "name": "Manaflare Pants",
+                "source": "Sonya Darkhallow - The Barrow Deeps Corrupted Leggings of the Warden"
               }
             ],
             "status": "alt",
@@ -7610,21 +7610,21 @@
           },
           {
             "label": "Ring",
-            "id": 275982,
-            "name": "Warden's Signet of Brilliance",
-            "source": "The Watchers - Exalted",
+            "id": 278395,
+            "name": "Band of the Bound Wyrm",
+            "source": "Nythus the Dreambound - Hyjal Summit",
             "alternatives": [
-              {
-                "name": "Dragonslayer's Signet",
-                "source": "Onyxia - Onyxia's Lair Head of Onyxia"
-              },
               {
                 "name": "Channeler's Ring",
                 "source": "75 Tarnished Undermine Real"
               },
               {
-                "name": "Rune Band of Wizardry",
-                "source": "Lord Valthalak - Blackrock Spire"
+                "name": "Warden's Signet of Brilliance",
+                "source": "The Watchers - Exalted"
+              },
+              {
+                "name": "Eye of Orgrimmar",
+                "source": "The Princess's Surprise The Princess Saved?"
               }
             ],
             "status": "alt",
@@ -7641,16 +7641,16 @@
             "source": "Sonya Darkhallow - The Barrow Deeps",
             "alternatives": [
               {
-                "name": "Dragonslayer's Signet",
-                "source": "Onyxia - Onyxia's Lair Head of Onyxia"
-              },
-              {
                 "name": "Channeler's Ring",
                 "source": "75 Tarnished Undermine Real"
               },
               {
-                "name": "Rune Band of Wizardry",
-                "source": "Lord Valthalak - Blackrock Spire"
+                "name": "Warden's Signet of Brilliance",
+                "source": "The Watchers - Exalted"
+              },
+              {
+                "name": "Eye of Orgrimmar",
+                "source": "The Princess's Surprise The Princess Saved?"
               }
             ],
             "status": "alt",
@@ -7667,12 +7667,12 @@
             "source": "125 Tarnished Undermine Real",
             "alternatives": [
               {
-                "name": "Eye of the Beast",
-                "source": "For The Horde! General Drakkisath's Demise"
-              },
-              {
                 "name": "Draconic Infused Emblem",
                 "source": "General Drakkisath - Blackrock Spire"
+              },
+              {
+                "name": "Eye of the Beast",
+                "source": "For The Horde! General Drakkisath's Demise"
               },
               {
                 "name": "Jewel of the Guard Captain",
@@ -7693,12 +7693,12 @@
             "source": "Anara Chillwind - Hyjal Summit",
             "alternatives": [
               {
-                "name": "Eye of the Beast",
-                "source": "For The Horde! General Drakkisath's Demise"
-              },
-              {
                 "name": "Draconic Infused Emblem",
                 "source": "General Drakkisath - Blackrock Spire"
+              },
+              {
+                "name": "Eye of the Beast",
+                "source": "For The Horde! General Drakkisath's Demise"
               },
               {
                 "name": "Jewel of the Guard Captain",
@@ -7714,24 +7714,24 @@
           },
           {
             "label": "Main hand",
-            "id": 228166,
-            "name": "Key to the Kingdom",
-            "source": "Onyxia - Onyxia's Lair",
+            "id": 278229,
+            "name": "Soulrip Staff",
+            "source": "Kathris - Hyjal Summit",
             "alternatives": [
               {
-                "name": "Sageblade",
-                "source": "Blacksmithing BoE"
-              },
-              {
-                "name": "Dream's Divide",
-                "source": "Trash Mobs - Hyjal Summit"
+                "name": "Key to the Kingdom",
+                "source": "Onyxia - Onyxia's Lair"
               },
               {
                 "name": "Eventide Blade",
                 "source": "Anara Chillwind - Hyjal Summit"
+              },
+              {
+                "name": "Astralthorn Dagger",
+                "source": "Lady Starsong - Hyjal Summit"
               }
             ],
-            "status": "bis",
+            "status": "alt",
             "current": {
               "id": 228166,
               "name": "Key to the Kingdom",
@@ -7745,16 +7745,16 @@
             "source": "Old Gloomlurker - Hyjal Summit",
             "alternatives": [
               {
-                "name": "Wand of Biting Cold",
-                "source": "Hero of the Stormpike or Hero of the Frostwolf"
-              },
-              {
                 "name": "Bonecreeper Stylus",
                 "source": "Darkmaster Gandling - Scholomance"
               },
               {
                 "name": "Oblivion's Touch",
                 "source": "Death Knight Darkreaver - Scholomance"
+              },
+              {
+                "name": "Brilliant Wand",
+                "source": "Enchanters Only"
               }
             ],
             "status": "missing",
@@ -7780,6 +7780,16 @@
                 "quality": "EPIC"
               },
               {
+                "id": 278280,
+                "name": "Tempestwing Circlet",
+                "rank": "Great",
+                "bis": false,
+                "source": "Sylvestris Dusksong - Hyjal Summit",
+                "icon": "inv_helmet_32",
+                "quality": "EPIC",
+                "worn": true
+              },
+              {
                 "id": 278615,
                 "name": "Crown of the Hollow Queen",
                 "rank": "Great",
@@ -7789,18 +7799,9 @@
                 "quality": "EPIC"
               },
               {
-                "id": 278280,
-                "name": "Tempestwing Circlet",
-                "rank": "Great",
-                "bis": false,
-                "source": "Sylvestris Dusksong - Hyjal Summit",
-                "icon": "inv_helmet_32",
-                "quality": "EPIC"
-              },
-              {
                 "id": 226935,
                 "name": "Sorcerer's Crown",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Saving the Best for Last & Saving the Best for Last - T0.5 Quest Chain",
                 "icon": "inv_crown_02",
@@ -7809,17 +7810,16 @@
               {
                 "id": 22267,
                 "name": "Spellweaver's Turban",
-                "rank": "Pre-BiS",
+                "rank": "Good",
                 "bis": false,
                 "source": "General Drakkisath - Blackrock Spire",
                 "icon": "inv_helmet_62",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 18727,
                 "name": "Crimson Felt Hat",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Magistrate Barthilas - Stratholme",
                 "icon": "inv_helmet_51",
@@ -7828,7 +7828,7 @@
               {
                 "id": 280072,
                 "name": "Cowl of Dark Ambition",
-                "rank": "Good",
+                "rank": "Option",
                 "bis": false,
                 "source": "Unbound Spirit - Blackmaw Hold",
                 "icon": "inv_helmet_52",
@@ -7837,7 +7837,7 @@
               {
                 "id": 16686,
                 "name": "Magister's Crown",
-                "rank": "Good",
+                "rank": "Option",
                 "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
                 "icon": "inv_crown_02",
@@ -7846,7 +7846,7 @@
               {
                 "id": 10033,
                 "name": "Red Mageweave Headband",
-                "rank": "Option",
+                "rank": "Bare Minimum",
                 "bis": false,
                 "source": "Tailoring BoE",
                 "icon": "inv_misc_bandana_03",
@@ -7855,7 +7855,7 @@
               {
                 "id": 270099,
                 "name": "Magister Cowl",
-                "rank": "Option",
+                "rank": "Bare Minimum",
                 "bis": false,
                 "source": "Divino-matic Rod - Zul'Farrak",
                 "icon": "inv_helmet_13",
@@ -7868,27 +7868,27 @@
             "slots": 1,
             "options": [
               {
-                "id": 278546,
-                "name": "Shockseed Amulet",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Sylvestris Dusksong - Hyjal Summit",
-                "icon": "inv_jewelry_necklace_16",
-                "quality": "EPIC"
-              },
-              {
                 "id": 278495,
                 "name": "King's Covenant",
-                "rank": "Great",
-                "bis": false,
+                "rank": "BiS",
+                "bis": true,
                 "source": "The Wild King - Hyjal Summit",
                 "icon": "inv_jewelry_amulet_02",
                 "quality": "EPIC"
               },
               {
+                "id": 278546,
+                "name": "Shockseed Amulet",
+                "rank": "Great",
+                "bis": false,
+                "source": "Sylvestris Dusksong - Hyjal Summit",
+                "icon": "inv_jewelry_necklace_16",
+                "quality": "EPIC"
+              },
+              {
                 "id": 22403,
                 "name": "Nacreous Shell Necklace",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Cannon Master Willey - Stratholme",
                 "icon": "inv_jewelry_necklace_10",
@@ -7897,34 +7897,35 @@
               {
                 "id": 12103,
                 "name": "Star of Mystaria",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Balnazzar - Stratholme",
                 "icon": "inv_jewelry_talisman_08",
                 "quality": "RARE"
               },
               {
+                "id": 279833,
+                "name": "Courier's Clasp",
+                "rank": "Good (Agaisnt Humanoids)",
+                "bis": false,
+                "source": "Thrall Needs to Know Shaw Needs To Know",
+                "icon": "inv_jewelry_necklace_15",
+                "quality": "RARE",
+                "worn": true
+              },
+              {
                 "id": 20037,
                 "name": "Arcane Crystal Pendant",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Sunken Temple Mage Quest",
                 "icon": "inv_misc_gem_topaz_01",
                 "quality": "RARE"
               },
               {
-                "id": 12929,
-                "name": "Emberfury Talisman",
-                "rank": "Good",
-                "bis": false,
-                "source": "Pyroguard Emberseer - Blackrock Spire",
-                "icon": "inv_jewelry_necklace_05",
-                "quality": "RARE"
-              },
-              {
                 "id": 22149,
                 "name": "Beads of Ogre Mojo",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Falrin's Vendetta - Dire Maul Quest",
                 "icon": "inv_jewelry_amulet_05",
@@ -7964,18 +7965,9 @@
                 "quality": "EPIC"
               },
               {
-                "id": 278312,
-                "name": "Frozen Shoulderpads",
-                "rank": "Great",
-                "bis": false,
-                "source": "Elder Minderel (Hyjal Summit)",
-                "icon": "inv_shoulder_25",
-                "quality": "EPIC"
-              },
-              {
                 "id": 226936,
                 "name": "Sorcerer's Mantle",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain",
                 "icon": "inv_shoulder_23",
@@ -7984,7 +7976,7 @@
               {
                 "id": 19050,
                 "name": "Mantle of the Timbermaw",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Tailoring BoE - Timbermaw Hold Reputation",
                 "icon": "inv_shoulder_19",
@@ -7993,7 +7985,7 @@
               {
                 "id": 18681,
                 "name": "Burial Shawl",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "All Lower Scholomance Bosses",
                 "icon": "inv_shoulder_05",
@@ -8003,7 +7995,7 @@
               {
                 "id": 13374,
                 "name": "Soulstealer Mantle",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Ramstein the Gorger - Stratholme",
                 "icon": "inv_shoulder_02",
@@ -8012,7 +8004,7 @@
               {
                 "id": 22412,
                 "name": "Thuzadin Mantle",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Baron Rivendare - Stratholme",
                 "icon": "inv_shoulder_02",
@@ -8021,7 +8013,7 @@
               {
                 "id": 17732,
                 "name": "Rotgrip Mantle",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Rotgrip - Maraudon",
                 "icon": "inv_shoulder_05",
@@ -8030,16 +8022,25 @@
               {
                 "id": 13185,
                 "name": "Sunderseer Mantle",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Crystal Fang - Blackrock Spire",
                 "icon": "inv_shoulder_02",
                 "quality": "RARE"
               },
               {
+                "id": 19059,
+                "name": "Argent Shoulders",
+                "rank": "Okay",
+                "bis": false,
+                "source": "Tailoring BoE Pattern: Argent Shoulders",
+                "icon": "inv_shoulder_13",
+                "quality": "RARE"
+              },
+              {
                 "id": 18720,
                 "name": "Shroud of the Nathrezim",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Balnazzar - Stratholme",
                 "icon": "inv_shoulder_23",
@@ -8048,25 +8049,16 @@
               {
                 "id": 13867,
                 "name": "Runecloth Shoulders",
-                "rank": "Option",
+                "rank": "Bare Minimum",
                 "bis": false,
                 "source": "Tailoring BoE",
                 "icon": "inv_shoulder_21",
                 "quality": "UNCOMMON"
               },
               {
-                "id": 11782,
-                "name": "Boreal Mantle",
-                "rank": "Option",
-                "bis": false,
-                "source": "Warder Stilgiss - Blackrock Depths",
-                "icon": "inv_shoulder_02",
-                "quality": "RARE"
-              },
-              {
                 "id": 16689,
                 "name": "Magister's Mantle",
-                "rank": "Option",
+                "rank": "Bare Minimum",
                 "bis": false,
                 "source": "Ras Frostwhisper - Scholomance",
                 "icon": "inv_shoulder_23",
@@ -8079,19 +8071,10 @@
             "slots": 1,
             "options": [
               {
-                "id": 280205,
-                "name": "Cloak of Wild Majesty",
-                "rank": "BiS",
-                "bis": true,
-                "source": "The Wild King - Hyjal Summit",
-                "icon": "inv_misc_cape_03",
-                "quality": "EPIC"
-              },
-              {
                 "id": 278270,
                 "name": "Decayer's Drape",
-                "rank": "Great",
-                "bis": false,
+                "rank": "BiS",
+                "bis": true,
                 "source": "Ancient of Decay - Hyjal Summit",
                 "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
                 "quality": "EPIC"
@@ -8099,7 +8082,7 @@
               {
                 "id": 278539,
                 "name": "Astral Veil",
-                "rank": "Great",
+                "rank": "Alternative BiS",
                 "bis": false,
                 "source": "Time-Lost Battalion - Hyjal Summit",
                 "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
@@ -8108,7 +8091,7 @@
               {
                 "id": 272411,
                 "name": "Arcanoweave Cloak",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "75 Tarnished Undermine Real",
                 "icon": "inv_misc_cape_05",
@@ -8140,19 +8123,10 @@
             "slots": 1,
             "options": [
               {
-                "id": 14152,
-                "name": "Robe of the Archmage",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Tailoring - Pattern: Robe of the Archmage",
-                "icon": "inv_chest_cloth_38",
-                "quality": "EPIC"
-              },
-              {
                 "id": 280450,
                 "name": "Manaflare Robes",
-                "rank": "BiS for non-Tailors",
-                "bis": false,
+                "rank": "BiS",
+                "bis": true,
                 "source": "The Wild King - Hyjal Summit Corrupted Chestguard of the Warden",
                 "icon": "inv_chest_cloth_raidmagehyjalc60_d_01",
                 "quality": "EPIC"
@@ -8160,10 +8134,28 @@
               {
                 "id": 278541,
                 "name": "Vest of Unshackled Beasts",
-                "rank": "BiS vs Humanoids",
+                "rank": "BiS against Humanoids",
                 "bis": false,
                 "source": "Elder Minderel - Hyjal Summit",
                 "icon": "inv_chest_cloth_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 14152,
+                "name": "Robe of the Archmage",
+                "rank": "Pre-Raid BiS",
+                "bis": false,
+                "source": "Tailoring - Pattern: Robe of the Archmage",
+                "icon": "inv_chest_cloth_38",
+                "quality": "EPIC"
+              },
+              {
+                "id": 278236,
+                "name": "Robe of Withered Boughs",
+                "rank": "Great",
+                "bis": false,
+                "source": "Ancient of Decay - Hyjal Summit",
+                "icon": "inv_chest_cloth_42",
                 "quality": "EPIC"
               },
               {
@@ -8220,15 +8212,6 @@
                 "icon": "inv_chest_cloth_16",
                 "quality": "RARE",
                 "worn": true
-              },
-              {
-                "id": 14340,
-                "name": "Freezing Lich Robes",
-                "rank": "Option",
-                "bis": false,
-                "source": "Ras Frostwhisper - Scholomance",
-                "icon": "inv_chest_cloth_46",
-                "quality": "RARE"
               }
             ]
           },
@@ -8246,18 +8229,9 @@
                 "quality": "EPIC"
               },
               {
-                "id": 278928,
-                "name": "Manaflow Bracers",
-                "rank": "Great",
-                "bis": false,
-                "source": "Well of Sorrow - The Barrow Deeps",
-                "icon": "inv_bracer_12",
-                "quality": "EPIC"
-              },
-              {
                 "id": 278210,
                 "name": "Moonwake Bands",
-                "rank": "Great",
+                "rank": "Alternative Hit BiS",
                 "bis": false,
                 "source": "Bandalar, Summit Guardian - Hyjal Summit",
                 "icon": "inv_bracer_07",
@@ -8266,7 +8240,7 @@
               {
                 "id": 226929,
                 "name": "Sorcerer's Bindings",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "An Earnest Proposition & An Earnest Proposition - T0.5 Quest Chain",
                 "icon": "inv_jewelry_ring_23",
@@ -8276,7 +8250,7 @@
               {
                 "id": 19595,
                 "name": "Dryad's Wrist Bindings",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Warsong Gulch Exalted Reputation",
                 "icon": "inv_bracer_13",
@@ -8314,7 +8288,7 @@
                 "name": "Magister's Bindings",
                 "rank": "Option",
                 "bis": false,
-                "source": "BoE in Blackrock Spire",
+                "source": "Blackrock Spire BoE",
                 "icon": "inv_jewelry_ring_23",
                 "quality": "RARE"
               }
@@ -8345,7 +8319,7 @@
               {
                 "id": 226930,
                 "name": "Sorcerer's Gauntlets",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Just Compensation & Just Compensation - T0.5 Quest Chain",
                 "icon": "inv_gauntlets_17",
@@ -8355,7 +8329,7 @@
               {
                 "id": 14146,
                 "name": "Gloves of Spell Mastery",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Tailoring BoE - Pattern: Gloves of Spell Mastery",
                 "icon": "inv_gauntlets_06",
@@ -8364,7 +8338,7 @@
               {
                 "id": 13253,
                 "name": "Hands of Power",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Quartermaster Zigris - Blackrock Spire",
                 "icon": "inv_gauntlets_14",
@@ -8415,7 +8389,7 @@
               {
                 "id": 278428,
                 "name": "Cincture of Possession",
-                "rank": "Great",
+                "rank": "Alternative BiS",
                 "bis": false,
                 "source": "Gharalis the Abyssal - Hyjal Summit",
                 "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
@@ -8483,19 +8457,10 @@
             "slots": 1,
             "options": [
               {
-                "id": 280453,
-                "name": "Manaflare Pants",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Sonya Darkhallow - The Barrow Deeps Corrupted Leggings of the Warden",
-                "icon": "inv_pant_cloth_raidmagehyjalc60_d_01",
-                "quality": "EPIC"
-              },
-              {
                 "id": 278520,
                 "name": "Moonscribe Trousers",
-                "rank": "Great",
-                "bis": false,
+                "rank": "BiS",
+                "bis": true,
                 "source": "Time-Lost Battalion - Hyjal Summit",
                 "icon": "inv_pants_cloth_12",
                 "quality": "EPIC"
@@ -8520,9 +8485,18 @@
                 "worn": true
               },
               {
+                "id": 280453,
+                "name": "Manaflare Pants",
+                "rank": "Great Alternative BiS*",
+                "bis": false,
+                "source": "Sonya Darkhallow - The Barrow Deeps Corrupted Leggings of the Warden",
+                "icon": "inv_pant_cloth_raidmagehyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
                 "id": 226933,
                 "name": "Sorcerer's Leggings",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain",
                 "icon": "inv_pants_06",
@@ -8535,7 +8509,7 @@
                   22747
                 ],
                 "name": "Sentinel's Silk Leggings",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Warsong Gulch Exalted Reputation",
                 "icon": "inv_pants_cloth_05",
@@ -8544,7 +8518,7 @@
               {
                 "id": 16687,
                 "name": "Magister's Leggings",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Baron Rivendare - Stratholme",
                 "icon": "inv_pants_06",
@@ -8553,7 +8527,7 @@
               {
                 "id": 13170,
                 "name": "Skyshroud Leggings",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Highlord Omokk - Blackrock Spire",
                 "icon": "inv_pants_13",
@@ -8562,7 +8536,7 @@
               {
                 "id": 280025,
                 "name": "Leggings of Curation",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Nanaya - The Shaper's Terrace",
                 "icon": "inv_pants_cloth_18",
@@ -8613,7 +8587,7 @@
               {
                 "id": 278976,
                 "name": "Footpads of Final Judgment",
-                "rank": "BiS vs Humanoids",
+                "rank": "Great or BiS Against Humanoids",
                 "bis": false,
                 "source": "Unknown - The Barrow Deeps",
                 "icon": "inv_boots_cloth_01",
@@ -8622,7 +8596,7 @@
               {
                 "id": 226931,
                 "name": "Sorcerer's Sandals",
-                "rank": "Pre-BiS",
+                "rank": "Pre-Raid BiS",
                 "bis": false,
                 "source": "Anthion's Parting Words & Anthion's Parting Words - T0.5 Quest Chain",
                 "icon": "inv_boots_02",
@@ -8631,7 +8605,7 @@
               {
                 "id": 22231,
                 "name": "Kayser's Boots of Precision",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "War Master Voone - Blackrock Spire",
                 "icon": "inv_boots_cloth_02",
@@ -8640,7 +8614,7 @@
               {
                 "id": 18102,
                 "name": "Dragonrider Boots",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Warchief Rend Blackhand - Blackrock Spire",
                 "icon": "inv_boots_05",
@@ -8649,7 +8623,7 @@
               {
                 "id": 11822,
                 "name": "Omnicast Boots",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Golem Lord Argelmach - Blackrock Depths",
                 "icon": "inv_boots_05",
@@ -8658,7 +8632,7 @@
               {
                 "id": 16682,
                 "name": "Magister's Boots",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Hearthsinger Forresten - Stratholme",
                 "icon": "inv_boots_02",
@@ -8667,19 +8641,10 @@
               {
                 "id": 22311,
                 "name": "Ironweave Boots",
-                "rank": "Good",
+                "rank": "Option",
                 "bis": false,
                 "source": "The Beast - Blackrock Spire",
                 "icon": "inv_boots_cloth_05",
-                "quality": "RARE"
-              },
-              {
-                "id": 18307,
-                "name": "Riptide Shoes",
-                "rank": "Option",
-                "bis": false,
-                "source": "Hydrospawn - Dire Maul",
-                "icon": "inv_boots_05",
                 "quality": "RARE"
               },
               {
@@ -8698,12 +8663,12 @@
             "slots": 2,
             "options": [
               {
-                "id": 275982,
-                "name": "Warden's Signet of Brilliance",
+                "id": 278395,
+                "name": "Band of the Bound Wyrm",
                 "rank": "BiS",
                 "bis": true,
-                "source": "The Watchers - Exalted",
-                "icon": "inv_jewelry_ring_09",
+                "source": "Nythus the Dreambound - Hyjal Summit",
+                "icon": "inv_jewelry_ring_41",
                 "quality": "EPIC"
               },
               {
@@ -8716,18 +8681,9 @@
                 "quality": "EPIC"
               },
               {
-                "id": 18403,
-                "name": "Dragonslayer's Signet",
-                "rank": "Great",
-                "bis": false,
-                "source": "Onyxia - Onyxia's Lair Head of Onyxia",
-                "icon": "inv_jewelry_ring_27",
-                "quality": "EPIC"
-              },
-              {
                 "id": 272406,
                 "name": "Channeler's Ring",
-                "rank": "Pre-BiS",
+                "rank": "Great",
                 "bis": false,
                 "source": "75 Tarnished Undermine Real",
                 "icon": "inv_jewelry_ring_24",
@@ -8735,14 +8691,13 @@
                 "worn": true
               },
               {
-                "id": 22339,
-                "name": "Rune Band of Wizardry",
-                "rank": "Pre-BiS",
+                "id": 275982,
+                "name": "Warden's Signet of Brilliance",
+                "rank": "Great",
                 "bis": false,
-                "source": "Lord Valthalak - Blackrock Spire",
-                "icon": "inv_jewelry_ring_35",
-                "quality": "RARE",
-                "worn": true
+                "source": "The Watchers - Exalted",
+                "icon": "inv_jewelry_ring_09",
+                "quality": "EPIC"
               },
               {
                 "id": 12545,
@@ -8754,36 +8709,64 @@
                 "quality": "RARE"
               },
               {
-                "id": 22433,
-                "name": "Don Mauricio's Band of Domination",
+                "id": 22339,
+                "name": "Rune Band of Wizardry",
                 "rank": "Great",
                 "bis": false,
-                "source": "Darkmaster Gandling - Scholomance",
-                "icon": "inv_jewelry_ring_16",
-                "quality": "RARE"
+                "source": "Lord Valthalak - Blackrock Spire",
+                "icon": "inv_jewelry_ring_35",
+                "quality": "RARE",
+                "worn": true
               },
               {
-                "id": 278395,
-                "name": "Band of the Bound Wyrm",
-                "rank": "Great and BiS vs Demons",
+                "id": 18403,
+                "name": "Dragonslayer's Signet",
+                "rank": "Great",
                 "bis": false,
-                "source": "Nythus the Dreambound - Hyjal Summit",
-                "icon": "inv_jewelry_ring_41",
+                "source": "Onyxia - Onyxia's Lair Head of Onyxia",
+                "icon": "inv_jewelry_ring_27",
                 "quality": "EPIC"
               },
               {
                 "id": 275738,
                 "name": "Jereman's Bauble",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Return to Jereman Mount Hyjal Quest",
                 "icon": "inv_jewelry_ring_16",
                 "quality": "RARE"
               },
               {
+                "id": 279499,
+                "name": "Paradox Band",
+                "rank": "Good",
+                "bis": false,
+                "source": "Del'lynar Songwood - The Barrow Deeps",
+                "icon": "inv_jewelry_ring_10",
+                "quality": "EPIC"
+              },
+              {
+                "id": 17045,
+                "name": "Blood of the Martyr",
+                "rank": "Good",
+                "bis": false,
+                "source": "Aurius' Reckoning - Stratholme",
+                "icon": "inv_jewelry_ring_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 22433,
+                "name": "Don Mauricio's Band of Domination",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_jewelry_ring_16",
+                "quality": "RARE"
+              },
+              {
                 "id": 13345,
                 "name": "Seal of Rivendare",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Baron Rivendare - Stratholme",
                 "icon": "inv_jewelry_ring_16",
@@ -8792,7 +8775,7 @@
               {
                 "id": 13001,
                 "name": "Maiden's Circle",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "World BoE",
                 "icon": "inv_jewelry_ring_12",
@@ -8823,23 +8806,23 @@
                 "quality": "EPIC"
               },
               {
+                "id": 22268,
+                "name": "Draconic Infused Emblem",
+                "rank": "Alternative BiS",
+                "bis": false,
+                "source": "General Drakkisath - Blackrock Spire",
+                "icon": "inv_jewelry_talisman_09",
+                "quality": "RARE"
+              },
+              {
                 "id": 13968,
                 "name": "Eye of the Beast",
-                "rank": "Pre-BiS",
+                "rank": "Great",
                 "bis": false,
                 "source": "For The Horde! General Drakkisath's Demise",
                 "icon": "inv_jewelry_talisman_08",
                 "quality": "RARE",
                 "worn": true
-              },
-              {
-                "id": 22268,
-                "name": "Draconic Infused Emblem",
-                "rank": "Great",
-                "bis": false,
-                "source": "General Drakkisath - Blackrock Spire",
-                "icon": "inv_jewelry_talisman_09",
-                "quality": "RARE"
               },
               {
                 "id": 270225,
@@ -8858,7 +8841,7 @@
               {
                 "id": 260205,
                 "name": "Highborne Research Tablet",
-                "rank": "Great",
+                "rank": "Great AoE",
                 "bis": false,
                 "source": "Your Final Reward - Azshara Quest",
                 "icon": "inv_misc_stonetablet_10",
@@ -8910,9 +8893,18 @@
                 "quality": "RARE"
               },
               {
+                "id": 19812,
+                "name": "Rune of the Dawn",
+                "rank": "BiS against Undead",
+                "bis": false,
+                "source": "The Active Agent - Stratholme Quest",
+                "icon": "inv_misc_rune_06",
+                "quality": "RARE"
+              },
+              {
                 "id": 291869,
                 "name": "Wild God's Blessing",
-                "rank": "BiS vs Beasts",
+                "rank": "BiS against Beasts",
                 "bis": false,
                 "source": "The Wild King - Hyjal Summit",
                 "icon": "icon_upgradestone_beast_epic",
@@ -8921,25 +8913,29 @@
               {
                 "id": 278419,
                 "name": "Old Gloomlurker Eye",
-                "rank": "BiS vs Elementals",
+                "rank": "BiS against Elementals",
                 "bis": false,
                 "source": "Old Gloomlurker - Hyjal Summit",
                 "icon": "inv_elemental_primal_life",
                 "quality": "EPIC"
               },
               {
-                "id": 19812,
-                "name": "Rune of the Dawn",
-                "rank": "BiS vs Undead",
+                "id": 22268,
+                "ids": [
+                  22268,
+                  278476
+                ],
+                "name": "Draconic Infused Emblem",
+                "rank": "BiS against Dragonkin",
                 "bis": false,
-                "source": "The Active Agent - Stratholme Quest",
-                "icon": "inv_misc_rune_06",
+                "source": "General Drakkisath - Blackrock Spire Nythus the Dreambound - Hyjal Summit",
+                "icon": "inv_jewelry_talisman_09",
                 "quality": "RARE"
               },
               {
                 "id": 269741,
                 "name": "Scented Runewood Brooch",
-                "rank": "good against Furbolgs",
+                "rank": "Good against Furbolgs",
                 "bis": false,
                 "source": "Open Season",
                 "icon": "trade_archaeology_carved-wildhammer-gryphon-figurine",
@@ -8952,37 +8948,28 @@
             "slots": 1,
             "options": [
               {
-                "id": 228166,
-                "name": "Key to the Kingdom",
+                "id": 278229,
+                "name": "Soulrip Staff",
                 "rank": "BiS",
                 "bis": true,
+                "source": "Kathris - Hyjal Summit",
+                "icon": "inv_staff_2h_raidhyjalc60_d_01",
+                "quality": "EPIC"
+              },
+              {
+                "id": 228166,
+                "name": "Key to the Kingdom",
+                "rank": "Alternative BiS",
+                "bis": false,
                 "source": "Onyxia - Onyxia's Lair",
                 "icon": "inv_misc_key_15",
                 "quality": "EPIC",
                 "worn": true
               },
               {
-                "id": 22383,
-                "name": "Sageblade",
-                "rank": "Pre-BiS",
-                "bis": false,
-                "source": "Blacksmithing BoE",
-                "icon": "inv_sword_51",
-                "quality": "EPIC"
-              },
-              {
-                "id": 279513,
-                "name": "Dream's Divide",
-                "rank": "Great",
-                "bis": false,
-                "source": "Trash Mobs - Hyjal Summit",
-                "icon": "inv_throwingknife_06",
-                "quality": "EPIC"
-              },
-              {
                 "id": 278221,
                 "name": "Eventide Blade",
-                "rank": "BiS vs Undead",
+                "rank": "Great BiS against Undead",
                 "bis": false,
                 "source": "Anara Chillwind - Hyjal Summit",
                 "icon": "inv_sword_1h_raidhyjalc60_d_01",
@@ -8991,11 +8978,69 @@
               {
                 "id": 278454,
                 "name": "Astralthorn Dagger",
-                "rank": "BiS vs Elementals",
+                "rank": "Great BiS against Elementals",
                 "bis": false,
                 "source": "Lady Starsong - Hyjal Summit",
                 "icon": "inv_knife_1h_raidhyjalc60_d_01",
                 "quality": "EPIC"
+              },
+              {
+                "id": 278671,
+                "name": "Parallax",
+                "rank": "Good",
+                "bis": false,
+                "source": "Del'lynar Songwood - The Barrow Deeps",
+                "icon": "inv_staff_04",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22383,
+                "name": "Sageblade",
+                "rank": "Good",
+                "bis": false,
+                "source": "Blacksmithing BoE",
+                "icon": "inv_sword_51",
+                "quality": "EPIC"
+              },
+              {
+                "id": 20220,
+                "ids": [
+                  20220,
+                  20069
+                ],
+                "name": "Ironbark Staff",
+                "rank": "Good",
+                "bis": false,
+                "source": "Arathi Basin Reputation Exalted",
+                "icon": "inv_wand_04",
+                "quality": "EPIC"
+              },
+              {
+                "id": 279513,
+                "name": "Dream's Divide",
+                "rank": "Good",
+                "bis": false,
+                "source": "Trash Mobs - Hyjal Summit",
+                "icon": "inv_throwingknife_06",
+                "quality": "EPIC"
+              },
+              {
+                "id": 13937,
+                "name": "Headmaster's Charge",
+                "rank": "Good",
+                "bis": false,
+                "source": "Darkmaster Gandling - Scholomance",
+                "icon": "inv_jewelry_talisman_12",
+                "quality": "EPIC"
+              },
+              {
+                "id": 22335,
+                "name": "Lord Valthalak's Staff of Command",
+                "rank": "Good",
+                "bis": false,
+                "source": "Lord Valthalak - Blackrock Spire",
+                "icon": "inv_staff_07",
+                "quality": "RARE"
               },
               {
                 "id": 20070,
@@ -9004,16 +9049,52 @@
                   20214
                 ],
                 "name": "Sageclaw",
-                "rank": "Great",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Arathi Basin Reputation Exalted",
                 "icon": "inv_sword_13",
                 "quality": "EPIC"
               },
               {
+                "id": 280023,
+                "name": "Nanaya's Control Spire",
+                "rank": "Okay",
+                "bis": false,
+                "source": "Nanaya - The Shaper's Terrace",
+                "icon": "inv_jewelry_talisman_17",
+                "quality": "RARE"
+              },
+              {
+                "id": 18534,
+                "name": "Rod of the Ogre Magi",
+                "rank": "Okay",
+                "bis": false,
+                "source": "Dire Maul North Tribute Chest",
+                "icon": "inv_staff_32",
+                "quality": "RARE"
+              },
+              {
+                "id": 280082,
+                "name": "Staff of Sorrow",
+                "rank": "Okay",
+                "bis": false,
+                "source": "Mopes - Blackmaw Hold",
+                "icon": "inv_staff_29",
+                "quality": "RARE"
+              },
+              {
+                "id": 18353,
+                "name": "Stoneflower Staff",
+                "rank": "Option",
+                "bis": false,
+                "source": "Tendris Warpwood - Dire Maul",
+                "icon": "inv_staff_08",
+                "quality": "RARE"
+              },
+              {
                 "id": 276632,
                 "name": "Wit's Edge",
-                "rank": "Good",
+                "rank": "Option",
                 "bis": false,
                 "source": "Scroll of Wit used on a Witchblade Scroll from scrolls above 175 comprehension",
                 "icon": "inv_sword_11",
@@ -9022,10 +9103,23 @@
               {
                 "id": 13964,
                 "name": "Witchblade",
-                "rank": "Good",
+                "rank": "Option",
                 "bis": false,
                 "source": "Darkmaster Gandling - Scholomance",
                 "icon": "inv_weapon_shortblade_25",
+                "quality": "RARE"
+              },
+              {
+                "id": 19101,
+                "ids": [
+                  19101,
+                  19102
+                ],
+                "name": "Whiteout Staff",
+                "rank": "Option",
+                "bis": false,
+                "source": "Alterac Valley Reputation Revered",
+                "icon": "inv_staff_30",
                 "quality": "RARE"
               },
               {
@@ -9042,92 +9136,12 @@
                 "quality": "RARE"
               },
               {
-                "id": 278229,
-                "name": "Soulrip Staff",
-                "rank": "Almost BiS",
+                "id": 287034,
+                "name": "Grove Subjugator's Blade",
+                "rank": "Option",
                 "bis": false,
-                "source": "Kathris - Hyjal Summit",
-                "icon": "inv_staff_2h_raidhyjalc60_d_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 278671,
-                "name": "Parallax",
-                "rank": "Almost BiS",
-                "bis": false,
-                "source": "Del'lynar Songwood - The Barrow Deeps",
-                "icon": "inv_staff_04",
-                "quality": "EPIC"
-              },
-              {
-                "id": 944,
-                "name": "Elemental Mage Staff",
-                "rank": "Pre-BiS/Almost BiS",
-                "bis": false,
-                "source": "BOE World Drop",
-                "icon": "inv_staff_07",
-                "quality": "EPIC"
-              },
-              {
-                "id": 20220,
-                "ids": [
-                  20220,
-                  20069
-                ],
-                "name": "Ironbark Staff",
-                "rank": "Great",
-                "bis": false,
-                "source": "Arathi Basin Reputation Exalted",
-                "icon": "inv_wand_04",
-                "quality": "EPIC"
-              },
-              {
-                "id": 13937,
-                "name": "Headmaster's Charge",
-                "rank": "Great",
-                "bis": false,
-                "source": "Darkmaster Gandling - Scholomance",
-                "icon": "inv_jewelry_talisman_12",
-                "quality": "EPIC"
-              },
-              {
-                "id": 22335,
-                "name": "Lord Valthalak's Staff of Command",
-                "rank": "Great",
-                "bis": false,
-                "source": "Lord Valthalak - Blackrock Spire",
-                "icon": "inv_staff_07",
-                "quality": "RARE"
-              },
-              {
-                "id": 18534,
-                "name": "Rod of the Ogre Magi",
-                "rank": "Great",
-                "bis": false,
-                "source": "Dire Maul North Tribute Chest",
-                "icon": "inv_staff_32",
-                "quality": "RARE"
-              },
-              {
-                "id": 280023,
-                "name": "Nanaya's Control Spire",
-                "rank": "Great",
-                "bis": false,
-                "source": "Nanaya - The Shaper's Terrace",
-                "icon": "inv_jewelry_talisman_17",
-                "quality": "RARE"
-              },
-              {
-                "id": 19101,
-                "ids": [
-                  19101,
-                  19102
-                ],
-                "name": "Whiteout Staff",
-                "rank": "Good",
-                "bis": false,
-                "source": "Alterac Valley Reputation Revered",
-                "icon": "inv_staff_30",
+                "source": "Blackmaw Hold Random Drop BoE",
+                "icon": "inv_weapon_shortblade_25",
                 "quality": "RARE"
               }
             ]
@@ -9146,15 +9160,6 @@
                 "quality": "EPIC"
               },
               {
-                "id": 19108,
-                "name": "Wand of Biting Cold",
-                "rank": "Pre-BiS",
-                "bis": false,
-                "source": "Hero of the Stormpike or Hero of the Frostwolf",
-                "icon": "inv_wand_01",
-                "quality": "RARE"
-              },
-              {
                 "id": 13938,
                 "name": "Bonecreeper Stylus",
                 "rank": "Great",
@@ -9166,7 +9171,7 @@
               {
                 "id": 18761,
                 "name": "Oblivion's Touch",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Death Knight Darkreaver - Scholomance",
                 "icon": "inv_wand_12",
@@ -9175,7 +9180,7 @@
               {
                 "id": 249385,
                 "name": "Brilliant Wand",
-                "rank": "Great",
+                "rank": "Good",
                 "bis": false,
                 "source": "Enchanters Only",
                 "icon": "inv_wand_07",
@@ -9184,7 +9189,7 @@
               {
                 "id": 22408,
                 "name": "Ritssyn's Wand of Bad Mojo",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "Baron Rivendare - Stratholme",
                 "icon": "inv_wand_07",
@@ -9193,7 +9198,7 @@
               {
                 "id": 275837,
                 "name": "Felflick's Fire Flicker",
-                "rank": "Good",
+                "rank": "Okay",
                 "bis": false,
                 "source": "A Revenge Now Bitter - Mount Hyjal Quest",
                 "icon": "inv_wand_11",
@@ -9203,10 +9208,10 @@
           }
         ],
         "offSpec": {
-          "list": "mage/arcane",
-          "title": "Arcane Mage",
-          "have": 0,
-          "alt": 14,
+          "list": "mage/frost",
+          "title": "Frost Mage",
+          "have": 1,
+          "alt": 12,
           "total": 16
         }
       }
@@ -31476,7 +31481,7 @@
       }
     },
     "Krazykiller Forever": {
-      "checkedAt": "2027-01-02T02:17:32.963Z",
+      "checkedAt": "2027-01-02T06:17:24.401Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6921/82/5244242-avatar.jpg",
       "talents": [
@@ -31513,10 +31518,11 @@
         },
         {
           "slot": "SHOULDER",
-          "id": 20517,
-          "name": "Razorsteel Shoulders",
+          "id": 16733,
+          "name": "Spaulders of Valor",
           "quality": "RARE",
-          "inv": "SHOULDER"
+          "inv": "SHOULDER",
+          "setId": 189
         },
         {
           "slot": "SHIRT",
@@ -31614,14 +31620,15 @@
           "name": "Beastbreaker",
           "quality": "EPIC",
           "inv": "WEAPON",
-          "enchant": "Weighted +8"
+          "enchant": "Crusader"
         },
         {
           "slot": "OFF_HAND",
           "id": 278992,
           "name": "Barrow Bastion",
           "quality": "EPIC",
-          "inv": "SHIELD"
+          "inv": "SHIELD",
+          "enchant": "+12 Stamina"
         },
         {
           "slot": "RANGED",
@@ -31646,6 +31653,76 @@
         }
       ],
       "sets": [
+        {
+          "id": 189,
+          "name": "Battlegear of Valor",
+          "equipped": 1,
+          "total": 8,
+          "pieces": [
+            {
+              "id": 16736,
+              "name": "Belt of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16734,
+              "name": "Boots of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16735,
+              "name": "Bracers of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16730,
+              "name": "Breastplate of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16737,
+              "name": "Gauntlets of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16731,
+              "name": "Helm of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16732,
+              "name": "Legplates of Valor",
+              "equipped": false
+            },
+            {
+              "id": 16733,
+              "name": "Spaulders of Valor",
+              "equipped": true
+            }
+          ],
+          "bonuses": [
+            {
+              "count": 2,
+              "text": "+8 All Resistances."
+            },
+            {
+              "count": 3,
+              "text": "+15 Strength."
+            },
+            {
+              "count": 4,
+              "text": "When struck in combat, has a 10% chance to remove a Disarm effect from yourself. Can only occur once every 60 sec."
+            },
+            {
+              "count": 5,
+              "text": "Chance on melee attack to heal for 88 to 132 and generate 10 Rage"
+            },
+            {
+              "count": 6,
+              "text": "Restores 15 health per 5 sec."
+            }
+          ]
+        },
         {
           "id": 1778,
           "name": "Battlegear of Heroism",
@@ -31723,7 +31800,7 @@
         "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
         "updated": "2026-12-23",
         "have": 1,
-        "alt": 13,
+        "alt": 12,
         "total": 17,
         "slots": [
           {
@@ -31797,10 +31874,10 @@
                 "source": "Exalted with The League of Arathor"
               }
             ],
-            "status": "alt",
+            "status": "missing",
             "current": {
-              "id": 20517,
-              "name": "Razorsteel Shoulders",
+              "id": 16733,
+              "name": "Spaulders of Valor",
               "quality": "RARE"
             }
           },
@@ -32465,8 +32542,7 @@
                 "bis": false,
                 "source": "Voodoo Feathers",
                 "icon": "inv_shoulder_16",
-                "quality": "RARE",
-                "worn": true
+                "quality": "RARE"
               },
               {
                 "id": 272637,
@@ -33935,7 +34011,7 @@
           "list": "warrior/fury",
           "title": "Fury Warrior",
           "have": 0,
-          "alt": 5,
+          "alt": 4,
           "total": 17
         }
       }
@@ -50563,14 +50639,14 @@
       }
     },
     "Thisname Thingisdumb": {
-      "checkedAt": "2027-01-02T02:17:32.963Z",
+      "checkedAt": "2027-01-02T06:17:24.401Z",
       "render": "https://render.worldofwarcraft.com/forever-us/character/6929/233/23140073-main-raw.png",
       "avatar": "https://render.worldofwarcraft.com/forever-us/character/6929/233/23140073-avatar.jpg",
       "talents": [
         {
           "active": true,
           "trees": {
-            "Arcane": 6,
+            "Arcane": 7,
             "Frost": 41
           }
         }
@@ -50620,8 +50696,8 @@
         },
         {
           "slot": "LEGS",
-          "id": 7046,
-          "name": "Azure Silk Pants",
+          "id": 279826,
+          "name": "Marshdweller's Pants",
           "quality": "UNCOMMON",
           "inv": "LEGS"
         },
@@ -50664,8 +50740,8 @@
         },
         {
           "slot": "TRINKET_1",
-          "id": 11122,
-          "name": "Carrot on a Stick",
+          "id": 10455,
+          "name": "Chained Essence of Eranikus",
           "quality": "UNCOMMON",
           "inv": "TRINKET"
         },
@@ -50685,18 +50761,11 @@
         },
         {
           "slot": "MAIN_HAND",
-          "id": 274647,
-          "name": "Farraki Kris",
+          "id": 10844,
+          "name": "Spire of Hakkar",
           "quality": "RARE",
-          "inv": "WEAPONMAINHAND",
-          "enchant": "Revelation"
-        },
-        {
-          "slot": "OFF_HAND",
-          "id": 221344,
-          "name": "Personal Spellbook",
-          "quality": "RARE",
-          "inv": "HOLDABLE"
+          "inv": "TWOHWEAPON",
+          "enchant": "Balefrost"
         },
         {
           "slot": "RANGED",
@@ -50713,8 +50782,8 @@
         "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
         "updated": "2026-12-30",
         "have": 0,
-        "alt": 3,
-        "total": 17,
+        "alt": 2,
+        "total": 16,
         "slots": [
           {
             "label": "Head",
@@ -50945,8 +51014,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 7046,
-              "name": "Azure Silk Pants",
+              "id": 279826,
+              "name": "Marshdweller's Pants",
               "quality": "UNCOMMON"
             }
           },
@@ -51075,8 +51144,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 11122,
-              "name": "Carrot on a Stick",
+              "id": 10455,
+              "name": "Chained Essence of Eranikus",
               "quality": "UNCOMMON"
             }
           },
@@ -51101,34 +51170,8 @@
             ],
             "status": "missing",
             "current": {
-              "id": 274647,
-              "name": "Farraki Kris",
-              "quality": "RARE"
-            }
-          },
-          {
-            "label": "Off hand",
-            "id": 17067,
-            "name": "Ancient Cornerstone Grimoire",
-            "source": "Onyxia - Onyxia's Lair",
-            "alternatives": [
-              {
-                "name": "Tome of the Ice Lord",
-                "source": "Alterac Valley Exalted"
-              },
-              {
-                "name": "Therazane's Touch",
-                "source": "Alterac Valley Exalted"
-              },
-              {
-                "name": "Obsidian Bauble",
-                "source": "Pusillin - Dire Maul East"
-              }
-            ],
-            "status": "alt",
-            "current": {
-              "id": 221344,
-              "name": "Personal Spellbook",
+              "id": 10844,
+              "name": "Spire of Hakkar",
               "quality": "RARE"
             }
           },
@@ -52516,67 +52559,6 @@
             ]
           },
           {
-            "label": "Off hand",
-            "slots": 1,
-            "options": [
-              {
-                "id": 17067,
-                "name": "Ancient Cornerstone Grimoire",
-                "rank": "BiS",
-                "bis": true,
-                "source": "Onyxia - Onyxia's Lair",
-                "icon": "inv_misc_book_07",
-                "quality": "EPIC"
-              },
-              {
-                "id": 19310,
-                "name": "Tome of the Ice Lord",
-                "rank": "Pre-BiS",
-                "bis": false,
-                "source": "Alterac Valley Exalted",
-                "icon": "inv_misc_book_11",
-                "quality": "EPIC"
-              },
-              {
-                "id": 19315,
-                "name": "Therazane's Touch",
-                "rank": "Great",
-                "bis": false,
-                "source": "Alterac Valley Exalted",
-                "icon": "inv_misc_branch_01",
-                "quality": "EPIC"
-              },
-              {
-                "id": 18316,
-                "name": "Obsidian Bauble",
-                "rank": "Great",
-                "bis": false,
-                "source": "Pusillin - Dire Maul East",
-                "icon": "inv_misc_orb_04",
-                "quality": "RARE"
-              },
-              {
-                "id": 22253,
-                "name": "Tome of the Lost",
-                "rank": "Good",
-                "bis": false,
-                "source": "General Drakkisath - Blackrock Spire",
-                "icon": "inv_misc_book_06",
-                "quality": "RARE"
-              },
-              {
-                "id": 221344,
-                "name": "Personal Spellbook",
-                "rank": "Option",
-                "bis": false,
-                "source": "A Lesson in Literacy Mage Class Quest",
-                "icon": "inv_misc_book_11",
-                "quality": "RARE",
-                "worn": true
-              }
-            ]
-          },
-          {
             "label": "Ranged",
             "slots": 1,
             "options": [
@@ -53098,6 +53080,11 @@
     "10842": {
       "ilvl": 54,
       "icon": "inv_pants_14",
+      "quality": "RARE"
+    },
+    "10844": {
+      "ilvl": 54,
+      "icon": "inv_staff_32",
       "quality": "RARE"
     },
     "10846": {
@@ -57657,6 +57644,26 @@
     }
   },
   "log": [
+    {
+      "name": "Torcula Sinus",
+      "classId": 8,
+      "id": 278280,
+      "item": "Tempestwing Circlet",
+      "quality": "EPIC",
+      "slot": "HEAD",
+      "listed": true,
+      "at": "2027-01-02T06:07:57.000Z"
+    },
+    {
+      "name": "Krazykiller Forever",
+      "classId": 1,
+      "id": 16733,
+      "item": "Spaulders of Valor",
+      "quality": "RARE",
+      "slot": "SHOULDER",
+      "set": "Battlegear of Valor",
+      "at": "2027-01-02T05:57:02.000Z"
+    },
     {
       "name": "Ten Zion",
       "classId": 2,
@@ -65080,8 +65087,8 @@
         4
       ],
       "Torcula Sinus": [
-        13,
-        1
+        14,
+        0
       ],
       "Evil Zebra": [
         17,
@@ -65124,7 +65131,7 @@
         3
       ],
       "Krazykiller Forever": [
-        14,
+        13,
         1
       ],
       "Mobak Mohunt": [
@@ -65156,7 +65163,7 @@
         3
       ],
       "Thisname Thingisdumb": [
-        3,
+        2,
         0
       ]
     }
