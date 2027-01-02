@@ -119,6 +119,7 @@ const file = Object.values(files)[0] ?? null;
 // Kills Blizzard's API doesn't report. As of Dec 19, 2026 Forever records Onyxia in the boss-kill statistics
 // but nothing from Barrow Deeps (no statistic, achievement, or encounter, for any goat at the cap), so those
 // kills are entered here from what the guild reports. A synced kill of the same boss replaces the entry.
+// The first Barrow Deeps kill to reach the sync was Sonya Darkhallow (Dec 29, Clo Vis only), none of these five.
 // firstKill is noon Pacific on the day, so it lands on the right Pacific date; the time isn't shown.
 const MANUAL_KILLS: Partial<Record<ForeverRaid['key'], { name: string; day: string }[]>> = {
   'barrow-deeps': [

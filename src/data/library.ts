@@ -325,6 +325,26 @@ export const tomes: Tome[] = [
 
   // ---- Barrow Deeps ----
   {
+    id: 'bd-sonya-tank-wall',
+    shelf: 'barrow-deeps',
+    title: 'Tank Sonya Darkhallow a step off a wall, and taunt after every Shadow Strike',
+    text: 'Forceful Kick throws the tank back and Shadow Strike lands right after it, taking 95% of their armor for 14 seconds. With a wall just behind, the kick is short and she gets no swing in before the other tank taunts. The swap has to be immediate, and in the last phase both tanks keep her next to the Avatar of Vengeance so they can trade quickly.',
+    standing: 'rumor',
+    sources: [{ label: 'Method: Sonya Darkhallow', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow' }],
+    dated: '2026-12-18',
+    added: '2027-01-02',
+  },
+  {
+    id: 'bd-sonya-edge',
+    shelf: 'barrow-deeps',
+    title: "Spend Sonya's intermissions on the edge of the room",
+    text: 'Each intermission (at 75, 50, and 25%) she teleports to a player three times for Shadow Barrage, and every barrage leaves a Shadow Pool that stays for the rest of the fight. Stand on markers along the outer wall, so the pools end up there and the middle stays clear for the phases after.',
+    standing: 'rumor',
+    sources: [{ label: 'Method: Sonya Darkhallow', url: 'https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow' }, { label: 'Warcraft Tavern: Sonya Darkhallow', url: 'https://www.warcrafttavern.com/forever/guides/sonya-darkhallow/' }],
+    dated: '2026-12-18',
+    added: '2027-01-02',
+  },
+  {
     id: 'bd-tangleclaw-totems',
     shelf: 'barrow-deeps',
     title: "Kill Elder Tangleclaw's fire and earth totems before they snowball",
